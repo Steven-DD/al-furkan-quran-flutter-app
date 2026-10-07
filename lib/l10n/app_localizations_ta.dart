@@ -1075,6 +1075,20 @@ class AppLocalizationsTa extends AppLocalizations {
       'இயக்கப்பட்டால், குர்ஆன் ஆயா ஆடியோ பாராயணத்துடன் ஒத்திசைந்து தானாகவே உருட்டும்.';
 
   @override
+  String get paragraphMode => 'Paragraph reading';
+
+  @override
+  String get paragraphModeOff => 'Ayah by ayah (no merging)';
+
+  @override
+  String paragraphModeAyahs(int n) {
+    return 'Merged every $n ayahs';
+  }
+
+  @override
+  String get paragraphModePage => 'Merged per mushaf page';
+
+  @override
   String get configuration => 'கட்டமைப்பு';
 
   @override

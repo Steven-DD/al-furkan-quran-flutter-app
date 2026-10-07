@@ -1,3 +1,4 @@
+import "package:al_furkan/src/utils/ui_l10n.dart";
 Map<String, List<Map<String, dynamic>>> translationResources = {
   "bulgarian": [
     {
@@ -22,7 +23,7 @@ Map<String, List<Map<String, dynamic>>> translationResources = {
   "persian": [
     {
       "language": "Persian",
-      "name": "حسین تاجی گله‌داری",
+      "name": UiL10n.tStatic("حسین تاجی گله‌داری"),
       "file_name": "Hussein_Taji_Kal_Dari.simple.json.txt",
       "score": 100.0,
       "type": "simple",
@@ -63,7 +64,7 @@ Map<String, List<Map<String, dynamic>>> translationResources = {
   "kashmiri": [
     {
       "language": "Kashmiri",
-      "name": "بیانُ الفرقان (کٲشُر قرآن)",
+      "name": UiL10n.tStatic("بیانُ الفرقان (کٲشُر قرآن)"),
       "file_name": "Bayanul_Furqan(Koshur_Quran).simple.json.txt",
       "score": 100.0,
       "type": "simple",
@@ -462,7 +463,7 @@ Map<String, List<Map<String, dynamic>>> translationResources = {
   "uighur": [
     {
       "language": "Uighur",
-      "name": "مۇھەممەد سالىھ",
+      "name": UiL10n.tStatic("مۇھەممەد سالىھ"),
       "file_name": "Muhammad_Saleh.simple.json.txt",
       "score": 100.0,
       "type": "simple",
@@ -620,7 +621,7 @@ Map<String, List<Map<String, dynamic>>> translationResources = {
   "chinese": [
     {
       "language": "Chinese",
-      "name": "马坚译本（简体）",
+      "name": "马坚译本（麦地那校审版）",
       "file_name": "Chinese_Translation_(Simplified)_-_Ma_Jain.simple.json.txt",
       "score": 100.0,
       "type": "simple",
@@ -651,7 +652,7 @@ Map<String, List<Map<String, dynamic>>> translationResources = {
   "kurdish": [
     {
       "language": "Kurdish",
-      "name": "محەممەد ساڵح بامۆکی",
+      "name": UiL10n.tStatic("محەممەد ساڵح بامۆکی"),
       "file_name": "Muhammad_Saleh_Bamoki.simple.json.txt",
       "score": 100.0,
       "type": "simple",
@@ -660,7 +661,7 @@ Map<String, List<Map<String, dynamic>>> translationResources = {
     },
     {
       "language": "Kurdish",
-      "name": "بورهان محەمەد ئەمین",
+      "name": UiL10n.tStatic("بورهان محەمەد ئەمین"),
       "file_name": "Burhan_Muhammad-Amin.simple.json.txt",
       "score": 99.98,
       "type": "simple",
@@ -682,7 +683,7 @@ Map<String, List<Map<String, dynamic>>> translationResources = {
   "sindhi": [
     {
       "language": "Sindhi",
-      "name": "تاج محمود امروٽي",
+      "name": UiL10n.tStatic("تاج محمود امروٽي"),
       "file_name": "Taj_Mehmood_Amroti.simple.json.txt",
       "score": 100.0,
       "type": "simple",
@@ -1036,7 +1037,7 @@ Map<String, List<Map<String, dynamic>>> translationResources = {
   "urdu": [
     {
       "language": "Urdu",
-      "name": "شیخ الہند محمود الحسن (مع تفسیر عثمانی)",
+      "name": UiL10n.tStatic("شیخ الہند محمود الحسن (مع تفسیر عثمانی)"),
       "file_name":
           "Shaykh_al-Hind_Mahmud_al-Hasan(with_Tafsir_E_Usmani).simple.json.txt",
       "score": 100.0,
@@ -1046,7 +1047,7 @@ Map<String, List<Map<String, dynamic>>> translationResources = {
     },
     {
       "language": "Urdu",
-      "name": "تفہیم القرآن - سید ابو الاعلی مودودی",
+      "name": UiL10n.tStatic("تفہیم القرآن - سید ابو الاعلی مودودی"),
       "file_name":
           "Tafheem_e_Qur'an_-_Syed_Abu_Ali_Maududi.translation-with-footnote-tags.json.txt",
       "score": 100.0,
@@ -1056,7 +1057,7 @@ Map<String, List<Map<String, dynamic>>> translationResources = {
     },
     {
       "language": "Urdu",
-      "name": "بیان القرآن",
+      "name": UiL10n.tStatic("بیان القرآن"),
       "file_name": "bayan-ul-quran.simple.json.txt",
       "score": 100.0,
       "type": "simple",
@@ -1065,7 +1066,7 @@ Map<String, List<Map<String, dynamic>>> translationResources = {
     },
     {
       "language": "Urdu",
-      "name": "مولانا محمد جوناگڑھی",
+      "name": UiL10n.tStatic("مولانا محمد جوناگڑھی"),
       "file_name":
           "Maulana_Muhammad_Junagarhi.translation-with-footnote-tags.json.txt",
       "score": 100.0,
@@ -1075,7 +1076,7 @@ Map<String, List<Map<String, dynamic>>> translationResources = {
     },
     {
       "language": "Urdu",
-      "name": "مولانا وحید الدین خان",
+      "name": UiL10n.tStatic("مولانا وحید الدین خان"),
       "file_name": "Maulana_Wahiduddin_Khan.simple.json.txt",
       "score": 100.0,
       "type": "simple",
@@ -1084,7 +1085,7 @@ Map<String, List<Map<String, dynamic>>> translationResources = {
     },
     {
       "language": "Urdu",
-      "name": "فی ظلال القرآن",
+      "name": UiL10n.tStatic("فی ظلال القرآن"),
       "file_name": "Fe_Zilal_al-Qur'an.simple.json.txt",
       "score": 100.0,
       "type": "simple",
@@ -1093,7 +1094,7 @@ Map<String, List<Map<String, dynamic>>> translationResources = {
     },
     {
       "language": "Urdu",
-      "name": "مولانا محمد جوناگڑھی",
+      "name": UiL10n.tStatic("مولانا محمد جوناگڑھی"),
       "file_name": "Maulana_Muhammad_Junagarhi.simple.json.txt",
       "score": 100.0,
       "type": "simple",
@@ -1102,7 +1103,7 @@ Map<String, List<Map<String, dynamic>>> translationResources = {
     },
     {
       "language": "Urdu",
-      "name": "فتح محمد جالندھری",
+      "name": UiL10n.tStatic("فتح محمد جالندھری"),
       "file_name": "Fatah_Muhammad_Jalandhari.simple.json.txt",
       "score": 100.0,
       "type": "simple",
@@ -1111,7 +1112,7 @@ Map<String, List<Map<String, dynamic>>> translationResources = {
     },
     {
       "language": "Urdu",
-      "name": "شیخ الہند محمود الحسن (مع تفسیر عثمانی)",
+      "name": UiL10n.tStatic("شیخ الہند محمود الحسن (مع تفسیر عثمانی)"),
       "file_name":
           "Shaykh_al-Hind_Mahmud_al-Hasan(with_Tafsir_E_Usmani).translation-with-footnote-tags.json.txt",
       "score": 100.0,
@@ -1121,7 +1122,7 @@ Map<String, List<Map<String, dynamic>>> translationResources = {
     },
     {
       "language": "Urdu",
-      "name": "ابو الاعلی مودودی (رومن اردو)",
+      "name": UiL10n.tStatic("ابو الاعلی مودودی (رومن اردو)"),
       "file_name": "Abul_Ala_Maududi(Roman_Urdu).simple.json.txt",
       "score": 100.0,
       "type": "simple",
@@ -1130,7 +1131,7 @@ Map<String, List<Map<String, dynamic>>> translationResources = {
     },
     {
       "language": "Urdu",
-      "name": "تفہیم القرآن - سید ابو الاعلی مودودی",
+      "name": UiL10n.tStatic("تفہیم القرآن - سید ابو الاعلی مودودی"),
       "file_name": "Tafheem_e_Qur'an_-_Syed_Abu_Ali_Maududi.simple.json.txt",
       "score": 100.0,
       "type": "simple",
@@ -1621,7 +1622,7 @@ Map<String, List<Map<String, dynamic>>> translationResources = {
   "pashto": [
     {
       "language": "Pashto",
-      "name": "د روواد ژباړې مرکز",
+      "name": UiL10n.tStatic("د روواد ژباړې مرکز"),
       "file_name":
           "Pashto_Translation_-_Rowwad_Translation_Center.simple.json.txt",
       "score": 100.0,
@@ -1631,7 +1632,7 @@ Map<String, List<Map<String, dynamic>>> translationResources = {
     },
     {
       "language": "Pashto",
-      "name": "زکریا ابوالسلام",
+      "name": UiL10n.tStatic("زکریا ابوالسلام"),
       "file_name": "Zakaria_Abulsalam.simple.json.txt",
       "score": 100.0,
       "type": "simple",

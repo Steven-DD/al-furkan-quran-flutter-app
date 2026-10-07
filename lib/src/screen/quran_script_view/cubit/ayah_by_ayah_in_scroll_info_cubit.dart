@@ -12,8 +12,17 @@ class AyahByAyahInScrollInfoCubit extends Cubit<AyahByAyahInScrollInfoState> {
           isAyahByAyahHorizontal: Hive.box(
             "user",
           ).get("isAyahByAyahHorizontal", defaultValue: false),
+          paragraphMergeCount:
+              Hive.box("user").get("ayahParagraphMergeCount", defaultValue: 1)
+                  as int,
         ),
       );
+
+  void setParagraphMergeCount(int count) {
+    final newState = state.copyWith(paragraphMergeCount: count);
+    emit(newState);
+    Hive.box("user").put("ayahParagraphMergeCount", count);
+  }
 
   void setData({
     SurahInfoModel? surahInfoModel,

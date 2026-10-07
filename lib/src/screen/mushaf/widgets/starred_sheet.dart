@@ -6,6 +6,7 @@ import 'package:al_furkan/src/utils/quran_ayahs_function/get_page_number.dart';
 import 'package:al_furkan/src/core/audio/cubit/ayah_key_cubit.dart';
 import 'package:qcf_quran/qcf_quran.dart' hide getPageNumber;
 import 'package:al_furkan/src/theme/app_colors.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 Future<void> showStarredSheet({
   required BuildContext context,
@@ -22,7 +23,7 @@ Future<void> showStarredSheet({
     backgroundColor: Colors.transparent,
     builder: (ctx) {
       return Directionality(
-        textDirection: TextDirection.rtl,
+        textDirection: UiL10n.rtl(context),
         child: Container(
           decoration: BoxDecoration(
             color: bg,
@@ -56,7 +57,7 @@ Future<void> showStarredSheet({
                         child: Align(
                           alignment: Alignment.centerRight,
                           child: Text(
-                            "مميزة بنجمة",
+                            UiL10n.t(context, "مميزة بنجمة"),
                             style: TextStyle(
                               fontSize: 28,
                               fontWeight: FontWeight.w900,
@@ -68,9 +69,9 @@ Future<void> showStarredSheet({
                       const SizedBox(height: 18),
                       Expanded(
                         child: starred.isEmpty
-                            ? const Center(
+                            ? Center(
                                 child: Text(
-                                  "لا توجد آيات مميزة بنجمة",
+                                  UiL10n.t(context, "لا توجد آيات مميزة بنجمة"),
                                   style: TextStyle(
                                     fontWeight: FontWeight.w800,
                                     color: AppColors.lightTextMuted,

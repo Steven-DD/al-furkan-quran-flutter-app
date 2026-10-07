@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:qcf_quran/qcf_quran.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 /// Double-page (side-by-side) Mushaf layout.
 ///
@@ -12,6 +13,9 @@ class DoublePageMushaf extends StatefulWidget {
   final double sp;
   final double h;
   final double? fontSize;
+
+  /// 内容超出页面高度时由页内纵向滚动承接（保证调大字号始终生效）。
+  final QcfPageOverflow overflowMode;
   final QcfThemeData theme;
   final Color? Function(int surah, int verse)? verseBackgroundColor;
   final List<HighlightRange> Function(int surah, int verse)? highlightsBuilder;
@@ -32,6 +36,7 @@ class DoublePageMushaf extends StatefulWidget {
     required this.sp,
     required this.h,
     this.fontSize,
+    this.overflowMode = QcfPageOverflow.shrink,
     required this.theme,
     this.verseBackgroundColor,
     this.highlightsBuilder,
@@ -79,7 +84,7 @@ class _DoublePageMushafState extends State<DoublePageMushaf> {
   @override
   Widget build(BuildContext context) {
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: UiL10n.rtl(context),
       child: PageView.builder(
         controller: PageController(
           initialPage: pageToSpread(widget.initialPageNumber),
@@ -104,6 +109,7 @@ class _DoublePageMushafState extends State<DoublePageMushaf> {
                     sp: widget.sp,
                     h: widget.h,
                     fontSize: widget.fontSize,
+                    overflowMode: widget.overflowMode,
                     theme: widget.theme,
                     verseBackgroundColor: widget.verseBackgroundColor,
                     highlightsBuilder: widget.highlightsBuilder,
@@ -131,6 +137,7 @@ class _DoublePageMushafState extends State<DoublePageMushaf> {
                           sp: widget.sp,
                           h: widget.h,
                           fontSize: widget.fontSize,
+                          overflowMode: widget.overflowMode,
                           theme: widget.theme,
                           verseBackgroundColor: widget.verseBackgroundColor,
                           highlightsBuilder: widget.highlightsBuilder,
@@ -164,6 +171,11 @@ class ContinuousScrollMushaf extends StatefulWidget {
   final double sp;
   final double h;
   final double? fontSize;
+
+  /// 内容超出页面高度时由页内纵向滚动承接。
+  /// 连续滚动模式下同时通过 [QcfPage.onContentHeightChanged] 自适应页高，
+  /// 页高收敛后内容恰好占满、无需嵌套滚动。
+  final QcfPageOverflow overflowMode;
   final QcfThemeData theme;
   final Color? Function(int surah, int verse)? verseBackgroundColor;
   final List<HighlightRange> Function(int surah, int verse)? highlightsBuilder;
@@ -184,6 +196,7 @@ class ContinuousScrollMushaf extends StatefulWidget {
     required this.sp,
     required this.h,
     this.fontSize,
+    this.overflowMode = QcfPageOverflow.shrink,
     required this.theme,
     this.verseBackgroundColor,
     this.highlightsBuilder,
@@ -208,6 +221,18 @@ class _ContinuousScrollMushafState extends State<ContinuousScrollMushaf> {
   int _lastReportedPage = 1;
 
   static const double _estimatedPageHeight = 680.0;
+
+  /// 每页实测内容高度（页码 → 渲染高度）。
+  /// QcfPage 构建后回调上报，页高随之收敛到内容实际高度，
+  /// 使"放大字号"在连续滚动模式下表现为页面自然变长。
+  final Map<int, double> _measuredHeights = <int, double>{};
+
+  void _updatePageHeight(int pageNumber, double height) {
+    final double current = _measuredHeights[pageNumber] ?? -1;
+    if ((height - current).abs() > 0.5) {
+      setState(() => _measuredHeights[pageNumber] = height);
+    }
+  }
 
   @override
   void initState() {
@@ -257,13 +282,16 @@ class _ContinuousScrollMushafState extends State<ContinuousScrollMushaf> {
           mainAxisSize: MainAxisSize.min,
           children: [
             SizedBox(
-              height: pageH,
+              height: _measuredHeights[pageNumber] ?? pageH,
               child: RepaintBoundary(
                 child: QcfPage(
                   pageNumber: pageNumber,
                   sp: widget.sp,
                   h: widget.h,
                   fontSize: widget.fontSize,
+                  overflowMode: widget.overflowMode,
+                  onContentHeightChanged: (height) =>
+                      _updatePageHeight(pageNumber, height),
                   theme: widget.theme,
                   verseBackgroundColor: widget.verseBackgroundColor,
                   highlightsBuilder: widget.highlightsBuilder,

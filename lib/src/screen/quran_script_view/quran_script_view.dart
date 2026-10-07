@@ -27,6 +27,8 @@ import "package:gap/gap.dart";
 import "package:scrollable_positioned_list/scrollable_positioned_list.dart";
 
 import "../../widget/audio/audio_controller_ui.dart";
+import "../../widget/ayah_paragraph/ayah_paragraph_card.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class QuranScriptView extends StatefulWidget {
   final String startKey;
@@ -68,6 +70,42 @@ class _QuranScriptViewState extends State<QuranScriptView> {
 
   late List<String> ayahsList;
 
+  /// Paragraph-mode chunks (null in ayah-by-ayah mode). Kept in sync by
+  /// quranScriptWidget so scrollToAyah can map an ayah index to its chunk.
+  List<List<String>>? _paragraphChunks;
+  List<int>? _chunkStartIndexes;
+
+  int _indexForScroll(String ayahKey) {
+    final int ayahIndex = ayahsList.indexOf(ayahKey);
+    if (ayahIndex == -1) return -1;
+    final List<int>? starts = _chunkStartIndexes;
+    if (starts == null) return ayahIndex;
+    int chunk = 0;
+    for (int i = 0; i < starts.length; i++) {
+      if (starts[i] <= ayahIndex) chunk = i;
+    }
+    return chunk;
+  }
+
+  List<List<String>> _buildParagraphChunks(int merge) {
+    final List<List<String>> chunks = <List<String>>[];
+    List<String>? current;
+    int? currentSurah;
+    for (final String ayahKey in ayahsList) {
+      final int surah = int.parse(ayahKey.split(":").first);
+      final bool surahChanged = surah != currentSurah;
+      if (current == null ||
+          surahChanged ||
+          (merge > 0 && current.length >= merge)) {
+        current = <String>[];
+        chunks.add(current);
+        currentSurah = surah;
+      }
+      current.add(ayahKey);
+    }
+    return chunks;
+  }
+
   Future<void> _persistLastRead(String ayahKey) async {
     final page = getPageNumber(ayahKey);
     if (page == null) return;
@@ -78,9 +116,11 @@ class _QuranScriptViewState extends State<QuranScriptView> {
   }
 
   Future<void> scrollToAyah(String key) async {
+    final int index = _indexForScroll(key);
+    if (index == -1) return;
     if (itemScrollControllerAyahByAyah.isAttached) {
       itemScrollControllerAyahByAyah.scrollTo(
-        index: ayahsList.indexOf(key),
+        index: index,
         alignment: 0.15,
         duration: const Duration(milliseconds: 200),
       );
@@ -505,6 +545,50 @@ class _QuranScriptViewState extends State<QuranScriptView> {
           );
         }
 
+        Widget buildParagraphChunkItem(
+          BuildContext context,
+          AppLocalizations l10n,
+          List<String> chunkKeys,
+        ) {
+          final List<String> firstParts = chunkKeys.first.split(":");
+          final int firstSurah = firstParts.first.toInt();
+          final int firstAyah = firstParts.last.toInt();
+          final bool isSurahStart = firstAyah == 1;
+          final int? startPage = getPageNumber(chunkKeys.first);
+          final String surahEndAyahKey =
+              firstSurah == ayahsList.last.split(":").last.toInt()
+              ? ayahsList.last
+              : getEndAyahKeyFromSurahNumber(firstSurah);
+
+          return Column(
+            children: [
+              if (isSurahStart)
+                SurahInfoHeaderBuilder(
+                  headerInfoModel: SurahHeaderInfoModel(
+                    SurahInfoModel.fromMap(metaDataSurah["$firstSurah"]!),
+                    chunkKeys.first,
+                    surahEndAyahKey,
+                  ),
+                ),
+              if (startPage != null) pageLabelOfQuran(context, l10n, startPage),
+              AyahParagraphCard(
+                ayahKeys: chunkKeys,
+                themeState: context.read<ThemeCubit>().state,
+              ),
+            ],
+          );
+        }
+
+        List<int> buildChunkStartIndexesLocal(List<List<String>> chunks) {
+          final List<int> starts = <int>[];
+          int offset = 0;
+          for (final List<String> chunk in chunks) {
+            starts.add(offset);
+            offset += chunk.length;
+          }
+          return starts;
+        }
+
         if (state.isAyahByAyahHorizontal) {
           final themeState = context.read<ThemeCubit>().state;
           final isDark = Theme.of(context).brightness == Brightness.dark;
@@ -543,13 +627,13 @@ class _QuranScriptViewState extends State<QuranScriptView> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        "آية $ayahNumber",
+                        UiL10n.t(context, "آية $ayahNumber"),
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w800,
                           color: themeState.primary,
                         ),
-                        textDirection: TextDirection.rtl,
+                        textDirection: UiL10n.rtl(context),
                       ),
                     ],
                   ),
@@ -611,6 +695,22 @@ class _QuranScriptViewState extends State<QuranScriptView> {
           );
         }
 
+        if (state.paragraphMergeCount != 1 && !state.isAyahByAyahHorizontal) {
+          final List<List<String>> chunks = _buildParagraphChunks(
+            state.paragraphMergeCount,
+          );
+          _paragraphChunks = chunks;
+          _chunkStartIndexes = buildChunkStartIndexesLocal(chunks);
+          return ScrollablePositionedList.builder(
+            itemScrollController: itemScrollControllerAyahByAyah,
+            itemCount: chunks.length,
+            padding: EdgeInsets.only(top: topPadding, bottom: 100),
+            itemBuilder: (context, chunkIndex) =>
+                buildParagraphChunkItem(context, l10n, chunks[chunkIndex]),
+          );
+        }
+        _paragraphChunks = null;
+        _chunkStartIndexes = null;
         return ScrollablePositionedList.builder(
           itemScrollController: itemScrollControllerAyahByAyah,
           itemCount: ayahsList.length,
@@ -655,7 +755,9 @@ class _QuranScriptViewState extends State<QuranScriptView> {
         builder: (context, ayahScrollInfoState) {
           final List<DropdownMenuItem>
           dropdownItems = List.generate(ayahsList.length, (index) {
-            final List<String> ayahData = ayahsList[index].toString().split(":");
+            final List<String> ayahData = ayahsList[index].toString().split(
+              ":",
+            );
             return DropdownMenuItem(
               value: ayahsList[index],
               child: SizedBox(

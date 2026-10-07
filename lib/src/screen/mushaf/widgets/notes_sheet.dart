@@ -6,6 +6,7 @@ import 'package:al_furkan/src/utils/number_localization.dart';
 import 'package:al_furkan/src/utils/quran_ayahs_function/get_page_number.dart';
 import 'package:al_furkan/src/core/audio/cubit/ayah_key_cubit.dart';
 import 'package:qcf_quran/qcf_quran.dart' hide getPageNumber;
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 Future<void> showNotesSheet({
   required BuildContext context,
@@ -25,7 +26,7 @@ Future<void> showNotesSheet({
     backgroundColor: Colors.transparent,
     builder: (ctx) {
       return Directionality(
-        textDirection: TextDirection.rtl,
+        textDirection: UiL10n.rtl(context),
         child: Container(
           decoration: BoxDecoration(
             color: bg,
@@ -61,7 +62,7 @@ Future<void> showNotesSheet({
                           children: [
                             Expanded(
                               child: Text(
-                                "الملاحظات",
+                                UiL10n.t(context, "الملاحظات"),
                                 style: TextStyle(
                                   fontSize: 28,
                                   fontWeight: FontWeight.w900,
@@ -81,7 +82,7 @@ Future<void> showNotesSheet({
                                 }
                               },
                               child: Text(
-                                "إضافة",
+                                UiL10n.t(context, "إضافة"),
                                 style: TextStyle(
                                   fontWeight: FontWeight.w900,
                                   color: themeState.primary,
@@ -94,9 +95,9 @@ Future<void> showNotesSheet({
                       const SizedBox(height: 18),
                       Expanded(
                         child: notes.isEmpty
-                            ? const Center(
+                            ? Center(
                                 child: Text(
-                                  "لا توجد ملاحظات",
+                                  UiL10n.t(context, "لا توجد ملاحظات"),
                                   style: TextStyle(
                                     fontWeight: FontWeight.w800,
                                     color: AppColors.lightTextMuted,

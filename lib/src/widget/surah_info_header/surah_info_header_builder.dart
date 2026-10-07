@@ -22,6 +22,7 @@ import "package:just_audio/just_audio.dart" as just_audio;
 
 import "../../theme/controller/theme_cubit.dart";
 import "../../theme/controller/theme_state.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class SurahInfoHeaderBuilder extends StatelessWidget {
   final SurahHeaderInfoModel headerInfoModel;
@@ -292,7 +293,7 @@ class SurahInfoHeaderBuilder extends StatelessWidget {
                           : const Color(0xFF1B1B1B),
                     ),
                     textAlign: TextAlign.center,
-                    textDirection: TextDirection.rtl,
+                    textDirection: UiL10n.rtl(context),
                   ),
                 );
               },

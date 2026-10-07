@@ -5,6 +5,7 @@ import "package:al_furkan/src/utils/quran_resources/word_info_models.dart";
 import "package:al_furkan/src/utils/quran_resources/word_info_repository.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class WordInfoResourcesView extends StatefulWidget {
   const WordInfoResourcesView({super.key});
@@ -49,11 +50,11 @@ class _WordInfoResourcesViewState extends State<WordInfoResourcesView> {
   String _label(WordInfoKind kind) {
     switch (kind) {
       case WordInfoKind.eerab:
-        return "الإعراب";
+        return UiL10n.t(context, "الإعراب");
       case WordInfoKind.tasreef:
-        return "الصرف";
+        return UiL10n.t(context, "الصرف");
       case WordInfoKind.recitations:
-        return "القراءات";
+        return UiL10n.t(context, "القراءات");
     }
   }
 
@@ -115,7 +116,7 @@ class _WordInfoResourcesViewState extends State<WordInfoResourcesView> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text("حذف المورد", textAlign: TextAlign.right),
+        title: Text(UiL10n.t(context, "حذف المورد"), textAlign: TextAlign.right),
         content: Text(
           "سيتم حذف ${_label(kind)} من الجهاز.",
           textAlign: TextAlign.right,
@@ -123,11 +124,11 @@ class _WordInfoResourcesViewState extends State<WordInfoResourcesView> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text("إلغاء"),
+            child: Text(UiL10n.t(context, "إلغاء")),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text("حذف", style: TextStyle(color: Colors.red)),
+            child: Text(UiL10n.t(context, "حذف"), style: TextStyle(color: Colors.red)),
           ),
         ],
       ),
@@ -149,7 +150,7 @@ class _WordInfoResourcesViewState extends State<WordInfoResourcesView> {
       return ManagedResourceItem(
         id: kind.name,
         title: _label(kind),
-        group: "الموارد اللغوية",
+        group: UiL10n.t(context, "الموارد اللغوية"),
         subtitle: null,
         badges: const [],
         isDownloaded: downloaded,
@@ -171,10 +172,10 @@ class _WordInfoResourcesViewState extends State<WordInfoResourcesView> {
     return BlocBuilder<ResourcesProgressCubit, ResourcesProgressCubitState>(
       builder: (context, state) {
         return ManagedResourcesCatalog(
-          title: "معلومات الكلمات",
+          title: UiL10n.t(context, "معلومات الكلمات"),
           description:
               "مصادر لغوية تضيف الإعراب والصرف والقراءات للكلمة المختارة.",
-          emptyMessage: "لا توجد نتائج.",
+          emptyMessage: UiL10n.t(context, "لا توجد نتائج."),
           activationBehavior: ResourceActivationBehavior.none,
           items: _buildItems(state),
           onRefresh: () async => setState(() {}),

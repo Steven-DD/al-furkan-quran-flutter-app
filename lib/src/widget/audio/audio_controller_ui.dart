@@ -26,6 +26,7 @@ import "package:just_audio/just_audio.dart" as just_audio;
 import "package:al_furkan/src/widget/audio/reciter_picker_bottom_sheet.dart";
 import "package:al_furkan/src/utils/reciter_name_translations.dart";
 import "../../core/audio/cubit/player_state_cubit.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 // ═══════════════════════════════════════════════════════════════════
 //  IDRISIUM Audio Controller — Quiet Luxury / Organic Minimalism
@@ -174,10 +175,10 @@ class _AudioControllerUiState extends State<AudioControllerUi>
                               const Gap(1),
                               Text(
                                 isLoading
-                                    ? "جاري التحميل..."
+                                    ? UiL10n.t(context, "جاري التحميل...")
                                     : playerState.isPlaying
-                                        ? "يتم التشغيل"
-                                        : "متوقف",
+                                        ? UiL10n.t(context, "يتم التشغيل")
+                                        : UiL10n.t(context, "متوقف"),
                                 style: TextStyle(
                                   fontSize: 11,
                                   color: isLoading ? _sub(isDark) : accent,
@@ -419,14 +420,14 @@ class _AudioControllerUiState extends State<AudioControllerUi>
                       children: [
                         _bottomBtn(
                           icon: Icons.skip_previous_rounded,
-                          label: "السابقة",
+                          label: UiL10n.t(context, "السابقة"),
                           isDark: isDark,
                           accent: accent,
                           onTap: () => _playPreviousSurah(context),
                         ),
                         _bottomBtn(
                           icon: Icons.playlist_play_rounded,
-                          label: "قائمة",
+                          label: UiL10n.t(context, "قائمة"),
                           isDark: isDark,
                           accent: accent,
                           isActive: uiState.isPlayList,
@@ -434,14 +435,14 @@ class _AudioControllerUiState extends State<AudioControllerUi>
                         ),
                         _bottomBtn(
                           icon: Icons.record_voice_over_rounded,
-                          label: "القارئ",
+                          label: UiL10n.t(context, "القارئ"),
                           isDark: isDark,
                           accent: accent,
                           onTap: () => _openReciterPicker(),
                         ),
                         _bottomBtn(
                           icon: Icons.skip_next_rounded,
-                          label: "التالية",
+                          label: UiL10n.t(context, "التالية"),
                           isDark: isDark,
                           accent: accent,
                           onTap: () => _playNextSurah(context),
@@ -458,7 +459,7 @@ class _AudioControllerUiState extends State<AudioControllerUi>
                       children: [
                         _bottomBtn(
                           icon: Icons.bedtime_rounded,
-                          label: "مؤقت",
+                          label: UiL10n.t(context, "مؤقت"),
                           isDark: isDark,
                           accent: accent,
                           isActive: context.watch<SleepTimerCubit>().state.isActive,
@@ -466,7 +467,7 @@ class _AudioControllerUiState extends State<AudioControllerUi>
                         ),
                         _bottomBtn(
                           icon: Icons.repeat_rounded,
-                          label: "تكرار",
+                          label: UiL10n.t(context, "تكرار"),
                           isDark: isDark,
                           accent: accent,
                           onTap: () => _openRepeatPicker(context),

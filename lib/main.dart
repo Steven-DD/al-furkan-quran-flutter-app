@@ -19,6 +19,7 @@ import "package:al_furkan/src/core/audio/cubit/custom_playlist_cubit.dart";
 import "package:al_furkan/src/core/audio/player/audio_player_manager.dart";
 import "package:al_furkan/src/core/audio/services/audio_player_ui_bridge.dart";
 import "package:al_furkan/src/core/bootstrap/app_bootstrap_coordinator.dart";
+import "package:al_furkan/src/core/audio/audio_bundle_service.dart";
 import "package:al_furkan/src/core/di/service_locator.dart";
 import "package:al_furkan/src/core/reader_session/reader_session_repository.dart";
 import "package:al_furkan/src/core/settings/settings_repository.dart";
@@ -37,6 +38,8 @@ import "package:al_furkan/src/screen/prayer_time/prayer_time_page.dart";
 import "package:al_furkan/src/screen/azkar/azkar_categories_screen.dart";
 import "package:al_furkan/src/screen/quran_script_view/quran_script_view.dart";
 import "package:al_furkan/src/utils/quran_ayahs_function/gen_ayahs_key.dart";
+import "package:al_furkan/src/utils/quran_resources/preinstalled_translations.dart";
+import "package:al_furkan/src/utils/restart_widget.dart";
 import "package:al_furkan/src/screen/quran_reader/cubit/reader_ui_cubit.dart";
 import "package:al_furkan/src/screen/quran_script_view/cubit/ayah_by_ayah_in_scroll_info_cubit.dart";
 import "package:al_furkan/src/screen/quran_script_view/cubit/ayah_to_highlight.dart";
@@ -51,6 +54,7 @@ import "package:al_furkan/src/core/audio/services/idrisium_audio_tracker.dart";
 import "package:al_furkan/src/widget/history/cubit/quran_history_cubit.dart";
 import "package:al_furkan/src/widget/quran_script_words/cubit/word_playing_state_cubit.dart";
 import "package:flutter/material.dart";
+import "package:flutter/cupertino.dart";
 import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_localizations/flutter_localizations.dart";
@@ -66,7 +70,8 @@ import "package:shared_preferences/shared_preferences.dart";
 import "package:al_furkan/src/screen/prayer_time/sunnah_prayer_page.dart";
 import "package:al_furkan/src/screen/prayer_time/sunnah_wudu_page.dart";
 import "package:al_furkan/core/services/firebase_service.dart";
-import "package:al_furkan/features/analytics/services/analytics_tracker.dart";
+// Analytics module was removed from this fork (network-dependent).
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 
 String? applicationDataPath;
@@ -106,13 +111,15 @@ Future<void> _safeOpenBox(String name, {Duration timeout = const Duration(second
   }
 }
 
+/// Set once JustAudioBackground.init has run; calling it twice throws.
+bool _audioBackgroundInitialized = false;
+
 Future<void> main() async {
   // تفعيل معالج الأخطاء للـ Release Mode
   ReleaseErrorHandler.initialize();
-  
   final widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
-  
+
   // Safety timeout - إزالة الـ splash بعد 10 ثواني كحد أقصى
   Future.delayed(const Duration(seconds: 10), () {
     try {
@@ -122,13 +129,21 @@ Future<void> main() async {
     }
   });
 
+  runApp(RestartWidget(builder: buildConfiguredApp));
+}
+
+/// Prepares every service and returns the configured app. Idempotent: safe to
+/// re-run after a language change (RestartWidget.restartApp) — Hive boxes are
+/// already open, DI re-registers, preinstalled seeds skip existing boxes, and
+/// the saved language is re-read from preferences.
+Future<Widget> buildConfiguredApp() async {
   try {
     await platform_services.initializePlatform();
     await FirebaseService.instance.init();
 
     // تكوين Google Fonts لاستخدام الخطوط المحلية
     GoogleFonts.config.allowRuntimeFetching = false;
-    
+
     await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
 
     applicationDataPath = await platform_services.getApplicationDataPath();
@@ -147,23 +162,30 @@ Future<void> main() async {
 
     if (platformOwn != platform_services.PlatformOwn.isLinux &&
         platformOwn != platform_services.PlatformOwn.isWindows) {
-      await JustAudioBackground.init(
-        androidNotificationChannelId: "com.ryanheise.bg_demo.channel.audio",
-        androidNotificationChannelName: "Audio playback",
-        androidNotificationOngoing: true,
-      );
+      if (!_audioBackgroundInitialized) {
+        await JustAudioBackground.init(
+          androidNotificationChannelId: "com.ryanheise.bg_demo.channel.audio",
+          androidNotificationChannelName: "Audio playback",
+          androidNotificationOngoing: true,
+        );
+        _audioBackgroundInitialized = true;
+      }
     } else {
       try {
         JustAudioMediaKit.ensureInitialized();
         JustAudioMediaKit.bufferSize = 8 * 1024 * 1024;
         JustAudioMediaKit.title = "Al Quran Audio";
       } catch (e) {
-        log("Unable To Config JustAudioMediaKit with error: $e");
+        log("Unable To Config JustAudioMediaKit with error: $e", name: "JustAudio");
       }
     }
 
     final prefs = await SharedPreferences.getInstance();
     await configureDependencies(preferences: prefs);
+
+    // Unpack bundled translations (e.g. the preinstalled Chinese book) so
+    // reading works offline from the very first launch.
+    await PreinstalledTranslations.seed();
 
     final bootstrapCoordinator = getIt<AppBootstrapCoordinator>();
     final bootstrapSnapshot = await bootstrapCoordinator.prepareApp(
@@ -173,16 +195,16 @@ Future<void> main() async {
 
     log(bootstrapSnapshot.locationState.madhab.toString(), name: "Madhab");
 
-    // Initialize Analytics Tracker
-    await AnalyticsTracker.instance.init();
+    // Analytics tracker was removed (network-dependent module).
 
-    runApp(
-      MyApp(
-        initialLocale: bootstrapSnapshot.initialLocale,
-        locationQiblaPrayerDataState: bootstrapSnapshot.locationState,
-      ),
-    );
-    
+    platform_services.hideLoadingIndicator();
+    try {
+      FlutterNativeSplash.remove();
+    } catch (e) {
+      log("Splash removal failed: $e", name: "SplashRemoval");
+    }
+
+    // Deferred warmup + widget refresh after the app is up.
     unawaited(
       bootstrapCoordinator.runDeferredWarmup().catchError((error, stackTrace) {
         log(
@@ -191,26 +213,30 @@ Future<void> main() async {
         );
       }),
     );
-    
-    // Automatically render widgets on startup so they don't look like empty icons.
+    // Unpack the bundled full Murattal recitation in the background so
+    // word-by-word playback works fully offline.
+    unawaited(
+      AudioBundleService.ensureExtracted().catchError((error, stackTrace) {
+        log(
+          "Audio bundle extraction failed: $error\n$stackTrace",
+          name: "AudioBundle",
+        );
+      }),
+    );
     unawaited(
       AyahOfTheDayService.updateWidget(forceRefresh: true).catchError((_) {}),
     );
-    
-    platform_services.hideLoadingIndicator();
+
+    return MyApp(
+      initialLocale: bootstrapSnapshot.initialLocale,
+      locationQiblaPrayerDataState: bootstrapSnapshot.locationState,
+    );
   } catch (e, stackTrace) {
     log("Fatal error during app initialization: $e\n$stackTrace", name: "AppInit");
-    // إزالة الـ splash حتى لو حصل error
     try {
       FlutterNativeSplash.remove();
     } catch (_) {}
-    
-    // في حالة الخطأ الكارثي، نعرض شاشة خطأ مع خيار مسح البيانات
-    runApp(
-      MaterialApp(
-        home: _FatalErrorScreen(error: e),
-      ),
-    );
+    return MaterialApp(home: _FatalErrorScreen(error: e));
   }
 }
 
@@ -313,7 +339,7 @@ class MyApp extends StatelessWidget {
                         GlobalCupertinoLocalizations.delegate,
                       ],
                       supportedLocales: AppLocalizations.supportedLocales,
-                      onGenerateTitle: (_) => "الفُرقان",
+                      onGenerateTitle: (_) => UiL10n.t(context, "الفُرقان"),
                       theme: AppTheme.lightTheme()
                           .copyWith(
                             pageTransitionsTheme: pageTransitionsTheme,
@@ -514,7 +540,6 @@ class _UsageTimeTrackerState extends State<_UsageTimeTracker>
       final previousValue =
           (box.get(_kUsageSeconds, defaultValue: 0) as int?) ?? 0;
       box.put(_kUsageSeconds, previousValue + seconds);
-      AnalyticsTracker.instance.endSession();
     } catch (_) {}
   }
 
@@ -631,7 +656,7 @@ class _DefaultScreenHandler extends StatelessWidget {
   Widget build(BuildContext context) {
     // الأدمن والمستخدم كلهم بيفتحوا المصحف.
     // لوحة التحكم بتتفتح من القائمة الجانبية (WahySideDrawer).
-    return const MushafScreen();
+    return MushafScreen();
   }
 }
 
@@ -685,7 +710,7 @@ class _FatalErrorScreenState extends State<_FatalErrorScreen> {
       if (mounted) {
         setState(() => _isResetting = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text("فشل المسح: $e")),
+          SnackBar(content: Text(UiL10n.t(context, "فشل المسح: $e"))),
         );
       }
     }
@@ -694,7 +719,7 @@ class _FatalErrorScreenState extends State<_FatalErrorScreen> {
   @override
   Widget build(BuildContext context) {
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: UiL10n.rtl(context),
       child: Scaffold(
         backgroundColor: const Color(0xFF1A1A2E),
         body: SafeArea(
@@ -717,8 +742,8 @@ class _FatalErrorScreenState extends State<_FatalErrorScreen> {
                     ),
                   ),
                   const SizedBox(height: 24),
-                  const Text(
-                    'حدث خطأ أثناء تشغيل التطبيق',
+                  Text(
+                    UiL10n.t(context, 'حدث خطأ أثناء تشغيل التطبيق'),
                     style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w800,
@@ -755,7 +780,7 @@ class _FatalErrorScreenState extends State<_FatalErrorScreen> {
                             )
                           : const Icon(Icons.delete_forever_rounded),
                       label: Text(
-                        _isResetting ? 'جاري المسح...' : 'مسح البيانات وإعادة التشغيل',
+                        _isResetting ? UiL10n.t(context, 'جاري المسح...') : UiL10n.t(context, 'مسح البيانات وإعادة التشغيل'),
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
@@ -778,8 +803,8 @@ class _FatalErrorScreenState extends State<_FatalErrorScreen> {
                     child: OutlinedButton.icon(
                       onPressed: () => SystemNavigator.pop(),
                       icon: const Icon(Icons.close_rounded, size: 18),
-                      label: const Text(
-                        'إغلاق التطبيق',
+                      label: Text(
+                        UiL10n.t(context, 'إغلاق التطبيق'),
                         style: TextStyle(fontWeight: FontWeight.w600),
                       ),
                       style: OutlinedButton.styleFrom(
@@ -809,4 +834,3 @@ class _FatalErrorScreenState extends State<_FatalErrorScreen> {
     );
   }
 }
-

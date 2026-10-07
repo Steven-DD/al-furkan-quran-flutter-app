@@ -1063,6 +1063,20 @@ class AppLocalizationsVi extends AppLocalizations {
       'Khi được bật, ayah Kinh Qur\'an sẽ tự động cuộn đồng bộ với phần đọc lại âm thanh.';
 
   @override
+  String get paragraphMode => 'Paragraph reading';
+
+  @override
+  String get paragraphModeOff => 'Ayah by ayah (no merging)';
+
+  @override
+  String paragraphModeAyahs(int n) {
+    return 'Merged every $n ayahs';
+  }
+
+  @override
+  String get paragraphModePage => 'Merged per mushaf page';
+
+  @override
   String get configuration => 'Cấu hình';
 
   @override

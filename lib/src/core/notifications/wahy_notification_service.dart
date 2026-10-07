@@ -2,6 +2,7 @@ import "package:awesome_notifications/awesome_notifications.dart";
 import "package:al_furkan/src/screen/prayer_time/models/prayer_enum.dart";
 import "package:flutter/material.dart";
 import "package:hive_ce_flutter/hive_flutter.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 /// Central notification service using `awesome_notifications`.
 ///
@@ -77,8 +78,8 @@ class WahyNotificationService {
       [
         NotificationChannel(
           channelKey: kKhatmaChannel,
-          channelName: "تذكير الختمة",
-          channelDescription: "تذكير يومي بورد الختمة",
+          channelName: UiL10n.tStatic("تذكير الختمة"),
+          channelDescription: UiL10n.tStatic("تذكير يومي بورد الختمة"),
           importance: NotificationImportance.High,
           defaultPrivacy: NotificationPrivacy.Public,
           enableVibration: true,
@@ -88,8 +89,8 @@ class WahyNotificationService {
         ),
         NotificationChannel(
           channelKey: kPrayerChannel,
-          channelName: "مواقيت الصلاة",
-          channelDescription: "تنبيهات قبل دخول وقت الصلاة",
+          channelName: UiL10n.tStatic("مواقيت الصلاة"),
+          channelDescription: UiL10n.tStatic("تنبيهات قبل دخول وقت الصلاة"),
           importance: NotificationImportance.Max,
           defaultPrivacy: NotificationPrivacy.Public,
           enableVibration: true,
@@ -99,8 +100,8 @@ class WahyNotificationService {
         ),
         NotificationChannel(
           channelKey: kDailyVerseChannel,
-          channelName: "آية اليوم",
-          channelDescription: "آية عشوائية يومية مع تفسيرها",
+          channelName: UiL10n.tStatic("آية اليوم"),
+          channelDescription: UiL10n.tStatic("آية عشوائية يومية مع تفسيرها"),
           importance: NotificationImportance.Default,
           defaultPrivacy: NotificationPrivacy.Public,
           enableVibration: false,
@@ -110,8 +111,8 @@ class WahyNotificationService {
         ),
         NotificationChannel(
           channelKey: kMorningAzkarChannel,
-          channelName: "أذكار الصباح",
-          channelDescription: "تذكير بأذكار الصباح",
+          channelName: UiL10n.tStatic("أذكار الصباح"),
+          channelDescription: UiL10n.tStatic("تذكير بأذكار الصباح"),
           importance: NotificationImportance.High,
           defaultPrivacy: NotificationPrivacy.Public,
           enableVibration: true,
@@ -121,8 +122,8 @@ class WahyNotificationService {
         ),
         NotificationChannel(
           channelKey: kEveningAzkarChannel,
-          channelName: "أذكار المساء",
-          channelDescription: "تذكير بأذكار المساء",
+          channelName: UiL10n.tStatic("أذكار المساء"),
+          channelDescription: UiL10n.tStatic("تذكير بأذكار المساء"),
           importance: NotificationImportance.High,
           defaultPrivacy: NotificationPrivacy.Public,
           enableVibration: true,
@@ -223,7 +224,7 @@ class WahyNotificationService {
     final box = Hive.box(_kBox);
     final lastPage = box.get("wahy_last_page", defaultValue: 0) as int;
 
-    String body = "هذا إشعار تجريبي من نظام الإشعارات الجديد";
+    String body = UiL10n.tStatic("هذا إشعار تجريبي من نظام الإشعارات الجديد");
     if (lastPage > 0) {
       body += "\nتوقفت عند الصفحة $lastPage";
     }
@@ -232,7 +233,7 @@ class WahyNotificationService {
       content: NotificationContent(
         id: 999,
         channelKey: kKhatmaChannel,
-        title: "🔔 اختبار الإشعارات",
+        title: UiL10n.tStatic("🔔 اختبار الإشعارات"),
         body: body,
         notificationLayout: NotificationLayout.BigText,
         wakeUpScreen: true,
@@ -241,11 +242,11 @@ class WahyNotificationService {
       actionButtons: [
         NotificationActionButton(
           key: kActionOpenMushaf,
-          label: "📖 افتح المصحف",
+          label: UiL10n.tStatic("📖 افتح المصحف"),
         ),
         NotificationActionButton(
           key: kActionSnooze,
-          label: "⏰ تأجيل ٣٠ دقيقة",
+          label: UiL10n.tStatic("⏰ تأجيل ٣٠ دقيقة"),
           actionType: ActionType.SilentBackgroundAction,
         ),
       ],
@@ -265,7 +266,7 @@ class WahyNotificationService {
     final box = Hive.box(_kBox);
     final lastPage = box.get("wahy_last_page", defaultValue: 0) as int;
 
-    String body = "📖 افتح المصحف وأكمل وردك اليوم";
+    String body = UiL10n.tStatic("📖 افتح المصحف وأكمل وردك اليوم");
     if (lastPage > 0) {
       body += "\nآخر صفحة: $lastPage";
     }
@@ -277,7 +278,7 @@ class WahyNotificationService {
       content: NotificationContent(
         id: kKhatmaId,
         channelKey: kKhatmaChannel,
-        title: "📿 تذكير الختمة",
+        title: UiL10n.tStatic("📿 تذكير الختمة"),
         body: body,
         notificationLayout: NotificationLayout.BigText,
         wakeUpScreen: true,
@@ -295,11 +296,11 @@ class WahyNotificationService {
       actionButtons: [
         NotificationActionButton(
           key: kActionOpenMushaf,
-          label: "📖 ابدأ القراءة",
+          label: UiL10n.tStatic("📖 ابدأ القراءة"),
         ),
         NotificationActionButton(
           key: kActionMarkRead,
-          label: "تم",
+          label: UiL10n.tStatic("تم"),
           actionType: ActionType.DismissAction,
         ),
       ],
@@ -333,7 +334,7 @@ class WahyNotificationService {
       content: NotificationContent(
         id: kDailyVerseId,
         channelKey: kDailyVerseChannel,
-        title: "✨ آية اليوم",
+        title: UiL10n.tStatic("✨ آية اليوم"),
         body: "﴿ إِنَّ مَعَ الْعُسْرِ يُسْرًا ﴾\n📍 الشرح: ٦",
         notificationLayout: NotificationLayout.BigText,
         wakeUpScreen: false,
@@ -350,7 +351,7 @@ class WahyNotificationService {
       actionButtons: [
         NotificationActionButton(
           key: kActionOpenMushaf,
-          label: "📖 اقرأ المزيد",
+          label: UiL10n.tStatic("📖 اقرأ المزيد"),
         ),
       ],
     );
@@ -383,8 +384,8 @@ class WahyNotificationService {
       content: NotificationContent(
         id: kMorningAzkarId,
         channelKey: kMorningAzkarChannel,
-        title: "🌅 أذكار الصباح",
-        body: "☀️ حان وقت أذكار الصباح. ابدأ يومك بذكر الله.",
+        title: UiL10n.tStatic("🌅 أذكار الصباح"),
+        body: UiL10n.tStatic("☀️ حان وقت أذكار الصباح. ابدأ يومك بذكر الله."),
         notificationLayout: NotificationLayout.BigText,
         wakeUpScreen: true,
         category: NotificationCategory.Reminder,
@@ -428,8 +429,8 @@ class WahyNotificationService {
       content: NotificationContent(
         id: kEveningAzkarId,
         channelKey: kEveningAzkarChannel,
-        title: "🌙 أذكار المساء",
-        body: "🌟 حان وقت أذكار المساء. اختم يومك بذكر الله.",
+        title: UiL10n.tStatic("🌙 أذكار المساء"),
+        body: UiL10n.tStatic("🌟 حان وقت أذكار المساء. اختم يومك بذكر الله."),
         notificationLayout: NotificationLayout.BigText,
         wakeUpScreen: true,
         category: NotificationCategory.Reminder,
@@ -504,21 +505,21 @@ class WahyNotificationService {
             ? [
                 NotificationActionButton(
                   key: "SUNNAH_WUDU",
-                  label: "سنن الوضوء",
+                  label: UiL10n.tStatic("سنن الوضوء"),
                 ),
                 NotificationActionButton(
                   key: "SUNNAH_PRAYER",
-                  label: "سنن الصلاة",
+                  label: UiL10n.tStatic("سنن الصلاة"),
                 ),
               ]
             : [
                 NotificationActionButton(
                   key: kActionOpenMushaf,
-                  label: "افتح التطبيق",
+                  label: UiL10n.tStatic("افتح التطبيق"),
                 ),
                 NotificationActionButton(
                   key: kActionSnooze,
-                  label: "تأجيل 30 دقيقة",
+                  label: UiL10n.tStatic("تأجيل 30 دقيقة"),
                   actionType: ActionType.SilentBackgroundAction,
                 ),
               ],
@@ -685,17 +686,17 @@ class WahyNotificationService {
   String _prayerTitle(Prayer prayer) {
     switch (prayer) {
       case Prayer.fajr:
-        return "تنبيه صلاة الفجر";
+        return UiL10n.tStatic("تنبيه صلاة الفجر");
       case Prayer.dhuhr:
-        return "تنبيه صلاة الظهر";
+        return UiL10n.tStatic("تنبيه صلاة الظهر");
       case Prayer.asr:
-        return "تنبيه صلاة العصر";
+        return UiL10n.tStatic("تنبيه صلاة العصر");
       case Prayer.maghrib:
-        return "تنبيه صلاة المغرب";
+        return UiL10n.tStatic("تنبيه صلاة المغرب");
       case Prayer.isha:
-        return "تنبيه صلاة العشاء";
+        return UiL10n.tStatic("تنبيه صلاة العشاء");
       default:
-        return "تنبيه الصلاة";
+        return UiL10n.tStatic("تنبيه الصلاة");
     }
   }
 
@@ -717,17 +718,17 @@ class WahyNotificationService {
   String _prayerName(Prayer prayer) {
     switch (prayer) {
       case Prayer.fajr:
-        return "صلاة الفجر";
+        return UiL10n.tStatic("صلاة الفجر");
       case Prayer.dhuhr:
-        return "صلاة الظهر";
+        return UiL10n.tStatic("صلاة الظهر");
       case Prayer.asr:
-        return "صلاة العصر";
+        return UiL10n.tStatic("صلاة العصر");
       case Prayer.maghrib:
-        return "صلاة المغرب";
+        return UiL10n.tStatic("صلاة المغرب");
       case Prayer.isha:
-        return "صلاة العشاء";
+        return UiL10n.tStatic("صلاة العشاء");
       default:
-        return "الصلاة";
+        return UiL10n.tStatic("الصلاة");
     }
   }
 }

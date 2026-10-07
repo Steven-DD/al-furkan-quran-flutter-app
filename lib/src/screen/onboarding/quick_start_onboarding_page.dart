@@ -10,6 +10,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:gap/gap.dart";
 import "package:hive_ce_flutter/hive_flutter.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 enum QuickStartUsageMode {
   simple,
@@ -119,15 +120,15 @@ class _QuickStartOnboardingPageState extends State<QuickStartOnboardingPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Text(
-                  "ابدأ بسرعة",
-                  textDirection: TextDirection.rtl,
+                Text(
+                  UiL10n.t(context, "ابدأ بسرعة"),
+                  textDirection: UiL10n.rtl(context),
                   style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
                 ),
-                const Gap(6),
+                Gap(6),
                 Text(
                   "اختار النظام اللي يناسبك… وتقدر تغيّره بعدين من الهيدر فوق بسهولة.",
-                  textDirection: TextDirection.rtl,
+                  textDirection: UiL10n.rtl(context),
                   style: TextStyle(
                     fontSize: 13,
                     height: 1.5,
@@ -135,35 +136,35 @@ class _QuickStartOnboardingPageState extends State<QuickStartOnboardingPage> {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                const Gap(14),
+                Gap(14),
                 _UsageCard(
                   themeState: themeState,
                   isSelected: _mode == QuickStartUsageMode.detailed,
-                  title: "الوضع المُفصل (آية بآية)",
+                  title: UiL10n.t(context, "الوضع المُفصل (آية بآية)"),
                   subtitle: "تدبر، بحث، تفسير، واستدلال — كل الأدوات جاهزة.",
-                  exampleTitle: "مثال لمستخدم:",
+                  exampleTitle: UiL10n.t(context, "مثال لمستخدم:"),
                   exampleBody:
                       "أنا بدوّر على آية في موضوع معيّن، وبقرأ التفسير والترجمة وبشاركها — فعايز كل الأدوات تكون قدامي.",
-                  badges: const [
-                    _ModeBadge(label: "بحث سريع"),
-                    _ModeBadge(label: "تفسير"),
-                    _ModeBadge(label: "ترجمة"),
+                  badges: [
+                    _ModeBadge(label: UiL10n.t(context, "بحث سريع")),
+                    _ModeBadge(label: UiL10n.t(context, "تفسير")),
+                    _ModeBadge(label: UiL10n.t(context, "ترجمة")),
                   ],
                   preview: const _ModePreviewDetailed(),
                   onTap: () => setState(() => _mode = QuickStartUsageMode.detailed),
                 ),
-                const Gap(12),
+                Gap(12),
                 _UsageCard(
                   themeState: themeState,
                   isSelected: _mode == QuickStartUsageMode.simple,
-                  title: "الوضع البسيط (قراءة) ",
-                  subtitle: "قراءة هادية بدون تشتيت — المصحف أول ما تفتح.",
-                  exampleTitle: "مثال لمستخدم:",
+                  title: UiL10n.t(context, "الوضع البسيط (قراءة) "),
+                  subtitle: UiL10n.t(context, "قراءة هادية بدون تشتيت — المصحف أول ما تفتح."),
+                  exampleTitle: UiL10n.t(context, "مثال لمستخدم:"),
                   exampleBody:
                       "أنا بفتح اقرأ وردي اليومي بس، ومش عايز قوائم كتير ولا تفاصيل أثناء القراءة.",
-                  badges: const [
-                    _ModeBadge(label: "قراءة"),
-                    _ModeBadge(label: "بدون تشتيت"),
+                  badges: [
+                    _ModeBadge(label: UiL10n.t(context, "قراءة")),
+                    _ModeBadge(label: UiL10n.t(context, "بدون تشتيت")),
                   ],
                   preview: const _ModePreviewSimple(),
                   onTap: () => setState(() => _mode = QuickStartUsageMode.simple),
@@ -196,9 +197,9 @@ class _QuickStartOnboardingPageState extends State<QuickStartOnboardingPage> {
                       });
                     },
                     icon: const Icon(FluentIcons.play_24_filled, size: 18),
-                    label: const Text(
-                      "جرّب قبل ما تختار",
-                      textDirection: TextDirection.rtl,
+                    label: Text(
+                      UiL10n.t(context, "جرّب قبل ما تختار"),
+                      textDirection: UiL10n.rtl(context),
                       style: TextStyle(fontWeight: FontWeight.w900),
                     ),
                     style: OutlinedButton.styleFrom(
@@ -216,7 +217,7 @@ class _QuickStartOnboardingPageState extends State<QuickStartOnboardingPage> {
         ),
         _PrimaryButton(
           themeState: themeState,
-          label: "متابعة",
+          label: UiL10n.t(context, "متابعة"),
           icon: FluentIcons.arrow_right_24_filled,
           onPressed: _continue,
         ),
@@ -234,15 +235,15 @@ class _QuickStartOnboardingPageState extends State<QuickStartOnboardingPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Text(
-                  "اللمسة الأخيرة",
-                  textDirection: TextDirection.rtl,
+                Text(
+                  UiL10n.t(context, "اللمسة الأخيرة"),
+                  textDirection: UiL10n.rtl(context),
                   style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
                 ),
                 const Gap(6),
                 Text(
                   "اختار الثيم اللي يريح عينك. تقدر تغيّره في أي وقت من الإعدادات.",
-                  textDirection: TextDirection.rtl,
+                  textDirection: UiL10n.rtl(context),
                   style: TextStyle(
                     fontSize: 13,
                     height: 1.5,
@@ -264,7 +265,7 @@ class _QuickStartOnboardingPageState extends State<QuickStartOnboardingPage> {
         ),
         _PrimaryButton(
           themeState: themeState,
-          label: "ابدأ الآن",
+          label: UiL10n.t(context, "ابدأ الآن"),
           icon: FluentIcons.checkmark_24_filled,
           onPressed: _finish,
         ),
@@ -321,16 +322,16 @@ class _TopHeader extends StatelessWidget {
                 ),
               ),
               const Gap(10),
-              const Expanded(
+              Expanded(
                 child: Text(
-                  "الفُرقان",
-                  textDirection: TextDirection.rtl,
+                  UiL10n.t(context, "الفُرقان"),
+                  textDirection: UiL10n.rtl(context),
                   style: TextStyle(fontWeight: FontWeight.w900, fontSize: 16),
                 ),
               ),
               Text(
-                "إعداد سريع",
-                textDirection: TextDirection.rtl,
+                UiL10n.t(context, "إعداد سريع"),
+                textDirection: UiL10n.rtl(context),
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w800,
@@ -413,7 +414,7 @@ class _UsageCard extends StatelessWidget {
                       Expanded(
                         child: Text(
                           title,
-                          textDirection: TextDirection.rtl,
+                          textDirection: UiL10n.rtl(context),
                           style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900),
                         ),
                       ),
@@ -436,7 +437,7 @@ class _UsageCard extends StatelessWidget {
                   const Gap(6),
                   Text(
                     subtitle,
-                    textDirection: TextDirection.rtl,
+                    textDirection: UiL10n.rtl(context),
                     style: TextStyle(
                       fontSize: 12.5,
                       height: 1.5,
@@ -454,7 +455,7 @@ class _UsageCard extends StatelessWidget {
                   const Gap(12),
                   Text(
                     exampleTitle,
-                    textDirection: TextDirection.rtl,
+                    textDirection: UiL10n.rtl(context),
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w900,
@@ -464,7 +465,7 @@ class _UsageCard extends StatelessWidget {
                   const Gap(4),
                   Text(
                     exampleBody,
-                    textDirection: TextDirection.rtl,
+                    textDirection: UiL10n.rtl(context),
                     style: TextStyle(
                       fontSize: 12,
                       height: 1.5,
@@ -504,7 +505,7 @@ class _ModeBadge extends StatelessWidget {
       ),
       child: Text(
         label,
-        textDirection: TextDirection.rtl,
+        textDirection: UiL10n.rtl(context),
         style: TextStyle(
           fontSize: 11,
           fontWeight: FontWeight.w800,
@@ -541,11 +542,11 @@ class _ModePreviewDetailed extends StatelessWidget {
               borderRadius: BorderRadius.circular(6),
               color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.08),
             ),
-            child: const Align(
+            child: Align(
               alignment: Alignment.center,
               child: Text(
-                "آية",
-                textDirection: TextDirection.rtl,
+                UiL10n.t(context, "آية"),
+                textDirection: UiL10n.rtl(context),
                 style: TextStyle(fontSize: 10, fontWeight: FontWeight.w900),
               ),
             ),
@@ -603,11 +604,11 @@ class _ModePreviewSimple extends StatelessWidget {
               borderRadius: BorderRadius.circular(6),
               color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.08),
             ),
-            child: const Align(
+            child: Align(
               alignment: Alignment.center,
               child: Text(
-                "مصحف",
-                textDirection: TextDirection.rtl,
+                UiL10n.t(context, "مصحف"),
+                textDirection: UiL10n.rtl(context),
                 style: TextStyle(fontSize: 10, fontWeight: FontWeight.w900),
               ),
             ),
@@ -683,7 +684,7 @@ class _ThemeModePicker extends StatelessWidget {
                 const Gap(8),
                 Text(
                   label,
-                  textDirection: TextDirection.rtl,
+                  textDirection: UiL10n.rtl(context),
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w900,
@@ -703,19 +704,19 @@ class _ThemeModePicker extends StatelessWidget {
       children: [
         item(
           mode: ThemeMode.system,
-          label: "تلقائي",
+          label: UiL10n.t(context, "تلقائي"),
           icon: FluentIcons.desktop_24_regular,
         ),
         const Gap(10),
         item(
           mode: ThemeMode.dark,
-          label: "داكن",
+          label: UiL10n.t(context, "داكن"),
           icon: FluentIcons.weather_moon_24_regular,
         ),
         const Gap(10),
         item(
           mode: ThemeMode.light,
-          label: "فاتح",
+          label: UiL10n.t(context, "فاتح"),
           icon: FluentIcons.weather_sunny_24_regular,
         ),
       ],
@@ -734,8 +735,8 @@ class _SummaryCard extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     final title = mode == QuickStartUsageMode.detailed
-        ? "الوضع الحالي: مُفصل (آية بآية)"
-        : "الوضع الحالي: بسيط (قراءة)";
+        ? UiL10n.t(context, "الوضع الحالي: مُفصل (آية بآية)")
+        : UiL10n.t(context, "الوضع الحالي: بسيط (قراءة)");
 
     final desc = mode == QuickStartUsageMode.detailed
         ? "افتراضيًا هتبدأ على آية بآية، وتقدر تقلب للمصحف من زر الهيدر فوق."
@@ -755,13 +756,13 @@ class _SummaryCard extends StatelessWidget {
         children: [
           Text(
             title,
-            textDirection: TextDirection.rtl,
+            textDirection: UiL10n.rtl(context),
             style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w900),
           ),
           const Gap(6),
           Text(
             desc,
-            textDirection: TextDirection.rtl,
+            textDirection: UiL10n.rtl(context),
             style: TextStyle(
               fontSize: 12,
               height: 1.5,
@@ -797,7 +798,7 @@ class _PrimaryButton extends StatelessWidget {
         icon: Icon(icon, size: 18),
         label: Text(
           label,
-          textDirection: TextDirection.rtl,
+          textDirection: UiL10n.rtl(context),
           style: const TextStyle(fontWeight: FontWeight.w900),
         ),
         style: ElevatedButton.styleFrom(

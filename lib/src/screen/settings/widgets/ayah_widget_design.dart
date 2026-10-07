@@ -1,5 +1,6 @@
 import "package:auto_size_text/auto_size_text.dart";
 import "package:flutter/material.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class AyahWidgetThemePreset {
   final String id;
@@ -12,7 +13,7 @@ class AyahWidgetThemePreset {
   final Color surahColor;
   final bool prefersGradient;
 
-  const AyahWidgetThemePreset({
+  AyahWidgetThemePreset({
     required this.id,
     required this.name,
     required this.isDark,
@@ -26,7 +27,7 @@ class AyahWidgetThemePreset {
 }
 
 class AyahWidgetDesign extends StatelessWidget {
-  static const Size canvasSize = Size(960, 420);
+  static Size canvasSize = Size(960, 420);
 
   final String ayahText;
   final String surahName;
@@ -57,10 +58,10 @@ class AyahWidgetDesign extends StatelessWidget {
     this.customSurahColor,
   });
 
-  static const List<AyahWidgetThemePreset> availableThemes = [
+  static List<AyahWidgetThemePreset> availableThemes = [
     AyahWidgetThemePreset(
       id: "glass_dark",
-      name: "زجاجي داكن",
+      name: UiL10n.tStatic("زجاجي داكن"),
       isDark: true,
       primaryBackground: Color(0xFF08090B),
       secondaryBackground: Color(0xFF1A1D22),
@@ -71,7 +72,7 @@ class AyahWidgetDesign extends StatelessWidget {
     ),
     AyahWidgetThemePreset(
       id: "glass_light",
-      name: "زجاجي فاتح",
+      name: UiL10n.tStatic("زجاجي فاتح"),
       isDark: false,
       primaryBackground: Color(0xFFF6F1E9),
       secondaryBackground: Color(0xFFE7DECF),
@@ -82,7 +83,7 @@ class AyahWidgetDesign extends StatelessWidget {
     ),
     AyahWidgetThemePreset(
       id: "ocean_night",
-      name: "أوبسيديان",
+      name: UiL10n.tStatic("أوبسيديان"),
       isDark: true,
       primaryBackground: Color(0xFF0B0D11),
       secondaryBackground: Color(0xFF161A20),
@@ -93,7 +94,7 @@ class AyahWidgetDesign extends StatelessWidget {
     ),
     AyahWidgetThemePreset(
       id: "dark_royal",
-      name: "رويال ملكي",
+      name: UiL10n.tStatic("رويال ملكي"),
       isDark: true,
       primaryBackground: Color(0xFF120E12),
       secondaryBackground: Color(0xFF2A1826),
@@ -104,7 +105,7 @@ class AyahWidgetDesign extends StatelessWidget {
     ),
     AyahWidgetThemePreset(
       id: "midnight_blue",
-      name: "زفير",
+      name: UiL10n.tStatic("زفير"),
       isDark: true,
       primaryBackground: Color(0xFF09131F),
       secondaryBackground: Color(0xFF11314A),
@@ -115,7 +116,7 @@ class AyahWidgetDesign extends StatelessWidget {
     ),
     AyahWidgetThemePreset(
       id: "sunset",
-      name: "أميثست",
+      name: UiL10n.tStatic("أميثست"),
       isDark: true,
       primaryBackground: Color(0xFF150C1E),
       secondaryBackground: Color(0xFF30163B),
@@ -126,7 +127,7 @@ class AyahWidgetDesign extends StatelessWidget {
     ),
     AyahWidgetThemePreset(
       id: "emerald_gradient",
-      name: "زمردي",
+      name: UiL10n.tStatic("زمردي"),
       isDark: true,
       primaryBackground: Color(0xFF081A16),
       secondaryBackground: Color(0xFF103229),
@@ -137,7 +138,7 @@ class AyahWidgetDesign extends StatelessWidget {
     ),
     AyahWidgetThemePreset(
       id: "sand",
-      name: "ذهبي",
+      name: UiL10n.tStatic("ذهبي"),
       isDark: false,
       primaryBackground: Color(0xFFF3E8CF),
       secondaryBackground: Color(0xFFE1D0A5),
@@ -255,7 +256,7 @@ class AyahWidgetDesign extends StatelessWidget {
                       child: AutoSizeText(
                         ayahText,
                         textAlign: TextAlign.center,
-                        textDirection: TextDirection.rtl,
+                        textDirection: UiL10n.rtl(context),
                         minFontSize: 20,
                         maxFontSize: fontSize,
                         maxLines: 4,

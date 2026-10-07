@@ -40,10 +40,10 @@ enum QuranFontFamily {
   /// Arabic display label
   String get label => switch (this) {
     QuranFontFamily.qpcHafs => "QPC Hafs",
-    QuranFontFamily.kfgqpcUthmanicHafs => "KFGQPC عثماني",
-    QuranFontFamily.uthmanTahaNaskh => "عثمان طه نسخ",
+    QuranFontFamily.kfgqpcUthmanicHafs => UiL10n.tStatic("KFGQPC عثماني"),
+    QuranFontFamily.uthmanTahaNaskh => UiL10n.tStatic("عثمان طه نسخ"),
     QuranFontFamily.alQuranNeo => "Al Quran Neo",
-    QuranFontFamily.indopakNastaleeq => "إندوباك نستعليق",
+    QuranFontFamily.indopakNastaleeq => UiL10n.tStatic("إندوباك نستعليق"),
     QuranFontFamily.meQuranVolt => "Me Quran Volt",
   };
 }

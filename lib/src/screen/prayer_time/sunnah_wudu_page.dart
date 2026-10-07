@@ -4,6 +4,7 @@ import 'package:gap/gap.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../../../features/sunnah/services/sunnah_share_service.dart';
 import '../../../features/sunnah/presentation/screens/image_customization_screen.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 // Design System Colors (Wahy + Ayah Hybrid)
 const _primaryGreen = Color(0xFF4A7C59);  // من وحي - أهدأ
@@ -27,7 +28,7 @@ class SunnahWuduPage extends StatelessWidget {
       backgroundColor: isDark ? _darkBg : const Color(0xFFF8F9FA),
       appBar: AppBar(
         title: Text(
-          'سنن الوضوء وآدابه',
+          UiL10n.t(context, 'سنن الوضوء وآدابه'),
           style: GoogleFonts.cairo(
             fontWeight: FontWeight.w900,
           ),
@@ -48,7 +49,7 @@ class SunnahWuduPage extends StatelessWidget {
           const Gap(16),
           
           // Sunnah Steps
-          _buildSectionHeader("خطوات الوضوء بالسنن", Icons.format_list_numbered_rounded, isDark),
+          _buildSectionHeader(UiL10n.t(context, "خطوات الوضوء بالسنن"), Icons.format_list_numbered_rounded, isDark),
           const Gap(12),
           ..._wuduSteps.asMap().entries.map((entry) {
             return Padding(
@@ -65,7 +66,7 @@ class SunnahWuduPage extends StatelessWidget {
           const Gap(16),
           
           // Scholarly Statements
-          _buildSectionHeader("أقوال العلماء", Icons.school_rounded, isDark),
+          _buildSectionHeader(UiL10n.t(context, "أقوال العلماء"), Icons.school_rounded, isDark),
           const Gap(12),
           ..._scholarStatements.map((statement) {
             return Padding(
@@ -77,7 +78,7 @@ class SunnahWuduPage extends StatelessWidget {
           const Gap(16),
           
           // Additional Benefits
-          _buildSectionHeader("فوائد إضافية", Icons.lightbulb_rounded, isDark),
+          _buildSectionHeader(UiL10n.t(context, "فوائد إضافية"), Icons.lightbulb_rounded, isDark),
           const Gap(12),
           ..._additionalBenefits.map((benefit) {
             return Padding(
@@ -129,7 +130,7 @@ class SunnahWuduPage extends StatelessWidget {
               const Gap(12),
               Expanded(
                 child: Text(
-                  "الوضوء طهارة وعبادة",
+                  UiL10n.tStatic("الوضوء طهارة وعبادة"),
                   style: GoogleFonts.cairo(
                     fontSize: 20,
                     fontWeight: FontWeight.w900,
@@ -215,7 +216,7 @@ class SunnahWuduPage extends StatelessWidget {
               const Gap(12),
               Expanded(
                 child: Text(
-                  "فضل الوضوء",
+                  UiL10n.tStatic("فضل الوضوء"),
                   style: GoogleFonts.cairo(
                     fontSize: 18,
                     fontWeight: FontWeight.w900,
@@ -228,7 +229,7 @@ class SunnahWuduPage extends StatelessWidget {
           const Gap(16),
           _buildHadithBox(
             'عن أبي هريرة رضي الله عنه أن رسول الله ﷺ قال: "إذا توضأ العبد المسلم أو المؤمن فغسل وجهه خرج من وجهه كل خطيئة نظر إليها بعينيه مع الماء أو مع آخر قطر الماء، فإذا غسل يديه خرج من يديه كل خطيئة كان بطشتها يداه مع الماء أو مع آخر قطر الماء، فإذا غسل رجليه خرجت كل خطيئة مشتها رجلاه مع الماء أو مع آخر قطر الماء حتى يخرج نقياً من الذنوب"',
-            'رواه مسلم',
+            UiL10n.tStatic('رواه مسلم'),
             isDark,
           ),
         ],
@@ -332,7 +333,7 @@ class SunnahWuduPage extends StatelessWidget {
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
-                    "سنة",
+                    UiL10n.t(context, "سنة"),
                     style: GoogleFonts.cairo(
                       fontSize: 11,
                       fontWeight: FontWeight.w800,
@@ -347,12 +348,12 @@ class SunnahWuduPage extends StatelessWidget {
                   title: step.title,
                   description: step.description,
                   evidence: step.evidence,
-                  type: "سنن الوضوء",
+                  type: UiL10n.t(context, "سنن الوضوء"),
                 ),
                 icon: const Icon(Icons.share_rounded),
                 iconSize: 20,
                 color: const Color(0xFF10B981),
-                tooltip: "مشاركة",
+                tooltip: UiL10n.t(context, "مشاركة"),
               ),
             ],
           ),
@@ -449,7 +450,7 @@ class SunnahWuduPage extends StatelessWidget {
                   const Gap(12),
                   Expanded(
                     child: Text(
-                      "مشاركة السنة",
+                      UiL10n.t(context, "مشاركة السنة"),
                       style: GoogleFonts.cairo(
                         fontSize: 20,
                         fontWeight: FontWeight.w900,
@@ -464,8 +465,8 @@ class SunnahWuduPage extends StatelessWidget {
               // Share as Text
               _shareOptionButton(
                 icon: Icons.text_fields_rounded,
-                label: "مشاركة كنص",
-                subtitle: "نسخ النص ومشاركته",
+                label: UiL10n.t(context, "مشاركة كنص"),
+                subtitle: UiL10n.t(context, "نسخ النص ومشاركته"),
                 color: const Color(0xFF3B82F6),
                 isDark: isDark,
                 onTap: () async {
@@ -486,7 +487,7 @@ class SunnahWuduPage extends StatelessWidget {
                               const Gap(12),
                               Expanded(
                                 child: Text(
-                                  "تم نسخ النص ومشاركته بنجاح",
+                                  UiL10n.t(context, "تم نسخ النص ومشاركته بنجاح"),
                                   style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
                                 ),
                               ),
@@ -504,7 +505,7 @@ class SunnahWuduPage extends StatelessWidget {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
                           content: Text(
-                            "حدث خطأ أثناء المشاركة",
+                            UiL10n.t(context, "حدث خطأ أثناء المشاركة"),
                             style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
                           ),
                           behavior: SnackBarBehavior.floating,
@@ -520,8 +521,8 @@ class SunnahWuduPage extends StatelessWidget {
               // Share as Image
               _shareOptionButton(
                 icon: Icons.image_rounded,
-                label: "مشاركة كصورة",
-                subtitle: "تخصيص وإنشاء صورة احترافية",
+                label: UiL10n.t(context, "مشاركة كصورة"),
+                subtitle: UiL10n.t(context, "تخصيص وإنشاء صورة احترافية"),
                 color: const Color(0xFFEC4899),
                 isDark: isDark,
                 onTap: () async {
@@ -690,7 +691,7 @@ class SunnahWuduPage extends StatelessWidget {
               ),
               const Gap(8),
               Text(
-                "حديث شريف",
+                UiL10n.tStatic("حديث شريف"),
                 style: GoogleFonts.cairo(
                   fontSize: 13,
                   fontWeight: FontWeight.w800,
@@ -872,105 +873,105 @@ class ScholarStatement {
 
 // Data
 final List<WuduStep> _wuduSteps = [
-  const WuduStep(
-    title: 'النية',
-    description: 'محلها القلب، ولا يُشرع التلفظ بها. والنية شرط لصحة الوضوء.',
-    evidence: 'قال النبي ﷺ: "إنما الأعمال بالنيات" - متفق عليه',
+  WuduStep(
+    title: UiL10n.tStatic('النية'),
+    description: UiL10n.tStatic('محلها القلب، ولا يُشرع التلفظ بها. والنية شرط لصحة الوضوء.'),
+    evidence: UiL10n.tStatic('قال النبي ﷺ: "إنما الأعمال بالنيات" - متفق عليه'),
     isSunnah: false,
   ),
-  const WuduStep(
-    title: 'التسمية',
-    description: 'يقول: "بسم الله" في أول الوضوء. وهي سنة مؤكدة عند جمهور العلماء.',
-    evidence: 'قال النبي ﷺ: "لا وضوء لمن لم يذكر اسم الله عليه" - رواه أبو داود وحسنه الألباني',
+  WuduStep(
+    title: UiL10n.tStatic('التسمية'),
+    description: UiL10n.tStatic('يقول: "بسم الله" في أول الوضوء. وهي سنة مؤكدة عند جمهور العلماء.'),
+    evidence: UiL10n.tStatic('قال النبي ﷺ: "لا وضوء لمن لم يذكر اسم الله عليه" - رواه أبو داود وحسنه الألباني'),
     isSunnah: true,
   ),
-  const WuduStep(
-    title: 'غسل الكفين ثلاثاً',
-    description: 'يغسل كفيه ثلاث مرات في بداية الوضوء قبل إدخالهما في الإناء.',
-    evidence: 'كان النبي ﷺ يبدأ بغسل كفيه ثلاثاً - متفق عليه',
+  WuduStep(
+    title: UiL10n.tStatic('غسل الكفين ثلاثاً'),
+    description: UiL10n.tStatic('يغسل كفيه ثلاث مرات في بداية الوضوء قبل إدخالهما في الإناء.'),
+    evidence: UiL10n.tStatic('كان النبي ﷺ يبدأ بغسل كفيه ثلاثاً - متفق عليه'),
     isSunnah: true,
   ),
-  const WuduStep(
-    title: 'المضمضة والاستنشاق',
-    description: 'يتمضمض ثلاثاً ويستنشق ثلاثاً، ويبالغ فيهما إلا إذا كان صائماً.',
-    evidence: 'قال النبي ﷺ: "وبالغ في الاستنشاق إلا أن تكون صائماً" - رواه الترمذي وصححه الألباني',
+  WuduStep(
+    title: UiL10n.tStatic('المضمضة والاستنشاق'),
+    description: UiL10n.tStatic('يتمضمض ثلاثاً ويستنشق ثلاثاً، ويبالغ فيهما إلا إذا كان صائماً.'),
+    evidence: UiL10n.tStatic('قال النبي ﷺ: "وبالغ في الاستنشاق إلا أن تكون صائماً" - رواه الترمذي وصححه الألباني'),
     isSunnah: false,
   ),
-  const WuduStep(
-    title: 'غسل الوجه',
-    description: 'يغسل وجهه ثلاث مرات من منابت شعر الرأس إلى أسفل الذقن، ومن الأذن إلى الأذن.',
-    evidence: 'قال الله تعالى: "فَاغْسِلُوا وُجُوهَكُمْ" [المائدة: 6]',
+  WuduStep(
+    title: UiL10n.tStatic('غسل الوجه'),
+    description: UiL10n.tStatic('يغسل وجهه ثلاث مرات من منابت شعر الرأس إلى أسفل الذقن، ومن الأذن إلى الأذن.'),
+    evidence: UiL10n.tStatic('قال الله تعالى: "فَاغْسِلُوا وُجُوهَكُمْ" [المائدة: 6]'),
     isSunnah: false,
   ),
-  const WuduStep(
-    title: 'تخليل اللحية',
+  WuduStep(
+    title: UiL10n.tStatic('تخليل اللحية'),
     description: 'يخلل اللحية الكثيفة بالماء ليصل إلى أصول الشعر.',
-    evidence: 'كان النبي ﷺ يخلل لحيته في الوضوء - رواه الترمذي وصححه الألباني',
+    evidence: UiL10n.tStatic('كان النبي ﷺ يخلل لحيته في الوضوء - رواه الترمذي وصححه الألباني'),
     isSunnah: true,
   ),
-  const WuduStep(
-    title: 'غسل اليدين إلى المرفقين',
-    description: 'يغسل يديه مع المرفقين ثلاث مرات، يبدأ باليمنى ثم اليسرى.',
-    evidence: 'قال الله تعالى: "وَأَيْدِيَكُمْ إِلَى الْمَرَافِقِ" [المائدة: 6]',
+  WuduStep(
+    title: UiL10n.tStatic('غسل اليدين إلى المرفقين'),
+    description: UiL10n.tStatic('يغسل يديه مع المرفقين ثلاث مرات، يبدأ باليمنى ثم اليسرى.'),
+    evidence: UiL10n.tStatic('قال الله تعالى: "وَأَيْدِيَكُمْ إِلَى الْمَرَافِقِ" [المائدة: 6]'),
     isSunnah: false,
   ),
-  const WuduStep(
-    title: 'تخليل الأصابع',
-    description: 'يخلل أصابع اليدين والرجلين ليصل الماء إلى ما بينها.',
-    evidence: 'قال النبي ﷺ: "وخلل بين الأصابع" - رواه الترمذي وصححه الألباني',
+  WuduStep(
+    title: UiL10n.tStatic('تخليل الأصابع'),
+    description: UiL10n.tStatic('يخلل أصابع اليدين والرجلين ليصل الماء إلى ما بينها.'),
+    evidence: UiL10n.tStatic('قال النبي ﷺ: "وخلل بين الأصابع" - رواه الترمذي وصححه الألباني'),
     isSunnah: true,
   ),
-  const WuduStep(
-    title: 'مسح الرأس',
-    description: 'يمسح رأسه مرة واحدة، يبدأ من مقدم رأسه إلى قفاه ثم يرد يديه إلى المقدم.',
+  WuduStep(
+    title: UiL10n.tStatic('مسح الرأس'),
+    description: UiL10n.tStatic('يمسح رأسه مرة واحدة، يبدأ من مقدم رأسه إلى قفاه ثم يرد يديه إلى المقدم.'),
     evidence: 'قال الله تعالى: "وَامْسَحُوا بِرُءُوسِكُمْ" [المائدة: 6]',
     isSunnah: false,
   ),
-  const WuduStep(
-    title: 'مسح الأذنين',
-    description: 'يمسح أذنيه مرة واحدة، ظاهرهما وباطنهما بماء جديد.',
-    evidence: 'قال النبي ﷺ: "الأذنان من الرأس" - رواه الترمذي وصححه الألباني',
+  WuduStep(
+    title: UiL10n.tStatic('مسح الأذنين'),
+    description: UiL10n.tStatic('يمسح أذنيه مرة واحدة، ظاهرهما وباطنهما بماء جديد.'),
+    evidence: UiL10n.tStatic('قال النبي ﷺ: "الأذنان من الرأس" - رواه الترمذي وصححه الألباني'),
     isSunnah: true,
   ),
-  const WuduStep(
-    title: 'غسل الرجلين إلى الكعبين',
-    description: 'يغسل رجليه مع الكعبين ثلاث مرات، يبدأ باليمنى ثم اليسرى.',
-    evidence: 'قال الله تعالى: "وَأَرْجُلَكُمْ إِلَى الْكَعْبَيْنِ" [المائدة: 6]',
+  WuduStep(
+    title: UiL10n.tStatic('غسل الرجلين إلى الكعبين'),
+    description: UiL10n.tStatic('يغسل رجليه مع الكعبين ثلاث مرات، يبدأ باليمنى ثم اليسرى.'),
+    evidence: UiL10n.tStatic('قال الله تعالى: "وَأَرْجُلَكُمْ إِلَى الْكَعْبَيْنِ" [المائدة: 6]'),
     isSunnah: false,
   ),
-  const WuduStep(
-    title: 'الترتيب والموالاة',
-    description: 'يرتب أعضاء الوضوء كما ذكرها الله، ويوالي بينها فلا يؤخر غسل عضو حتى ينشف الذي قبله.',
-    evidence: 'وصف الصحابة وضوء النبي ﷺ مرتباً متوالياً - متفق عليه',
+  WuduStep(
+    title: UiL10n.tStatic('الترتيب والموالاة'),
+    description: UiL10n.tStatic('يرتب أعضاء الوضوء كما ذكرها الله، ويوالي بينها فلا يؤخر غسل عضو حتى ينشف الذي قبله.'),
+    evidence: UiL10n.tStatic('وصف الصحابة وضوء النبي ﷺ مرتباً متوالياً - متفق عليه'),
     isSunnah: false,
   ),
-  const WuduStep(
-    title: 'الدعاء بعد الوضوء',
-    description: 'يقول بعد الفراغ من الوضوء: "أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمداً عبده ورسوله".',
-    evidence: 'قال النبي ﷺ: "من توضأ فأحسن الوضوء ثم قال: أشهد أن لا إله إلا الله... فتحت له أبواب الجنة الثمانية يدخل من أيها شاء" - رواه مسلم',
+  WuduStep(
+    title: UiL10n.tStatic('الدعاء بعد الوضوء'),
+    description: UiL10n.tStatic('يقول بعد الفراغ من الوضوء: "أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمداً عبده ورسوله".'),
+    evidence: UiL10n.tStatic('قال النبي ﷺ: "من توضأ فأحسن الوضوء ثم قال: أشهد أن لا إله إلا الله... فتحت له أبواب الجنة الثمانية يدخل من أيها شاء" - رواه مسلم'),
     isSunnah: true,
   ),
 ];
 
 final List<ScholarStatement> _scholarStatements = [
-  const ScholarStatement(
-    scholar: 'الإمام النووي',
-    title: 'رحمه الله (المتوفى 676هـ)',
+  ScholarStatement(
+    scholar: UiL10n.tStatic('الإمام النووي'),
+    title: UiL10n.tStatic('رحمه الله (المتوفى 676هـ)'),
     statement: 'قال في المجموع: "إسباغ الوضوء من تمام الإيمان، وهو إكمال غسل الأعضاء وإيصال الماء إلى جميع ما يجب غسله، والمبالغة في ذلك من غير إسراف".',
   ),
-  const ScholarStatement(
-    scholar: 'ابن القيم',
-    title: 'رحمه الله (المتوفى 751هـ)',
+  ScholarStatement(
+    scholar: UiL10n.tStatic('ابن القيم'),
+    title: UiL10n.tStatic('رحمه الله (المتوفى 751هـ)'),
     statement: 'قال في زاد المعاد: "كان النبي ﷺ يتوضأ لكل صلاة في غالب أحيانه، وربما صلى الصلوات بوضوء واحد، وكان يتوضأ بالمد تارة وبثلثيه تارة وبأزيد منه تارة".',
   ),
-  const ScholarStatement(
-    scholar: 'الشيخ ابن عثيمين',
-    title: 'رحمه الله (المتوفى 1421هـ)',
+  ScholarStatement(
+    scholar: UiL10n.tStatic('الشيخ ابن عثيمين'),
+    title: UiL10n.tStatic('رحمه الله (المتوفى 1421هـ)'),
     statement: 'قال: "الوضوء عبادة عظيمة، وهو مفتاح الصلاة، فينبغي للمسلم أن يحرص على إتقانه وإحسانه، وأن يتعلم صفته الصحيحة كما جاءت عن النبي ﷺ".',
   ),
-  const ScholarStatement(
-    scholar: 'الشيخ ابن باز',
-    title: 'رحمه الله (المتوفى 1420هـ)',
+  ScholarStatement(
+    scholar: UiL10n.tStatic('الشيخ ابن باز'),
+    title: UiL10n.tStatic('رحمه الله (المتوفى 1420هـ)'),
     statement: 'قال: "من أهم ما ينبغي للمسلم العناية به: إسباغ الوضوء وإتقانه، فإن كثيراً من الناس يتساهلون في ذلك، وقد يخل بعضهم بواجب من واجباته فيبطل وضوؤه".',
   ),
 ];
@@ -981,7 +982,7 @@ final List<String> _additionalBenefits = [
   'المحافظة على الوضوء من علامات الإيمان وحسن الإسلام',
   'الوضوء سبب لمحبة الله تعالى، قال تعالى: "إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَيُحِبُّ الْمُتَطَهِّرِينَ" [البقرة: 222]',
   'من نام على وضوء كان في حفظ الله ورعايته تلك الليلة',
-  'الوضوء يطفئ غضب الرب ويزيل الهم والحزن',
-  'استحباب تجديد الوضوء لكل صلاة وإن لم ينتقض',
+  UiL10n.tStatic('الوضوء يطفئ غضب الرب ويزيل الهم والحزن'),
+  UiL10n.tStatic('استحباب تجديد الوضوء لكل صلاة وإن لم ينتقض'),
   'الاقتصاد في الماء سنة، والإسراف فيه مكروه حتى لو كان على نهر جار',
 ];

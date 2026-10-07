@@ -1059,6 +1059,20 @@ class AppLocalizationsAr extends AppLocalizations {
       'عند تمكينه، سيتحرك الآية القرآنية تلقائيًا متزامنًا مع التلاوة الصوتية.';
 
   @override
+  String get paragraphMode => 'قراءة الفقرات';
+
+  @override
+  String get paragraphModeOff => 'آية بآية (بدون دمج)';
+
+  @override
+  String paragraphModeAyahs(int n) {
+    return 'دمج كل $n آية';
+  }
+
+  @override
+  String get paragraphModePage => 'دمج حسب الصفحة';
+
+  @override
   String get configuration => 'التكوين';
 
   @override

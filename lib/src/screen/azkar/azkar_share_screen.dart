@@ -16,8 +16,7 @@ import 'package:al_furkan/src/theme/controller/theme_cubit.dart';
 import 'package:al_furkan/src/screen/azkar/widgets/azkar_share_design.dart';
 import 'package:al_furkan/src/screen/azkar/models/azkar_share_settings.dart';
 import 'package:al_furkan/src/screen/azkar/services/azkar_share_preferences.dart';
-
-
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 enum CustomizationField { global, zekr, category, description, reference }
 
@@ -25,8 +24,8 @@ enum CustomizationField { global, zekr, category, description, reference }
 class _TabItem {
   final String label;
   final IconData icon;
-  
-  const _TabItem(this.label, this.icon);
+
+  _TabItem(this.label, this.icon);
 }
 
 // QUICK PRESETS
@@ -46,7 +45,15 @@ enum SharePreset {
   final bool showCategory;
   final bool isDark;
 
-  const SharePreset(this.label, this.themeId, this.templateType, this.fontSize, this.showBranding, this.showCategory, this.isDark);
+  const SharePreset(
+    this.label,
+    this.themeId,
+    this.templateType,
+    this.fontSize,
+    this.showBranding,
+    this.showCategory,
+    this.isDark,
+  );
 }
 
 class AzkarShareScreen extends StatefulWidget {
@@ -63,22 +70,24 @@ class AzkarShareScreen extends StatefulWidget {
   State<AzkarShareScreen> createState() => _AzkarShareScreenState();
 }
 
-class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProviderStateMixin {
+class _AzkarShareScreenState extends State<AzkarShareScreen>
+    with TickerProviderStateMixin {
   final ScreenshotController _screenshotController = ScreenshotController();
   final ScrollController _scrollController = ScrollController();
-  final TransformationController _transformationController = TransformationController();
-  
+  final TransformationController _transformationController =
+      TransformationController();
+
   // Tab Controller
   late TabController _tabController;
-  
+
   String _themeId = 'glass_dark';
   String _templateType = 'classic';
   double _fontSize = 24.0;
   bool _isGradientBg = false;
-  Color _customBgColor = const Color(0xFF141414);
-  Color _customBgColor2 = const Color(0xFF1E1E1E);
+  Color _customBgColor = Color(0xFF141414);
+  Color _customBgColor2 = Color(0xFF1E1E1E);
   Color _customTextColor = Colors.white;
-  Color _customAccentColor = const Color(0xFF33B18E);
+  Color _customAccentColor = Color(0xFF33B18E);
   String _fontFamily = "IDRISIUM";
   bool _showBranding = true;
   bool _showCategoryHeader = true;
@@ -89,28 +98,28 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
   TextAlign _textAlign = TextAlign.center;
   double _lineHeight = 1.7;
   double _verticalAlignment = 0.0;
-  
+
   // Granular element state
   double? _zekrFontSize;
   double? _zekrLineHeight;
   double _zekrOffsetX = 0.0; // Horizontal offset
   double _zekrOffsetY = 0.0; // Vertical offset
-  
+
   double? _categoryFontSize;
   double? _categoryLineHeight;
   double _categoryOffsetX = 0.0;
   double _categoryOffsetY = 0.0;
-  
+
   double? _descriptionFontSize;
   double? _descriptionLineHeight;
   double _descriptionOffsetX = 0.0;
   double _descriptionOffsetY = 0.0;
-  
+
   double? _referenceFontSize;
   double? _referenceLineHeight;
   double _referenceOffsetX = 0.0;
   double _referenceOffsetY = 0.0;
-  
+
   Color? _zekrColor;
   String? _zekrFont;
 
@@ -141,7 +150,7 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
   // UNDO/REDO SYSTEM
   final List<String> _undoStack = [];
   final List<String> _redoStack = [];
-  static const int _maxHistorySize = 20;
+  static final int _maxHistorySize = 20;
 
   /// Helper: encode the current customization state as JSON
   String _encodeCurrentState() {
@@ -238,9 +247,15 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
       _verticalAlignment = data['verticalAlignment'];
       // Element Colors
       _zekrColor = data['zekrColor'] != null ? Color(data['zekrColor']) : null;
-      _categoryColor = data['categoryColor'] != null ? Color(data['categoryColor']) : null;
-      _descriptionColor = data['descriptionColor'] != null ? Color(data['descriptionColor']) : null;
-      _referenceColor = data['referenceColor'] != null ? Color(data['referenceColor']) : null;
+      _categoryColor = data['categoryColor'] != null
+          ? Color(data['categoryColor'])
+          : null;
+      _descriptionColor = data['descriptionColor'] != null
+          ? Color(data['descriptionColor'])
+          : null;
+      _referenceColor = data['referenceColor'] != null
+          ? Color(data['referenceColor'])
+          : null;
       // Element Fonts
       _zekrFont = data['zekrFont'];
       _categoryFont = data['categoryFont'];
@@ -267,26 +282,81 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
 
   // THEMES
 
-  static const Map<String, _ThemePreview> _themes = {
-    'glass_dark':       _ThemePreview('زجاجي داكن', Color(0xFF0A0A0A), Colors.white, Icons.dark_mode_rounded),
-    'dark_royal':       _ThemePreview('ملكي ذهبي', Color(0xFF0A0806), Color(0xFFD4A746), Icons.auto_awesome),
-    'midnight_blue':    _ThemePreview('ليلي أزرق', Color(0xFF0D1B2A), Color(0xFF64B5F6), Icons.nightlight_round),
-    'emerald_gradient': _ThemePreview('زمردي', Color(0xFF0A1F1A), Color(0xFF80CBC4), Icons.eco_rounded),
-    'sunset':           _ThemePreview('بنفسجي', Color(0xFF1A0A2E), Color(0xFFCE93D8), Icons.gradient_rounded),
-    'sand_dunes':       _ThemePreview('رملي', Color(0xFFEFEBE9), Color(0xFF8D6E63), Icons.landscape_rounded),
-    'ocean_night':      _ThemePreview('محيط ليلي', Color(0xFF0A1628), Color(0xFF4DD0E1), Icons.water_rounded),
-    'rose_gold':        _ThemePreview('روز جولد', Color(0xFFFBE9E7), Color(0xFFB76E79), Icons.local_florist_rounded),
-    'forest_green':     _ThemePreview('غابة خضراء', Color(0xFF0B1F0E), Color(0xFF66BB6A), Icons.park_rounded),
-    'glass_light':      _ThemePreview('زجاجي فاتح', Color(0xFFFDFAF5), Color(0xFF1B1B1B), Icons.light_mode_rounded),
-    'custom':           _ThemePreview('مخصص', Color(0xFF141414), Color(0xFF33B18E), Icons.color_lens_rounded),
+  static final Map<String, _ThemePreview> _themes = {
+    'glass_dark': _ThemePreview(
+      UiL10n.tStatic('زجاجي داكن'),
+      Color(0xFF0A0A0A),
+      Colors.white,
+      Icons.dark_mode_rounded,
+    ),
+    'dark_royal': _ThemePreview(
+      UiL10n.tStatic('ملكي ذهبي'),
+      Color(0xFF0A0806),
+      Color(0xFFD4A746),
+      Icons.auto_awesome,
+    ),
+    'midnight_blue': _ThemePreview(
+      UiL10n.tStatic('ليلي أزرق'),
+      Color(0xFF0D1B2A),
+      Color(0xFF64B5F6),
+      Icons.nightlight_round,
+    ),
+    'emerald_gradient': _ThemePreview(
+      UiL10n.tStatic('زمردي'),
+      Color(0xFF0A1F1A),
+      Color(0xFF80CBC4),
+      Icons.eco_rounded,
+    ),
+    'sunset': _ThemePreview(
+      UiL10n.tStatic('بنفسجي'),
+      Color(0xFF1A0A2E),
+      Color(0xFFCE93D8),
+      Icons.gradient_rounded,
+    ),
+    'sand_dunes': _ThemePreview(
+      UiL10n.tStatic('رملي'),
+      Color(0xFFEFEBE9),
+      Color(0xFF8D6E63),
+      Icons.landscape_rounded,
+    ),
+    'ocean_night': _ThemePreview(
+      UiL10n.tStatic('محيط ليلي'),
+      Color(0xFF0A1628),
+      Color(0xFF4DD0E1),
+      Icons.water_rounded,
+    ),
+    'rose_gold': _ThemePreview(
+      UiL10n.tStatic('روز جولد'),
+      Color(0xFFFBE9E7),
+      Color(0xFFB76E79),
+      Icons.local_florist_rounded,
+    ),
+    'forest_green': _ThemePreview(
+      UiL10n.tStatic('غابة خضراء'),
+      Color(0xFF0B1F0E),
+      Color(0xFF66BB6A),
+      Icons.park_rounded,
+    ),
+    'glass_light': _ThemePreview(
+      UiL10n.tStatic('زجاجي فاتح'),
+      Color(0xFFFDFAF5),
+      Color(0xFF1B1B1B),
+      Icons.light_mode_rounded,
+    ),
+    'custom': _ThemePreview(
+      UiL10n.tStatic('مخصص'),
+      Color(0xFF141414),
+      Color(0xFF33B18E),
+      Icons.color_lens_rounded,
+    ),
   };
 
   // TABS STATE
-  static const List<_TabItem> _tabs = [
-    _TabItem('التصميم', Icons.palette_rounded),
-    _TabItem('العناصر', Icons.text_fields_rounded),
-    _TabItem('التنسيق', Icons.aspect_ratio_rounded),
-    _TabItem('الهوية', Icons.verified_user_rounded),
+  static final List<_TabItem> _tabs = [
+    _TabItem(UiL10n.tStatic('التصميم'), Icons.palette_rounded),
+    _TabItem(UiL10n.tStatic('العناصر'), Icons.text_fields_rounded),
+    _TabItem(UiL10n.tStatic('التنسيق'), Icons.aspect_ratio_rounded),
+    _TabItem(UiL10n.tStatic('الهوية'), Icons.verified_user_rounded),
   ];
 
   // Custom fonts
@@ -344,7 +414,10 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
     }
   }
 
-  Future<void> _loadCustomFontFromPath(String fontPath, String familyName) async {
+  Future<void> _loadCustomFontFromPath(
+    String fontPath,
+    String familyName,
+  ) async {
     final file = File(fontPath);
     if (!await file.exists()) return;
     final bytes = await file.readAsBytes();
@@ -352,7 +425,7 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
     loader.addFont(Future.value(ByteData.view(bytes.buffer)));
     await loader.load();
   }
-  
+
   @override
   void initState() {
     super.initState();
@@ -367,10 +440,30 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
   }
 
   String _toHexAarrggbb(Color c) {
-    final a = (c.a * 255.0).round().clamp(0, 255).toRadixString(16).padLeft(2, '0').toUpperCase();
-    final r = (c.r * 255.0).round().clamp(0, 255).toRadixString(16).padLeft(2, '0').toUpperCase();
-    final g = (c.g * 255.0).round().clamp(0, 255).toRadixString(16).padLeft(2, '0').toUpperCase();
-    final b = (c.b * 255.0).round().clamp(0, 255).toRadixString(16).padLeft(2, '0').toUpperCase();
+    final a = (c.a * 255.0)
+        .round()
+        .clamp(0, 255)
+        .toRadixString(16)
+        .padLeft(2, '0')
+        .toUpperCase();
+    final r = (c.r * 255.0)
+        .round()
+        .clamp(0, 255)
+        .toRadixString(16)
+        .padLeft(2, '0')
+        .toUpperCase();
+    final g = (c.g * 255.0)
+        .round()
+        .clamp(0, 255)
+        .toRadixString(16)
+        .padLeft(2, '0')
+        .toUpperCase();
+    final b = (c.b * 255.0)
+        .round()
+        .clamp(0, 255)
+        .toRadixString(16)
+        .padLeft(2, '0')
+        .toUpperCase();
     return '#$a$r$g$b';
   }
 
@@ -396,7 +489,7 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
     _colorHexControllers[id] = c;
     return c;
   }
-  
+
   /// Load saved share settings
   Future<void> _loadSavedSettings() async {
     final settings = await AzkarSharePreferences.loadSettings();
@@ -436,7 +529,7 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
       });
     }
   }
-  
+
   /// Save current share settings
   Future<void> _saveCurrentSettings() async {
     final settings = AzkarShareSettings(
@@ -458,14 +551,32 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
       textAlign: _textAlign,
       lineHeight: _lineHeight,
       verticalAlignment: _verticalAlignment,
-      zekrStyle: ElementStyle(color: _zekrColor, font: _zekrFont, fontSize: _zekrFontSize),
-      categoryStyle: ElementStyle(color: _categoryColor, font: _categoryFont, fontSize: _categoryFontSize, styleId: _categoryStyleId),
-      descriptionStyle: ElementStyle(color: _descriptionColor, font: _descriptionFont, fontSize: _descriptionFontSize, styleId: _descriptionStyleId),
-      referenceStyle: ElementStyle(color: _referenceColor, font: _referenceFont, fontSize: _referenceFontSize),
+      zekrStyle: ElementStyle(
+        color: _zekrColor,
+        font: _zekrFont,
+        fontSize: _zekrFontSize,
+      ),
+      categoryStyle: ElementStyle(
+        color: _categoryColor,
+        font: _categoryFont,
+        fontSize: _categoryFontSize,
+        styleId: _categoryStyleId,
+      ),
+      descriptionStyle: ElementStyle(
+        color: _descriptionColor,
+        font: _descriptionFont,
+        fontSize: _descriptionFontSize,
+        styleId: _descriptionStyleId,
+      ),
+      referenceStyle: ElementStyle(
+        color: _referenceColor,
+        font: _referenceFont,
+        fontSize: _referenceFontSize,
+      ),
     );
     await AzkarSharePreferences.saveSettings(settings);
   }
-  
+
   /// Load custom fonts from preferences
   Future<void> _loadCustomFonts() async {
     try {
@@ -479,7 +590,7 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
       await _loadCustomFontIfSelected();
     } catch (_) {}
   }
-  
+
   /// Import a custom font file
   Future<void> _importCustomFont() async {
     try {
@@ -488,28 +599,30 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
         allowedExtensions: ['ttf', 'otf'],
         allowMultiple: false,
       );
-      
+
       if (result == null || result.files.isEmpty) return;
-      
+
       final file = result.files.first;
       if (file.path == null) return;
-      
+
       // Copy to app documents directory
       final appDir = await getApplicationDocumentsDirectory();
       final fontName = file.name;
       final newPath = '${appDir.path}/fonts/$fontName';
-      
+
       // Create fonts directory if not exists
       final fontDir = Directory('${appDir.path}/fonts');
       if (!await fontDir.exists()) {
         await fontDir.create();
       }
-      
+
       await File(file.path!).copy(newPath);
-      
+
       // Extract font family name from filename
-      final fontFamilyName = fontName.replaceAll('.ttf', '').replaceAll('.otf', '');
-      
+      final fontFamilyName = fontName
+          .replaceAll('.ttf', '')
+          .replaceAll('.otf', '');
+
       // Save to preferences
       final prefs = await SharedPreferences.getInstance();
       _customFonts.add(newPath);
@@ -523,11 +636,11 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
       setState(() {
         _fontFamily = fontFamilyName;
       });
-      
+
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('تم إضافة الخط: $fontFamilyName'),
+            content: Text(''),
             backgroundColor: Colors.green.shade700,
             behavior: SnackBarBehavior.floating,
           ),
@@ -537,7 +650,7 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('فشل إضافة الخط: $e'),
+            content: Text(''),
             backgroundColor: Colors.red,
             behavior: SnackBarBehavior.floating,
           ),
@@ -558,15 +671,18 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
     super.dispose();
   }
 
-
-  Future<void> _cleanupOldTempShareImages({Duration maxAge = const Duration(hours: 24)}) async {
+  Future<void> _cleanupOldTempShareImages({
+    Duration maxAge = const Duration(hours: 24),
+  }) async {
     try {
       final tempDir = await getTemporaryDirectory();
       final entries = tempDir.listSync();
       final now = DateTime.now();
       for (final e in entries) {
         if (e is! File) continue;
-        final name = e.uri.pathSegments.isNotEmpty ? e.uri.pathSegments.last : '';
+        final name = e.uri.pathSegments.isNotEmpty
+            ? e.uri.pathSegments.last
+            : '';
         if (!name.startsWith('zekr_share_') || !name.endsWith('.png')) continue;
         final stat = e.statSync();
         if (now.difference(stat.modified) > maxAge) {
@@ -594,7 +710,9 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
 
   Future<File> _writeTempPng(Uint8List bytes) async {
     final tempDir = await getTemporaryDirectory();
-    final file = await File('${tempDir.path}/zekr_share_${DateTime.now().millisecondsSinceEpoch}.png').create();
+    final file = await File(
+      '${tempDir.path}/zekr_share_${DateTime.now().millisecondsSinceEpoch}.png',
+    ).create();
     await file.writeAsBytes(bytes, flush: true);
     return file;
   }
@@ -607,13 +725,21 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
       final bytes = await _capturePngBytes();
       if (share) {
         final file = await _writeTempPng(bytes);
-        await SharePlus.instance.share(ShareParams(text: 'مشاركة من أذكار المسلم', files: [XFile(file.path)]));
+        await SharePlus.instance.share(
+          ShareParams(
+            text: UiL10n.t(context, 'مشاركة من أذكار المسلم'),
+            files: [XFile(file.path)],
+          ),
+        );
       } else {
         await Gal.putImageBytes(bytes, album: 'AlFurkan');
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: const Text("تم حفظ الصورة في المعرض", textDirection: TextDirection.rtl),
+              content: Text(
+                UiL10n.t(context, "تم حفظ الصورة في المعرض"),
+                textDirection: UiL10n.rtl(context),
+              ),
               backgroundColor: Colors.green.shade700,
               behavior: SnackBarBehavior.floating,
             ),
@@ -624,7 +750,7 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text("حصل خطأ: $e", textDirection: TextDirection.rtl),
+            content: Text("حصل خطأ: $e", textDirection: UiL10n.rtl(context)),
             backgroundColor: Colors.red,
             behavior: SnackBarBehavior.floating,
           ),
@@ -658,20 +784,24 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
 
   // UI HELPERS
 
-  Widget _buildImageFilterSelector(Color primary, Color cardColor, bool isDark) {
+  Widget _buildImageFilterSelector(
+    Color primary,
+    Color cardColor,
+    bool isDark,
+  ) {
     final filters = [
-      ('none', 'بدون', null),
-      ('grayscale', 'أبيض وأسود', Colors.grey),
-      ('sepia', 'سيبيا', const Color(0xFF8B7355)),
-      ('vintage', 'فينتج', const Color(0xFFD4A574)),
-      ('cool', 'بارد', Colors.cyan),
-      ('warm', 'دافئ', Colors.orange),
-      ('dramatic', 'درامي', Colors.purple),
-      ('fade', 'باهت', Colors.grey),
-      ('contrast', 'تباين', Colors.black),
-      ('bright', 'ساطع', Colors.yellow),
+      ('none', UiL10n.t(context, 'بدون'), null),
+      ('grayscale', UiL10n.t(context, 'أبيض وأسود'), Colors.grey),
+      ('sepia', UiL10n.t(context, 'سيبيا'), Color(0xFF8B7355)),
+      ('vintage', UiL10n.t(context, 'فينتج'), Color(0xFFD4A574)),
+      ('cool', UiL10n.t(context, 'بارد'), Colors.cyan),
+      ('warm', UiL10n.t(context, 'دافئ'), Colors.orange),
+      ('dramatic', UiL10n.t(context, 'درامي'), Colors.purple),
+      ('fade', UiL10n.t(context, 'باهت'), Colors.grey),
+      ('contrast', UiL10n.t(context, 'تباين'), Colors.black),
+      ('bright', UiL10n.t(context, 'ساطع'), Colors.yellow),
     ];
-    
+
     return SizedBox(
       height: 50,
       child: ListView.separated(
@@ -682,7 +812,7 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
         itemBuilder: (ctx, i) {
           final (id, label, color) = filters[i];
           final isSelected = _imageFilter == id;
-          
+
           return GestureDetector(
             onTap: () {
               HapticFeedback.selectionClick();
@@ -692,9 +822,11 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
               duration: const Duration(milliseconds: 200),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               decoration: BoxDecoration(
-                color: isSelected 
+                color: isSelected
                     ? primary.withValues(alpha: 0.12)
-                    : (isDark ? Colors.white.withValues(alpha: 0.04) : Colors.black.withValues(alpha: 0.03)),
+                    : (isDark
+                          ? Colors.white.withValues(alpha: 0.04)
+                          : Colors.black.withValues(alpha: 0.03)),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
                   color: isSelected ? primary : Colors.transparent,
@@ -711,7 +843,10 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
                       decoration: BoxDecoration(
                         color: color,
                         shape: BoxShape.circle,
-                        border: Border.all(color: Colors.white.withValues(alpha: 0.3), width: 1),
+                        border: Border.all(
+                          color: Colors.white.withValues(alpha: 0.3),
+                          width: 1,
+                        ),
                       ),
                     ),
                     const Gap(8),
@@ -719,8 +854,14 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
                   Text(
                     label,
                     style: TextStyle(
-                      color: isSelected ? primary : (isDark ? Colors.white.withValues(alpha: 0.7) : Colors.black.withValues(alpha: 0.6)),
-                      fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+                      color: isSelected
+                          ? primary
+                          : (isDark
+                                ? Colors.white.withValues(alpha: 0.7)
+                                : Colors.black.withValues(alpha: 0.6)),
+                      fontWeight: isSelected
+                          ? FontWeight.w600
+                          : FontWeight.w400,
                       fontSize: 12,
                     ),
                   ),
@@ -735,11 +876,22 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
 
   // PANEL CONTENT BUILDERS
 
-  Widget _buildDesignContent(Color primary, Color subtleColor, Color textColor, Color cardColor, bool isDark) {
+  Widget _buildDesignContent(
+    Color primary,
+    Color subtleColor,
+    Color textColor,
+    Color cardColor,
+    bool isDark,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle("قوالب التصميم (ستوري/بوست)", Icons.dashboard_customize_rounded, primary, subtleColor),
+        _buildSectionTitle(
+          UiL10n.t(context, "قوالب التصميم (ستوري/بوست)"),
+          Icons.dashboard_customize_rounded,
+          primary,
+          subtleColor,
+        ),
         const Gap(12),
         SizedBox(
           height: 120,
@@ -747,13 +899,32 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
             scrollDirection: Axis.horizontal,
             physics: const BouncingScrollPhysics(),
             children: [
-              _buildTemplateOption('classic', 'كلاسيكي', Icons.crop_square_rounded, primary, cardColor, isDark),
-              _buildTemplateOption('minimalist', 'مُبسّط', Icons.view_agenda_rounded, primary, cardColor, isDark),
+              _buildTemplateOption(
+                'classic',
+                UiL10n.t(context, 'كلاسيكي'),
+                Icons.crop_square_rounded,
+                primary,
+                cardColor,
+                isDark,
+              ),
+              _buildTemplateOption(
+                'minimalist',
+                UiL10n.t(context, 'مُبسّط'),
+                Icons.view_agenda_rounded,
+                primary,
+                cardColor,
+                isDark,
+              ),
             ],
           ),
         ),
         const Gap(24),
-        _buildSectionTitle("الثيمات", Icons.palette_rounded, primary, subtleColor),
+        _buildSectionTitle(
+          UiL10n.t(context, "الثيمات"),
+          Icons.palette_rounded,
+          primary,
+          subtleColor,
+        ),
         const Gap(12),
         SizedBox(
           height: 100,
@@ -780,10 +951,19 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
                     color: theme.bg,
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
-                      color: isSelected ? primary : Colors.grey.withValues(alpha: 0.1),
+                      color: isSelected
+                          ? primary
+                          : Colors.grey.withValues(alpha: 0.1),
                       width: isSelected ? 2.5 : 1,
                     ),
-                    boxShadow: isSelected ? [BoxShadow(color: primary.withValues(alpha: 0.2), blurRadius: 8)] : null,
+                    boxShadow: isSelected
+                        ? [
+                            BoxShadow(
+                              color: primary.withValues(alpha: 0.2),
+                              blurRadius: 8,
+                            ),
+                          ]
+                        : null,
                   ),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -791,13 +971,15 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
                       Icon(theme.icon, color: theme.accent, size: 24),
                       const Gap(8),
                       Text(
-                        theme.label,
+                        UiL10n.t(context, theme.label),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          color: theme.accent, 
-                          fontSize: 11, 
-                          fontWeight: isSelected ? FontWeight.w900 : FontWeight.w600,
+                          color: theme.accent,
+                          fontSize: 11,
+                          fontWeight: isSelected
+                              ? FontWeight.w900
+                              : FontWeight.w600,
                         ),
                       ),
                     ],
@@ -808,73 +990,169 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
           ),
         ),
         const Gap(24),
-        _buildSectionTitle("خلفية صورة", Icons.image_rounded, primary, subtleColor),
+        _buildSectionTitle(
+          UiL10n.t(context, "خلفية صورة"),
+          Icons.image_rounded,
+          primary,
+          subtleColor,
+        ),
         const Gap(12),
         Row(
           children: [
-            _buildImageAction("اختيار صورة", Icons.add_photo_alternate_rounded, primary, () async {
-              final ImagePicker picker = ImagePicker();
-              final XFile? image = await picker.pickImage(source: ImageSource.gallery);
-              if (image != null) setState(() => _backgroundImagePath = image.path);
-            }),
+            _buildImageAction(
+              UiL10n.t(context, "اختيار صورة"),
+              Icons.add_photo_alternate_rounded,
+              primary,
+              () async {
+                final ImagePicker picker = ImagePicker();
+                final XFile? image = await picker.pickImage(
+                  source: ImageSource.gallery,
+                );
+                if (image != null)
+                  setState(() => _backgroundImagePath = image.path);
+              },
+            ),
             if (_backgroundImagePath != null) ...[
               const Gap(12),
-              _buildImageAction("تعديل", Icons.edit_attributes_rounded, primary, () => _showImageAdjuster()),
+              _buildImageAction(
+                UiL10n.t(context, "تعديل"),
+                Icons.edit_attributes_rounded,
+                primary,
+                () => _showImageAdjuster(),
+              ),
               const Gap(12),
-              _buildImageAction("حذف", Icons.delete_forever_rounded, Colors.redAccent, () => setState(() => _backgroundImagePath = null)),
+              _buildImageAction(
+                UiL10n.t(context, "حذف"),
+                Icons.delete_forever_rounded,
+                Colors.redAccent,
+                () => setState(() => _backgroundImagePath = null),
+              ),
             ],
           ],
         ),
         if (_backgroundImagePath != null) ...[
           const Gap(16),
-          _buildAdjustmentSlider("تمويه الخلفية (Blur)", _imageBlur, (v) => setState(() => _imageBlur = v), 0, 20, primary, textColor),
+          _buildAdjustmentSlider(
+            UiL10n.t(context, "تمويه الخلفية (Blur)"),
+            _imageBlur,
+            (v) => setState(() => _imageBlur = v),
+            0,
+            20,
+            primary,
+            textColor,
+          ),
           const Gap(12),
-          _buildAdjustmentSlider("تعتيم الطبقة (Opacity)", _imageOverlayOpacity, (v) => setState(() => _imageOverlayOpacity = v), 0, 1, primary, textColor),
+          _buildAdjustmentSlider(
+            UiL10n.t(context, "تعتيم الطبقة (Opacity)"),
+            _imageOverlayOpacity,
+            (v) => setState(() => _imageOverlayOpacity = v),
+            0,
+            1,
+            primary,
+            textColor,
+          ),
           const Gap(12),
-          _buildSectionTitle("فلتر الصورة", Icons.filter_alt_rounded, primary, subtleColor),
+          _buildSectionTitle(
+            UiL10n.t(context, "فلتر الصورة"),
+            Icons.filter_alt_rounded,
+            primary,
+            subtleColor,
+          ),
           const Gap(12),
           _buildImageFilterSelector(primary, cardColor, isDark),
         ],
         if (_themeId == 'custom') ...[
           const Gap(24),
-          _buildSectionTitle("ألوان مخصصة", Icons.color_lens_rounded, primary, subtleColor),
+          _buildSectionTitle(
+            UiL10n.t(context, "ألوان مخصصة"),
+            Icons.color_lens_rounded,
+            primary,
+            subtleColor,
+          ),
           const Gap(16),
-          _buildColorOption("لون الخلفية", _customBgColor, (c) => setState(() => _customBgColor = c), textColor),
+          _buildColorOption(
+            UiL10n.t(context, "لون الخلفية"),
+            _customBgColor,
+            (c) => setState(() => _customBgColor = c),
+            textColor,
+          ),
           const Gap(12),
-          _buildToggle("خلفية متدرجة", _isGradientBg, (val) => setState(() => _isGradientBg = val), primary, textColor),
+          _buildToggle(
+            UiL10n.t(context, "خلفية متدرجة"),
+            _isGradientBg,
+            (val) => setState(() => _isGradientBg = val),
+            primary,
+            textColor,
+          ),
           if (_isGradientBg) ...[
             const Gap(12),
-            _buildColorOption("لون الخلفية 2", _customBgColor2, (c) => setState(() => _customBgColor2 = c), textColor),
+            _buildColorOption(
+              UiL10n.t(context, "لون الخلفية 2"),
+              _customBgColor2,
+              (c) => setState(() => _customBgColor2 = c),
+              textColor,
+            ),
           ],
           const Gap(12),
-          _buildColorOption("لون النص", _customTextColor, (c) => setState(() => _customTextColor = c), textColor),
+          _buildColorOption(
+            UiL10n.t(context, "لون النص"),
+            _customTextColor,
+            (c) => setState(() => _customTextColor = c),
+            textColor,
+          ),
           const Gap(12),
-          _buildColorOption("لون التمييز", _customAccentColor, (c) => setState(() => _customAccentColor = c), textColor),
+          _buildColorOption(
+            UiL10n.t(context, "لون التمييز"),
+            _customAccentColor,
+            (c) => setState(() => _customAccentColor = c),
+            textColor,
+          ),
         ],
       ],
     );
   }
 
   // Elements Content
-  Widget _buildElementsContent(Color primary, Color subtleColor, Color textColor, Color cardColor, bool isDark) {
+  Widget _buildElementsContent(
+    Color primary,
+    Color subtleColor,
+    Color textColor,
+    Color cardColor,
+    bool isDark,
+  ) {
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildSectionTitle("خط عام", Icons.font_download_rounded, primary, subtleColor),
+          _buildSectionTitle(
+            UiL10n.t(context, "خط عام"),
+            Icons.font_download_rounded,
+            primary,
+            subtleColor,
+          ),
           const Gap(12),
           _buildFontSelector(primary, cardColor, isDark),
           const Gap(8),
 
           // Global font
-          _buildSectionTitle("تفاصيل الخط", Icons.font_download_rounded, primary, subtleColor),
+          _buildSectionTitle(
+            UiL10n.t(context, "تفاصيل الخط"),
+            Icons.font_download_rounded,
+            primary,
+            subtleColor,
+          ),
           const Gap(12),
           Text(
             "اختيار الخط هنا بيأثر على النص الرئيسي (لو ماحددتش خطوط مختلفة لكل عنصر تحت).",
             style: TextStyle(fontSize: 12, color: subtleColor, height: 1.4),
           ),
           const Gap(16),
-          _buildSliderRow("الحجم", "${_fontSize.toInt()}", primary, textColor),
+          _buildSliderRow(
+            UiL10n.t(context, "الحجم"),
+            "${_fontSize.toInt()}",
+            primary,
+            textColor,
+          ),
           Slider(
             value: _fontSize,
             min: 16,
@@ -887,15 +1165,37 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
             },
           ),
           const Gap(24),
-          
+
           // Zekr
-          _buildSectionTitle("نص الذكر", Icons.text_fields_rounded, primary, subtleColor),
+          _buildSectionTitle(
+            UiL10n.t(context, "نص الذكر"),
+            Icons.text_fields_rounded,
+            primary,
+            subtleColor,
+          ),
           const Gap(12),
-          _buildFullColorPicker('zekr', _zekrColor, (c) => setState(() => _zekrColor = c), primary, textColor, isDark),
+          _buildFullColorPicker(
+            'zekr',
+            _zekrColor,
+            (c) => setState(() => _zekrColor = c),
+            primary,
+            textColor,
+            isDark,
+          ),
           const Gap(12),
-          _buildFontDropdown("خط الذكر", _zekrFont, (f) => setState(() => _zekrFont = f), primary),
+          _buildFontDropdown(
+            UiL10n.t(context, "خط الذكر"),
+            _zekrFont,
+            (f) => setState(() => _zekrFont = f),
+            primary,
+          ),
           const Gap(12),
-          _buildSliderRow("حجم خط الذكر", "${(_zekrFontSize ?? _fontSize + 16).toInt()}", primary, textColor),
+          _buildSliderRow(
+            UiL10n.t(context, "حجم خط الذكر"),
+            "${(_zekrFontSize ?? _fontSize + 16).toInt()}",
+            primary,
+            textColor,
+          ),
           Slider(
             value: _zekrFontSize ?? _fontSize + 16,
             min: 20,
@@ -908,7 +1208,12 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
             },
           ),
           const Gap(8),
-          _buildSliderRow("إزاحة أفقي", "${_zekrOffsetX.toInt()}", primary, textColor),
+          _buildSliderRow(
+            UiL10n.t(context, "إزاحة أفقي"),
+            "${_zekrOffsetX.toInt()}",
+            primary,
+            textColor,
+          ),
           Row(
             children: [
               Expanded(
@@ -925,17 +1230,26 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
                 ),
               ),
               IconButton(
-                icon: Icon(Icons.refresh, size: 18, color: primary.withValues(alpha: 0.7)),
+                icon: Icon(
+                  Icons.refresh,
+                  size: 18,
+                  color: primary.withValues(alpha: 0.7),
+                ),
                 onPressed: () {
                   _saveState();
                   setState(() => _zekrOffsetX = 0.0);
                 },
-                tooltip: "إعادة ضبط",
+                tooltip: UiL10n.t(context, "إعادة ضبط"),
               ),
             ],
           ),
           const Gap(8),
-          _buildSliderRow("إزاحة رأسي", "${_zekrOffsetY.toInt()}", primary, textColor),
+          _buildSliderRow(
+            UiL10n.t(context, "إزاحة رأسي"),
+            "${_zekrOffsetY.toInt()}",
+            primary,
+            textColor,
+          ),
           Row(
             children: [
               Expanded(
@@ -952,37 +1266,85 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
                 ),
               ),
               IconButton(
-                icon: Icon(Icons.refresh, size: 18, color: primary.withValues(alpha: 0.7)),
+                icon: Icon(
+                  Icons.refresh,
+                  size: 18,
+                  color: primary.withValues(alpha: 0.7),
+                ),
                 onPressed: () {
                   _saveState();
                   setState(() => _zekrOffsetY = 0.0);
                 },
-                tooltip: "إعادة ضبط",
+                tooltip: UiL10n.t(context, "إعادة ضبط"),
               ),
             ],
           ),
           const Gap(24),
-          
+
           // Category
-          _buildSectionTitle("عنوان القسم", Icons.category_rounded, primary, subtleColor),
+          _buildSectionTitle(
+            UiL10n.t(context, "عنوان القسم"),
+            Icons.category_rounded,
+            primary,
+            subtleColor,
+          ),
           const Gap(12),
-          _buildFullColorPicker('category', _categoryColor, (c) => setState(() => _categoryColor = c), primary, textColor, isDark),
+          _buildFullColorPicker(
+            'category',
+            _categoryColor,
+            (c) => setState(() => _categoryColor = c),
+            primary,
+            textColor,
+            isDark,
+          ),
           const Gap(12),
-          _buildFontDropdown("خط العنوان", _categoryFont, (f) => setState(() => _categoryFont = f), primary),
+          _buildFontDropdown(
+            UiL10n.t(context, "خط العنوان"),
+            _categoryFont,
+            (f) => setState(() => _categoryFont = f),
+            primary,
+          ),
           const Gap(12),
-          Text("ستايل العنوان:", style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: textColor.withValues(alpha: 0.7))),
+          Text(
+            UiL10n.t(context, "ستايل العنوان:"),
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: textColor.withValues(alpha: 0.7),
+            ),
+          ),
           const Gap(8),
           Row(
             children: [
-              _buildStyleChip('classic', 'كلاسيكي', _categoryStyleId == 'classic', primary),
+              _buildStyleChip(
+                'classic',
+                UiL10n.t(context, 'كلاسيكي'),
+                _categoryStyleId == 'classic',
+                primary,
+              ),
               const Gap(8),
-              _buildStyleChip('pill', 'كبسولة', _categoryStyleId == 'pill', primary),
+              _buildStyleChip(
+                'pill',
+                UiL10n.t(context, 'كبسولة'),
+                _categoryStyleId == 'pill',
+                primary,
+              ),
               const Gap(8),
-              _buildStyleChip('modern', 'مودرن', _categoryStyleId == 'modern', primary),
+              _buildStyleChip(
+                'modern',
+                UiL10n.t(context, 'مودرن'),
+                _categoryStyleId == 'modern',
+                primary,
+              ),
             ],
           ),
           const Gap(12),
-          _buildSliderRow("حجم خط العنوان", "${(_categoryFontSize ?? _fontSize + 12).toInt()}", primary, textColor),
+          _buildSliderRow(
+            UiL10n.t(context, "حجم خط العنوان"),
+            "${(_categoryFontSize ?? _fontSize + 12).toInt()}",
+            primary,
+            textColor,
+          ),
           Slider(
             value: _categoryFontSize ?? _fontSize + 12,
             min: 14,
@@ -995,7 +1357,12 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
             },
           ),
           const Gap(8),
-          _buildSliderRow("إزاحة أفقي", "${_categoryOffsetX.toInt()}", primary, textColor),
+          _buildSliderRow(
+            UiL10n.t(context, "إزاحة أفقي"),
+            "${_categoryOffsetX.toInt()}",
+            primary,
+            textColor,
+          ),
           Row(
             children: [
               Expanded(
@@ -1012,17 +1379,26 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
                 ),
               ),
               IconButton(
-                icon: Icon(Icons.refresh, size: 18, color: primary.withValues(alpha: 0.7)),
+                icon: Icon(
+                  Icons.refresh,
+                  size: 18,
+                  color: primary.withValues(alpha: 0.7),
+                ),
                 onPressed: () {
                   _saveState();
                   setState(() => _categoryOffsetX = 0.0);
                 },
-                tooltip: "إعادة ضبط",
+                tooltip: UiL10n.t(context, "إعادة ضبط"),
               ),
             ],
           ),
           const Gap(8),
-          _buildSliderRow("إزاحة رأسي", "${_categoryOffsetY.toInt()}", primary, textColor),
+          _buildSliderRow(
+            UiL10n.t(context, "إزاحة رأسي"),
+            "${_categoryOffsetY.toInt()}",
+            primary,
+            textColor,
+          ),
           Row(
             children: [
               Expanded(
@@ -1040,24 +1416,50 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
               ),
               if (_categoryOffsetY != 0.0)
                 IconButton(
-                  icon: Icon(Icons.refresh, size: 18, color: primary.withValues(alpha: 0.7)),
+                  icon: Icon(
+                    Icons.refresh,
+                    size: 18,
+                    color: primary.withValues(alpha: 0.7),
+                  ),
                   onPressed: () {
                     _saveState();
                     setState(() => _categoryOffsetY = 0.0);
                   },
-                  tooltip: "إعادة ضبط",
+                  tooltip: UiL10n.t(context, "إعادة ضبط"),
                 ),
             ],
           ),
           const Gap(24),
-          
+
           // Reference
-          _buildSectionTitle("المصدر", Icons.bookmark_rounded, primary, subtleColor),
-          _buildFullColorPicker('reference', _referenceColor, (c) => setState(() => _referenceColor = c), primary, textColor, isDark),
+          _buildSectionTitle(
+            UiL10n.t(context, "المصدر"),
+            Icons.bookmark_rounded,
+            primary,
+            subtleColor,
+          ),
+          _buildFullColorPicker(
+            'reference',
+            _referenceColor,
+            (c) => setState(() => _referenceColor = c),
+            primary,
+            textColor,
+            isDark,
+          ),
           const Gap(12),
-          _buildFontDropdown("خط المصدر", _referenceFont, (f) => setState(() => _referenceFont = f), primary),
+          _buildFontDropdown(
+            UiL10n.t(context, "خط المصدر"),
+            _referenceFont,
+            (f) => setState(() => _referenceFont = f),
+            primary,
+          ),
           const Gap(12),
-          _buildSliderRow("حجم خط المصدر", "${(_referenceFontSize ?? _fontSize - 4).toInt()}", primary, textColor),
+          _buildSliderRow(
+            UiL10n.t(context, "حجم خط المصدر"),
+            "${(_referenceFontSize ?? _fontSize - 4).toInt()}",
+            primary,
+            textColor,
+          ),
           Row(
             children: [
               Expanded(
@@ -1075,17 +1477,26 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
               ),
               if (_referenceFontSize != null)
                 IconButton(
-                  icon: Icon(Icons.refresh, size: 18, color: primary.withValues(alpha: 0.7)),
+                  icon: Icon(
+                    Icons.refresh,
+                    size: 18,
+                    color: primary.withValues(alpha: 0.7),
+                  ),
                   onPressed: () {
                     _saveState();
                     setState(() => _referenceFontSize = null);
                   },
-                  tooltip: "إعادة ضبط",
+                  tooltip: UiL10n.t(context, "إعادة ضبط"),
                 ),
             ],
           ),
           const Gap(8),
-          _buildSliderRow("إزاحة أفقي", "${_referenceOffsetX.toInt()}", primary, textColor),
+          _buildSliderRow(
+            UiL10n.t(context, "إزاحة أفقي"),
+            "${_referenceOffsetX.toInt()}",
+            primary,
+            textColor,
+          ),
           Row(
             children: [
               Expanded(
@@ -1103,17 +1514,26 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
               ),
               if (_referenceOffsetX != 0.0)
                 IconButton(
-                  icon: Icon(Icons.refresh, size: 18, color: primary.withValues(alpha: 0.7)),
+                  icon: Icon(
+                    Icons.refresh,
+                    size: 18,
+                    color: primary.withValues(alpha: 0.7),
+                  ),
                   onPressed: () {
                     _saveState();
                     setState(() => _referenceOffsetX = 0.0);
                   },
-                  tooltip: "إعادة ضبط",
+                  tooltip: UiL10n.t(context, "إعادة ضبط"),
                 ),
             ],
           ),
           const Gap(8),
-          _buildSliderRow("إزاحة رأسي", "${_referenceOffsetY.toInt()}", primary, textColor),
+          _buildSliderRow(
+            UiL10n.t(context, "إزاحة رأسي"),
+            "${_referenceOffsetY.toInt()}",
+            primary,
+            textColor,
+          ),
           Row(
             children: [
               Expanded(
@@ -1131,25 +1551,51 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
               ),
               if (_referenceOffsetY != 0.0)
                 IconButton(
-                  icon: Icon(Icons.refresh, size: 18, color: primary.withValues(alpha: 0.7)),
+                  icon: Icon(
+                    Icons.refresh,
+                    size: 18,
+                    color: primary.withValues(alpha: 0.7),
+                  ),
                   onPressed: () {
                     _saveState();
                     setState(() => _referenceOffsetY = 0.0);
                   },
-                  tooltip: "إعادة ضبط",
+                  tooltip: UiL10n.t(context, "إعادة ضبط"),
                 ),
             ],
           ),
           const Gap(24),
-          
+
           // Description
-          _buildSectionTitle("وصف إضافي", Icons.star_rounded, primary, subtleColor),
+          _buildSectionTitle(
+            UiL10n.t(context, "وصف إضافي"),
+            Icons.star_rounded,
+            primary,
+            subtleColor,
+          ),
           const Gap(12),
-          _buildFullColorPicker('description', _descriptionColor, (c) => setState(() => _descriptionColor = c), primary, textColor, isDark),
+          _buildFullColorPicker(
+            'description',
+            _descriptionColor,
+            (c) => setState(() => _descriptionColor = c),
+            primary,
+            textColor,
+            isDark,
+          ),
           const Gap(12),
-          _buildFontDropdown("خط الوصف", _descriptionFont, (f) => setState(() => _descriptionFont = f), primary),
+          _buildFontDropdown(
+            UiL10n.t(context, "خط الوصف"),
+            _descriptionFont,
+            (f) => setState(() => _descriptionFont = f),
+            primary,
+          ),
           const Gap(12),
-          _buildSliderRow("حجم خط الوصف", "${(_descriptionFontSize ?? _fontSize + 4).toInt()}", primary, textColor),
+          _buildSliderRow(
+            UiL10n.t(context, "حجم خط الوصف"),
+            "${(_descriptionFontSize ?? _fontSize + 4).toInt()}",
+            primary,
+            textColor,
+          ),
           Row(
             children: [
               Expanded(
@@ -1167,17 +1613,26 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
               ),
               if (_descriptionFontSize != null)
                 IconButton(
-                  icon: Icon(Icons.refresh, size: 18, color: primary.withValues(alpha: 0.7)),
+                  icon: Icon(
+                    Icons.refresh,
+                    size: 18,
+                    color: primary.withValues(alpha: 0.7),
+                  ),
                   onPressed: () {
                     _saveState();
                     setState(() => _descriptionFontSize = null);
                   },
-                  tooltip: "إعادة ضبط",
+                  tooltip: UiL10n.t(context, "إعادة ضبط"),
                 ),
             ],
           ),
           const Gap(8),
-          _buildSliderRow("إزاحة أفقي", "${_descriptionOffsetX.toInt()}", primary, textColor),
+          _buildSliderRow(
+            UiL10n.t(context, "إزاحة أفقي"),
+            "${_descriptionOffsetX.toInt()}",
+            primary,
+            textColor,
+          ),
           Row(
             children: [
               Expanded(
@@ -1195,17 +1650,26 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
               ),
               if (_descriptionOffsetX != 0.0)
                 IconButton(
-                  icon: Icon(Icons.refresh, size: 18, color: primary.withValues(alpha: 0.7)),
+                  icon: Icon(
+                    Icons.refresh,
+                    size: 18,
+                    color: primary.withValues(alpha: 0.7),
+                  ),
                   onPressed: () {
                     _saveState();
                     setState(() => _descriptionOffsetX = 0.0);
                   },
-                  tooltip: "إعادة ضبط",
+                  tooltip: UiL10n.t(context, "إعادة ضبط"),
                 ),
             ],
           ),
           const Gap(8),
-          _buildSliderRow("إزاحة رأسي", "${_descriptionOffsetY.toInt()}", primary, textColor),
+          _buildSliderRow(
+            UiL10n.t(context, "إزاحة رأسي"),
+            "${_descriptionOffsetY.toInt()}",
+            primary,
+            textColor,
+          ),
           Row(
             children: [
               Expanded(
@@ -1223,12 +1687,16 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
               ),
               if (_descriptionOffsetY != 0.0)
                 IconButton(
-                  icon: Icon(Icons.refresh, size: 18, color: primary.withValues(alpha: 0.7)),
+                  icon: Icon(
+                    Icons.refresh,
+                    size: 18,
+                    color: primary.withValues(alpha: 0.7),
+                  ),
                   onPressed: () {
                     _saveState();
                     setState(() => _descriptionOffsetY = 0.0);
                   },
-                  tooltip: "إعادة ضبط",
+                  tooltip: UiL10n.t(context, "إعادة ضبط"),
                 ),
             ],
           ),
@@ -1236,7 +1704,7 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
       ),
     );
   }
-  
+
   Widget _buildFullColorPicker(
     String id,
     Color? currentColor,
@@ -1267,7 +1735,9 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
                   color: primary.withValues(alpha: 0.1),
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: currentColor == null ? primary : Colors.grey.withValues(alpha: 0.3),
+                    color: currentColor == null
+                        ? primary
+                        : Colors.grey.withValues(alpha: 0.3),
                     width: currentColor == null ? 2 : 1,
                   ),
                 ),
@@ -1283,9 +1753,14 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
                   });
                 },
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 10,
+                  ),
                   decoration: BoxDecoration(
-                    color: currentColor?.withValues(alpha: 0.15) ?? Colors.transparent,
+                    color:
+                        currentColor?.withValues(alpha: 0.15) ??
+                        Colors.transparent,
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
                       color: currentColor ?? Colors.grey.withValues(alpha: 0.3),
@@ -1301,22 +1776,37 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
                           color: currentColor ?? primary,
                           shape: BoxShape.circle,
                           border: Border.all(color: Colors.white, width: 2),
-                          boxShadow: currentColor != null ? [BoxShadow(color: currentColor.withValues(alpha: 0.4), blurRadius: 6)] : null,
+                          boxShadow: currentColor != null
+                              ? [
+                                  BoxShadow(
+                                    color: currentColor.withValues(alpha: 0.4),
+                                    blurRadius: 6,
+                                  ),
+                                ]
+                              : null,
                         ),
                       ),
                       const Gap(12),
                       Text(
-                        currentColor != null ? "مخصص" : "اختيار لون",
+                        currentColor != null
+                            ? UiL10n.t(context, "مخصص")
+                            : UiL10n.t(context, "اختيار لون"),
                         style: TextStyle(
                           fontSize: 14,
-                          fontWeight: currentColor != null ? FontWeight.bold : FontWeight.normal,
+                          fontWeight: currentColor != null
+                              ? FontWeight.bold
+                              : FontWeight.normal,
                           color: currentColor ?? Colors.grey,
                         ),
                       ),
                       const Spacer(),
                       Icon(
-                        isOpen ? Icons.keyboard_arrow_up_rounded : Icons.keyboard_arrow_down_rounded,
-                        color: (currentColor ?? textColor).withValues(alpha: 0.7),
+                        isOpen
+                            ? Icons.keyboard_arrow_up_rounded
+                            : Icons.keyboard_arrow_down_rounded,
+                        color: (currentColor ?? textColor).withValues(
+                          alpha: 0.7,
+                        ),
                       ),
                     ],
                   ),
@@ -1335,8 +1825,14 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
               switchInCurve: Curves.easeOutCubic,
               switchOutCurve: Curves.easeInCubic,
               transitionBuilder: (child, animation) {
-                final fade = CurvedAnimation(parent: animation, curve: Curves.easeOutCubic);
-                final slide = Tween<Offset>(begin: const Offset(0, -0.05), end: Offset.zero).animate(fade);
+                final fade = CurvedAnimation(
+                  parent: animation,
+                  curve: Curves.easeOutCubic,
+                );
+                final slide = Tween<Offset>(
+                  begin: const Offset(0, -0.05),
+                  end: Offset.zero,
+                ).animate(fade);
                 return FadeTransition(
                   opacity: fade,
                   child: SlideTransition(position: slide, child: child),
@@ -1349,14 +1845,21 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
                       child: Container(
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.035),
+                          color: (isDark ? Colors.white : Colors.black)
+                              .withValues(alpha: 0.035),
                           borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.06)),
+                          border: Border.all(
+                            color: (isDark ? Colors.white : Colors.black)
+                                .withValues(alpha: 0.06),
+                          ),
                         ),
                         child: SingleChildScrollView(
                           physics: const BouncingScrollPhysics(),
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 8,
+                            ),
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
                               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1396,15 +1899,54 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
                                     Expanded(
                                       child: TextField(
                                         controller: hexController,
-                                        style: TextStyle(color: textColor, fontWeight: FontWeight.w700),
+                                        style: TextStyle(
+                                          color: textColor,
+                                          fontWeight: FontWeight.w700,
+                                        ),
                                         decoration: InputDecoration(
                                           labelText: 'HEX',
-                                          labelStyle: TextStyle(color: textColor.withValues(alpha: 0.7), fontSize: 12),
+                                          labelStyle: TextStyle(
+                                            color: textColor.withValues(
+                                              alpha: 0.7,
+                                            ),
+                                            fontSize: 12,
+                                          ),
                                           filled: true,
-                                          fillColor: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.04),
-                                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: textColor.withValues(alpha: 0.12))),
-                                          enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: textColor.withValues(alpha: 0.12))),
-                                          focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: textColor.withValues(alpha: 0.22))),
+                                          fillColor:
+                                              (isDark
+                                                      ? Colors.white
+                                                      : Colors.black)
+                                                  .withValues(alpha: 0.04),
+                                          border: OutlineInputBorder(
+                                            borderRadius: BorderRadius.circular(
+                                              14,
+                                            ),
+                                            borderSide: BorderSide(
+                                              color: textColor.withValues(
+                                                alpha: 0.12,
+                                              ),
+                                            ),
+                                          ),
+                                          enabledBorder: OutlineInputBorder(
+                                            borderRadius: BorderRadius.circular(
+                                              14,
+                                            ),
+                                            borderSide: BorderSide(
+                                              color: textColor.withValues(
+                                                alpha: 0.12,
+                                              ),
+                                            ),
+                                          ),
+                                          focusedBorder: OutlineInputBorder(
+                                            borderRadius: BorderRadius.circular(
+                                              14,
+                                            ),
+                                            borderSide: BorderSide(
+                                              color: textColor.withValues(
+                                                alpha: 0.22,
+                                              ),
+                                            ),
+                                          ),
                                         ),
                                         onSubmitted: (v) {
                                           final c = _parseHexAarrggbb(v);
@@ -1418,14 +1960,23 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
                                     ),
                                     const Gap(10),
                                     IconButton(
-                                      tooltip: 'نسخ',
-                                      onPressed: () => Clipboard.setData(ClipboardData(text: _toHexAarrggbb(effective))),
-                                      icon: Icon(Icons.copy_rounded, color: textColor.withValues(alpha: 0.7)),
+                                      tooltip: UiL10n.t(context, 'نسخ'),
+                                      onPressed: () => Clipboard.setData(
+                                        ClipboardData(
+                                          text: _toHexAarrggbb(effective),
+                                        ),
+                                      ),
+                                      icon: Icon(
+                                        Icons.copy_rounded,
+                                        color: textColor.withValues(alpha: 0.7),
+                                      ),
                                     ),
                                     IconButton(
-                                      tooltip: 'لصق',
+                                      tooltip: UiL10n.t(context, 'لصق'),
                                       onPressed: () async {
-                                        final data = await Clipboard.getData('text/plain');
+                                        final data = await Clipboard.getData(
+                                          'text/plain',
+                                        );
                                         final t = data?.text;
                                         if (t == null) return;
                                         final c = _parseHexAarrggbb(t);
@@ -1435,7 +1986,10 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
                                           _hexControllerFor(id, c);
                                         }
                                       },
-                                      icon: Icon(Icons.content_paste_rounded, color: textColor.withValues(alpha: 0.7)),
+                                      icon: Icon(
+                                        Icons.content_paste_rounded,
+                                        color: textColor.withValues(alpha: 0.7),
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -1452,9 +2006,14 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
       ],
     );
   }
-  
+
   // Font selector chips
-  Widget _buildFontDropdown(String label, String? currentFont, Function(String?) onFontChanged, Color primary) {
+  Widget _buildFontDropdown(
+    String label,
+    String? currentFont,
+    Function(String?) onFontChanged,
+    Color primary,
+  ) {
     final fonts = <String?>[
       null, // Default
       'KFGQPC-Uthmanic-HAFS-Regular',
@@ -1471,28 +2030,35 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
       'bader-lamsat',
       'Afsaneh-Font',
     ];
-    
+
     final fontLabels = {
-      null: 'افتراضي',
-      'KFGQPC-Uthmanic-HAFS-Regular': 'عثماني',
-      'Amiri-Regular': 'أميري',
+      null: UiL10n.t(context, 'افتراضي'),
+      'KFGQPC-Uthmanic-HAFS-Regular': UiL10n.t(context, 'عثماني'),
+      'Amiri-Regular': UiL10n.t(context, 'أميري'),
       'Cairo-Bold': 'Cairo Bold',
       'IDRISIUM': 'IDRISIUM',
-      'AmiriQuran-Regular': 'أميري قرآن',
-      'Aref Ruqaa Bold': 'عارف رقعة',
+      'AmiriQuran-Regular': UiL10n.t(context, 'أميري قرآن'),
+      'Aref Ruqaa Bold': UiL10n.t(context, 'عارف رقعة'),
       'Cairo-Regular': 'Cairo',
       'Cairo-Light': 'Cairo Light',
       'Cairo-SemiBold': 'Cairo SemiBold',
       'Cairo-Black': 'Cairo Black',
-      'al-majd': 'المجد',
-      'bader-lamsat': 'بدر لمسات',
+      'al-majd': UiL10n.t(context, 'المجد'),
+      'bader-lamsat': UiL10n.t(context, 'بدر لمسات'),
       'Afsaneh-Font': 'Afsaneh',
     };
-    
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: primary.withValues(alpha: 0.7))),
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: 11,
+            fontWeight: FontWeight.w600,
+            color: primary.withValues(alpha: 0.7),
+          ),
+        ),
         const Gap(8),
         SizedBox(
           height: 44,
@@ -1503,19 +2069,26 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
             itemBuilder: (context, index) {
               final font = fonts[index];
               final isSelected = currentFont == font;
-              final label = fontLabels[font] ?? 'خط';
+              final label = fontLabels[font] ?? UiL10n.t(context, 'خط');
               return GestureDetector(
                 onTap: () {
                   _saveState();
                   onFontChanged(font);
                 },
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
                   decoration: BoxDecoration(
-                    color: isSelected ? primary.withValues(alpha: 0.12) : Colors.grey.withValues(alpha: 0.06),
+                    color: isSelected
+                        ? primary.withValues(alpha: 0.12)
+                        : Colors.grey.withValues(alpha: 0.06),
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(
-                      color: isSelected ? primary : Colors.grey.withValues(alpha: 0.15),
+                      color: isSelected
+                          ? primary
+                          : Colors.grey.withValues(alpha: 0.15),
                       width: isSelected ? 2 : 1,
                     ),
                   ),
@@ -1540,39 +2113,87 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
   }
 
   // Layout Content
-  Widget _buildLayoutContent(Color primary, Color subtleColor, Color textColor, Color cardColor, bool isDark) {
+  Widget _buildLayoutContent(
+    Color primary,
+    Color subtleColor,
+    Color textColor,
+    Color cardColor,
+    bool isDark,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // Output mode
-        _buildSectionTitle("نمط الإخراج", Icons.aspect_ratio_rounded, primary, subtleColor),
+        _buildSectionTitle(
+          UiL10n.t(context, "نمط الإخراج"),
+          Icons.aspect_ratio_rounded,
+          primary,
+          subtleColor,
+        ),
         const Gap(12),
         Row(
           children: [
-            _buildPatternOption(false, Icons.crop_square_rounded, "بوست (1:1)", primary),
+            _buildPatternOption(
+              false,
+              Icons.crop_square_rounded,
+              UiL10n.t(context, "بوست (1:1)"),
+              primary,
+            ),
             const Gap(12),
-            _buildPatternOption(true, Icons.phone_android_rounded, "ستوري (9:16)", primary),
+            _buildPatternOption(
+              true,
+              Icons.phone_android_rounded,
+              UiL10n.t(context, "ستوري (9:16)"),
+              primary,
+            ),
           ],
         ),
         const Gap(24),
-        
+
         // Text alignment
-        _buildSectionTitle("محاذاة النص", Icons.format_align_center_rounded, primary, subtleColor),
+        _buildSectionTitle(
+          UiL10n.t(context, "محاذاة النص"),
+          Icons.format_align_center_rounded,
+          primary,
+          subtleColor,
+        ),
         const Gap(12),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
-            _buildAlignmentOption(TextAlign.right, Icons.format_align_right_rounded, primary),
-            _buildAlignmentOption(TextAlign.center, Icons.format_align_center_rounded, primary),
-            _buildAlignmentOption(TextAlign.left, Icons.format_align_left_rounded, primary),
+            _buildAlignmentOption(
+              TextAlign.right,
+              Icons.format_align_right_rounded,
+              primary,
+            ),
+            _buildAlignmentOption(
+              TextAlign.center,
+              Icons.format_align_center_rounded,
+              primary,
+            ),
+            _buildAlignmentOption(
+              TextAlign.left,
+              Icons.format_align_left_rounded,
+              primary,
+            ),
           ],
         ),
         const Gap(24),
-        
+
         // Layout tuning
-        _buildSectionTitle("إعدادات التنسيق", Icons.tune_rounded, primary, subtleColor),
+        _buildSectionTitle(
+          UiL10n.t(context, "إعدادات التنسيق"),
+          Icons.tune_rounded,
+          primary,
+          subtleColor,
+        ),
         const Gap(12),
-        _buildSliderRow("تباعد السطور", _lineHeight.toStringAsFixed(1), primary, textColor),
+        _buildSliderRow(
+          UiL10n.t(context, "تباعد السطور"),
+          _lineHeight.toStringAsFixed(1),
+          primary,
+          textColor,
+        ),
         Slider(
           value: _lineHeight,
           min: 1.0,
@@ -1585,7 +2206,12 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
             setState(() => _lineHeight = val);
           },
         ),
-        _buildSliderRow("المساحة الداخلية", "${_padding.toInt()}", primary, textColor),
+        _buildSliderRow(
+          UiL10n.t(context, "المساحة الداخلية"),
+          "${_padding.toInt()}",
+          primary,
+          textColor,
+        ),
         Slider(
           value: _padding,
           min: 20,
@@ -1598,7 +2224,12 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
             setState(() => _padding = val);
           },
         ),
-        _buildSliderRow("تدوير الحواف", "${_borderRadius.toInt()}", primary, textColor),
+        _buildSliderRow(
+          UiL10n.t(context, "تدوير الحواف"),
+          "${_borderRadius.toInt()}",
+          primary,
+          textColor,
+        ),
         Slider(
           value: _borderRadius,
           min: 0,
@@ -1611,7 +2242,12 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
             setState(() => _borderRadius = val);
           },
         ),
-        _buildSliderRow("شفافية الخلفية", _bgOpacity.toStringAsFixed(2), primary, textColor),
+        _buildSliderRow(
+          UiL10n.t(context, "شفافية الخلفية"),
+          _bgOpacity.toStringAsFixed(2),
+          primary,
+          textColor,
+        ),
         Slider(
           value: _bgOpacity,
           min: 0.0,
@@ -1629,15 +2265,38 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
   }
 
   // Identity Content
-  Widget _buildIdentityContent(Color primary, Color subtleColor, Color textColor, Color cardColor, bool isDark) {
+  Widget _buildIdentityContent(
+    Color primary,
+    Color subtleColor,
+    Color textColor,
+    Color cardColor,
+    bool isDark,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle("الهوية", Icons.verified_user_rounded, primary, subtleColor),
+        _buildSectionTitle(
+          UiL10n.t(context, "الهوية"),
+          Icons.verified_user_rounded,
+          primary,
+          subtleColor,
+        ),
         const Gap(16),
-        _buildToggle("إظهار عنوان القسم", _showCategoryHeader, (val) => setState(() => _showCategoryHeader = val), primary, textColor),
+        _buildToggle(
+          UiL10n.t(context, "إظهار عنوان القسم"),
+          _showCategoryHeader,
+          (val) => setState(() => _showCategoryHeader = val),
+          primary,
+          textColor,
+        ),
         const Gap(8),
-        _buildToggle("إظهار الهوية (شعار/نص)", _showBranding, (val) => setState(() => _showBranding = val), primary, textColor),
+        _buildToggle(
+          UiL10n.t(context, "إظهار الهوية (شعار/نص)"),
+          _showBranding,
+          (val) => setState(() => _showBranding = val),
+          primary,
+          textColor,
+        ),
       ],
     );
   }
@@ -1666,20 +2325,20 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
       'ASane-Jaleh',
       'BritishCouncil-Arabic-Black',
     ];
-    
+
     final fontLabels = {
       'IDRISIUM': 'IDRISIUM',
-      'KFGQPC-Uthmanic-HAFS-Regular': 'عثماني',
-      'Amiri-Regular': 'أميري',
+      'KFGQPC-Uthmanic-HAFS-Regular': UiL10n.t(context, 'عثماني'),
+      'Amiri-Regular': UiL10n.t(context, 'أميري'),
       'Cairo-Bold': 'Cairo Bold',
-      'AmiriQuran-Regular': 'أميري قرآن',
-      'Aref Ruqaa Bold': 'عارف رقعة',
+      'AmiriQuran-Regular': UiL10n.t(context, 'أميري قرآن'),
+      'Aref Ruqaa Bold': UiL10n.t(context, 'عارف رقعة'),
       'Cairo-Regular': 'Cairo',
       'Cairo-Light': 'Cairo Light',
       'Cairo-SemiBold': 'Cairo SemiBold',
       'Cairo-Black': 'Cairo Black',
-      'al-majd': 'المجد',
-      'bader-lamsat': 'بدر لمسات',
+      'al-majd': UiL10n.t(context, 'المجد'),
+      'bader-lamsat': UiL10n.t(context, 'بدر لمسات'),
       'Afsaneh-Font': 'Afsaneh',
       'Abd-ElRady-Regular': 'Abd ElRady',
       'al-hadaribold': 'Hadari',
@@ -1688,18 +2347,24 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
       'ASane-Jaleh': 'ASane Jaleh',
       'BritishCouncil-Arabic-Black': 'British Council',
     };
-    
+
     final customFamilyToPath = <String, String>{};
-    for (int i = 0; i < _customFonts.length && i < _customFontNames.length; i++) {
+    for (
+      int i = 0;
+      i < _customFonts.length && i < _customFontNames.length;
+      i++
+    ) {
       customFamilyToPath[_customFontNames[i]] = _customFonts[i];
     }
 
     final allFonts = [...fonts, ...customFamilyToPath.keys];
     final allLabels = <String, String>{
       ...fontLabels,
-      ...Map<String, String>.fromEntries(customFamilyToPath.keys.map((k) => MapEntry(k, k))),
+      ...Map<String, String>.fromEntries(
+        customFamilyToPath.keys.map((k) => MapEntry(k, k)),
+      ),
     };
-    
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1715,7 +2380,10 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
                 return GestureDetector(
                   onTap: _importCustomFont,
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 6,
+                    ),
                     decoration: BoxDecoration(
                       color: primary.withValues(alpha: 0.08),
                       borderRadius: BorderRadius.circular(10),
@@ -1731,7 +2399,7 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
                         Icon(Icons.add_rounded, size: 16, color: primary),
                         const Gap(4),
                         Text(
-                          'إضافة خط',
+                          UiL10n.t(context, 'إضافة خط'),
                           style: TextStyle(
                             fontSize: 12,
                             color: primary,
@@ -1743,12 +2411,12 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
                   ),
                 );
               }
-              
+
               final font = allFonts[index];
               final isSelected = _fontFamily == font;
-              final label = allLabels[font] ?? 'خط';
+              final label = allLabels[font] ?? UiL10n.t(context, 'خط');
               final isCustom = customFamilyToPath.containsKey(font);
-              
+
               return GestureDetector(
                 onLongPress: isCustom
                     ? () async {
@@ -1756,11 +2424,17 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
                           context: context,
                           builder: (ctx) {
                             return AlertDialog(
-                              title: const Text('حذف الخط'),
-                              content: Text('هل تريد حذف الخط "$label"؟'),
+                              title: Text(UiL10n.t(context, 'حذف الخط')),
+                              content: Text(''),
                               actions: [
-                                TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('إلغاء')),
-                                TextButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('حذف')),
+                                TextButton(
+                                  onPressed: () => Navigator.pop(ctx, false),
+                                  child: Text(UiL10n.t(context, 'إلغاء')),
+                                ),
+                                TextButton(
+                                  onPressed: () => Navigator.pop(ctx, true),
+                                  child: Text(UiL10n.t(context, 'حذف')),
+                                ),
                               ],
                             );
                           },
@@ -1777,7 +2451,10 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
                     if (path != null) {
                       _loadCustomFontFromPath(path, font);
                       SharedPreferences.getInstance().then((prefs) {
-                        prefs.setString('azkar_selected_custom_font_path', path);
+                        prefs.setString(
+                          'azkar_selected_custom_font_path',
+                          path,
+                        );
                       });
                     }
                   }
@@ -1790,12 +2467,19 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
                   });
                 },
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
                   decoration: BoxDecoration(
-                    color: isSelected ? primary.withValues(alpha: 0.12) : Colors.grey.withValues(alpha: 0.06),
+                    color: isSelected
+                        ? primary.withValues(alpha: 0.12)
+                        : Colors.grey.withValues(alpha: 0.06),
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(
-                      color: isSelected ? primary : Colors.grey.withValues(alpha: 0.15),
+                      color: isSelected
+                          ? primary
+                          : Colors.grey.withValues(alpha: 0.15),
                       width: isSelected ? 2 : 1,
                     ),
                   ),
@@ -1804,7 +2488,11 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         if (isCustom) ...[
-                          Icon(Icons.folder_open_rounded, size: 14, color: primary.withValues(alpha: 0.65)),
+                          Icon(
+                            Icons.folder_open_rounded,
+                            size: 14,
+                            color: primary.withValues(alpha: 0.65),
+                          ),
                           const Gap(6),
                         ],
                         Text(
@@ -1812,7 +2500,9 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
                           style: TextStyle(
                             fontFamily: font,
                             fontSize: 13,
-                            color: isSelected ? primary : (isDark ? Colors.white70 : Colors.black87),
+                            color: isSelected
+                                ? primary
+                                : (isDark ? Colors.white70 : Colors.black87),
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -1828,7 +2518,12 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
     );
   }
 
-  Widget _buildStyleChip(String id, String label, bool isSelected, Color primary) {
+  Widget _buildStyleChip(
+    String id,
+    String label,
+    bool isSelected,
+    Color primary,
+  ) {
     return GestureDetector(
       onTap: () => setState(() => _categoryStyleId = id),
       child: Container(
@@ -1856,14 +2551,16 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
     final themeState = context.read<ThemeCubit>().state;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final primary = themeState.primary;
-    
+
     final bg = isDark ? const Color(0xFF0F0F0F) : const Color(0xFFF7F1E6);
     final cardColor = isDark ? const Color(0xFF1A1A1A) : Colors.white;
     final textColor = isDark ? Colors.white : const Color(0xFF1B1B1B);
-    final subtleColor = isDark ? Colors.white.withValues(alpha: 0.5) : Colors.black.withValues(alpha: 0.4);
+    final subtleColor = isDark
+        ? Colors.white.withValues(alpha: 0.5)
+        : Colors.black.withValues(alpha: 0.4);
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: UiL10n.rtl(context),
       child: Scaffold(
         backgroundColor: bg,
         appBar: AppBar(
@@ -1876,8 +2573,12 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
           title: FittedBox(
             fit: BoxFit.scaleDown,
             child: Text(
-              "مشاركة الذكر",
-              style: TextStyle(color: textColor, fontWeight: FontWeight.w900, fontSize: 18),
+              UiL10n.t(context, "مشاركة الذكر"),
+              style: TextStyle(
+                color: textColor,
+                fontWeight: FontWeight.w900,
+                fontSize: 18,
+              ),
             ),
           ),
           centerTitle: true,
@@ -1885,19 +2586,29 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
             if (_isSharing)
               const Padding(
                 padding: EdgeInsets.all(16.0),
-                child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)),
+                child: SizedBox(
+                  width: 20,
+                  height: 20,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                ),
               )
             else ...[
               TextButton.icon(
                 onPressed: _saveImage,
                 icon: const Icon(Icons.download_rounded, size: 20),
-                label: const Text("حفظ", style: TextStyle(fontWeight: FontWeight.bold)),
+                label: Text(
+                  UiL10n.t(context, "حفظ"),
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
                 style: TextButton.styleFrom(foregroundColor: primary),
               ),
               TextButton.icon(
                 onPressed: _shareImage,
                 icon: const Icon(Icons.ios_share_rounded, size: 20),
-                label: const Text("مشاركة", style: TextStyle(fontWeight: FontWeight.bold)),
+                label: Text(
+                  UiL10n.t(context, "مشاركة"),
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
                 style: TextButton.styleFrom(foregroundColor: primary),
               ),
             ],
@@ -1913,7 +2624,10 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
                     flex: 5,
                     child: Container(
                       color: bg,
-                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 10,
+                      ),
                       child: Center(
                         child: AspectRatio(
                           aspectRatio: _isStoryMode ? 9 / 16 : 1,
@@ -1971,7 +2685,8 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
                                     categoryOffsetX: _categoryOffsetX,
                                     categoryOffsetY: _categoryOffsetY,
                                     descriptionFontSize: _descriptionFontSize,
-                                    descriptionLineHeight: _descriptionLineHeight,
+                                    descriptionLineHeight:
+                                        _descriptionLineHeight,
                                     descriptionOffsetX: _descriptionOffsetX,
                                     descriptionOffsetY: _descriptionOffsetY,
                                     referenceFontSize: _referenceFontSize,
@@ -1982,35 +2697,93 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
                                 ),
                               ),
                               Positioned.fill(
-                              child: Column(
-                                children: [
-                                  if (_showCategoryHeader)
+                                child: Column(
+                                  children: [
+                                    if (_showCategoryHeader)
+                                      Expanded(
+                                        flex: 2,
+                                        child: GestureDetector(
+                                          behavior: HitTestBehavior.translucent,
+                                          onTap: () => _scrollToField(
+                                            CustomizationField.category,
+                                          ),
+                                          child: Container(
+                                            color: Colors.transparent,
+                                          ),
+                                        ),
+                                      ),
                                     Expanded(
-                                      flex: 2,
+                                      flex: 5,
                                       child: GestureDetector(
                                         behavior: HitTestBehavior.translucent,
-                                        onTap: () => _scrollToField(CustomizationField.category),
-                                        child: Container(color: Colors.transparent),
+                                        onTap: () => _scrollToField(
+                                          CustomizationField.zekr,
+                                        ),
+                                        child: Container(
+                                          color: Colors.transparent,
+                                        ),
                                       ),
                                     ),
-                                  Expanded(
-                                    flex: 5,
-                                    child: GestureDetector(
-                                      behavior: HitTestBehavior.translucent,
-                                      onTap: () => _scrollToField(CustomizationField.zekr),
-                                      child: Container(color: Colors.transparent),
-                                    ),
-                                  ),
-                                  if (widget.zekr['description'] != null)
-                                    Expanded(
-                                      flex: 3,
-                                      child: GestureDetector(
-                                        behavior: HitTestBehavior.translucent,
-                                        onTap: () => _scrollToField(CustomizationField.description),
-                                        child: Container(color: Colors.transparent),
+                                    if (widget.zekr['description'] != null)
+                                      Expanded(
+                                        flex: 3,
+                                        child: GestureDetector(
+                                          behavior: HitTestBehavior.translucent,
+                                          onTap: () => _scrollToField(
+                                            CustomizationField.description,
+                                          ),
+                                          child: Container(
+                                            color: Colors.transparent,
+                                          ),
+                                        ),
                                       ),
-                                    ),
-                                ],
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    flex: 6,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: cardColor,
+                        borderRadius: const BorderRadius.vertical(
+                          top: Radius.circular(32),
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.06),
+                            blurRadius: 20,
+                            offset: const Offset(0, -5),
+                          ),
+                        ],
+                      ),
+                      child: ClipRRect(
+                        borderRadius: const BorderRadius.vertical(
+                          top: Radius.circular(32),
+                        ),
+                        child: Column(
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.fromLTRB(
+                                16,
+                                14,
+                                16,
+                                10,
+                              ),
+                              child: _buildTabBar(primary, isDark),
+                            ),
+                            Expanded(
+                              child: _buildTabContent(
+                                primary,
+                                subtleColor,
+                                textColor,
+                                cardColor,
+                                isDark,
                               ),
                             ),
                           ],
@@ -2018,37 +2791,6 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
                       ),
                     ),
                   ),
-                ),
-                Expanded(
-                  flex: 6,
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: cardColor,
-                      borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.06),
-                          blurRadius: 20,
-                          offset: const Offset(0, -5),
-                        ),
-                      ],
-                    ),
-                    child: ClipRRect(
-                      borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
-                      child: Column(
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
-                            child: _buildTabBar(primary, isDark),
-                          ),
-                          Expanded(
-                            child: _buildTabContent(primary, subtleColor, textColor, cardColor, isDark),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
                 ],
               ),
               Positioned(
@@ -2095,7 +2837,7 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
   }) {
     return Container(
       decoration: BoxDecoration(
-        color: isDark 
+        color: isDark
             ? Colors.black.withValues(alpha: 0.5)
             : Colors.white.withValues(alpha: 0.9),
         borderRadius: BorderRadius.circular(10),
@@ -2117,9 +2859,11 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
             child: Icon(
               icon,
               size: 20,
-              color: isEnabled 
-                  ? primary 
-                  : (isDark ? Colors.white.withValues(alpha: 0.3) : Colors.black.withValues(alpha: 0.3)),
+              color: isEnabled
+                  ? primary
+                  : (isDark
+                        ? Colors.white.withValues(alpha: 0.3)
+                        : Colors.black.withValues(alpha: 0.3)),
             ),
           ),
         ),
@@ -2131,7 +2875,7 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
     return Container(
       height: 44,
       decoration: BoxDecoration(
-        color: isDark 
+        color: isDark
             ? Colors.white.withValues(alpha: 0.06)
             : Colors.black.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(14),
@@ -2139,9 +2883,7 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
       child: TabBar(
         controller: _tabController,
         indicator: BoxDecoration(
-          color: isDark 
-              ? Colors.white.withValues(alpha: 0.12)
-              : Colors.white,
+          color: isDark ? Colors.white.withValues(alpha: 0.12) : Colors.white,
           borderRadius: BorderRadius.circular(12),
           boxShadow: [
             BoxShadow(
@@ -2155,7 +2897,7 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
         indicatorPadding: const EdgeInsets.all(4),
         dividerColor: Colors.transparent,
         labelColor: isDark ? Colors.white : primary,
-        unselectedLabelColor: isDark 
+        unselectedLabelColor: isDark
             ? Colors.white.withValues(alpha: 0.45)
             : Colors.black.withValues(alpha: 0.5),
         labelStyle: const TextStyle(
@@ -2169,10 +2911,9 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
         ),
         splashFactory: NoSplash.splashFactory,
         overlayColor: WidgetStateProperty.all(Colors.transparent),
-        tabs: _tabs.map((tab) => Tab(
-          height: 36,
-          child: Text(tab.label),
-        )).toList(),
+        tabs: _tabs
+            .map((tab) => Tab(height: 36, child: Text(tab.label)))
+            .toList(),
       ),
     );
   }
@@ -2190,13 +2931,13 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
       children: [
         // Tab 1: التصميم
         _buildDesignTab(primary, subtleColor, textColor, cardColor, isDark),
-        
+
         // Tab 2: العناصر
         _buildElementsTab(primary, subtleColor, textColor, cardColor, isDark),
-        
+
         // Tab 3: التنسيق
         _buildLayoutTab(primary, subtleColor, textColor, cardColor, isDark),
-        
+
         // Tab 4: الهوية
         _buildIdentityTab(primary, subtleColor, textColor, cardColor, isDark),
       ],
@@ -2205,41 +2946,94 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
 
   // TAB CONTENT BUILDERS
 
-  Widget _buildDesignTab(Color primary, Color subtleColor, Color textColor, Color cardColor, bool isDark) {
+  Widget _buildDesignTab(
+    Color primary,
+    Color subtleColor,
+    Color textColor,
+    Color cardColor,
+    bool isDark,
+  ) {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(20),
       physics: const BouncingScrollPhysics(),
-      child: _buildDesignContent(primary, subtleColor, textColor, cardColor, isDark),
+      child: _buildDesignContent(
+        primary,
+        subtleColor,
+        textColor,
+        cardColor,
+        isDark,
+      ),
     );
   }
 
-  Widget _buildElementsTab(Color primary, Color subtleColor, Color textColor, Color cardColor, bool isDark) {
+  Widget _buildElementsTab(
+    Color primary,
+    Color subtleColor,
+    Color textColor,
+    Color cardColor,
+    bool isDark,
+  ) {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(20),
       physics: const BouncingScrollPhysics(),
-      child: _buildElementsContent(primary, subtleColor, textColor, cardColor, isDark),
+      child: _buildElementsContent(
+        primary,
+        subtleColor,
+        textColor,
+        cardColor,
+        isDark,
+      ),
     );
   }
 
-  Widget _buildLayoutTab(Color primary, Color subtleColor, Color textColor, Color cardColor, bool isDark) {
+  Widget _buildLayoutTab(
+    Color primary,
+    Color subtleColor,
+    Color textColor,
+    Color cardColor,
+    bool isDark,
+  ) {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(20),
       physics: const BouncingScrollPhysics(),
-      child: _buildLayoutContent(primary, subtleColor, textColor, cardColor, isDark),
+      child: _buildLayoutContent(
+        primary,
+        subtleColor,
+        textColor,
+        cardColor,
+        isDark,
+      ),
     );
   }
 
-  Widget _buildIdentityTab(Color primary, Color subtleColor, Color textColor, Color cardColor, bool isDark) {
+  Widget _buildIdentityTab(
+    Color primary,
+    Color subtleColor,
+    Color textColor,
+    Color cardColor,
+    bool isDark,
+  ) {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(20),
       physics: const BouncingScrollPhysics(),
-      child: _buildIdentityContent(primary, subtleColor, textColor, cardColor, isDark),
+      child: _buildIdentityContent(
+        primary,
+        subtleColor,
+        textColor,
+        cardColor,
+        isDark,
+      ),
     );
   }
 
   // Helper Builders
 
-  Widget _buildSectionTitle(String title, IconData icon, Color primary, Color subtleColor) {
+  Widget _buildSectionTitle(
+    String title,
+    IconData icon,
+    Color primary,
+    Color subtleColor,
+  ) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
@@ -2263,26 +3057,57 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
     );
   }
 
-  Widget _buildSliderRow(String label, String val, Color primary, Color textColor) {
+  Widget _buildSliderRow(
+    String label,
+    String val,
+    Color primary,
+    Color textColor,
+  ) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4),
       child: Row(
         children: [
-          Text(label, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: textColor.withValues(alpha: 0.7))),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: textColor.withValues(alpha: 0.7),
+            ),
+          ),
           const Spacer(),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-            decoration: BoxDecoration(color: primary.withValues(alpha: 0.08), borderRadius: BorderRadius.circular(8)),
-            child: Text(val, style: TextStyle(fontSize: 12, color: primary, fontWeight: FontWeight.bold)),
+            decoration: BoxDecoration(
+              color: primary.withValues(alpha: 0.08),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Text(
+              val,
+              style: TextStyle(
+                fontSize: 12,
+                color: primary,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildTemplateOption(String id, String label, IconData icon, Color primary, Color cardColor, bool isDark) {
+  Widget _buildTemplateOption(
+    String id,
+    String label,
+    IconData icon,
+    Color primary,
+    Color cardColor,
+    bool isDark,
+  ) {
     final isSelected = _templateType == id;
-    final subtleColor = isDark ? Colors.white.withValues(alpha: 0.5) : Colors.black.withValues(alpha: 0.4);
+    final subtleColor = isDark
+        ? Colors.white.withValues(alpha: 0.5)
+        : Colors.black.withValues(alpha: 0.4);
     return GestureDetector(
       onTap: () {
         HapticFeedback.selectionClick();
@@ -2295,14 +3120,18 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
         margin: const EdgeInsets.only(left: 10),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: BoxDecoration(
-          color: isSelected 
+          color: isSelected
               ? primary.withValues(alpha: 0.08)
-              : (isDark ? Colors.white.withValues(alpha: 0.02) : Colors.black.withValues(alpha: 0.02)),
+              : (isDark
+                    ? Colors.white.withValues(alpha: 0.02)
+                    : Colors.black.withValues(alpha: 0.02)),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: isSelected 
+            color: isSelected
                 ? primary.withValues(alpha: 0.5)
-                : (isDark ? Colors.white.withValues(alpha: 0.06) : Colors.black.withValues(alpha: 0.06)),
+                : (isDark
+                      ? Colors.white.withValues(alpha: 0.06)
+                      : Colors.black.withValues(alpha: 0.06)),
             width: 1,
           ),
         ),
@@ -2337,23 +3166,32 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
-          color: isSelected 
+          color: isSelected
               ? primary.withValues(alpha: 0.1)
               : Colors.transparent,
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
-            color: isSelected 
+            color: isSelected
                 ? primary.withValues(alpha: 0.4)
                 : Colors.grey.withValues(alpha: 0.1),
             width: 1,
           ),
         ),
-        child: Icon(icon, color: isSelected ? primary : Colors.grey.shade400, size: 18),
+        child: Icon(
+          icon,
+          color: isSelected ? primary : Colors.grey.shade400,
+          size: 18,
+        ),
       ),
     );
   }
 
-  Widget _buildPatternOption(bool isStory, IconData icon, String label, Color primary) {
+  Widget _buildPatternOption(
+    bool isStory,
+    IconData icon,
+    String label,
+    Color primary,
+  ) {
     final isSelected = _isStoryMode == isStory;
     return Expanded(
       child: InkWell(
@@ -2367,12 +3205,12 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
           curve: Curves.easeOutCubic,
           padding: const EdgeInsets.symmetric(vertical: 12),
           decoration: BoxDecoration(
-            color: isSelected 
+            color: isSelected
                 ? primary.withValues(alpha: 0.08)
                 : Colors.transparent,
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
-              color: isSelected 
+              color: isSelected
                   ? primary.withValues(alpha: 0.3)
                   : Colors.grey.withValues(alpha: 0.08),
               width: 1,
@@ -2380,7 +3218,11 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
           ),
           child: Column(
             children: [
-              Icon(icon, color: isSelected ? primary : Colors.grey.shade400, size: 20),
+              Icon(
+                icon,
+                color: isSelected ? primary : Colors.grey.shade400,
+                size: 20,
+              ),
               const Gap(6),
               Text(
                 label,
@@ -2397,7 +3239,13 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
     );
   }
 
-  Widget _buildToggle(String label, bool value, Function(bool) onChanged, Color primary, Color textColor) {
+  Widget _buildToggle(
+    String label,
+    bool value,
+    Function(bool) onChanged,
+    Color primary,
+    Color textColor,
+  ) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
@@ -2425,7 +3273,12 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
     );
   }
 
-  Widget _buildColorOption(String label, Color current, Function(Color) onSelect, Color textColor) {
+  Widget _buildColorOption(
+    String label,
+    Color current,
+    Function(Color) onSelect,
+    Color textColor,
+  ) {
     return InkWell(
       onTap: () async {
         HapticFeedback.lightImpact();
@@ -2471,7 +3324,13 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
       ),
     );
   }
-  Widget _buildImageAction(String label, IconData icon, Color color, VoidCallback onTap) {
+
+  Widget _buildImageAction(
+    String label,
+    IconData icon,
+    Color color,
+    VoidCallback onTap,
+  ) {
     return Expanded(
       child: InkWell(
         onTap: onTap,
@@ -2487,7 +3346,14 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
             children: [
               Icon(icon, color: color),
               const Gap(4),
-              Text(label, style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.bold)),
+              Text(
+                label,
+                style: TextStyle(
+                  color: color,
+                  fontSize: 12,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
             ],
           ),
         ),
@@ -2495,15 +3361,37 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
     );
   }
 
-  Widget _buildAdjustmentSlider(String label, double value, ValueChanged<double> onChanged, double min, double max, Color primary, Color textColor) {
-     return Column(
+  Widget _buildAdjustmentSlider(
+    String label,
+    double value,
+    ValueChanged<double> onChanged,
+    double min,
+    double max,
+    Color primary,
+    Color textColor,
+  ) {
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(label, style: TextStyle(color: textColor.withValues(alpha: 0.7), fontSize: 13, fontWeight: FontWeight.w600)),
-            Text(value.toStringAsFixed(2), style: TextStyle(color: primary, fontSize: 13, fontWeight: FontWeight.bold)),
+            Text(
+              label,
+              style: TextStyle(
+                color: textColor.withValues(alpha: 0.7),
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            Text(
+              value.toStringAsFixed(2),
+              style: TextStyle(
+                color: primary,
+                fontSize: 13,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
           ],
         ),
         SliderTheme(
@@ -2530,7 +3418,9 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.black,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(30))),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
+      ),
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setModalState) => SizedBox(
           height: MediaQuery.of(context).size.height * 0.85,
@@ -2541,8 +3431,22 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text("تعديل مكان الصورة / زوم", style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
-                    IconButton(icon: const Icon(Icons.check_circle, color: Colors.greenAccent, size: 30), onPressed: () => Navigator.pop(context)),
+                    Text(
+                      UiL10n.t(context, "تعديل مكان الصورة / زوم"),
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    IconButton(
+                      icon: const Icon(
+                        Icons.check_circle,
+                        color: Colors.greenAccent,
+                        size: 30,
+                      ),
+                      onPressed: () => Navigator.pop(context),
+                    ),
                   ],
                 ),
               ),
@@ -2551,7 +3455,9 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
                   borderRadius: BorderRadius.circular(20),
                   child: Container(
                     margin: const EdgeInsets.all(20),
-                    decoration: BoxDecoration(border: Border.all(color: Colors.white24)),
+                    decoration: BoxDecoration(
+                      border: Border.all(color: Colors.white24),
+                    ),
                     child: InteractiveViewer(
                       transformationController: _transformationController,
                       boundaryMargin: const EdgeInsets.all(300),
@@ -2560,8 +3466,11 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
                       onInteractionEnd: (details) {
                         final matrix = _transformationController.value;
                         setState(() {
-                           _imageScale = matrix.getMaxScaleOnAxis();
-                           _imageOffset = Offset(matrix.storage[12], matrix.storage[13]);
+                          _imageScale = matrix.getMaxScaleOnAxis();
+                          _imageOffset = Offset(
+                            matrix.storage[12],
+                            matrix.storage[13],
+                          );
                         });
                       },
                       child: Image.file(
@@ -2589,7 +3498,6 @@ class _AzkarShareScreenState extends State<AzkarShareScreen> with TickerProvider
   }
 }
 
-
 class _ThemePreview {
   final String label;
   final Color bg;
@@ -2602,7 +3510,7 @@ class _ThemePreview {
 class _ColorPickerDialog extends StatefulWidget {
   final Color initialColor;
   const _ColorPickerDialog({required this.initialColor});
-  
+
   @override
   State<_ColorPickerDialog> createState() => _ColorPickerDialogState();
 }
@@ -2613,7 +3521,7 @@ class _ColorPickerDialogState extends State<_ColorPickerDialog> {
   late double _value;
   late double _alpha;
   late final TextEditingController _hexController;
-  
+
   @override
   void initState() {
     super.initState();
@@ -2623,7 +3531,11 @@ class _ColorPickerDialogState extends State<_ColorPickerDialog> {
     _value = hsv.value;
     _alpha = hsv.alpha;
 
-    _hexController = TextEditingController(text: _toHex(HSVColor.fromAHSV(_alpha, _hue, _saturation, _value).toColor()));
+    _hexController = TextEditingController(
+      text: _toHex(
+        HSVColor.fromAHSV(_alpha, _hue, _saturation, _value).toColor(),
+      ),
+    );
   }
 
   @override
@@ -2631,14 +3543,35 @@ class _ColorPickerDialogState extends State<_ColorPickerDialog> {
     _hexController.dispose();
     super.dispose();
   }
-  
-  Color get _selectedColor => HSVColor.fromAHSV(_alpha, _hue, _saturation, _value).toColor();
+
+  Color get _selectedColor =>
+      HSVColor.fromAHSV(_alpha, _hue, _saturation, _value).toColor();
 
   String _toHex(Color c) {
-    final a = (c.a * 255.0).round().clamp(0, 255).toRadixString(16).padLeft(2, '0').toUpperCase();
-    final r = (c.r * 255.0).round().clamp(0, 255).toRadixString(16).padLeft(2, '0').toUpperCase();
-    final g = (c.g * 255.0).round().clamp(0, 255).toRadixString(16).padLeft(2, '0').toUpperCase();
-    final b = (c.b * 255.0).round().clamp(0, 255).toRadixString(16).padLeft(2, '0').toUpperCase();
+    final a = (c.a * 255.0)
+        .round()
+        .clamp(0, 255)
+        .toRadixString(16)
+        .padLeft(2, '0')
+        .toUpperCase();
+    final r = (c.r * 255.0)
+        .round()
+        .clamp(0, 255)
+        .toRadixString(16)
+        .padLeft(2, '0')
+        .toUpperCase();
+    final g = (c.g * 255.0)
+        .round()
+        .clamp(0, 255)
+        .toRadixString(16)
+        .padLeft(2, '0')
+        .toUpperCase();
+    final b = (c.b * 255.0)
+        .round()
+        .clamp(0, 255)
+        .toRadixString(16)
+        .padLeft(2, '0')
+        .toUpperCase();
     return '#$a$r$g$b';
   }
 
@@ -2654,7 +3587,7 @@ class _ColorPickerDialogState extends State<_ColorPickerDialog> {
     if (value == null) return null;
     return Color(value);
   }
-  
+
   @override
   Widget build(BuildContext context) {
     return Dialog(
@@ -2681,15 +3614,36 @@ class _ColorPickerDialogState extends State<_ColorPickerDialog> {
                 Expanded(
                   child: TextField(
                     controller: _hexController,
-                    style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600),
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w600,
+                    ),
                     decoration: InputDecoration(
                       labelText: 'HEX (AARRGGBB)',
-                      labelStyle: const TextStyle(color: Colors.white70, fontSize: 12),
+                      labelStyle: const TextStyle(
+                        color: Colors.white70,
+                        fontSize: 12,
+                      ),
                       filled: true,
                       fillColor: Colors.white.withValues(alpha: 0.06),
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.12))),
-                      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.12))),
-                      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.22))),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide(
+                          color: Colors.white.withValues(alpha: 0.12),
+                        ),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide(
+                          color: Colors.white.withValues(alpha: 0.12),
+                        ),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide(
+                          color: Colors.white.withValues(alpha: 0.22),
+                        ),
+                      ),
                     ),
                     onSubmitted: (v) {
                       final c = _parseHex(v);
@@ -2707,14 +3661,16 @@ class _ColorPickerDialogState extends State<_ColorPickerDialog> {
                 ),
                 const Gap(10),
                 IconButton(
-                  tooltip: 'نسخ',
+                  tooltip: UiL10n.t(context, 'نسخ'),
                   onPressed: () {
-                    Clipboard.setData(ClipboardData(text: _toHex(_selectedColor)));
+                    Clipboard.setData(
+                      ClipboardData(text: _toHex(_selectedColor)),
+                    );
                   },
                   icon: const Icon(Icons.copy_rounded, color: Colors.white70),
                 ),
                 IconButton(
-                  tooltip: 'لصق',
+                  tooltip: UiL10n.t(context, 'لصق'),
                   onPressed: () async {
                     final data = await Clipboard.getData('text/plain');
                     final text = data?.text;
@@ -2730,7 +3686,10 @@ class _ColorPickerDialogState extends State<_ColorPickerDialog> {
                       _hexController.text = _toHex(_selectedColor);
                     });
                   },
-                  icon: const Icon(Icons.content_paste_rounded, color: Colors.white70),
+                  icon: const Icon(
+                    Icons.content_paste_rounded,
+                    color: Colors.white70,
+                  ),
                 ),
               ],
             ),
@@ -2738,7 +3697,10 @@ class _ColorPickerDialogState extends State<_ColorPickerDialog> {
             // Hue Slider
             Row(
               children: [
-                const Text("H", style: TextStyle(color: Colors.white70, fontSize: 12)),
+                const Text(
+                  "H",
+                  style: TextStyle(color: Colors.white70, fontSize: 12),
+                ),
                 const Gap(8),
                 Expanded(
                   child: SliderTheme(
@@ -2760,7 +3722,10 @@ class _ColorPickerDialogState extends State<_ColorPickerDialog> {
             // Saturation Slider
             Row(
               children: [
-                const Text("S", style: TextStyle(color: Colors.white70, fontSize: 12)),
+                const Text(
+                  "S",
+                  style: TextStyle(color: Colors.white70, fontSize: 12),
+                ),
                 const Gap(8),
                 Expanded(
                   child: Slider(
@@ -2779,7 +3744,10 @@ class _ColorPickerDialogState extends State<_ColorPickerDialog> {
             // Value Slider
             Row(
               children: [
-                const Text("V", style: TextStyle(color: Colors.white70, fontSize: 12)),
+                const Text(
+                  "V",
+                  style: TextStyle(color: Colors.white70, fontSize: 12),
+                ),
                 const Gap(8),
                 Expanded(
                   child: Slider(
@@ -2798,7 +3766,10 @@ class _ColorPickerDialogState extends State<_ColorPickerDialog> {
             // Alpha Slider
             Row(
               children: [
-                const Text("A", style: TextStyle(color: Colors.white70, fontSize: 12)),
+                const Text(
+                  "A",
+                  style: TextStyle(color: Colors.white70, fontSize: 12),
+                ),
                 const Gap(8),
                 Expanded(
                   child: Slider(
@@ -2821,15 +3792,23 @@ class _ColorPickerDialogState extends State<_ColorPickerDialog> {
               children: [
                 TextButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const Text("إلغاء", style: TextStyle(color: Colors.white54)),
+                  child: Text(
+                    UiL10n.t(context, "إلغاء"),
+                    style: TextStyle(color: Colors.white54),
+                  ),
                 ),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
                     backgroundColor: _selectedColor,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
                   ),
                   onPressed: () => Navigator.pop(context, _selectedColor),
-                  child: const Text("تطبيق", style: TextStyle(color: Colors.white)),
+                  child: Text(
+                    UiL10n.t(context, "تطبيق"),
+                    style: TextStyle(color: Colors.white),
+                  ),
                 ),
               ],
             ),

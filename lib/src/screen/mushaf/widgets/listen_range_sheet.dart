@@ -4,6 +4,7 @@ import 'package:al_furkan/src/core/audio/services/audio_playback_service_access.
 import 'package:al_furkan/src/theme/controller/theme_cubit.dart';
 import 'package:al_furkan/src/core/audio/cubit/segmented_quran_reciter_cubit.dart';
 import 'package:qcf_quran/qcf_quran.dart' hide getPageNumber;
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 Future<void> showListenRangeSheet({
   required BuildContext context,
@@ -31,7 +32,7 @@ Future<void> showListenRangeSheet({
           final themeState = context.read<ThemeCubit>().state;
 
           return Directionality(
-            textDirection: TextDirection.rtl,
+            textDirection: UiL10n.rtl(context),
             child: Padding(
               padding: EdgeInsets.only(
                 bottom: MediaQuery.of(ctx).viewInsets.bottom,
@@ -61,7 +62,7 @@ Future<void> showListenRangeSheet({
                         ),
                         const SizedBox(height: 10),
                         Text(
-                          "تشغيل",
+                          UiL10n.t(context, "تشغيل"),
                           style: TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.w800,
@@ -92,7 +93,7 @@ Future<void> showListenRangeSheet({
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      "من",
+                                      UiL10n.t(context, "من"),
                                       style: TextStyle(
                                         fontWeight: FontWeight.w800,
                                         color: isDark
@@ -152,7 +153,7 @@ Future<void> showListenRangeSheet({
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      "إلى",
+                                      UiL10n.t(context, "إلى"),
                                       style: TextStyle(
                                         fontWeight: FontWeight.w800,
                                         color: isDark
@@ -238,8 +239,8 @@ Future<void> showListenRangeSheet({
                               );
                             },
                             icon: const Icon(Icons.play_arrow_rounded),
-                            label: const Text(
-                              "تشغيل",
+                            label: Text(
+                              UiL10n.t(context, "تشغيل"),
                               style: TextStyle(fontWeight: FontWeight.w900),
                             ),
                           ),

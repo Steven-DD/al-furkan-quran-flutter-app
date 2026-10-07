@@ -1,9 +1,10 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:al_furkan/src/screen/azkar/azkar_share_screen.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class AzkarDetailScreen extends StatefulWidget {
   final String categoryName;
@@ -84,7 +85,7 @@ class _AzkarDetailScreenState extends State<AzkarDetailScreen> {
     final textColor = isDark ? Colors.white : const Color(0xFF1B1B1B);
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: UiL10n.rtl(context),
       child: Scaffold(
         backgroundColor: bg,
         appBar: AppBar(
@@ -311,7 +312,7 @@ class _AzkarDetailScreenState extends State<AzkarDetailScreen> {
                 children: [
                    _buildActionButton(
                     icon: Icons.image_rounded,
-                    label: "صورة",
+                    label: UiL10n.t(context, "صورة"),
                     color: widget.primary,
                     onTap: () {
                       Navigator.push(
@@ -327,13 +328,13 @@ class _AzkarDetailScreenState extends State<AzkarDetailScreen> {
                   ),
                   _buildActionButton(
                     icon: Icons.share_rounded,
-                    label: "مشاركة",
+                    label: UiL10n.t(context, "مشاركة"),
                     color: widget.primary,
                     onTap: () {
                       final zekr = widget.azkarList[_currentIndex];
                       final text = zekr['zekr'].toString();
                       final ref = zekr['reference']?.toString() ?? '';
-                      final shareText = "$text\n\n${ref.isNotEmpty ? 'المصدر: $ref\n' : ''}— أذكار المسلم";
+                      final shareText = "$text\n\n${ref.isNotEmpty ? '\n' : ''}— أذكار المسلم";
                       SharePlus.instance.share(ShareParams(text: shareText));
                     },
                   ),
@@ -411,7 +412,7 @@ class _AzkarDetailScreenState extends State<AzkarDetailScreen> {
                   ),
                   const Gap(24),
                   Text(
-                    "حجم الخط",
+                    UiL10n.t(context, "حجم الخط"),
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w900,

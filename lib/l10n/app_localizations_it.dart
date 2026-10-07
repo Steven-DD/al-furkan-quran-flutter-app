@@ -1071,6 +1071,20 @@ class AppLocalizationsIt extends AppLocalizations {
       'Quando abilitato, l\'ayah del Corano scorrerà automaticamente in sincronia con la recitazione audio.';
 
   @override
+  String get paragraphMode => 'Paragraph reading';
+
+  @override
+  String get paragraphModeOff => 'Ayah by ayah (no merging)';
+
+  @override
+  String paragraphModeAyahs(int n) {
+    return 'Merged every $n ayahs';
+  }
+
+  @override
+  String get paragraphModePage => 'Merged per mushaf page';
+
+  @override
   String get configuration => 'Configurazione';
 
   @override

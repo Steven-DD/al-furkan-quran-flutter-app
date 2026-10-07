@@ -4,6 +4,7 @@ import "package:flutter/services.dart";
 import "package:al_furkan/src/utils/number_localization.dart";
 import "package:al_furkan/src/resources/quran_resources/meaning_of_surah.dart";
 import "package:al_furkan/src/utils/quran_ayahs_function/get_page_number.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class RubListView extends StatelessWidget {
   final ValueChanged<int> onOpenPage;
@@ -66,9 +67,9 @@ class RubListView extends StatelessWidget {
         }
 
         if (filtered.isEmpty) {
-          return const Center(
+          return Center(
             child: Text(
-              "مفيش نتائج",
+              UiL10n.t(context, "مفيش نتائج"),
               style: TextStyle(
                 fontWeight: FontWeight.w800,
                 color: Color(0xFF9C9C9C),

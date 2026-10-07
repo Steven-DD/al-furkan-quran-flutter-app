@@ -3,6 +3,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:hive_ce_flutter/hive_flutter.dart";
 import "package:qcf_quran/qcf_quran.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 /// Options sheet that appears when long pressing on an Ayah
 /// Contains: Share as image, Share with Tafsir, View Tafsir, Listen, Bookmark, Copy, Share as text
@@ -122,14 +123,14 @@ class AyahOptionsSheet extends StatelessWidget {
     final green = themeState.primary;
 
     final colors = <String, ({String name, Color color})>{
-      "red": (name: "الأحمر", color: const Color(0xFFB3261E)),
-      "yellow": (name: "الأصفر", color: const Color(0xFFB68A00)),
-      "green": (name: "الأخضر", color: themeState.primary),
-      "blue": (name: "الأزرق", color: const Color(0xFF2962FF)),
+      "red": (name: UiL10n.t(context, "الأحمر"), color: Color(0xFFB3261E)),
+      "yellow": (name: UiL10n.t(context, "الأصفر"), color: Color(0xFFB68A00)),
+      "green": (name: UiL10n.t(context, "الأخضر"), color: themeState.primary),
+      "blue": (name: UiL10n.t(context, "الأزرق"), color: Color(0xFF2962FF)),
     };
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: UiL10n.rtl(context),
       child: Container(
         decoration: BoxDecoration(
           color: bg,
@@ -220,11 +221,11 @@ class AyahOptionsSheet extends StatelessWidget {
                   children: [
                     _MenuItem(
                       title: (currentColor != null && currentColor.isNotEmpty)
-                          ? "إزالة الفاصل"
-                          : "فاصل تلقائي",
+                          ? UiL10n.t(context, "إزالة الفاصل")
+                          : UiL10n.t(context, "فاصل تلقائي"),
                       subtitle: (currentColor != null && currentColor.isNotEmpty)
-                          ? "إزالة الفاصل من هذه الآية"
-                          : "يحط فاصل بسرعة بنفس النوع الافتراضي",
+                          ? UiL10n.t(context, "إزالة الفاصل من هذه الآية")
+                          : UiL10n.t(context, "يحط فاصل بسرعة بنفس النوع الافتراضي"),
                       trailing: Icon(
                         (currentColor != null && currentColor.isNotEmpty)
                             ? Icons.delete_outline_rounded
@@ -249,8 +250,8 @@ class AyahOptionsSheet extends StatelessWidget {
                       },
                     ),
                     _MenuItem(
-                      title: "اختيار نوع الفاصل",
-                      subtitle: "يفتح نافذة لاختيار لون/نوع الفاصل",
+                      title: UiL10n.t(context, "اختيار نوع الفاصل"),
+                      subtitle: UiL10n.t(context, "يفتح نافذة لاختيار لون/نوع الفاصل"),
                       trailing: const Icon(Icons.tune_rounded),
                       trailingColor: green,
                       onBg: onBg,
@@ -265,7 +266,7 @@ class AyahOptionsSheet extends StatelessWidget {
                                 backgroundColor: Colors.transparent,
                                 builder: (ctx) {
                                   return Directionality(
-                                    textDirection: TextDirection.rtl,
+                                    textDirection: UiL10n.rtl(context),
                                     child: Container(
                                       decoration: BoxDecoration(
                                         color: bg,
@@ -291,7 +292,7 @@ class AyahOptionsSheet extends StatelessWidget {
                                               ),
                                               const SizedBox(height: 10),
                                               Text(
-                                                "أنواع الفواصل",
+                                                UiL10n.t(context, "أنواع الفواصل"),
                                                 style: TextStyle(
                                                   fontSize: 18,
                                                   fontWeight: FontWeight.w800,
@@ -344,7 +345,7 @@ class AyahOptionsSheet extends StatelessWidget {
                   dividerColor: dividerColor,
                   children: [
                     _MenuItem(
-                      title: "تلاوة",
+                      title: UiL10n.t(context, "تلاوة"),
                       trailing: const Icon(Icons.play_arrow_rounded),
                       trailingColor: green,
                       onBg: onBg,
@@ -357,7 +358,7 @@ class AyahOptionsSheet extends StatelessWidget {
                             },
                     ),
                     _MenuItem(
-                      title: "تشغيل إلى...",
+                      title: UiL10n.t(context, "تشغيل إلى..."),
                       trailing: const Icon(Icons.playlist_play_rounded),
                       trailingColor: green,
                       onBg: onBg,
@@ -378,8 +379,8 @@ class AyahOptionsSheet extends StatelessWidget {
                   dividerColor: dividerColor,
                   children: [
                     _MenuItem(
-                      title: "المكتبة",
-                      subtitle: "التفسير ومعاني الكلمات",
+                      title: UiL10n.t(context, "المكتبة"),
+                      subtitle: UiL10n.t(context, "التفسير ومعاني الكلمات"),
                       trailing: const Icon(Icons.menu_book_outlined),
                       trailingColor: green,
                       onBg: onBg,
@@ -392,8 +393,8 @@ class AyahOptionsSheet extends StatelessWidget {
                             },
                     ),
                     _MenuItem(
-                      title: "نطق الكلمات",
-                      subtitle: "عرض كلمات الآية وتشغيل نطق كل كلمة",
+                      title: UiL10n.t(context, "نطق الكلمات"),
+                      subtitle: UiL10n.t(context, "عرض كلمات الآية وتشغيل نطق كل كلمة"),
                       trailing: const Icon(Icons.record_voice_over_outlined),
                       trailingColor: green,
                       onBg: onBg,
@@ -414,7 +415,7 @@ class AyahOptionsSheet extends StatelessWidget {
                   dividerColor: dividerColor,
                   children: [
                     _MenuItem(
-                      title: "الملاحظات",
+                      title: UiL10n.t(context, "الملاحظات"),
                       trailing: const Icon(Icons.edit_outlined),
                       trailingColor: green,
                       onBg: onBg,

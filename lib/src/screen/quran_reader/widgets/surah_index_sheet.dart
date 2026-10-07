@@ -10,6 +10,7 @@ import "package:al_furkan/src/utils/number_localization.dart";
 import "package:fluentui_system_icons/fluentui_system_icons.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 /// Surah Index Sheet with tabs: Surahs, Juz, Hizb
 class SurahIndexSheet extends StatefulWidget {
@@ -115,7 +116,7 @@ class _SurahIndexSheetState extends State<SurahIndexSheet>
                 child: TextField(
                   controller: _searchController,
                   onChanged: (value) => setState(() => _searchQuery = value),
-                  textDirection: TextDirection.rtl,
+                  textDirection: UiL10n.rtl(context),
                   decoration: InputDecoration(
                     hintText: l10n.searchForASurah,
                     hintTextDirection: TextDirection.rtl,

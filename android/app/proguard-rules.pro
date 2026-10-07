@@ -82,7 +82,7 @@
 -keep class com.ryanheise.audio_session.** { *; }
 
 # Keep all model classes
--keep class com.idrisium.alfurkan.** { *; }
+-keep class com.readapp.quran.** { *; }
 
 # Keep native methods
 -keepclasseswithmembernames class * {

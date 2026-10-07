@@ -10,6 +10,7 @@ import 'package:flutter/services.dart';
 import 'package:al_furkan/src/utils/number_localization.dart';
 import 'package:al_furkan/src/resources/quran_resources/meta/meta_data_surah.dart';
 import 'package:al_furkan/src/utils/quran_ayahs_function/get_page_number.dart' as p;
+import "package:al_furkan/src/utils/ui_l10n.dart";
 class WahyIndexSheet extends StatefulWidget {
   final ValueChanged<int> onOpenPage;
   final ValueChanged<String>? onOpenAyah;
@@ -62,9 +63,9 @@ class WahyIndexSheetState extends State<WahyIndexSheet>
           Expanded(
             child: TextField(
               controller: _searchController,
-              textDirection: TextDirection.rtl,
-              decoration: const InputDecoration(
-                hintText: "ابحث عن سورة…",
+              textDirection: UiL10n.rtl(context),
+              decoration: InputDecoration(
+                hintText: UiL10n.t(context, "ابحث عن سورة…"),
                 border: InputBorder.none,
               ),
               onChanged: (_) => setState(() {}),
@@ -99,9 +100,9 @@ class WahyIndexSheetState extends State<WahyIndexSheet>
           }).toList();
 
     if (filtered.isEmpty) {
-      return const Center(
+      return Center(
         child: Text(
-          "مفيش نتائج",
+          UiL10n.t(context, "مفيش نتائج"),
           style: TextStyle(
             fontWeight: FontWeight.w800,
             color: AppColors.lightTextMuted,
@@ -219,7 +220,7 @@ class WahyIndexSheetState extends State<WahyIndexSheet>
             children: [
               Expanded(
                 child: Text(
-                  "الفهرس",
+                  UiL10n.t(context, "الفهرس"),
                   style: TextStyle(
                     fontSize: 28,
                     fontWeight: FontWeight.w900,
@@ -228,7 +229,7 @@ class WahyIndexSheetState extends State<WahyIndexSheet>
                 ),
               ),
               Text(
-                "السور والأربع",
+                UiL10n.t(context, "السور والأربع"),
                 style: TextStyle(
                   fontWeight: FontWeight.w800,
                   color: (Theme.of(context).brightness == Brightness.dark ? Colors.white : AppColors.lightTextMain)
@@ -268,12 +269,12 @@ class WahyIndexSheetState extends State<WahyIndexSheet>
               indicatorSize: TabBarIndicatorSize.tab,
               dividerColor: Colors.transparent,
               labelStyle: TextStyle(fontWeight: FontWeight.w900),
-              unselectedLabelStyle: const TextStyle(
+              unselectedLabelStyle: TextStyle(
                 fontWeight: FontWeight.w900,
               ),
-              tabs: const [
-                Tab(text: "السور"),
-                Tab(text: "الأربع"),
+              tabs: [
+                Tab(text: UiL10n.t(context, "السور")),
+                Tab(text: UiL10n.t(context, "الأربع")),
               ],
             ),
           ),
@@ -352,9 +353,9 @@ class RubListView extends StatelessWidget {
         }
 
         if (filtered.isEmpty) {
-          return const Center(
+          return Center(
             child: Text(
-              "مفيش نتائج",
+              UiL10n.t(context, "مفيش نتائج"),
               style: TextStyle(
                 fontWeight: FontWeight.w800,
                 color: AppColors.lightTextMuted,

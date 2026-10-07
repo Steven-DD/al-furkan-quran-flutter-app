@@ -8,6 +8,7 @@ import 'package:qcf_quran/qcf_quran.dart' hide getPageNumber;
 import 'package:share_plus/share_plus.dart';
 
 import 'package:al_furkan/src/utils/quran_ayahs_function/get_page_number.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class AyahImageGenerator {
   /// شارك الآية كصورة فقط (بدون تفسير)
@@ -270,7 +271,7 @@ class AyahImageGenerator {
     );
 
     final String tafsirBody = (tafsirText == null || tafsirText.trim().isEmpty)
-        ? "لا يوجد تفسير لهذه الآية في المصدر المحدد."
+        ? UiL10n.t(context, "لا يوجد تفسير لهذه الآية في المصدر المحدد.")
         : tafsirText.trim();
 
     final int charCount = tafsirBody.length;

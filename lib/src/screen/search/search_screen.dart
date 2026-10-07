@@ -15,6 +15,7 @@ import "package:gap/gap.dart";
 import "package:hive_ce_flutter/hive_flutter.dart";
 import "package:qcf_quran/qcf_quran.dart" as qcf;
 import "package:al_furkan/src/widget/share/unified_share_bottom_sheet.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});
@@ -147,7 +148,7 @@ class _SearchScreenState extends State<SearchScreen> {
       backgroundColor: Colors.transparent,
       builder: (ctx) {
         return Directionality(
-          textDirection: TextDirection.rtl,
+          textDirection: UiL10n.rtl(context),
           child: Container(
             height: MediaQuery.of(ctx).size.height * 0.7,
             decoration: const BoxDecoration(
@@ -162,10 +163,10 @@ class _SearchScreenState extends State<SearchScreen> {
                   height: 4,
                   decoration: BoxDecoration(color: Colors.black26, borderRadius: BorderRadius.circular(4)),
                 ),
-                const Padding(
+                Padding(
                   padding: EdgeInsets.all(16),
                   child: Text(
-                    "تخصيص نطاق البحث",
+                    UiL10n.t(context, "تخصيص نطاق البحث"),
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black),
                   ),
                 ),
@@ -175,7 +176,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     itemBuilder: (context, i) {
                       final isAll = i == 0;
                       final surahId = isAll ? null : i;
-                      final surahName = isAll ? "القرآن الكريم كاملاً" : "${qcf.getSurahNameArabic(surahId!)} ($surahId)";
+                      final surahName = isAll ? UiL10n.t(context, "القرآن الكريم كاملاً") : "${qcf.getSurahNameArabic(surahId!)} ($surahId)";
                       final isSelected = _filterSurahIdVN.value == surahId;
                       return ListTile(
                         leading: isAll ? const Icon(Icons.menu_book) : null,
@@ -231,7 +232,7 @@ class _SearchScreenState extends State<SearchScreen> {
   Widget build(BuildContext context) {
     final themeState = context.watch<ThemeCubit>().state;
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: UiL10n.rtl(context),
       child: Scaffold(
         backgroundColor: Colors.transparent,
         body: Padding(
@@ -288,7 +289,7 @@ class _SearchScreenState extends State<SearchScreen> {
                   child: TextField(
                     controller: _searchController,
                     focusNode: _searchFocus,
-                    textDirection: TextDirection.rtl,
+                    textDirection: UiL10n.rtl(context),
                     textAlign: TextAlign.center,
                     textInputAction: TextInputAction.search,
                     enableSuggestions: false,
@@ -367,16 +368,16 @@ class _SearchScreenState extends State<SearchScreen> {
             children: [
               Icon(FluentIcons.search_24_regular, size: 56, color: const Color(0xFF8B7355).withValues(alpha: 0.4)),
               const Gap(16),
-              const Text("ابحث في آيات القرآن الكريم", style: TextStyle(color: Color(0xFF8B7355), fontSize: 17, fontWeight: FontWeight.w800)),
+              Text(UiL10n.t(context, "ابحث في آيات القرآن الكريم"), style: TextStyle(color: Color(0xFF8B7355), fontSize: 17, fontWeight: FontWeight.w800)),
               const Gap(8),
-              const Text(
-                "يمكنك البحث بأي كلمة أو جملة",
+              Text(
+                UiL10n.t(context, "يمكنك البحث بأي كلمة أو جملة"),
                 style: TextStyle(color: Color(0xFFB0A89D), fontSize: 13),
               ),
               if (_searchHistory.isNotEmpty) ...[
                 const Gap(28),
-                const Text(
-                  "عمليات بحثت عنها مؤخراً",
+                Text(
+                  UiL10n.t(context, "عمليات بحثت عنها مؤخراً"),
                   style: TextStyle(color: Color(0xFF8B7355), fontSize: 14, fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 16),
@@ -408,8 +409,8 @@ class _SearchScreenState extends State<SearchScreen> {
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Column(
-                  children: const [
-                    Text("💡 نصائح", style: TextStyle(color: Color(0xFF8B7355), fontSize: 14, fontWeight: FontWeight.w800)),
+                  children: [
+                    Text(UiL10n.t(context, "💡 نصائح"), style: TextStyle(color: Color(0xFF8B7355), fontSize: 14, fontWeight: FontWeight.w800)),
                     Gap(8),
                     Text(
                       "• فعّل \"بحث مطابق\" للبحث عن جملة بالضبط\n• اضغط مطولاً على نتيجة لنسخها أو مشاركتها\n• استخدم أيقونة الفلترة لتحديد سورة معينة",
@@ -474,7 +475,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     ),
                     const Gap(6),
                     Text(
-                      "بحث مطابق",
+                      UiL10n.t(context, "بحث مطابق"),
                       style: TextStyle(
                         color: isExactSearch ? Colors.black : const Color(0xFF555555),
                         fontWeight: FontWeight.w800,
@@ -556,7 +557,7 @@ class _SearchScreenState extends State<SearchScreen> {
                       } else if (hasSearched && results.isEmpty) {
                         child = Center(
                           child: Text(
-                            "لا توجد نتائج",
+                            UiL10n.t(context, "لا توجد نتائج"),
                             style: TextStyle(color: Color(0xFF8B7355), fontSize: 16, fontWeight: FontWeight.w800),
                           ),
                         );
@@ -810,7 +811,7 @@ class _VerseResultCard extends StatelessWidget {
     Clipboard.setData(ClipboardData(text: ayahText));
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: const Text("تم نسخ الآية ✓", style: TextStyle(fontWeight: FontWeight.w700)),
+        content: Text(UiL10n.t(context, "تم نسخ الآية ✓"), style: TextStyle(fontWeight: FontWeight.w700)),
         backgroundColor: const Color(0xFF4C8F5B),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -841,7 +842,7 @@ class _VerseResultCard extends StatelessWidget {
           ),
           padding: const EdgeInsets.all(20),
           child: Directionality(
-            textDirection: TextDirection.rtl,
+            textDirection: UiL10n.rtl(context),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -858,7 +859,7 @@ class _VerseResultCard extends StatelessWidget {
                 const Gap(16),
                 ListTile(
                   leading: const Icon(Icons.copy_rounded, color: Color(0xFF4C8F5B)),
-                  title: const Text("نسخ الآية", style: TextStyle(fontWeight: FontWeight.w700)),
+                  title: Text(UiL10n.t(context, "نسخ الآية"), style: TextStyle(fontWeight: FontWeight.w700)),
                   onTap: () {
                     Navigator.pop(ctx);
                     _copyAyah(context);
@@ -866,7 +867,7 @@ class _VerseResultCard extends StatelessWidget {
                 ),
                 ListTile(
                   leading: const Icon(Icons.share_outlined, color: Color(0xFF1B82A6)),
-                  title: const Text("مشاركة الآية", style: TextStyle(fontWeight: FontWeight.w700)),
+                  title: Text(UiL10n.t(context, "مشاركة الآية"), style: TextStyle(fontWeight: FontWeight.w700)),
                   onTap: () {
                     Navigator.pop(ctx);
                     _shareAyah(context);
@@ -874,7 +875,7 @@ class _VerseResultCard extends StatelessWidget {
                 ),
                 ListTile(
                   leading: const Icon(Icons.arrow_forward_rounded, color: Color(0xFF6EAE7E)),
-                  title: const Text("الذهاب للآية في المصحف", style: TextStyle(fontWeight: FontWeight.w700)),
+                  title: Text(UiL10n.t(context, "الذهاب للآية في المصحف"), style: TextStyle(fontWeight: FontWeight.w700)),
                   onTap: () {
                     Navigator.pop(ctx);
                     onTap();
@@ -1021,4 +1022,3 @@ class SearchHighlightedText extends StatelessWidget {
     );
   }
 }
-

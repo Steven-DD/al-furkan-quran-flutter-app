@@ -16,11 +16,11 @@ class UpdateRepository {
   Future<UpdateConfig> getConfig() async {
     try {
       final snap = await _doc.get();
-      if (!snap.exists || snap.data() == null) return const UpdateConfig();
+      if (!snap.exists || snap.data() == null) return UpdateConfig();
       return UpdateConfig.fromFirestore(snap);
     } catch (e, st) {
       log('getConfig error: $e', name: 'UpdateRepository', stackTrace: st);
-      return const UpdateConfig();
+      return UpdateConfig();
     }
   }
 
@@ -38,7 +38,7 @@ class UpdateRepository {
   /// Streams config changes in real-time (for live preview).
   Stream<UpdateConfig> watchConfig() {
     return _doc.snapshots().map((snap) {
-      if (!snap.exists || snap.data() == null) return const UpdateConfig();
+      if (!snap.exists || snap.data() == null) return UpdateConfig();
       return UpdateConfig.fromFirestore(snap);
     });
   }

@@ -7,6 +7,7 @@ import '../../../theme/app_colors.dart';
 import '../../../constants/app_sizes.dart';
 import '../domain/entities/azkar.dart';
 import 'azkar_bloc.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 /// Azkar Categories Screen — shows all azkar categories with type filter
 /// Visual hierarchy: Type filter chips → Category cards grid
@@ -16,7 +17,8 @@ class AzkarCategoriesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => context.read<AzkarBloc>()..add(const LoadCategories()),
+      create: (context) =>
+          context.read<AzkarBloc>()..add(const LoadCategories()),
       child: const _AzkarCategoriesView(),
     );
   }
@@ -30,7 +32,9 @@ class _AzkarCategoriesView extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          Directionality.of(context) == TextDirection.rtl ? 'الأذكار' : 'Azkar',
+          Directionality.of(context) == TextDirection.rtl
+              ? UiL10n.t(context, 'الأذكار')
+              : 'Azkar',
         ),
         elevation: 0,
       ),
@@ -43,16 +47,17 @@ class _AzkarCategoriesView extends StatelessWidget {
             case AzkarStatus.error:
               return ErrorStateWidget(
                 message: state.errorMessage ?? 'Failed to load azkar',
-                onRetry: () => context.read<AzkarBloc>().add(const LoadCategories()),
+                onRetry: () =>
+                    context.read<AzkarBloc>().add(const LoadCategories()),
               );
             case AzkarStatus.loaded:
               if (state.categories.isEmpty) {
                 return EmptyStateWidget(
                   title: Directionality.of(context) == TextDirection.rtl
-                      ? 'لا توجد أذكار'
+                      ? UiL10n.t(context, 'لا توجد أذكار')
                       : 'No azkar found',
                   subtitle: Directionality.of(context) == TextDirection.rtl
-                      ? 'سيتم إضافة أذكار قريباً'
+                      ? UiL10n.t(context, 'سيتم إضافة أذكار قريباً')
                       : 'Azkar will be added soon',
                   icon: Icons.menu_book_outlined,
                 );
@@ -82,7 +87,9 @@ class _AzkarContent extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: AppSizes.paddingM.w),
             children: AzkarType.values.map((type) {
               return Padding(
-                padding: EdgeInsets.symmetric(horizontal: AppSizes.paddingS.w / 2),
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppSizes.paddingS.w / 2,
+                ),
                 child: _TypeFilterChip(type: type),
               );
             }).toList(),
@@ -102,10 +109,7 @@ class _AzkarContent extends StatelessWidget {
             itemCount: categories.length,
             itemBuilder: (context, index) {
               final category = categories[index];
-              return _CategoryCard(
-                category: category,
-                index: index,
-              );
+              return _CategoryCard(category: category, index: index);
             },
           ),
         ),
@@ -122,27 +126,27 @@ class _TypeFilterChip extends StatelessWidget {
   String _label(BuildContext context) {
     final isRtl = Directionality.of(context) == TextDirection.rtl;
     return switch (type) {
-      AzkarType.morning => isRtl ? 'الصباح' : 'Morning',
-      AzkarType.evening => isRtl ? 'المساء' : 'Evening',
-      AzkarType.prayer => isRtl ? 'الصلاة' : 'Prayer',
-      AzkarType.sleep => isRtl ? 'النوم' : 'Sleep',
-      AzkarType.wakeup => isRtl ? 'الاستيقاظ' : 'Wakeup',
-      AzkarType.general => isRtl ? 'عامة' : 'General',
-      AzkarType.quran => isRtl ? 'القرآن' : 'Quran',
-      AzkarType.ruqyah => isRtl ? 'الرقية' : 'Ruqyah',
+      AzkarType.morning => isRtl ? UiL10n.t(context, 'الصباح') : 'Morning',
+      AzkarType.evening => isRtl ? UiL10n.t(context, 'المساء') : 'Evening',
+      AzkarType.prayer => isRtl ? UiL10n.t(context, 'الصلاة') : 'Prayer',
+      AzkarType.sleep => isRtl ? UiL10n.t(context, 'النوم') : 'Sleep',
+      AzkarType.wakeup => isRtl ? UiL10n.t(context, 'الاستيقاظ') : 'Wakeup',
+      AzkarType.general => isRtl ? UiL10n.t(context, 'عامة') : 'General',
+      AzkarType.quran => isRtl ? UiL10n.t(context, 'القرآن') : 'Quran',
+      AzkarType.ruqyah => isRtl ? UiL10n.t(context, 'الرقية') : 'Ruqyah',
     };
   }
 
   IconData _icon() => switch (type) {
-        AzkarType.morning => Icons.wb_sunny_outlined,
-        AzkarType.evening => Icons.nights_stay_outlined,
-        AzkarType.prayer => Icons.mosque_outlined,
-        AzkarType.sleep => Icons.bedtime_outlined,
-        AzkarType.wakeup => Icons.alarm_outlined,
-        AzkarType.general => Icons.auto_awesome_outlined,
-        AzkarType.quran => Icons.menu_book_outlined,
-        AzkarType.ruqyah => Icons.healing_outlined,
-      };
+    AzkarType.morning => Icons.wb_sunny_outlined,
+    AzkarType.evening => Icons.nights_stay_outlined,
+    AzkarType.prayer => Icons.mosque_outlined,
+    AzkarType.sleep => Icons.bedtime_outlined,
+    AzkarType.wakeup => Icons.alarm_outlined,
+    AzkarType.general => Icons.auto_awesome_outlined,
+    AzkarType.quran => Icons.menu_book_outlined,
+    AzkarType.ruqyah => Icons.healing_outlined,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -166,7 +170,9 @@ class _TypeFilterChip extends StatelessWidget {
               border: Border.all(
                 color: isSelected
                     ? (isDark ? AppColors.darkPrimary : AppColors.lightPrimary)
-                    : (isDark ? AppColors.darkBorderSubtle : AppColors.lightBorderSubtle),
+                    : (isDark
+                          ? AppColors.darkBorderSubtle
+                          : AppColors.lightBorderSubtle),
                 width: isSelected ? 1.5 : 0.5,
               ),
             ),
@@ -178,16 +184,20 @@ class _TypeFilterChip extends StatelessWidget {
                   size: AppSizes.iconS.w,
                   color: isSelected
                       ? (isDark ? AppColors.darkTextMain : Colors.white)
-                      : (isDark ? AppColors.darkTextMuted : AppColors.lightTextMuted),
+                      : (isDark
+                            ? AppColors.darkTextMuted
+                            : AppColors.lightTextMuted),
                 ),
                 SizedBox(width: AppSizes.paddingXS.w),
                 Text(
                   _label(context),
                   style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        color: isSelected
-                            ? (isDark ? AppColors.darkTextMain : Colors.white)
-                            : (isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary),
-                      ),
+                    color: isSelected
+                        ? (isDark ? AppColors.darkTextMain : Colors.white)
+                        : (isDark
+                              ? AppColors.darkTextSecondary
+                              : AppColors.lightTextSecondary),
+                  ),
                 ),
               ],
             ),
@@ -259,8 +269,10 @@ class _CategoryCard extends StatelessWidget {
               isRtl ? category.nameArabic : category.nameEnglish,
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    color: isDark ? AppColors.darkTextMain : AppColors.lightTextMain,
-                  ),
+                color: isDark
+                    ? AppColors.darkTextMain
+                    : AppColors.lightTextMain,
+              ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
@@ -268,8 +280,10 @@ class _CategoryCard extends StatelessWidget {
             Text(
               '${category.azkarCount}',
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: isDark ? AppColors.darkTextMuted : AppColors.lightTextMuted,
-                  ),
+                color: isDark
+                    ? AppColors.darkTextMuted
+                    : AppColors.lightTextMuted,
+              ),
             ),
           ],
         ),
@@ -287,14 +301,17 @@ class AzkarItemsScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          Directionality.of(context) == TextDirection.rtl ? 'الأذكار' : 'Azkar',
+          Directionality.of(context) == TextDirection.rtl
+              ? UiL10n.t(context, 'الأذكار')
+              : 'Azkar',
         ),
         elevation: 0,
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh_rounded),
             tooltip: 'Reset daily counts',
-            onPressed: () => context.read<AzkarBloc>().add(const ResetDailyCounts()),
+            onPressed: () =>
+                context.read<AzkarBloc>().add(const ResetDailyCounts()),
           ),
         ],
       ),
@@ -307,7 +324,8 @@ class AzkarItemsScreen extends StatelessWidget {
             case AzkarStatus.error:
               return ErrorStateWidget(
                 message: state.errorMessage ?? 'Failed to load azkar',
-                onRetry: () => context.read<AzkarBloc>().add(const LoadCategories()),
+                onRetry: () =>
+                    context.read<AzkarBloc>().add(const LoadCategories()),
               );
             case AzkarStatus.loaded:
               if (state.currentAzkar.isEmpty) {
@@ -316,7 +334,10 @@ class AzkarItemsScreen extends StatelessWidget {
                   icon: Icons.auto_awesome_outlined,
                 );
               }
-              return _AzkarItemsList(items: state.currentAzkar, counts: state.remainingCounts);
+              return _AzkarItemsList(
+                items: state.currentAzkar,
+                counts: state.remainingCounts,
+              );
           }
         },
       ),
@@ -335,7 +356,7 @@ class _AzkarItemsList extends StatelessWidget {
     return ListView.separated(
       padding: EdgeInsets.all(AppSizes.paddingM.w),
       itemCount: items.length,
-      separatorBuilder: (_, __) => SizedBox(height: AppSizes.paddingS.h),
+      separatorBuilder: (_, _) => SizedBox(height: AppSizes.paddingS.h),
       itemBuilder: (context, index) {
         final item = items[index];
         final remaining = counts[item.id] ?? item.count;
@@ -381,7 +402,9 @@ class _AzkarItemCard extends StatelessWidget {
           : () => context.read<AzkarBloc>().add(DecrementAzkarCount(item.id)),
       child: AppCard(
         color: isComplete
-            ? (isDark ? AppColors.darkPrimaryContainer : AppColors.lightPrimaryContainer)
+            ? (isDark
+                  ? AppColors.darkPrimaryContainer
+                  : AppColors.lightPrimaryContainer)
             : null,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -391,9 +414,11 @@ class _AzkarItemCard extends StatelessWidget {
               item.textArabic,
               textAlign: TextAlign.right,
               style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: isDark ? AppColors.darkTextMain : AppColors.lightTextMain,
-                    height: 1.8,
-                  ),
+                color: isDark
+                    ? AppColors.darkTextMain
+                    : AppColors.lightTextMain,
+                height: 1.8,
+              ),
             ),
             // Translation
             if (item.textTranslation != null) ...[
@@ -401,8 +426,10 @@ class _AzkarItemCard extends StatelessWidget {
               Text(
                 item.textTranslation!,
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: isDark ? AppColors.darkTextMuted : AppColors.lightTextMuted,
-                    ),
+                  color: isDark
+                      ? AppColors.darkTextMuted
+                      : AppColors.lightTextMuted,
+                ),
               ),
             ],
             // Reference
@@ -411,9 +438,11 @@ class _AzkarItemCard extends StatelessWidget {
               Text(
                 item.reference!,
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: isDark ? AppColors.darkTextMuted : AppColors.lightTextMuted,
-                      fontStyle: FontStyle.italic,
-                    ),
+                  color: isDark
+                      ? AppColors.darkTextMuted
+                      : AppColors.lightTextMuted,
+                  fontStyle: FontStyle.italic,
+                ),
               ),
             ],
             SizedBox(height: AppSizes.paddingS.h),
@@ -425,7 +454,9 @@ class _AzkarItemCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(AppSizes.radiusXS.r),
                     child: LinearProgressIndicator(
                       value: progress,
-                      backgroundColor: isDark ? AppColors.darkSurface : AppColors.lightSurface,
+                      backgroundColor: isDark
+                          ? AppColors.darkSurface
+                          : AppColors.lightSurface,
                       valueColor: AlwaysStoppedAnimation(accentColor),
                       minHeight: 4.h,
                     ),
@@ -435,10 +466,10 @@ class _AzkarItemCard extends StatelessWidget {
                 Text(
                   '$remaining',
                   style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        color: isComplete
-                            ? (isDark ? AppColors.successDark : AppColors.success)
-                            : accentColor,
-                      ),
+                    color: isComplete
+                        ? (isDark ? AppColors.successDark : AppColors.success)
+                        : accentColor,
+                  ),
                 ),
               ],
             ),

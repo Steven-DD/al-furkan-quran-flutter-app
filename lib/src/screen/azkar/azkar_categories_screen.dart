@@ -1,4 +1,4 @@
-﻿import 'dart:convert';
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -6,6 +6,7 @@ import 'package:al_furkan/src/core/constants/wahy_assets.dart';
 import 'package:al_furkan/src/theme/controller/theme_cubit.dart';
 import 'package:al_furkan/src/screen/azkar/azkar_detail_screen.dart';
 import 'package:gap/gap.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class AzkarCategoriesScreen extends StatefulWidget {
   final String? initialCategory;
@@ -47,7 +48,7 @@ class _AzkarCategoriesScreenState extends State<AzkarCategoriesScreen> {
           _categories = cats.toList();
           _isLoading = false;
           _errorMessage = _categories.isEmpty
-              ? "لا توجد أذكار متاحة حالياً"
+              ? UiL10n.t(context, "لا توجد أذكار متاحة حالياً")
               : null;
         });
 
@@ -94,7 +95,7 @@ class _AzkarCategoriesScreenState extends State<AzkarCategoriesScreen> {
     final textColor = isDark ? Colors.white : const Color(0xFF1B1B1B);
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: UiL10n.rtl(context),
       child: Scaffold(
         backgroundColor: bg,
         appBar: AppBar(
@@ -105,7 +106,7 @@ class _AzkarCategoriesScreenState extends State<AzkarCategoriesScreen> {
             onPressed: () => Navigator.pop(context),
           ),
           title: Text(
-            "أذكار المسلم",
+            UiL10n.t(context, "أذكار المسلم"),
             style: TextStyle(
               color: textColor,
               fontWeight: FontWeight.w900,
@@ -135,8 +136,8 @@ class _AzkarCategoriesScreenState extends State<AzkarCategoriesScreen> {
                             _loadAzkarData();
                           },
                           style: ElevatedButton.styleFrom(backgroundColor: primary),
-                          child: const Text(
-                            "إعادة المحاولة",
+                          child: Text(
+                            UiL10n.t(context, "إعادة المحاولة"),
                             style: TextStyle(color: Colors.white),
                           ),
                         ),
@@ -191,21 +192,21 @@ class _AzkarCategoriesScreenState extends State<AzkarCategoriesScreen> {
   }) {
     // Generate icons dynamically based on category names
     IconData iconData = Icons.book_rounded;
-    if (category.contains("الصباح")) {
+    if (category.contains(UiL10n.t(context, "الصباح"))) {
       iconData = Icons.wb_sunny_rounded;
-    } else if (category.contains("المساء")) {
+    } else if (category.contains(UiL10n.t(context, "المساء"))) {
       iconData = Icons.nights_stay_rounded;
-    } else if (category.contains("النوم")) {
+    } else if (category.contains(UiL10n.t(context, "النوم"))) {
       iconData = Icons.bedtime_rounded;
-    } else if (category.contains("الصلاة")) {
+    } else if (category.contains(UiL10n.t(context, "الصلاة"))) {
       iconData = Icons.mosque_rounded;
-    } else if (category.contains("الأذان")) {
+    } else if (category.contains(UiL10n.t(context, "الأذان"))) {
       iconData = Icons.wb_twilight_rounded;
-    } else if (category.contains("الوضوء") || category.contains("الطهارة")) {
+    } else if (category.contains(UiL10n.t(context, "الوضوء")) || category.contains(UiL10n.t(context, "الطهارة"))) {
       iconData = Icons.water_drop_rounded;
-    } else if (category.contains("المنزل") || category.contains("البيت")) {
+    } else if (category.contains(UiL10n.t(context, "المنزل")) || category.contains(UiL10n.t(context, "البيت"))) {
       iconData = Icons.home_rounded;
-    } else if (category.contains("الخروج") || category.contains("السفر")) {
+    } else if (category.contains(UiL10n.t(context, "الخروج")) || category.contains(UiL10n.t(context, "السفر"))) {
       iconData = Icons.pan_tool_rounded;
     }
 

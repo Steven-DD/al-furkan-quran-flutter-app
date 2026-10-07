@@ -1,7 +1,8 @@
-﻿import 'dart:io';
+import 'dart:io';
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:auto_size_text/auto_size_text.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class AzkarShareDesign extends StatelessWidget {
   final String zekr;
@@ -766,7 +767,7 @@ class AzkarShareDesign extends StatelessWidget {
             children: [
               Expanded(flex: 2, child: _bentoCell(categoryName, catHeaderStyle, accentColor)),
               const SizedBox(width: 20),
-              Expanded(child: _bentoCell("الفرقان", const TextStyle(color: Colors.white, fontWeight: FontWeight.bold), accentColor)),
+              Expanded(child: _bentoCell(UiL10n.tStatic("الفرقان"), TextStyle(color: Colors.white, fontWeight: FontWeight.bold), accentColor)),
             ],
           ),
           const SizedBox(height: 20),
@@ -1012,7 +1013,7 @@ class AzkarShareDesign extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "الفرقان",
+                        UiL10n.tStatic("الفرقان"),
                         style: TextStyle(
                           color: accentColor,
                           fontSize: 16,

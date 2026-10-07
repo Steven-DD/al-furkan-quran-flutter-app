@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 /// Animated countdown button that becomes tappable after N seconds.
 class CountdownDismissButton extends StatefulWidget {
@@ -80,10 +81,10 @@ class _CountdownDismissButtonState extends State<CountdownDismissButton>
         ),
         child: Text(
           _ready
-              ? widget.label
+              ? UiL10n.t(context, widget.label)
               : widget.showCountdown
-                  ? '${widget.label} ($_remaining)'
-                  : widget.label,
+              ? '${UiL10n.t(context, widget.label)} ($_remaining)'
+              : UiL10n.t(context, widget.label),
           style: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w600,

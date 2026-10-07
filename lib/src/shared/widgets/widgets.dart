@@ -2,6 +2,7 @@
 /// ZERO feature-specific logic. Pure presentation components.
 ///
 /// Usage: import 'package:al_furkan/src/shared/widgets/widgets.dart';
+library;
 
 export 'app_components.dart';
 export 'pressable.dart';

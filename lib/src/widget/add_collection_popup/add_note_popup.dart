@@ -14,6 +14,7 @@ import "package:uuid/uuid.dart";
 import "../../screen/collections/common_function.dart";
 import "../../theme/controller/theme_cubit.dart";
 import "../../theme/controller/theme_state.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 var uuid = const Uuid();
 
@@ -316,7 +317,7 @@ class _AddNoteWidgetState extends State<AddNoteWidget> {
                     autocorrect: true,
                     style: TextStyle(color: textColor, height: 1.5),
                     decoration: InputDecoration(
-                      hintText: "أكتب ملاحظتك هنا...",
+                      hintText: UiL10n.t(context, "أكتب ملاحظتك هنا..."),
                       hintStyle: TextStyle(color: subtitleColor),
                       border: InputBorder.none,
                     ),

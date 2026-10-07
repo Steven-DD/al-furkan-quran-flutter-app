@@ -7,6 +7,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_animate/flutter_animate.dart";
 import "package:qcf_quran/qcf_quran.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class AyahSearchResult {
   final int surah;
@@ -89,7 +90,7 @@ class SearchSheetState extends State<SearchSheet> {
     final query = widget.controller.text.trim();
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: UiL10n.rtl(context),
       child: Padding(
         padding: EdgeInsets.only(
           bottom: MediaQuery.of(context).viewInsets.bottom,
@@ -129,7 +130,7 @@ class SearchSheetState extends State<SearchSheet> {
                         child: Column(
                           children: [
                             Text(
-                              "بحث داخل المصحف",
+                              UiL10n.t(context, "بحث داخل المصحف"),
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 fontSize: 18,
@@ -138,7 +139,7 @@ class SearchSheetState extends State<SearchSheet> {
                               ),
                             ),
                             Text(
-                              "ابحث عن أي مقطع ثم انتقل مباشرة إلى الآية",
+                              UiL10n.t(context, "ابحث عن أي مقطع ثم انتقل مباشرة إلى الآية"),
                               style: TextStyle(
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.w600,
@@ -178,13 +179,13 @@ class SearchSheetState extends State<SearchSheet> {
                         Expanded(
                           child: TextField(
                             controller: widget.controller,
-                            textDirection: TextDirection.rtl,
+                            textDirection: UiL10n.rtl(context),
                             style: TextStyle(
                               color: _textColor,
                               fontWeight: FontWeight.w600,
                             ),
                             decoration: InputDecoration(
-                              hintText: "اكتب كلمة أو جزءًا من الآية...",
+                              hintText: UiL10n.t(context, "اكتب كلمة أو جزءًا من الآية..."),
                               hintStyle: TextStyle(color: _mutedColor),
                               border: InputBorder.none,
                             ),
@@ -205,7 +206,7 @@ class SearchSheetState extends State<SearchSheet> {
                     Padding(
                       padding: const EdgeInsets.only(top: 24, bottom: 16),
                       child: Text(
-                        "اكتب حرفين أو أكثر لعرض النتائج",
+                        UiL10n.t(context, "اكتب حرفين أو أكثر لعرض النتائج"),
                         style: TextStyle(
                           fontWeight: FontWeight.w800,
                           color: _mutedColor,
@@ -268,7 +269,7 @@ class SearchSheetState extends State<SearchSheet> {
                               padding: const EdgeInsets.only(top: 26),
                               child: Center(
                                 child: Text(
-                                  "لا توجد نتائج مطابقة الآن",
+                                  UiL10n.t(context, "لا توجد نتائج مطابقة الآن"),
                                   style: TextStyle(
                                     fontWeight: FontWeight.w800,
                                     color: _mutedColor,

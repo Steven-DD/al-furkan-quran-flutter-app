@@ -4,6 +4,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:gap/gap.dart";
 import "package:flutter_animate/flutter_animate.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 // ═══════════════════════════════════════════════════════════════════
 //  IDRISIUM Reading Stats Screen — إحصائيات القراءة
@@ -22,12 +23,12 @@ class ReadingStatsScreen extends StatelessWidget {
     final sub = isDark ? const Color(0xFFADB5BD) : const Color(0xFF495057);
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: UiL10n.rtl(context),
       child: Scaffold(
         backgroundColor: bg,
         appBar: AppBar(
           backgroundColor: bg,
-          title: Text("إحصائيات القراءة", style: TextStyle(color: text, fontWeight: FontWeight.w800)),
+          title: Text(UiL10n.t(context, "إحصائيات القراءة"), style: TextStyle(color: text, fontWeight: FontWeight.w800)),
           leading: IconButton(icon: Icon(Icons.arrow_back_ios_rounded, color: text), onPressed: () => Navigator.pop(context)),
         ),
         body: BlocBuilder<ReadingStatsCubit, ReadingStatsState>(
@@ -56,12 +57,12 @@ class ReadingStatsScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              state.streak > 0 ? "${state.streak} يوم متتالي" : "ابدأ سلسلتك!",
+                              state.streak > 0 ? "${state.streak} يوم متتالي" : UiL10n.t(context, "ابدأ سلسلتك!"),
                               style: TextStyle(color: text, fontWeight: FontWeight.w800, fontSize: 20),
                             ),
                             const Gap(4),
                             Text(
-                              state.streak > 0 ? "استمر! كل يوم بيعد سلسلتك" : "اقرأ صفحة واحدة اليوم",
+                              state.streak > 0 ? UiL10n.t(context, "استمر! كل يوم بيعد سلسلتك") : UiL10n.t(context, "اقرأ صفحة واحدة اليوم"),
                               style: TextStyle(color: sub, fontSize: 13),
                             ),
                           ],
@@ -79,7 +80,7 @@ class ReadingStatsScreen extends StatelessWidget {
                 const Gap(16),
 
                 // ─── Today Stats ───
-                Text("اليوم", style: TextStyle(color: sub, fontWeight: FontWeight.w700, fontSize: 16)),
+                Text(UiL10n.t(context, "اليوم"), style: TextStyle(color: sub, fontWeight: FontWeight.w700, fontSize: 16)),
                 const Gap(10),
                 Row(
                   children: [
@@ -89,7 +90,7 @@ class ReadingStatsScreen extends StatelessWidget {
                         isDark: isDark,
                         accent: accent,
                         icon: Icons.menu_book_rounded,
-                        label: "صفحات",
+                        label: UiL10n.t(context, "صفحات"),
                         value: "${state.pagesToday}",
                       ),
                     ),
@@ -100,7 +101,7 @@ class ReadingStatsScreen extends StatelessWidget {
                         isDark: isDark,
                         accent: accent,
                         icon: Icons.format_list_numbered_rounded,
-                        label: "آيات",
+                        label: UiL10n.t(context, "آيات"),
                         value: "${state.ayahsToday}",
                       ),
                     ),
@@ -111,7 +112,7 @@ class ReadingStatsScreen extends StatelessWidget {
                         isDark: isDark,
                         accent: accent,
                         icon: Icons.timer_rounded,
-                        label: "وقت",
+                        label: UiL10n.t(context, "وقت"),
                         value: state.formattedTimeToday,
                       ),
                     ),
@@ -121,7 +122,7 @@ class ReadingStatsScreen extends StatelessWidget {
                 const Gap(16),
 
                 // ─── All Time Stats ───
-                Text("الإجمالي", style: TextStyle(color: sub, fontWeight: FontWeight.w700, fontSize: 16)),
+                Text(UiL10n.t(context, "الإجمالي"), style: TextStyle(color: sub, fontWeight: FontWeight.w700, fontSize: 16)),
                 const Gap(10),
                 Row(
                   children: [
@@ -131,7 +132,7 @@ class ReadingStatsScreen extends StatelessWidget {
                         isDark: isDark,
                         accent: accent,
                         icon: Icons.book_rounded,
-                        label: "إجمالي الصفحات",
+                        label: UiL10n.t(context, "إجمالي الصفحات"),
                         value: "${state.totalPagesAllTime}",
                       ),
                     ),
@@ -142,7 +143,7 @@ class ReadingStatsScreen extends StatelessWidget {
                         isDark: isDark,
                         accent: accent,
                         icon: Icons.text_fields_rounded,
-                        label: "إجمالي الآيات",
+                        label: UiL10n.t(context, "إجمالي الآيات"),
                         value: "${state.totalAyahsAllTime}",
                       ),
                     ),
@@ -152,7 +153,7 @@ class ReadingStatsScreen extends StatelessWidget {
                 const Gap(24),
 
                 // ─── Khatma Completion ───
-                Text("إنجاز الختمة", style: TextStyle(color: sub, fontWeight: FontWeight.w700, fontSize: 16)),
+                Text(UiL10n.t(context, "إنجاز الختمة"), style: TextStyle(color: sub, fontWeight: FontWeight.w700, fontSize: 16)),
                 const Gap(10),
                 _statCard(
                   surface: surface,
@@ -168,8 +169,8 @@ class ReadingStatsScreen extends StatelessWidget {
                               children: [
                                 Text(
                                   state.totalPagesAllTime >= 604
-                                      ? "تمت الختمة! 🎉"
-                                      : "تقدم الختمة",
+                                      ? UiL10n.t(context, "تمت الختمة! 🎉")
+                                      : UiL10n.t(context, "تقدم الختمة"),
                                   style: TextStyle(
                                     color: state.totalPagesAllTime >= 604 ? accent : text,
                                     fontWeight: FontWeight.w700,
@@ -216,7 +217,7 @@ class ReadingStatsScreen extends StatelessWidget {
                 const Gap(24),
 
                 // ─── Daily Goal ───
-                Text("الورد اليومي", style: TextStyle(color: sub, fontWeight: FontWeight.w700, fontSize: 16)),
+                Text(UiL10n.t(context, "الورد اليومي"), style: TextStyle(color: sub, fontWeight: FontWeight.w700, fontSize: 16)),
                 const Gap(10),
                 _statCard(
                   surface: surface,
@@ -229,7 +230,7 @@ class ReadingStatsScreen extends StatelessWidget {
                           children: [
                             Expanded(
                               child: Text(
-                                state.goalReached ? "🎉 تم الورد!" : "تقدم الورد",
+                                state.goalReached ? UiL10n.t(context, "🎉 تم الورد!") : UiL10n.t(context, "تقدم الورد"),
                                 style: TextStyle(
                                   color: state.goalReached ? accent : text,
                                   fontWeight: FontWeight.w700,
@@ -266,7 +267,7 @@ class ReadingStatsScreen extends StatelessWidget {
                         ),
                       ] else ...[
                         Text(
-                          "حدد وردك اليومي عشان تتابع تقدمك",
+                          UiL10n.t(context, "حدد وردك اليومي عشان تتابع تقدمك"),
                           style: TextStyle(color: sub, fontSize: 14),
                         ),
                       ],

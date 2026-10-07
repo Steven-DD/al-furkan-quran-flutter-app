@@ -7,6 +7,7 @@ import "package:al_furkan/src/utils/quran_resources/default_offline_resources.da
 import "package:al_furkan/src/utils/quran_resources/quran_tafsir_function.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class TafsirResourcesView extends StatefulWidget {
   const TafsirResourcesView({super.key});
@@ -96,7 +97,7 @@ class _TafsirResourcesViewState extends State<TafsirResourcesView> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text("حذف التفسير", textAlign: TextAlign.right),
+        title: Text(UiL10n.t(context, "حذف التفسير"), textAlign: TextAlign.right),
         content: Text(
           "سيتم حذف تفسير ${book.name} من الجهاز.",
           textAlign: TextAlign.right,
@@ -104,11 +105,11 @@ class _TafsirResourcesViewState extends State<TafsirResourcesView> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text("إلغاء"),
+            child: Text(UiL10n.t(context, "إلغاء")),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text("حذف", style: TextStyle(color: Colors.red)),
+            child: Text(UiL10n.t(context, "حذف"), style: TextStyle(color: Colors.red)),
           ),
         ],
       ),
@@ -161,10 +162,10 @@ class _TafsirResourcesViewState extends State<TafsirResourcesView> {
     return BlocBuilder<ResourcesProgressCubit, ResourcesProgressCubitState>(
       builder: (context, state) {
         return ManagedResourcesCatalog(
-          title: "إدارة التفاسير",
+          title: UiL10n.t(context, "إدارة التفاسير"),
           description:
-              "فعّل أكثر من تفسير للمقارنة السريعة.",
-          emptyMessage: "لا توجد تفاسير.",
+              UiL10n.t(context, "فعّل أكثر من تفسير للمقارنة السريعة."),
+          emptyMessage: UiL10n.t(context, "لا توجد تفاسير."),
           activationBehavior: ResourceActivationBehavior.multi,
           items: _buildItems(state),
           onRefresh: _loadData,

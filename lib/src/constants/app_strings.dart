@@ -1,3 +1,4 @@
+import "package:al_furkan/src/utils/ui_l10n.dart";
 /// Al-Furkan User-Facing String Constants — Single Source of Truth
 /// ZERO hardcoded user-facing strings outside this file and l10n ARB files.
 /// For localized strings, use AppLocalizations (generated from ARB).
@@ -7,10 +8,10 @@ class AppStrings {
 
   // ── App Identity ──
   static const String appName = 'Al-Furkan';
-  static const String appNameAr = 'الفُرقان';
+  static String appNameAr = UiL10n.tStatic('الفُرقان');
   static const String publisher = 'IDRISIUM Corp';
   static const String founderName = 'Idris Ghamid';
-  static const String founderNameAr = 'إدريس غامد';
+  static String founderNameAr = UiL10n.tStatic('إدريس غامد');
   static const String founderTitle = 'Founder & Software Architect';
   static const String tagline = 'Engineered with precision by IDRISIUM Corp';
 

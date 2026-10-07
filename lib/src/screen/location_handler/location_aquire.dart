@@ -13,6 +13,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:fluttertoast/fluttertoast.dart";
 import "package:gap/gap.dart";
 import "package:geolocator/geolocator.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class LocationAcquire extends StatefulWidget {
   final bool backToPage;
@@ -62,7 +63,7 @@ class _LocationAcquireState extends State<LocationAcquire> {
                   ),
                   const Gap(32),
                   Text(
-                    "مواقيت الصلاة واتجاه القبلة",
+                    UiL10n.t(context, "مواقيت الصلاة واتجاه القبلة"),
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 26,
@@ -132,7 +133,7 @@ class _LocationAcquireState extends State<LocationAcquire> {
                             )
                           : const Icon(Icons.my_location_rounded),
                       label: Text(
-                        "تحديد الموقع تلقائياً",
+                        UiL10n.t(context, "تحديد الموقع تلقائياً"),
                         style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                       ),
                     ),
@@ -145,7 +146,7 @@ class _LocationAcquireState extends State<LocationAcquire> {
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 16),
                           child: Text(
-                            "أو",
+                            UiL10n.t(context, "أو"),
                             style: TextStyle(
                               fontSize: 14,
                               color: isDark ? Colors.white38 : Colors.black38,
@@ -185,7 +186,7 @@ class _LocationAcquireState extends State<LocationAcquire> {
                     ),
                     icon: const Icon(Icons.location_city_rounded),
                     label: Text(
-                      "اختيار المدينة يدوياً",
+                      UiL10n.t(context, "اختيار المدينة يدوياً"),
                       style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                     ),
                   ),

@@ -1,10 +1,11 @@
+import "package:al_furkan/src/utils/ui_l10n.dart";
 /// ثوابت الأدمن الرئيسي — IDRISIUM Corp.
 class AdminConstants {
   AdminConstants._();
 
   // ── Identity ──────────────────────────────────────────────
   static const adminEmail = 'idris.ghamid@gmail.com';
-  static const adminName = 'إدريس غامد';
+  static final adminName = UiL10n.tStatic("إدريس غامد");
   static const adminTitle = 'Founder & Software Architect';
   static const adminId = 'IDRISIUM_ADMIN';
   static const corpName = 'IDRISIUM Corp';

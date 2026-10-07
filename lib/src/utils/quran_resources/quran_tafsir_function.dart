@@ -14,6 +14,7 @@ import "../../api/apis_urls.dart";
 import "../../screen/setup/cubit/resources_progress_cubit_cubit.dart";
 import "../encode_decode.dart";
 import "../get_tafsir_from_db.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class QuranTafsirFunction {
   static const String selectedTafsirListKey = "selected_tafsir_list";
@@ -79,8 +80,28 @@ class QuranTafsirFunction {
     return deduped;
   }
 
-  static final TafsirBookModel _defaultSaadiTafsir =
-      DefaultOfflineResources.defaultTafsirSaadi;
+  /// Canonical bundled tafsir identities. Both use the EXACT fullPaths of the
+  /// online catalog entries (tafsir_info_with_score.dart) so resource screens,
+  /// defaults and the bundled Hive boxes all resolve to the same book.
+  static TafsirBookModel get defaultSaadiTafsir => TafsirBookModel(
+        language: "Arabic",
+        name: UiL10n.tStatic("تفسير السعدي"),
+        totalAyahs: 6236,
+        hasTafsir: 6236,
+        score: 100,
+        fullPath:
+            "quranic_universal_library/compressed_tafsir/Arabic/Tafseer_Al_Saddi.json.txt",
+      );
+
+  static TafsirBookModel get zhTafsir => TafsirBookModel(
+        language: "Chinese",
+        name: "古兰经简明注解",
+        totalAyahs: 6236,
+        hasTafsir: 6236,
+        score: 100,
+        fullPath:
+            "quranic_universal_library/compressed_tafsir/Chinese/Abridged_Explanation_of_the_Quran.json.txt",
+      );
 
   static Future<void> init() async {
     if (!Hive.isBoxOpen("user")) {
@@ -93,10 +114,13 @@ class QuranTafsirFunction {
 
     List<TafsirBookModel>? booksListToOpen = await getTafsirSelections();
 
-    // Only auto-select Saadi if the key doesn't exist at all (first run).
+    // Only auto-select a default tafsir if the key doesn't exist at all
+    // (first run). Chinese UI defaults to the bundled Chinese tafsir.
     final userBox = Hive.box("user");
     if (!userBox.containsKey(selectedTafsirListKey)) {
-      booksListToOpen = [_defaultSaadiTafsir];
+      booksListToOpen = [
+        UiL10n.zhEnabled ? zhTafsir : defaultSaadiTafsir,
+      ];
       await userBox.put(
         selectedTafsirListKey,
         _dedupeBooks(booksListToOpen).map((e) => e.toMap()).toList(),
@@ -213,7 +237,7 @@ class QuranTafsirFunction {
         .toList();
 
     // Bundled tafsirs should always be treated as downloaded.
-    // This ensures 'تفسير السعدي' never appears as a downloadable resource.
+    // This ensures UiL10n.t(context, 'تفسير السعدي') never appears as a downloadable resource.
     books.add(DefaultOfflineResources.defaultTafsirSaadi);
 
     // De-duplicate by fullPath after normalization.

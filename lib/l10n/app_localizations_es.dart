@@ -1070,6 +1070,20 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cuando está activado, la aleya del Corán se desplazará automáticamente en sincronía con la recitación de audio.';
 
   @override
+  String get paragraphMode => 'Paragraph reading';
+
+  @override
+  String get paragraphModeOff => 'Ayah by ayah (no merging)';
+
+  @override
+  String paragraphModeAyahs(int n) {
+    return 'Merged every $n ayahs';
+  }
+
+  @override
+  String get paragraphModePage => 'Merged per mushaf page';
+
+  @override
   String get configuration => 'Configuración';
 
   @override

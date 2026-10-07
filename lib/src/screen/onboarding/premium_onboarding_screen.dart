@@ -9,6 +9,7 @@ import "package:flutter_animate/flutter_animate.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:gap/gap.dart";
 import "package:hive_ce_flutter/hive_flutter.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class PremiumOnboardingScreen extends StatefulWidget {
   final VoidCallback onComplete;
@@ -173,10 +174,10 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
                   ),
                 ),
                 const Gap(10),
-                const Expanded(
+                Expanded(
                   child: Text(
-                    "الفُرقان",
-                    textDirection: TextDirection.rtl,
+                    UiL10n.t(context, "الفُرقان"),
+                    textDirection: UiL10n.rtl(context),
                     style: TextStyle(fontWeight: FontWeight.w900, fontSize: 16),
                   ),
                 ),
@@ -184,7 +185,7 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
                   TextButton(
                     onPressed: _skip,
                     child: Text(
-                      "تخطي",
+                      UiL10n.t(context, "تخطي"),
                       style: TextStyle(
                         fontWeight: FontWeight.w800,
                         fontSize: 12,
@@ -247,7 +248,7 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
             size: 18,
           ),
           label: Text(
-            isLast ? "ابدأ الآن" : "التالي",
+            isLast ? UiL10n.t(context, "ابدأ الآن") : UiL10n.t(context, "التالي"),
             style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15),
           ),
           style: ElevatedButton.styleFrom(
@@ -297,9 +298,9 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
               .fadeIn(duration: 800.ms)
               .scaleXY(begin: 0.8, end: 1, curve: Curves.easeOut),
           const Gap(30),
-          const Text(
-                "مرحبًا بك في الفُرقان",
-                textDirection: TextDirection.rtl,
+          Text(
+                UiL10n.t(context, "مرحبًا بك في الفُرقان"),
+                textDirection: UiL10n.rtl(context),
                 style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900),
               )
               .animate()
@@ -308,7 +309,7 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
           const Gap(12),
           Text(
             "مصحف رقمي متكامل — صُمم بعناية ليكون رفيقك في تلاوة كتاب الله.",
-            textDirection: TextDirection.rtl,
+            textDirection: UiL10n.rtl(context),
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 14,
@@ -324,37 +325,37 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
             alignment: WrapAlignment.center,
             children: [
               _featurePill(
-                "تجويد ملوّن",
+                UiL10n.t(context, "تجويد ملوّن"),
                 FluentIcons.color_24_filled,
                 themeState.primary,
                 isDark,
               ),
               _featurePill(
-                "+43 قارئ",
+                UiL10n.t(context, "+43 قارئ"),
                 FluentIcons.headphones_24_filled,
                 themeState.primary,
                 isDark,
               ),
               _featurePill(
-                "بحث ذكي",
+                UiL10n.t(context, "بحث ذكي"),
                 FluentIcons.search_24_filled,
                 themeState.primary,
                 isDark,
               ),
               _featurePill(
-                "تفسير متعدد",
+                UiL10n.t(context, "تفسير متعدد"),
                 FluentIcons.book_24_filled,
                 themeState.primary,
                 isDark,
               ),
               _featurePill(
-                "إعراب",
+                UiL10n.t(context, "إعراب"),
                 FluentIcons.text_grammar_wand_24_filled,
                 themeState.primary,
                 isDark,
               ),
               _featurePill(
-                "ختمة يومية",
+                UiL10n.t(context, "ختمة يومية"),
                 FluentIcons.target_24_filled,
                 themeState.primary,
                 isDark,
@@ -401,7 +402,7 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _pageTitle("المظهر العام", "اختار الوضع واللون اللي يريحك."),
+          _pageTitle(UiL10n.t(context, "المظهر العام"), UiL10n.t(context, "اختار الوضع واللون اللي يريحك.")),
           const Gap(20),
 
           // Dark / Light / System
@@ -411,7 +412,7 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
                 themeState,
                 isDark,
                 mode: ThemeMode.system,
-                label: "تلقائي",
+                label: UiL10n.t(context, "تلقائي"),
                 icon: FluentIcons.desktop_24_regular,
               ),
               const Gap(10),
@@ -419,7 +420,7 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
                 themeState,
                 isDark,
                 mode: ThemeMode.dark,
-                label: "داكن",
+                label: UiL10n.t(context, "داكن"),
                 icon: FluentIcons.weather_moon_24_regular,
               ),
               const Gap(10),
@@ -427,7 +428,7 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
                 themeState,
                 isDark,
                 mode: ThemeMode.light,
-                label: "فاتح",
+                label: UiL10n.t(context, "فاتح"),
                 icon: FluentIcons.weather_sunny_24_regular,
               ),
             ],
@@ -435,7 +436,7 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
           const Gap(24),
 
           // App Color Preview
-          _sectionLabel("لون التطبيق"),
+          _sectionLabel(UiL10n.t(context, "لون التطبيق")),
           const Gap(10),
           _buildColorPreview(isDark),
         ],
@@ -449,11 +450,11 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
     final bg = isDark ? const Color(0xFF343A40) : const Color(0xFFF5EBE0);
     return Row(
       children: [
-        _colorDot(primary, "الأساسي"),
+        _colorDot(primary, UiL10n.t(context, "الأساسي")),
         const Gap(12),
-        _colorDot(secondary, "الثانوي"),
+        _colorDot(secondary, UiL10n.t(context, "الثانوي")),
         const Gap(12),
-        _colorDot(bg, "الخلفية"),
+        _colorDot(bg, UiL10n.t(context, "الخلفية")),
       ],
     );
   }
@@ -522,7 +523,7 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
               const Gap(8),
               Text(
                 label,
-                textDirection: TextDirection.rtl,
+                textDirection: UiL10n.rtl(context),
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w900,
@@ -548,14 +549,14 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _pageTitle(
-                "ثيم المصحف",
+                UiL10n.t(context, "ثيم المصحف"),
                 "اختار خلفية المصحف اللي تريح عينك أثناء القراءة.",
               ),
               const Gap(20),
               _quranThemeGrid(themeState, isDark, qsState),
               const Gap(24),
               // Live Preview
-              _sectionLabel("معاينة"),
+              _sectionLabel(UiL10n.t(context, "معاينة")),
               const Gap(12),
               _quranThemePreview(qsState),
             ],
@@ -572,11 +573,11 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
   ) {
     final themes = [
       (QuranTheme.oled, "OLED", Colors.black, Colors.white),
-      (QuranTheme.sepia, "سيبيا", const Color(0xFFF4ECD8), Colors.black87),
-      (QuranTheme.cream, "كريمي", const Color(0xFFFFFDD0), Colors.black87),
+      (QuranTheme.sepia, UiL10n.t(context, "سيبيا"), Color(0xFFF4ECD8), Colors.black87),
+      (QuranTheme.cream, UiL10n.t(context, "كريمي"), Color(0xFFFFFDD0), Colors.black87),
       (
         QuranTheme.nightBlue,
-        "أزرق ليلي",
+        UiL10n.t(context, "أزرق ليلي"),
         const Color(0xFF0F172A),
         Colors.white,
       ),
@@ -626,7 +627,7 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
                       ),
                     Text(
                       t.$2,
-                      textDirection: TextDirection.rtl,
+                      textDirection: UiL10n.rtl(context),
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w900,
@@ -639,7 +640,7 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
                 // Mini verse preview
                 Text(
                   "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",
-                  textDirection: TextDirection.rtl,
+                  textDirection: UiL10n.rtl(context),
                   style: TextStyle(
                     fontSize: 13,
                     fontFamily: "KFGQPC-Uthmanic-HAFS-Regular",
@@ -667,7 +668,7 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
       ),
       child: Text(
         "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ ۝ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ ۝ مَـٰلِكِ يَوْمِ ٱلدِّينِ",
-        textDirection: TextDirection.rtl,
+        textDirection: UiL10n.rtl(context),
         textAlign: TextAlign.center,
         style: TextStyle(
           fontSize: 20,
@@ -689,13 +690,13 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _pageTitle(
-            "لون التظليل",
+            UiL10n.t(context, "لون التظليل"),
             "اختار لون التظليل اللي يناسبك لإبراز الآيات أو الكلمات.",
           ),
           const Gap(20),
 
           // Highlight Color
-          _sectionLabel("لون التظليل"),
+          _sectionLabel(UiL10n.t(context, "لون التظليل")),
           const Gap(10),
           Wrap(
             spacing: 10,
@@ -714,7 +715,7 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
           const Gap(24),
 
           // Preview
-          _sectionLabel("معاينة التظليل"),
+          _sectionLabel(UiL10n.t(context, "معاينة التظليل")),
           const Gap(12),
           Container(
             padding: const EdgeInsets.all(16),
@@ -730,7 +731,7 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
               ),
             ),
             child: RichText(
-              textDirection: TextDirection.rtl,
+              textDirection: UiL10n.rtl(context),
               textAlign: TextAlign.center,
               text: TextSpan(
                 style: TextStyle(
@@ -796,8 +797,8 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _pageTitle(
-                "المحتوى والأدوات",
-                "اختار الأدوات اللي تحتاجها أثناء القراءة.",
+                UiL10n.t(context, "المحتوى والأدوات"),
+                UiL10n.t(context, "اختار الأدوات اللي تحتاجها أثناء القراءة."),
               ),
               const Gap(20),
 
@@ -811,9 +812,9 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
-                          const Text(
-                            "التفسير الميسّر",
-                            textDirection: TextDirection.rtl,
+                          Text(
+                            UiL10n.t(context, "التفسير الميسّر"),
+                            textDirection: UiL10n.rtl(context),
                             style: TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.w900,
@@ -822,7 +823,7 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
                           const Gap(4),
                           Text(
                             "تفسير مبسّط محمّل مع التطبيق — لا يحتاج إنترنت",
-                            textDirection: TextDirection.rtl,
+                            textDirection: UiL10n.rtl(context),
                             style: TextStyle(
                               fontSize: 12,
                               color: isDark ? Colors.white60 : Colors.black45,
@@ -833,7 +834,7 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
                     ),
                     const Gap(12),
                     Text(
-                      "مُفعّل تلقائياً",
+                      UiL10n.t(context, "مُفعّل تلقائياً"),
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w800,
@@ -855,9 +856,9 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
-                          const Text(
-                            "الإعراب",
-                            textDirection: TextDirection.rtl,
+                          Text(
+                            UiL10n.t(context, "الإعراب"),
+                            textDirection: UiL10n.rtl(context),
                             style: TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.w900,
@@ -865,8 +866,8 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
                           ),
                           const Gap(4),
                           Text(
-                            "إعراب الآيات — تقدر تفعله أو تلغيه في أي وقت",
-                            textDirection: TextDirection.rtl,
+                            UiL10n.t(context, "إعراب الآيات — تقدر تفعله أو تلغيه في أي وقت"),
+                            textDirection: UiL10n.rtl(context),
                             style: TextStyle(
                               fontSize: 12,
                               color: isDark ? Colors.white60 : Colors.black45,
@@ -877,7 +878,7 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
                     ),
                     const Gap(12),
                     Text(
-                      "مُفعّل تلقائياً",
+                      UiL10n.t(context, "مُفعّل تلقائياً"),
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w800,
@@ -904,7 +905,7 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
                     Expanded(
                       child: Text(
                         "تقدر تغيّر كل الإعدادات دي بعدين من الإعدادات.",
-                        textDirection: TextDirection.rtl,
+                        textDirection: UiL10n.rtl(context),
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
@@ -937,13 +938,13 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _pageTitle("الإشعارات", "فعّل التنبيهات اللي تفكّرك بالقرآن والذكر."),
+          _pageTitle("الإشعارات", UiL10n.t(context, "فعّل التنبيهات اللي تفكّرك بالقرآن والذكر.")),
           const Gap(20),
           _notifToggle(
             themeState,
             isDark,
-            title: "تذكير الختمة",
-            subtitle: "تذكير يومي بورد القراءة",
+            title: UiL10n.t(context, "تذكير الختمة"),
+            subtitle: UiL10n.t(context, "تذكير يومي بورد القراءة"),
             icon: FluentIcons.book_24_filled,
             value: _notifKhatma,
             onChanged: (v) => setState(() => _notifKhatma = v),
@@ -952,8 +953,8 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
           _notifToggle(
             themeState,
             isDark,
-            title: "آية اليوم",
-            subtitle: "آية عشوائية يومية مع تفسيرها",
+            title: UiL10n.t(context, "آية اليوم"),
+            subtitle: UiL10n.t(context, "آية عشوائية يومية مع تفسيرها"),
             icon: FluentIcons.star_24_filled,
             value: _notifDailyVerse,
             onChanged: (v) => setState(() => _notifDailyVerse = v),
@@ -962,8 +963,8 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
           _notifToggle(
             themeState,
             isDark,
-            title: "أذكار الصباح",
-            subtitle: "تذكير بأذكار الصباح",
+            title: UiL10n.t(context, "أذكار الصباح"),
+            subtitle: UiL10n.t(context, "تذكير بأذكار الصباح"),
             icon: FluentIcons.weather_sunny_24_filled,
             value: _notifMorningAzkar,
             onChanged: (v) => setState(() => _notifMorningAzkar = v),
@@ -972,8 +973,8 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
           _notifToggle(
             themeState,
             isDark,
-            title: "أذكار المساء",
-            subtitle: "تذكير بأذكار المساء",
+            title: UiL10n.t(context, "أذكار المساء"),
+            subtitle: UiL10n.t(context, "تذكير بأذكار المساء"),
             icon: FluentIcons.weather_moon_24_filled,
             value: _notifEveningAzkar,
             onChanged: (v) => setState(() => _notifEveningAzkar = v),
@@ -993,7 +994,7 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
                 Expanded(
                   child: Text(
                     "تقدر تعدّل مواعيد وإعدادات الإشعارات بالتفصيل من شاشة الإعدادات.",
-                    textDirection: TextDirection.rtl,
+                    textDirection: UiL10n.rtl(context),
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
@@ -1039,7 +1040,7 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
                     children: [
                       Text(
                         title,
-                        textDirection: TextDirection.rtl,
+                        textDirection: UiL10n.rtl(context),
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w900,
@@ -1048,7 +1049,7 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
                       const Gap(2),
                       Text(
                         subtitle,
-                        textDirection: TextDirection.rtl,
+                        textDirection: UiL10n.rtl(context),
                         style: TextStyle(
                           fontSize: 11,
                           color: isDark ? Colors.white60 : Colors.black45,
@@ -1090,13 +1091,13 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
       children: [
         Text(
           title,
-          textDirection: TextDirection.rtl,
+          textDirection: UiL10n.rtl(context),
           style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900),
         ),
         const Gap(6),
         Text(
           subtitle,
-          textDirection: TextDirection.rtl,
+          textDirection: UiL10n.rtl(context),
           style: TextStyle(
             fontSize: 13,
             height: 1.5,
@@ -1113,7 +1114,7 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
       alignment: AlignmentDirectional.centerEnd,
       child: Text(
         label,
-        textDirection: TextDirection.rtl,
+        textDirection: UiL10n.rtl(context),
         style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w900),
       ),
     );

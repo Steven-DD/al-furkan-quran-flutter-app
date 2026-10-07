@@ -6,6 +6,7 @@ import "package:archive/archive.dart";
 import "package:flutter/foundation.dart";
 import "package:flutter/services.dart";
 import "package:hive_ce_flutter/hive_flutter.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class DefaultOfflineResources {
   static const String _installFlagKey = "default_offline_resources_installed_v2";
@@ -15,14 +16,11 @@ class DefaultOfflineResources {
   static const String _saadiJsonGzAsset = "assets/wahy/saadi.json.gz";
   static const String _saadiJsonAsset = "assets/wahy/json/Tafseer_Al_Saddi.json";
 
-  static final TafsirBookModel defaultTafsirSaadi = TafsirBookModel(
-    language: "Arabic",
-    name: "تفسير السعدي",
-    totalAyahs: 6236,
-    hasTafsir: 6236,
-    score: 95,
-    fullPath: "bundled/Arabic/Tafsir_Saadi.json",
-  );
+  // Canonical identity lives in QuranTafsirFunction (catalog fullPath) so
+  // the bundled box satisfies the online catalog entry. Getter re-evaluates
+  // the localized name so a language switch is reflected.
+  static TafsirBookModel get defaultTafsirSaadi =>
+      QuranTafsirFunction.defaultSaadiTafsir;
 
   static Future<void> ensureInstalled() async {
     if (!Hive.isBoxOpen("user")) {
@@ -51,22 +49,38 @@ class DefaultOfflineResources {
     final bool alreadyInstalled =
         userBox.get(_installFlagKey, defaultValue: false) == true;
     if (alreadyInstalled) {
-      // Do NOT force-enable Saadi every start.
+      // Do NOT force-enable a default every start.
       // Only auto-select if the user has no tafsir selected at all AND the key has never been set.
       if (!userBox.containsKey(QuranTafsirFunction.selectedTafsirListKey)) {
-        await QuranTafsirFunction.setTafsirSelection(defaultTafsirSaadi);
+        await _selectDefaultTafsirForLocale();
       }
       return;
     }
 
     await _installSaadiTafsir();
 
-    // First install: make sure at least one tafsir is enabled (Saadi).
+    // First install: make sure at least one tafsir is enabled.
     if (!userBox.containsKey(QuranTafsirFunction.selectedTafsirListKey)) {
-      await QuranTafsirFunction.setTafsirSelection(defaultTafsirSaadi);
+      await _selectDefaultTafsirForLocale();
     }
 
     await userBox.put(_installFlagKey, true);
+  }
+
+  /// Chinese UI defaults to the bundled Chinese tafsir; everything else to
+  /// the bundled Saadi.
+  static Future<void> _selectDefaultTafsirForLocale() async {
+    if (UiL10n.zhEnabled) {
+      final TafsirBookModel zh = QuranTafsirFunction.zhTafsir;
+      final bool zhInstalled = await Hive.boxExists(
+        QuranTafsirFunction.getTafsirBoxName(tafsirBook: zh),
+      );
+      if (zhInstalled) {
+        await QuranTafsirFunction.setTafsirSelection(zh);
+        return;
+      }
+    }
+    await QuranTafsirFunction.setTafsirSelection(defaultTafsirSaadi);
   }
 
   static Future<void> _ensureBoxHasAyahDataOrReinstall({

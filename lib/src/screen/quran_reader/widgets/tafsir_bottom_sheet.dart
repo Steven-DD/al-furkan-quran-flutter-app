@@ -4,6 +4,7 @@ import "package:al_furkan/l10n/app_localizations.dart";
 import "package:al_furkan/src/theme/controller/theme_cubit.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 /// Draggable Bottom Sheet for displaying Tafsir (interpretation)
 /// Can be expanded by dragging up, dismissed by dragging down
@@ -146,7 +147,7 @@ class TafsirBottomSheet extends StatelessWidget {
                     SelectableText(
                       tafsirContent,
                       textAlign: TextAlign.justify,
-                      textDirection: TextDirection.rtl,
+                      textDirection: UiL10n.rtl(context),
                       style: TextStyle(
                         fontSize: 18,
                         height: 2,

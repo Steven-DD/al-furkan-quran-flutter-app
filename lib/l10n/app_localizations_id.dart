@@ -1058,6 +1058,20 @@ class AppLocalizationsId extends AppLocalizations {
       'Saat diaktifkan, ayat Al-Quran akan otomatis bergulir sesuai dengan audio bacaan.';
 
   @override
+  String get paragraphMode => 'Paragraph reading';
+
+  @override
+  String get paragraphModeOff => 'Ayah by ayah (no merging)';
+
+  @override
+  String paragraphModeAyahs(int n) {
+    return 'Merged every $n ayahs';
+  }
+
+  @override
+  String get paragraphModePage => 'Merged per mushaf page';
+
+  @override
   String get configuration => 'Konfigurasi';
 
   @override

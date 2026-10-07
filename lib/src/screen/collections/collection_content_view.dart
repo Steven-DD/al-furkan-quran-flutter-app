@@ -14,6 +14,7 @@ import "package:fluentui_system_icons/fluentui_system_icons.dart";
 import "package:flutter/material.dart";
 import "package:gap/gap.dart";
 import "package:qcf_quran/qcf_quran.dart" hide getPageNumber;
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class CollectionContentView extends StatefulWidget {
   final NoteCollectionModel? noteCollectionModel;
@@ -185,7 +186,7 @@ class _CollectionContentViewState extends State<CollectionContentView> {
                               maxLines: 8,
                               overflow: TextOverflow.visible,
                               textAlign: TextAlign.justify,
-                              textDirection: TextDirection.rtl,
+                              textDirection: UiL10n.rtl(context),
                               style: TextStyle(
                                 fontFamily: "KFGQPC-Uthmanic-HAFS-Regular",
                                 fontSize: 18,

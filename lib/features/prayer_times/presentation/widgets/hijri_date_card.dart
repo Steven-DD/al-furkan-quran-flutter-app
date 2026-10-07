@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import '../../core/theme/prayer_theme_colors.dart';
 import '../../core/theme/prayer_dimensions.dart';
 import '../../core/theme/prayer_text_styles.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 /// 📅 Hijri Date Card - كارت التاريخ الهجري
 /// Features:
@@ -16,17 +17,14 @@ import '../../core/theme/prayer_text_styles.dart';
 class HijriDateCard extends StatelessWidget {
   final VoidCallback? onTap;
 
-  const HijriDateCard({
-    super.key,
-    this.onTap,
-  });
+  const HijriDateCard({super.key, this.onTap});
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final now = DateTime.now();
     final hijriDate = HijriCalendar.fromDate(now);
-    
+
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -53,13 +51,11 @@ class HijriDateCard extends StatelessWidget {
               child: Opacity(
                 opacity: 0.05,
                 child: CustomPaint(
-                  painter: _HilalPatternPainter(
-                    color: PrayerThemeColors.gold,
-                  ),
+                  painter: _HilalPatternPainter(color: PrayerThemeColors.gold),
                 ),
               ),
             ),
-            
+
             // Content
             Padding(
               padding: EdgeInsets.all(PrayerDimensions.space20),
@@ -74,7 +70,7 @@ class HijriDateCard extends StatelessWidget {
                       children: [
                         // Label
                         Text(
-                          'التاريخ الهجري',
+                          UiL10n.t(context, 'التاريخ الهجري'),
                           style: PrayerTextStyles.arabicCaption(
                             color: PrayerThemeColors.getTextColor(
                               'secondary',
@@ -82,9 +78,9 @@ class HijriDateCard extends StatelessWidget {
                             ),
                           ),
                         ),
-                        
+
                         SizedBox(height: PrayerDimensions.space8),
-                        
+
                         // Hijri Date
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.baseline,
@@ -111,12 +107,12 @@ class HijriDateCard extends StatelessWidget {
                             ),
                           ],
                         ),
-                        
+
                         SizedBox(height: PrayerDimensions.space4),
-                        
+
                         // Hijri Year
                         Text(
-                          '${hijriDate.hYear} هـ',
+                          '',
                           style: PrayerTextStyles.arabicBody(
                             color: PrayerThemeColors.getTextColor(
                               'secondary',
@@ -127,7 +123,7 @@ class HijriDateCard extends StatelessWidget {
                       ],
                     ),
                   ),
-                  
+
                   // Divider
                   Container(
                     width: PrayerDimensions.borderThin,
@@ -147,7 +143,7 @@ class HijriDateCard extends StatelessWidget {
                       ),
                     ),
                   ),
-                  
+
                   // Left Side - Gregorian Date
                   Expanded(
                     child: Column(
@@ -165,9 +161,9 @@ class HijriDateCard extends StatelessWidget {
                             isLarge: true,
                           ),
                         ),
-                        
+
                         SizedBox(height: PrayerDimensions.space4),
-                        
+
                         Text(
                           DateFormat('MMMM', 'ar').format(now),
                           style: PrayerTextStyles.arabicBody(
@@ -178,9 +174,9 @@ class HijriDateCard extends StatelessWidget {
                           ),
                           textAlign: TextAlign.end,
                         ),
-                        
+
                         SizedBox(height: PrayerDimensions.space4),
-                        
+
                         Text(
                           DateFormat('yyyy', 'ar').format(now),
                           style: PrayerTextStyles.arabicCaption(
@@ -196,7 +192,7 @@ class HijriDateCard extends StatelessWidget {
                 ],
               ),
             ),
-            
+
             // Tap Indicator
             if (onTap != null)
               Positioned(
@@ -221,7 +217,7 @@ class HijriDateCard extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        'عرض التقويم',
+                        UiL10n.t(context, 'عرض التقويم'),
                         style: PrayerTextStyles.arabicCaption(
                           color: PrayerThemeColors.gold,
                         ),
@@ -243,21 +239,21 @@ class HijriDateCard extends StatelessWidget {
   }
 
   String _getHijriMonthName(int month) {
-    const months = [
-      'محرم',
-      'صفر',
-      'ربيع الأول',
-      'ربيع الآخر',
-      'جمادى الأولى',
-      'جمادى الآخرة',
-      'رجب',
+    final months = [
+      UiL10n.tStatic('محرم'),
+      UiL10n.tStatic('صفر'),
+      UiL10n.tStatic('ربيع الأول'),
+      UiL10n.tStatic('ربيع الآخر'),
+      UiL10n.tStatic('جمادى الأولى'),
+      UiL10n.tStatic('جمادى الآخرة'),
+      UiL10n.tStatic('رجب'),
       'شعبان',
-      'رمضان',
-      'شوال',
-      'ذو القعدة',
-      'ذو الحجة',
+      UiL10n.tStatic('رمضان'),
+      UiL10n.tStatic('شوال'),
+      UiL10n.tStatic('ذو القعدة'),
+      UiL10n.tStatic('ذو الحجة'),
     ];
-    
+
     return months[month - 1];
   }
 }
@@ -278,7 +274,7 @@ class _HilalPatternPainter extends CustomPainter {
     // Draw crescent moon in top right
     final center = Offset(size.width * 0.85, size.height * 0.2);
     final radius = size.width * 0.15;
-    
+
     // Outer arc
     canvas.drawArc(
       Rect.fromCircle(center: center, radius: radius),
@@ -287,7 +283,7 @@ class _HilalPatternPainter extends CustomPainter {
       false,
       paint,
     );
-    
+
     // Inner arc (to create crescent)
     final innerCenter = Offset(center.dx + radius * 0.3, center.dy);
     canvas.drawArc(
@@ -297,7 +293,7 @@ class _HilalPatternPainter extends CustomPainter {
       false,
       paint..color = color.withValues(alpha: 0.5),
     );
-    
+
     // Draw star
     _drawStar(canvas, paint, Offset(size.width * 0.75, size.height * 0.35), 8);
   }
@@ -305,20 +301,20 @@ class _HilalPatternPainter extends CustomPainter {
   void _drawStar(Canvas canvas, Paint paint, Offset center, double radius) {
     const points = 5;
     final path = Path();
-    
+
     for (int i = 0; i < points * 2; i++) {
       final angle = (i * math.pi) / points - math.pi / 2;
       final r = i % 2 == 0 ? radius : radius * 0.4;
       final x = center.dx + r * math.cos(angle);
       final y = center.dy + r * math.sin(angle);
-      
+
       if (i == 0) {
         path.moveTo(x, y);
       } else {
         path.lineTo(x, y);
       }
     }
-    
+
     path.close();
     canvas.drawPath(path, paint);
   }

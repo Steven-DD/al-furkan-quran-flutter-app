@@ -99,7 +99,7 @@ extension _MushafPronunciationExtension on _MushafViewState {
                     ),
                     const SizedBox(height: 16),
                     Text(
-                      "تحضير ملفات النطق",
+                      UiL10n.t(context, "تحضير ملفات النطق"),
                       style: TextStyle(
                         fontWeight: FontWeight.w900,
                         fontSize: 16,
@@ -320,7 +320,7 @@ extension _MushafPronunciationExtension on _MushafViewState {
                                             CrossAxisAlignment.start,
                                         children: [
                                           Text(
-                                            "نطق الكلمات",
+                                            UiL10n.t(context, "نطق الكلمات"),
                                             style: TextStyle(
                                               fontSize: 18,
                                               fontWeight: FontWeight.w900,
@@ -373,8 +373,8 @@ extension _MushafPronunciationExtension on _MushafViewState {
                                     ),
                                     label: Text(
                                       ayahModeActive
-                                          ? "إيقاف التشغيل"
-                                          : "تشغيل الآية كلمة كلمة",
+                                          ? UiL10n.t(context, "إيقاف التشغيل")
+                                          : UiL10n.t(context, "تشغيل الآية كلمة كلمة"),
                                       style: const TextStyle(
                                         fontWeight: FontWeight.w800,
                                         fontSize: 14,
@@ -535,8 +535,8 @@ extension _MushafPronunciationExtension on _MushafViewState {
                                                           ),
                                                           Text(
                                                             isPlayingWord
-                                                                ? "شغال"
-                                                                : "نطق",
+                                                                ? UiL10n.t(context, "شغال")
+                                                                : UiL10n.t(context, "نطق"),
                                                             style: TextStyle(
                                                               fontSize: 11,
                                                               fontWeight:

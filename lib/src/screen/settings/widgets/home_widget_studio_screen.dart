@@ -8,6 +8,7 @@ import '../../../core/constants/app_fonts.dart';
 import '../../../core/services/ayah_of_the_day_service.dart';
 import 'premium_widget_design.dart';
 import 'prayer_widget_design.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class HomeWidgetStudioScreen extends StatefulWidget {
   const HomeWidgetStudioScreen({super.key});
@@ -60,7 +61,7 @@ class _HomeWidgetStudioScreenState extends State<HomeWidgetStudioScreen> with Ti
   Future<void> _generatePreviewData() async {
     if (_contentType == "azkar") {
       _previewAyahText = "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ العَظِيمِ";
-      _previewSurahName = "ذكر مستحب";
+      _previewSurahName = UiL10n.t(context, "ذكر مستحب");
     } else {
       _previewAyahText = AyahOfTheDayService.formatAyahTextForWidget(
         getVerse(55, 13, verseEndSymbol: false), 
@@ -101,7 +102,7 @@ class _HomeWidgetStudioScreenState extends State<HomeWidgetStudioScreen> with Ti
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Text(
-          "تخصيص الويدجيت",
+          UiL10n.t(context, "تخصيص الويدجيت"),
           style: TextStyle(
             fontFamily: "Cairo-Bold",
             color: isDark ? Colors.white : Colors.black87,
@@ -114,12 +115,12 @@ class _HomeWidgetStudioScreenState extends State<HomeWidgetStudioScreen> with Ti
           labelColor: const Color(0xFF33B18E),
           unselectedLabelColor: Colors.grey,
           labelStyle: const TextStyle(fontFamily: "Cairo-Bold", fontSize: 16),
-          indicatorColor: const Color(0xFF33B18E),
+          indicatorColor: Color(0xFF33B18E),
           indicatorWeight: 3,
           indicatorSize: TabBarIndicatorSize.tab,
-          tabs: const [
-            Tab(text: "الآيات والأذكار"),
-            Tab(text: "مواقيت الصلاة"),
+          tabs: [
+            Tab(text: UiL10n.t(context, "الآيات والأذكار")),
+            Tab(text: UiL10n.t(context, "مواقيت الصلاة")),
           ],
         ),
       ),
@@ -144,19 +145,19 @@ class _HomeWidgetStudioScreenState extends State<HomeWidgetStudioScreen> with Ti
         _buildAyahLivePreview(bgColor),
         const SizedBox(height: 24),
         
-        _buildSectionTitle("المحتوى الأساسي", isDark),
+        _buildSectionTitle(UiL10n.t(context, "المحتوى الأساسي"), isDark),
         _buildContentCard(cardColor, isDark),
         
         const SizedBox(height: 32),
-        _buildSectionTitle("حجم الخط", isDark),
+        _buildSectionTitle(UiL10n.t(context, "حجم الخط"), isDark),
         _buildFontSizeCard(cardColor, isDark),
 
         const SizedBox(height: 32),
-        _buildSectionTitle("الخط العربي", isDark),
+        _buildSectionTitle(UiL10n.t(context, "الخط العربي"), isDark),
         _buildFontCard(cardColor, isDark),
         
         const SizedBox(height: 32),
-        _buildSectionTitle("المظهر الجمالي", isDark),
+        _buildSectionTitle(UiL10n.t(context, "المظهر الجمالي"), isDark),
         _buildThemesGrid(),
         
         const SizedBox(height: 40),
@@ -173,11 +174,11 @@ class _HomeWidgetStudioScreenState extends State<HomeWidgetStudioScreen> with Ti
         _buildPrayerLivePreview(bgColor, isDark),
         const SizedBox(height: 24),
         
-        _buildSectionTitle("طريقة العرض", isDark),
+        _buildSectionTitle(UiL10n.t(context, "طريقة العرض"), isDark),
         _buildPrayerCard(cardColor, isDark),
         
         const SizedBox(height: 32),
-        _buildSectionTitle("المظهر الجمالي", isDark),
+        _buildSectionTitle(UiL10n.t(context, "المظهر الجمالي"), isDark),
         _buildThemesGrid(),
         
         const SizedBox(height: 40),
@@ -214,12 +215,12 @@ class _HomeWidgetStudioScreenState extends State<HomeWidgetStudioScreen> with Ti
 
   Widget _buildPrayerLivePreview(Color bgColor, bool isDark) {
     final mockTimes = {
-      "الفجر": "٠٤:٣٠ ص",
-      "الشروق": "٠٦:٠٥ ص",
-      "الظهر": "١٢:٠٠ م",
-      "العصر": "٠٣:٣٠ م",
-      "المغرب": "٠٦:١٥ م",
-      "العشاء": "٠٧:٤٠ م",
+      UiL10n.t(context, "الفجر"): "٠٤:٣٠ ص",
+      UiL10n.t(context, "الشروق"): "٠٦:٠٥ ص",
+      UiL10n.t(context, "الظهر"): "١٢:٠٠ م",
+      UiL10n.t(context, "العصر"): "٠٣:٣٠ م",
+      UiL10n.t(context, "المغرب"): "٠٦:١٥ م",
+      UiL10n.t(context, "العشاء"): "٠٧:٤٠ م",
     };
     
     return AnimatedSwitcher(
@@ -238,7 +239,7 @@ class _HomeWidgetStudioScreenState extends State<HomeWidgetStudioScreen> with Ti
               themeId: _themeId,
               prayerDisplayMode: _prayerDisplayMode,
               prayerTimes: mockTimes,
-              nextPrayerName: "العصر",
+              nextPrayerName: UiL10n.t(context, "العصر"),
               isDark: isDark,
             ),
           ),
@@ -268,7 +269,7 @@ class _HomeWidgetStudioScreenState extends State<HomeWidgetStudioScreen> with Ti
         children: [
           _buildOptionTile(
             icon: Icons.menu_book_rounded,
-            title: "آية من القرآن الكريم",
+            title: UiL10n.t(context, "آية من القرآن الكريم"),
             isSelected: _contentType == "quran",
             onTap: () async {
               HapticFeedback.selectionClick();
@@ -280,7 +281,7 @@ class _HomeWidgetStudioScreenState extends State<HomeWidgetStudioScreen> with Ti
           _divider(isDark),
           _buildOptionTile(
             icon: Icons.auto_awesome_rounded,
-            title: "ذكر مستحب / ورد يومي",
+            title: UiL10n.t(context, "ذكر مستحب / ورد يومي"),
             isSelected: _contentType == "azkar",
             onTap: () async {
               HapticFeedback.selectionClick();
@@ -330,7 +331,7 @@ class _HomeWidgetStudioScreenState extends State<HomeWidgetStudioScreen> with Ti
         children: [
           _buildOptionTile(
             icon: Icons.access_time_rounded,
-            title: "إظهار الصلاة القادمة فقط",
+            title: UiL10n.t(context, "إظهار الصلاة القادمة فقط"),
             isSelected: _prayerDisplayMode == "next",
             onTap: () {
               HapticFeedback.selectionClick();
@@ -341,7 +342,7 @@ class _HomeWidgetStudioScreenState extends State<HomeWidgetStudioScreen> with Ti
           _divider(isDark),
           _buildOptionTile(
             icon: Icons.view_column_rounded,
-            title: "إظهار كافة مواقيت الصلاة",
+            title: UiL10n.t(context, "إظهار كافة مواقيت الصلاة"),
             isSelected: _prayerDisplayMode == "all",
             onTap: () {
               HapticFeedback.selectionClick();
@@ -352,7 +353,7 @@ class _HomeWidgetStudioScreenState extends State<HomeWidgetStudioScreen> with Ti
           _divider(isDark),
           _buildOptionTile(
             icon: Icons.visibility_off_rounded,
-            title: "تخفي",
+            title: UiL10n.t(context, "تخفي"),
             isSelected: _prayerDisplayMode == "none",
             onTap: () {
               HapticFeedback.selectionClick();
@@ -423,11 +424,11 @@ class _HomeWidgetStudioScreenState extends State<HomeWidgetStudioScreen> with Ti
 
   Widget _buildFontCard(Color cardColor, bool isDark) {
     final Map<String, String> fonts = {
-      "": "تلقائي (حسب المحتوى)",
-      AppFonts.uthmanicHafs: "عثماني حفص المطور",
-      AppFonts.qpcHafs: "مجمع الملك فهد",
-      "AmiriQuran-Regular": "الخط الأميري",
-      AppFonts.alQuranNeo: "خط أحمد حسني",
+      "": UiL10n.t(context, "تلقائي (حسب المحتوى)"),
+      AppFonts.uthmanicHafs: UiL10n.t(context, "عثماني حفص المطور"),
+      AppFonts.qpcHafs: UiL10n.t(context, "مجمع الملك فهد"),
+      "AmiriQuran-Regular": UiL10n.t(context, "الخط الأميري"),
+      AppFonts.alQuranNeo: UiL10n.t(context, "خط أحمد حسني"),
     };
 
     return Container(

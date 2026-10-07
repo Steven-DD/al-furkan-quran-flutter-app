@@ -1047,6 +1047,20 @@ class AppLocalizationsKo extends AppLocalizations {
       '활성화되면 꾸란 아야가 오디오 암송과 동기화되어 자동으로 스크롤됩니다.';
 
   @override
+  String get paragraphMode => 'Paragraph reading';
+
+  @override
+  String get paragraphModeOff => 'Ayah by ayah (no merging)';
+
+  @override
+  String paragraphModeAyahs(int n) {
+    return 'Merged every $n ayahs';
+  }
+
+  @override
+  String get paragraphModePage => 'Merged per mushaf page';
+
+  @override
   String get configuration => '구성';
 
   @override

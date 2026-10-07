@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../core/theme/prayer_theme_colors.dart';
 import '../../core/theme/prayer_dimensions.dart';
 import '../../core/theme/prayer_text_styles.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 /// 🎨 Custom App Bar with blur-glass effect
 /// Features:
@@ -104,7 +105,7 @@ class PrayerTimesAppBar extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Text(
-                                  'الموقع',
+                                  UiL10n.t(context, 'الموقع'),
                                   style: PrayerTextStyles.arabicCaption(
                                     color: PrayerThemeColors.getTextColor(
                                       'secondary',

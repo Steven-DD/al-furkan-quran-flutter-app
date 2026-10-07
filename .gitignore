@@ -86,3 +86,8 @@ android/build/reports/problems/
 
 # IDE artifacts
 desiredFileName.txt
+# Widget Preview related
+.widget_preview/
+
+# Bundled full-quran audio packages (~856MB, build-time generated)
+assets/audio_bundled/

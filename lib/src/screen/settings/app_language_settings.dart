@@ -6,6 +6,8 @@ import "package:al_furkan/src/resources/translation/languages.dart";
 import "package:al_furkan/src/theme/controller/theme_cubit.dart";
 import "package:al_furkan/src/theme/controller/theme_state.dart";
 import "package:al_furkan/src/theme/values/values.dart";
+import "package:al_furkan/src/utils/restart_widget.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 
@@ -66,8 +68,48 @@ class _AppLanguageSettingsState extends State<AppLanguageSettings> {
                           : Icons.circle_outlined,
                       color: themeState.primary,
                     ),
-                    onTap: () {
-                      context.read<LanguageCubit>().changeLanguage(current);
+                    onTap: () async {
+                      final bool changed =
+                          languageState.locale.languageCode !=
+                          current.locale.languageCode;
+                      await context.read<LanguageCubit>().changeLanguage(
+                            current,
+                          );
+                      if (!mounted) return;
+                      if (changed) {
+                        final bool? restartNow = await showDialog<bool>(
+                          context: context,
+                          barrierDismissible: false,
+                          builder: (dialogContext) => AlertDialog(
+                            title: Text(
+                              UiL10n.t(context, "تم تغيير لغة التطبيق"),
+                            ),
+                            content: Text(
+                              UiL10n.t(
+                                context,
+                                UiL10n.t(context, "يجب إعادة تشغيل التطبيق لتطبيق التغييرات بالكامل."),
+                              ),
+                            ),
+                            actions: [
+                              TextButton(
+                                onPressed: () =>
+                                    Navigator.pop(dialogContext, false),
+                                child: Text(UiL10n.t(context, "لاحقاً")),
+                              ),
+                              FilledButton(
+                                onPressed: () =>
+                                    Navigator.pop(dialogContext, true),
+                                child: Text(
+                                  UiL10n.t(context, "إعادة التشغيل الآن"),
+                                ),
+                              ),
+                            ],
+                          ),
+                        );
+                        if (restartNow == true && mounted) {
+                          RestartWidget.restartApp(context);
+                        }
+                      }
                     },
                   ),
                 );

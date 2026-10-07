@@ -6,6 +6,7 @@ import "package:al_furkan/src/screen/mushaf/widgets/wahy_side_drawer.dart";
 
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class PrayerTimePage extends StatefulWidget {
   const PrayerTimePage({super.key});
@@ -37,7 +38,7 @@ class _PrayerTimePageState extends State<PrayerTimePage> {
         elevation: 0,
         centerTitle: true,
         title: Text(
-          "مواقيت الصلاة",
+          UiL10n.t(context, "مواقيت الصلاة"),
           style: TextStyle(
             fontWeight: FontWeight.w600,
             fontSize: 18,
@@ -47,7 +48,7 @@ class _PrayerTimePageState extends State<PrayerTimePage> {
         leading: IconButton(
           onPressed: () => _scaffoldKey.currentState?.openDrawer(),
           icon: Icon(Icons.menu_rounded, color: cs.primary),
-          tooltip: "القائمة الرئيسية",
+          tooltip: UiL10n.t(context, "القائمة الرئيسية"),
         ),
       ),
       body: BlocBuilder<

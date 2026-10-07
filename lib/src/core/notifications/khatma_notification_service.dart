@@ -5,6 +5,7 @@ import "package:permission_handler/permission_handler.dart";
 import "package:hive_ce_flutter/hive_flutter.dart";
 import "package:timezone/data/latest_all.dart" as tz;
 import "package:timezone/timezone.dart" as tz;
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class KhatmaNotificationService {
   KhatmaNotificationService._();
@@ -85,7 +86,7 @@ class KhatmaNotificationService {
     final box = await _openUserBox();
     final lastPage = box.get("wahy_last_page", defaultValue: 0) as int;
 
-    String body = "هذا إشعار تجريبي للختمة.";
+    String body = UiL10n.tStatic("هذا إشعار تجريبي للختمة.");
     if (lastPage > 0) {
       body += "\nلقد توقفت عند الصفحة رقم $lastPage.";
     }
@@ -93,14 +94,14 @@ class KhatmaNotificationService {
     final bigTextStyleInformation = BigTextStyleInformation(
       body,
       htmlFormatBigText: true,
-      contentTitle: "تجربة الإشعارات",
+      contentTitle: UiL10n.tStatic("تجربة الإشعارات"),
       htmlFormatContentTitle: true,
     );
 
     try {
       await _plugin.show(
         999,
-        "تجربة الإشعارات",
+        UiL10n.tStatic("تجربة الإشعارات"),
         body,
         NotificationDetails(
           android: AndroidNotificationDetails(
@@ -125,7 +126,7 @@ class KhatmaNotificationService {
     final box = await _openUserBox();
     final lastPage = box.get("wahy_last_page", defaultValue: 0) as int;
 
-    String body = "افتح المصحف وأكمل وردك النهارده";
+    String body = UiL10n.tStatic("افتح المصحف وأكمل وردك النهارده");
     if (lastPage > 0) {
       body += "\nلقد توقفت عند الصفحة رقم $lastPage.";
     }
@@ -133,16 +134,16 @@ class KhatmaNotificationService {
     final bigTextStyleInformation = BigTextStyleInformation(
       body,
       htmlFormatBigText: true,
-      contentTitle: "تذكير الختمة",
+      contentTitle: UiL10n.tStatic("تذكير الختمة"),
       htmlFormatContentTitle: true,
-      summaryText: "ورد اليوم",
+      summaryText: UiL10n.tStatic("ورد اليوم"),
       htmlFormatSummaryText: true,
     );
 
     try {
       await _plugin.zonedSchedule(
         _dailyReminderId,
-        "تذكير الختمة",
+        UiL10n.tStatic("تذكير الختمة"),
         body,
         _nextInstanceOfTime(time),
         NotificationDetails(
@@ -165,7 +166,7 @@ class KhatmaNotificationService {
       try {
         await _plugin.zonedSchedule(
           _dailyReminderId,
-          "تذكير الختمة",
+          UiL10n.tStatic("تذكير الختمة"),
           body,
           _nextInstanceOfTime(time),
           NotificationDetails(

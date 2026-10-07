@@ -6,6 +6,7 @@ import "package:al_furkan/src/screen/quran_resources/word_info_resources_view.da
 import "package:al_furkan/src/theme/app_colors.dart";
 import "package:flutter/material.dart";
 import "package:flutter_screenutil/flutter_screenutil.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class QuranResourcesView extends StatefulWidget {
   final int initTab;
@@ -19,25 +20,25 @@ class _QuranResourcesViewState extends State<QuranResourcesView>
     with SingleTickerProviderStateMixin {
   late final TabController _tabController;
 
-  static const List<_ResourceCategory> categories = [
+  static List<_ResourceCategory> categories = [
     _ResourceCategory(
-      label: "الترجمات",
+      label: UiL10n.tStatic("الترجمات"),
       icon: Icons.translate_rounded,
     ),
     _ResourceCategory(
-      label: "التفاسير",
+      label: UiL10n.tStatic("التفاسير"),
       icon: Icons.menu_book_rounded,
     ),
     _ResourceCategory(
-      label: "بيانات الكلمات",
+      label: UiL10n.tStatic("بيانات الكلمات"),
       icon: Icons.spellcheck_rounded,
     ),
     _ResourceCategory(
-      label: "المتشابهات",
+      label: UiL10n.tStatic("المتشابهات"),
       icon: Icons.compare_arrows_rounded,
     ),
     _ResourceCategory(
-      label: "النطق اللاتيني",
+      label: UiL10n.tStatic("النطق اللاتيني"),
       icon: Icons.abc_rounded,
     ),
   ];
@@ -64,7 +65,9 @@ class _QuranResourcesViewState extends State<QuranResourcesView>
     final primary = isDark ? AppColors.darkPrimary : AppColors.lightPrimary;
     final bg = isDark ? AppColors.darkBackground : AppColors.lightBackground;
     final textMain = isDark ? AppColors.darkTextMain : AppColors.lightTextMain;
-    final textSub = isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+    final textSub = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.lightTextSecondary;
 
     return Scaffold(
       backgroundColor: bg,
@@ -79,7 +82,7 @@ class _QuranResourcesViewState extends State<QuranResourcesView>
               backgroundColor: bg,
               surfaceTintColor: Colors.transparent,
               title: Text(
-                "المكتبة",
+                UiL10n.t(context, "المكتبة"),
                 style: TextStyle(
                   fontSize: 20.sp,
                   fontWeight: FontWeight.w800,
@@ -91,7 +94,10 @@ class _QuranResourcesViewState extends State<QuranResourcesView>
               flexibleSpace: FlexibleSpaceBar(
                 background: Padding(
                   padding: EdgeInsets.only(
-                    top: kToolbarHeight + MediaQuery.of(context).padding.top + 12.h,
+                    top:
+                        kToolbarHeight +
+                        MediaQuery.of(context).padding.top +
+                        12.h,
                     left: 20.w,
                     right: 20.w,
                   ),
@@ -99,7 +105,10 @@ class _QuranResourcesViewState extends State<QuranResourcesView>
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "اختَر الموارد اللي محتاجها وحمّلها على جهازك",
+                        UiL10n.t(
+                          context,
+                          "اختَر الموارد اللي محتاجها وحمّلها على جهازك",
+                        ),
                         style: TextStyle(
                           fontSize: 12.sp,
                           fontWeight: FontWeight.w500,
@@ -116,9 +125,7 @@ class _QuranResourcesViewState extends State<QuranResourcesView>
                 child: Container(
                   margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
                   decoration: BoxDecoration(
-                    color: isDark
-                        ? AppColors.darkCard
-                        : AppColors.lightSurface,
+                    color: isDark ? AppColors.darkCard : AppColors.lightSurface,
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(
                       color: isDark
@@ -131,7 +138,10 @@ class _QuranResourcesViewState extends State<QuranResourcesView>
                     controller: _tabController,
                     isScrollable: true,
                     physics: const BouncingScrollPhysics(),
-                    padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 4.h),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 4.w,
+                      vertical: 4.h,
+                    ),
                     labelColor: Colors.white,
                     unselectedLabelColor: textSub,
                     indicator: BoxDecoration(
@@ -198,8 +208,5 @@ class _QuranResourcesViewState extends State<QuranResourcesView>
 class _ResourceCategory {
   final String label;
   final IconData icon;
-  const _ResourceCategory({
-    required this.label,
-    required this.icon,
-  });
+  const _ResourceCategory({required this.label, required this.icon});
 }

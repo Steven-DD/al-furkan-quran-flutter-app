@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:file_picker/file_picker.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 /// معلومات الخط
 class FontInfo {
@@ -14,7 +15,7 @@ class FontInfo {
   final String description;
   final String preview;
 
-  const FontInfo({
+  FontInfo({
     required this.name,
     required this.nameAr,
     required this.url,
@@ -32,210 +33,210 @@ class RemoteFontLoader {
   RemoteFontLoader._internal();
 
   // خطوط القرآن من مصادر مجانية (20 خط)
-  static const Map<String, FontInfo> quranFonts = {
+  static Map<String, FontInfo> quranFonts = {
     'Amiri': FontInfo(
       name: 'Amiri',
-      nameAr: 'أميري',
+      nameAr: UiL10n.tStatic('أميري'),
       url: 'https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap',
-      category: 'قرآن',
-      description: 'خط أميري الكلاسيكي - مثالي للقرآن',
+      category: UiL10n.tStatic('قرآن'),
+      description: UiL10n.tStatic('خط أميري الكلاسيكي - مثالي للقرآن'),
       preview: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
     ),
     'Scheherazade New': FontInfo(
       name: 'Scheherazade New',
-      nameAr: 'شهرزاد الجديد',
+      nameAr: UiL10n.tStatic('شهرزاد الجديد'),
       url: 'https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&display=swap',
-      category: 'قرآن',
-      description: 'خط شهرزاد المحدث - واضح وجميل',
+      category: UiL10n.tStatic('قرآن'),
+      description: UiL10n.tStatic('خط شهرزاد المحدث - واضح وجميل'),
       preview: 'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ',
     ),
     'Lateef': FontInfo(
       name: 'Lateef',
-      nameAr: 'لطيف',
+      nameAr: UiL10n.tStatic('لطيف'),
       url: 'https://fonts.googleapis.com/css2?family=Lateef:wght@400;700&display=swap',
-      category: 'قرآن',
-      description: 'خط لطيف - بسيط وأنيق',
+      category: UiL10n.tStatic('قرآن'),
+      description: UiL10n.tStatic('خط لطيف - بسيط وأنيق'),
       preview: 'الرَّحْمَٰنِ الرَّحِيمِ',
     ),
     'Aref Ruqaa': FontInfo(
       name: 'Aref Ruqaa',
-      nameAr: 'عارف رقعة',
+      nameAr: UiL10n.tStatic('عارف رقعة'),
       url: 'https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap',
-      category: 'قرآن',
-      description: 'خط الرقعة - تقليدي وواضح',
+      category: UiL10n.tStatic('قرآن'),
+      description: UiL10n.tStatic('خط الرقعة - تقليدي وواضح'),
       preview: 'مَالِكِ يَوْمِ الدِّينِ',
     ),
     'Reem Kufi': FontInfo(
       name: 'Reem Kufi',
-      nameAr: 'ريم كوفي',
+      nameAr: UiL10n.tStatic('ريم كوفي'),
       url: 'https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&display=swap',
-      category: 'قرآن',
-      description: 'خط كوفي عصري - مميز وجذاب',
+      category: UiL10n.tStatic('قرآن'),
+      description: UiL10n.tStatic('خط كوفي عصري - مميز وجذاب'),
       preview: 'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ',
     ),
     'Harmattan': FontInfo(
       name: 'Harmattan',
-      nameAr: 'هرمتان',
+      nameAr: UiL10n.tStatic('هرمتان'),
       url: 'https://fonts.googleapis.com/css2?family=Harmattan:wght@400;700&display=swap',
-      category: 'قرآن',
-      description: 'خط هرمتان - نسخ واضح',
+      category: UiL10n.tStatic('قرآن'),
+      description: UiL10n.tStatic('خط هرمتان - نسخ واضح'),
       preview: 'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ',
     ),
     'Markazi Text': FontInfo(
       name: 'Markazi Text',
-      nameAr: 'مركزي',
+      nameAr: UiL10n.tStatic('مركزي'),
       url: 'https://fonts.googleapis.com/css2?family=Markazi+Text:wght@400;500;600;700&display=swap',
-      category: 'قرآن',
-      description: 'خط مركزي - احترافي للنصوص',
+      category: UiL10n.tStatic('قرآن'),
+      description: UiL10n.tStatic('خط مركزي - احترافي للنصوص'),
       preview: 'صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ',
     ),
     'Changa': FontInfo(
       name: 'Changa',
-      nameAr: 'شانجا',
+      nameAr: UiL10n.tStatic('شانجا'),
       url: 'https://fonts.googleapis.com/css2?family=Changa:wght@200;300;400;500;600;700;800&display=swap',
-      category: 'قرآن',
-      description: 'خط شانجا - عصري وأنيق',
+      category: UiL10n.tStatic('قرآن'),
+      description: UiL10n.tStatic('خط شانجا - عصري وأنيق'),
       preview: 'غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ',
     ),
     'El Messiri': FontInfo(
       name: 'El Messiri',
-      nameAr: 'المسيري',
+      nameAr: UiL10n.tStatic('المسيري'),
       url: 'https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&display=swap',
-      category: 'قرآن',
-      description: 'خط المسيري - تقليدي محدث',
+      category: UiL10n.tStatic('قرآن'),
+      description: UiL10n.tStatic('خط المسيري - تقليدي محدث'),
       preview: 'وَلَا الضَّالِّينَ',
     ),
     'Katibeh': FontInfo(
       name: 'Katibeh',
-      nameAr: 'كاتبة',
+      nameAr: UiL10n.tStatic('كاتبة'),
       url: 'https://fonts.googleapis.com/css2?family=Katibeh&display=swap',
-      category: 'قرآن',
-      description: 'خط كاتبة - خط يد جميل',
+      category: UiL10n.tStatic('قرآن'),
+      description: UiL10n.tStatic('خط كاتبة - خط يد جميل'),
       preview: 'قُلْ هُوَ اللَّهُ أَحَدٌ',
     ),
   };
 
   // خطوط التطبيق من Google Fonts (30+ خط)
-  static const Map<String, FontInfo> appFonts = {
+  static Map<String, FontInfo> appFonts = {
     'Cairo': FontInfo(
       name: 'Cairo',
-      nameAr: 'القاهرة',
+      nameAr: UiL10n.tStatic('القاهرة'),
       url: 'https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&display=swap',
-      category: 'تطبيق',
-      description: 'خط القاهرة - الأكثر شعبية',
-      preview: 'خط القاهرة الاحترافي',
+      category: UiL10n.tStatic('تطبيق'),
+      description: UiL10n.tStatic('خط القاهرة - الأكثر شعبية'),
+      preview: UiL10n.tStatic('خط القاهرة الاحترافي'),
     ),
     'Noto Sans Arabic': FontInfo(
       name: 'Noto Sans Arabic',
-      nameAr: 'نوتو سانس',
+      nameAr: UiL10n.tStatic('نوتو سانس'),
       url: 'https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@100;200;300;400;500;600;700;800;900&display=swap',
-      category: 'تطبيق',
-      description: 'نوتو سانس - واضح وعصري',
-      preview: 'خط نوتو سانس العربي',
+      category: UiL10n.tStatic('تطبيق'),
+      description: UiL10n.tStatic('نوتو سانس - واضح وعصري'),
+      preview: UiL10n.tStatic('خط نوتو سانس العربي'),
     ),
     'Tajawal': FontInfo(
       name: 'Tajawal',
-      nameAr: 'تجوال',
+      nameAr: UiL10n.tStatic('تجوال'),
       url: 'https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500;700;800;900&display=swap',
-      category: 'تطبيق',
-      description: 'تجوال - بسيط وأنيق',
-      preview: 'خط تجوال الجميل',
+      category: UiL10n.tStatic('تطبيق'),
+      description: UiL10n.tStatic('تجوال - بسيط وأنيق'),
+      preview: UiL10n.tStatic('خط تجوال الجميل'),
     ),
     'Almarai': FontInfo(
       name: 'Almarai',
-      nameAr: 'المرعي',
+      nameAr: UiL10n.tStatic('المرعي'),
       url: 'https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap',
-      category: 'تطبيق',
-      description: 'المرعي - احترافي',
-      preview: 'خط المرعي الاحترافي',
+      category: UiL10n.tStatic('تطبيق'),
+      description: UiL10n.tStatic('المرعي - احترافي'),
+      preview: UiL10n.tStatic('خط المرعي الاحترافي'),
     ),
     'IBM Plex Sans Arabic': FontInfo(
       name: 'IBM Plex Sans Arabic',
-      nameAr: 'آي بي إم',
+      nameAr: UiL10n.tStatic('آي بي إم'),
       url: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&display=swap',
-      category: 'تطبيق',
-      description: 'IBM - تقني وحديث',
-      preview: 'خط آي بي إم العربي',
+      category: UiL10n.tStatic('تطبيق'),
+      description: UiL10n.tStatic('IBM - تقني وحديث'),
+      preview: UiL10n.tStatic('خط آي بي إم العربي'),
     ),
     'Rubik': FontInfo(
       name: 'Rubik',
-      nameAr: 'روبيك',
+      nameAr: UiL10n.tStatic('روبيك'),
       url: 'https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&display=swap',
-      category: 'تطبيق',
-      description: 'روبيك - عصري ومرن',
-      preview: 'خط روبيك الحديث',
+      category: UiL10n.tStatic('تطبيق'),
+      description: UiL10n.tStatic('روبيك - عصري ومرن'),
+      preview: UiL10n.tStatic('خط روبيك الحديث'),
     ),
     'Lalezar': FontInfo(
       name: 'Lalezar',
-      nameAr: 'لاليزار',
+      nameAr: UiL10n.tStatic('لاليزار'),
       url: 'https://fonts.googleapis.com/css2?family=Lalezar&display=swap',
-      category: 'تطبيق',
-      description: 'لاليزار - جريء وقوي',
-      preview: 'خط لاليزار القوي',
+      category: UiL10n.tStatic('تطبيق'),
+      description: UiL10n.tStatic('لاليزار - جريء وقوي'),
+      preview: UiL10n.tStatic('خط لاليزار القوي'),
     ),
     'Mada': FontInfo(
       name: 'Mada',
-      nameAr: 'مدى',
+      nameAr: UiL10n.tStatic('مدى'),
       url: 'https://fonts.googleapis.com/css2?family=Mada:wght@200;300;400;500;600;700;900&display=swap',
-      category: 'تطبيق',
-      description: 'مدى - متعدد الاستخدامات',
-      preview: 'خط مدى المتنوع',
+      category: UiL10n.tStatic('تطبيق'),
+      description: UiL10n.tStatic('مدى - متعدد الاستخدامات'),
+      preview: UiL10n.tStatic('خط مدى المتنوع'),
     ),
     'Jomhuria': FontInfo(
       name: 'Jomhuria',
-      nameAr: 'جمهورية',
+      nameAr: UiL10n.tStatic('جمهورية'),
       url: 'https://fonts.googleapis.com/css2?family=Jomhuria&display=swap',
-      category: 'تطبيق',
-      description: 'جمهورية - تقليدي أنيق',
-      preview: 'خط الجمهورية',
+      category: UiL10n.tStatic('تطبيق'),
+      description: UiL10n.tStatic('جمهورية - تقليدي أنيق'),
+      preview: UiL10n.tStatic('خط الجمهورية'),
     ),
     'Lemonada': FontInfo(
       name: 'Lemonada',
-      nameAr: 'ليمونادا',
+      nameAr: UiL10n.tStatic('ليمونادا'),
       url: 'https://fonts.googleapis.com/css2?family=Lemonada:wght@300;400;500;600;700&display=swap',
-      category: 'تطبيق',
-      description: 'ليمونادا - مرح ومميز',
-      preview: 'خط ليمونادا المرح',
+      category: UiL10n.tStatic('تطبيق'),
+      description: UiL10n.tStatic('ليمونادا - مرح ومميز'),
+      preview: UiL10n.tStatic('خط ليمونادا المرح'),
     ),
     'Baloo Bhaijaan 2': FontInfo(
       name: 'Baloo Bhaijaan 2',
-      nameAr: 'بالو بهايجان',
+      nameAr: UiL10n.tStatic('بالو بهايجان'),
       url: 'https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&display=swap',
-      category: 'تطبيق',
-      description: 'بالو - ودود ومريح',
-      preview: 'خط بالو الودود',
+      category: UiL10n.tStatic('تطبيق'),
+      description: UiL10n.tStatic('بالو - ودود ومريح'),
+      preview: UiL10n.tStatic('خط بالو الودود'),
     ),
     'Vibes': FontInfo(
       name: 'Vibes',
-      nameAr: 'فايبز',
+      nameAr: UiL10n.tStatic('فايبز'),
       url: 'https://fonts.googleapis.com/css2?family=Vibes&display=swap',
-      category: 'تطبيق',
-      description: 'فايبز - خط يد فني',
-      preview: 'خط فايبز الفني',
+      category: UiL10n.tStatic('تطبيق'),
+      description: UiL10n.tStatic('فايبز - خط يد فني'),
+      preview: UiL10n.tStatic('خط فايبز الفني'),
     ),
     'Rakkas': FontInfo(
       name: 'Rakkas',
-      nameAr: 'رقاص',
+      nameAr: UiL10n.tStatic('رقاص'),
       url: 'https://fonts.googleapis.com/css2?family=Rakkas&display=swap',
-      category: 'تطبيق',
-      description: 'رقاص - زخرفي جميل',
-      preview: 'خط رقاص الزخرفي',
+      category: UiL10n.tStatic('تطبيق'),
+      description: UiL10n.tStatic('رقاص - زخرفي جميل'),
+      preview: UiL10n.tStatic('خط رقاص الزخرفي'),
     ),
     'Mirza': FontInfo(
       name: 'Mirza',
-      nameAr: 'ميرزا',
+      nameAr: UiL10n.tStatic('ميرزا'),
       url: 'https://fonts.googleapis.com/css2?family=Mirza:wght@400;500;600;700&display=swap',
-      category: 'تطبيق',
-      description: 'ميرزا - كلاسيكي راقي',
-      preview: 'خط ميرزا الراقي',
+      category: UiL10n.tStatic('تطبيق'),
+      description: UiL10n.tStatic('ميرزا - كلاسيكي راقي'),
+      preview: UiL10n.tStatic('خط ميرزا الراقي'),
     ),
     'Kufam': FontInfo(
       name: 'Kufam',
-      nameAr: 'كوفام',
+      nameAr: UiL10n.tStatic('كوفام'),
       url: 'https://fonts.googleapis.com/css2?family=Kufam:wght@400;500;600;700;800;900&display=swap',
-      category: 'تطبيق',
-      description: 'كوفام - كوفي حديث',
-      preview: 'خط كوفام الحديث',
+      category: UiL10n.tStatic('تطبيق'),
+      description: UiL10n.tStatic('كوفام - كوفي حديث'),
+      preview: UiL10n.tStatic('خط كوفام الحديث'),
     ),
   };
 
@@ -247,7 +248,7 @@ class RemoteFontLoader {
     try {
       _fontCacheBox = await Hive.openBox('font_cache');
     } catch (e) {
-      debugPrint('❌ فشل فتح صندوق الخطوط: $e');
+      debugPrint('');
     }
   }
 
@@ -266,12 +267,12 @@ class RemoteFontLoader {
         return true;
       }
 
-      debugPrint('⬇️ تحميل خط: $fontName');
+      debugPrint('');
 
       // تحميل CSS للحصول على رابط الخط
       final cssResponse = await http.get(Uri.parse(cssUrl));
       if (cssResponse.statusCode != 200) {
-        debugPrint('❌ فشل تحميل CSS للخط: $fontName');
+        debugPrint('');
         return false;
       }
 
@@ -289,7 +290,7 @@ class RemoteFontLoader {
       // تحميل ملف الخط
       final fontResponse = await http.get(Uri.parse(fontUrl));
       if (fontResponse.statusCode != 200) {
-        debugPrint('❌ فشل تحميل ملف الخط: $fontName');
+        debugPrint('');
         return false;
       }
 
@@ -309,10 +310,10 @@ class RemoteFontLoader {
       await _fontCacheBox?.put('font_$fontName', fontFile.path);
       _downloadedFonts[fontName] = true;
 
-      debugPrint('✅ تم تحميل الخط: $fontName');
+      debugPrint('');
       return true;
     } catch (e) {
-      debugPrint('❌ خطأ في تحميل الخط $fontName: $e');
+      debugPrint(': ');
       return false;
     }
   }
@@ -341,14 +342,14 @@ class RemoteFontLoader {
       // التحقق من نوع الملف
       final extension = file.extension?.toLowerCase();
       if (extension != 'ttf' && extension != 'otf') {
-        debugPrint('❌ نوع الملف غير مدعوم: $extension');
+        debugPrint('');
         return false;
       }
 
       // اسم الخط (من اسم الملف)
       final fontName = file.name.replaceAll(RegExp(r'\.(ttf|otf)$'), '');
       
-      debugPrint('📤 رفع خط مخصص: $fontName');
+      debugPrint('');
 
       // نسخ الخط إلى مجلد التطبيق
       final directory = await getApplicationDocumentsDirectory();
@@ -365,10 +366,10 @@ class RemoteFontLoader {
       await _fontCacheBox?.put('font_custom_$fontName', targetFile.path);
       _downloadedFonts['custom_$fontName'] = true;
 
-      debugPrint('✅ تم رفع الخط المخصص: $fontName');
+      debugPrint('');
       return true;
     } catch (e) {
-      debugPrint('❌ خطأ في رفع الخط المخصص: $e');
+      debugPrint('');
       return false;
     }
   }
@@ -408,7 +409,7 @@ class RemoteFontLoader {
     final allFonts = {...quranFonts, ...appFonts};
     
     if (!allFonts.containsKey(fontName)) {
-      debugPrint('❌ الخط غير موجود: $fontName');
+      debugPrint('');
       return false;
     }
 
@@ -455,10 +456,10 @@ class RemoteFontLoader {
         }
         await _fontCacheBox?.delete('font_$fontName');
         _downloadedFonts.remove(fontName);
-        debugPrint('🗑️ تم حذف الخط: $fontName');
+        debugPrint('');
       }
     } catch (e) {
-      debugPrint('❌ خطأ في حذف الخط $fontName: $e');
+      debugPrint(': ');
     }
   }
 
@@ -477,7 +478,7 @@ class RemoteFontLoader {
       
       debugPrint('🗑️ تم حذف كل الخطوط');
     } catch (e) {
-      debugPrint('❌ خطأ في حذف الخطوط: $e');
+      debugPrint('');
     }
   }
 
@@ -500,7 +501,7 @@ class RemoteFontLoader {
 
       return totalSize / (1024 * 1024); // MB
     } catch (e) {
-      debugPrint('❌ خطأ في حساب حجم الخطوط: $e');
+      debugPrint('');
       return 0;
     }
   }
@@ -539,7 +540,7 @@ class RemoteFontLoader {
                     const Icon(Icons.error_outline, size: 48, color: Colors.red),
                     const SizedBox(height: 16),
                     Text(
-                      'فشل تحميل الخط: $fontName',
+                      '',
                       style: const TextStyle(color: Colors.red),
                     ),
                   ],

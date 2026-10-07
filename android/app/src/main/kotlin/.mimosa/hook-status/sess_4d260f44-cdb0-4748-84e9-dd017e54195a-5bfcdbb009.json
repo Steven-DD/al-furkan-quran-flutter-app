@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "mimosa-hook-status/v1",
+  "recordedAt": "2026-10-01T18:30:31.806Z",
+  "sessionId": "sess_4d260f44-cdb0-4748-84e9-dd017e54195a",
+  "event": "PostToolUse",
+  "toolName": "Edit",
+  "file": "D:\\readapp\\al_furkan\\android\\app\\src\\main\\AndroidManifest.xml",
+  "outcome": "clear",
+  "coverage": "complete",
+  "findingCount": 0,
+  "durationMs": 5,
+  "hostState": "hook_complete",
+  "reportHint": ".mimosa/reports/"
+}

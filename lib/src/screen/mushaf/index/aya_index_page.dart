@@ -11,6 +11,7 @@ import "package:al_furkan/src/utils/quran_ayahs_function/get_page_number.dart";
 import "package:al_furkan/src/utils/quran_resources/quran_script_function.dart";
 import "package:al_furkan/src/widget/quran_script/model/script_info.dart";
 import "package:qcf_quran/qcf_quran.dart" hide getPageNumber;
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class AyaIndexPage extends StatefulWidget {
   final int initialTabIndex;
@@ -18,7 +19,7 @@ class AyaIndexPage extends StatefulWidget {
   final void Function(int page, String ayahKey)? onOpenLocation;
 
   const AyaIndexPage({
-    super.key, 
+    super.key,
     this.initialTabIndex = 4,
     this.isEmbedded = false,
     this.onOpenLocation,
@@ -55,41 +56,44 @@ class _AyaIndexPageState extends State<AyaIndexPage>
 
     return Scaffold(
       backgroundColor: cs.surface,
-      appBar: widget.isEmbedded ? null : AppBar(
-        title: Text(
-          "الفهرس",
-          style: TextStyle(
-            color: cs.onSurface,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        backgroundColor: cs.surface,
-        elevation: 0,
-        centerTitle: true,
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios_new_rounded, color: cs.primary),
-          onPressed: () => Navigator.pop(context),
-        ),
-      ),
+      appBar: widget.isEmbedded
+          ? null
+          : AppBar(
+              title: Text(
+                UiL10n.t(context, "الفهرس"),
+                style: TextStyle(
+                  color: cs.onSurface,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              backgroundColor: cs.surface,
+              elevation: 0,
+              centerTitle: true,
+              leading: IconButton(
+                icon: Icon(Icons.arrow_back_ios_new_rounded, color: cs.primary),
+                onPressed: () => Navigator.pop(context),
+              ),
+            ),
       body: SafeArea(
         top: widget.isEmbedded,
         child: Column(
           children: [
-          // Body content will dynamically load based on selected tab
-          Expanded(
-            child: TabBarView(
-              controller: _tabController,
-              children: [
-                _buildNotesTab(),
-                _buildStarredTab(),
-                _buildSeparatorsTab(cs, isDark),
-                _buildKhatmaTab(),
-                _buildSurahsTab(),
-              ],
+            // Body content will dynamically load based on selected tab
+            Expanded(
+              child: TabBarView(
+                controller: _tabController,
+                children: [
+                  _buildNotesTab(),
+                  _buildStarredTab(),
+                  _buildSeparatorsTab(cs, isDark),
+                  _buildKhatmaTab(),
+                  _buildSurahsTab(),
+                ],
+              ),
             ),
-          ),
-        ],
-      )),
+          ],
+        ),
+      ),
       extendBody: true,
       bottomNavigationBar: _buildBottomTabBar(cs, isDark),
     );
@@ -104,26 +108,43 @@ class _AyaIndexPageState extends State<AyaIndexPage>
             color: cs.surface.withValues(alpha: 0.85),
             border: Border(
               top: BorderSide(
-                color: isDark ? Colors.white10 : Colors.black.withValues(alpha: 0.08),
+                color: isDark
+                    ? Colors.white10
+                    : Colors.black.withValues(alpha: 0.08),
                 width: 1.0,
               ),
             ),
           ),
-      child: TabBar(
-        controller: _tabController,
-        labelColor: cs.primary,
-        unselectedLabelColor: Colors.grey,
-        indicatorColor: cs.primary,
-        indicatorWeight: 3,
-        labelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 11),
-        tabs: const [
-          Tab(text: "ملاحظات", icon: Icon(Icons.sticky_note_2_rounded)),
-          Tab(text: "مميزة", icon: Icon(Icons.star_rounded)),
-          Tab(text: "الفواصل", icon: Icon(Icons.bookmark_rounded)),
-          Tab(text: "الختمة", icon: Icon(Icons.check_circle_rounded)),
-          Tab(text: "السور", icon: Icon(Icons.format_list_bulleted_rounded)),
-        ],
-      ),
+          child: TabBar(
+            controller: _tabController,
+            labelColor: cs.primary,
+            unselectedLabelColor: Colors.grey,
+            indicatorColor: cs.primary,
+            indicatorWeight: 3,
+            labelStyle: TextStyle(fontWeight: FontWeight.bold, fontSize: 11),
+            tabs: [
+              Tab(
+                text: UiL10n.t(context, "ملاحظات"),
+                icon: Icon(Icons.sticky_note_2_rounded),
+              ),
+              Tab(
+                text: UiL10n.t(context, "مميزة"),
+                icon: Icon(Icons.star_rounded),
+              ),
+              Tab(
+                text: UiL10n.t(context, "الفواصل"),
+                icon: Icon(Icons.bookmark_rounded),
+              ),
+              Tab(
+                text: UiL10n.t(context, "الختمة"),
+                icon: Icon(Icons.check_circle_rounded),
+              ),
+              Tab(
+                text: UiL10n.t(context, "السور"),
+                icon: Icon(Icons.format_list_bulleted_rounded),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -144,7 +165,8 @@ class _AyaIndexPageState extends State<AyaIndexPage>
     return ValueListenableBuilder<Box>(
       valueListenable: Hive.box("user").listenable(keys: ["wahy_bookmarks"]),
       builder: (context, box, _) {
-        final rawBookmarks = box.get("wahy_bookmarks", defaultValue: const []) as List?;
+        final rawBookmarks =
+            box.get("wahy_bookmarks", defaultValue: const []) as List?;
         final starred = (rawBookmarks ?? const [])
             .map((e) => Map<String, dynamic>.from(e as Map))
             .where((e) {
@@ -161,10 +183,14 @@ class _AyaIndexPageState extends State<AyaIndexPage>
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.star_outline_rounded, size: 56, color: Colors.grey.withValues(alpha: 0.4)),
+                Icon(
+                  Icons.star_outline_rounded,
+                  size: 56,
+                  color: Colors.grey.withValues(alpha: 0.4),
+                ),
                 const SizedBox(height: 14),
                 Text(
-                  "لا توجد آيات مميزة بنجمة",
+                  UiL10n.t(context, "لا توجد آيات مميزة بنجمة"),
                   style: TextStyle(
                     fontWeight: FontWeight.w800,
                     fontSize: 16,
@@ -173,7 +199,7 @@ class _AyaIndexPageState extends State<AyaIndexPage>
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  "اضغط مطولاً على آية واختر ★ لتمييزها",
+                  UiL10n.t(context, "اضغط مطولاً على آية واختر ★ لتمييزها"),
                   style: TextStyle(
                     fontSize: 13,
                     color: cs.onSurface.withValues(alpha: 0.35),
@@ -189,7 +215,9 @@ class _AyaIndexPageState extends State<AyaIndexPage>
           itemCount: starred.length,
           separatorBuilder: (_, _) => Divider(
             height: 1,
-            color: isDark ? Colors.white10 : Colors.black.withValues(alpha: 0.06),
+            color: isDark
+                ? Colors.white10
+                : Colors.black.withValues(alpha: 0.06),
             indent: 20,
             endIndent: 20,
           ),
@@ -208,8 +236,15 @@ class _AyaIndexPageState extends State<AyaIndexPage>
             final ayahPreview = _getAyahPreview(ayahKey);
 
             return ListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              leading: const Icon(Icons.star_rounded, color: Color(0xFFFFB300), size: 28),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 8,
+                vertical: 4,
+              ),
+              leading: const Icon(
+                Icons.star_rounded,
+                color: Color(0xFFFFB300),
+                size: 28,
+              ),
               title: Text(
                 "$surahName: الآية $verseText",
                 style: TextStyle(
@@ -259,12 +294,14 @@ class _AyaIndexPageState extends State<AyaIndexPage>
         parts[1],
       );
       final clean = words
-          .map((w) => w
-              .replaceAll(RegExp(r"<[^>]+>"), "")
-              .replaceAll("\uFD3E", "")
-              .replaceAll("\uFD3F", "")
-              .replaceAll(RegExp(r"[0-9\u0660-\u0669]+"), "")
-              .trim())
+          .map(
+            (w) => w
+                .replaceAll(RegExp(r"<[^>]+>"), "")
+                .replaceAll("\uFD3E", "")
+                .replaceAll("\uFD3F", "")
+                .replaceAll(RegExp(r"[0-9\u0660-\u0669]+"), "")
+                .trim(),
+          )
           .where((w) => w.isNotEmpty)
           .toList();
       if (clean.isEmpty) return "";
@@ -279,7 +316,8 @@ class _AyaIndexPageState extends State<AyaIndexPage>
     return ValueListenableBuilder<Box>(
       valueListenable: Hive.box("user").listenable(keys: ["wahy_bookmarks"]),
       builder: (context, box, _) {
-        final rawBookmarks = box.get("wahy_bookmarks", defaultValue: const []) as List?;
+        final rawBookmarks =
+            box.get("wahy_bookmarks", defaultValue: const []) as List?;
         final bookmarks = (rawBookmarks ?? const [])
             .map((e) => Map<String, dynamic>.from(e as Map))
             .toList()
@@ -289,7 +327,7 @@ class _AyaIndexPageState extends State<AyaIndexPage>
         if (bookmarks.isEmpty) {
           return Center(
             child: Text(
-              "لا توجد فواصل محفظة",
+              UiL10n.t(context, "لا توجد فواصل محفظة"),
               style: TextStyle(
                 color: cs.onSurface.withValues(alpha: 0.5),
                 fontSize: 16,
@@ -302,7 +340,9 @@ class _AyaIndexPageState extends State<AyaIndexPage>
           itemCount: bookmarks.length,
           separatorBuilder: (_, _) => Divider(
             height: 1,
-            color: isDark ? Colors.white10 : Colors.black.withValues(alpha: 0.06),
+            color: isDark
+                ? Colors.white10
+                : Colors.black.withValues(alpha: 0.06),
             indent: 20,
             endIndent: 20,
           ),
@@ -310,13 +350,16 @@ class _AyaIndexPageState extends State<AyaIndexPage>
             final bm = bookmarks[index];
             final ayahKey = bm["ayahKey"] as String? ?? "";
             final colorName = bm["color"] as String? ?? "green";
-            
+
             final parts = ayahKey.split(":");
             if (parts.length != 2) return const SizedBox.shrink();
-            
+
             final surahNum = int.tryParse(parts[0]) ?? 1;
             final surahName = getSurahNameArabic(surahNum);
-            final verseNumber = localizedNumber(context, int.tryParse(parts[1]) ?? 1);
+            final verseNumber = localizedNumber(
+              context,
+              int.tryParse(parts[1]) ?? 1,
+            );
             final ayahPreview = _getAyahPreview(ayahKey);
 
             Color iconColor = cs.primary;
@@ -325,7 +368,10 @@ class _AyaIndexPageState extends State<AyaIndexPage>
             if (colorName == "blue") iconColor = Colors.blue;
 
             return ListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 24,
+                vertical: 8,
+              ),
               leading: Icon(Icons.bookmark_rounded, color: iconColor, size: 28),
               title: Text(
                 "$surahName: الآية $verseNumber",
@@ -352,20 +398,27 @@ class _AyaIndexPageState extends State<AyaIndexPage>
                     )
                   : null,
               trailing: IconButton(
-                icon: const Icon(Icons.delete_outline_rounded, color: Colors.grey),
+                icon: const Icon(
+                  Icons.delete_outline_rounded,
+                  color: Colors.grey,
+                ),
                 onPressed: () {
-                   final newBookmarks = List<Map<String, dynamic>>.from(bookmarks.reversed);
-                   newBookmarks.removeWhere((element) => element["ayahKey"] == ayahKey);
-                   box.put("wahy_bookmarks", newBookmarks);
+                  final newBookmarks = List<Map<String, dynamic>>.from(
+                    bookmarks.reversed,
+                  );
+                  newBookmarks.removeWhere(
+                    (element) => element["ayahKey"] == ayahKey,
+                  );
+                  box.put("wahy_bookmarks", newBookmarks);
                 },
               ),
               onTap: () {
-                 if (widget.onOpenLocation != null) {
-                   final p = getPageNumber(ayahKey) ?? 1;
-                   widget.onOpenLocation!(p, ayahKey);
-                 } else {
-                   Navigator.pop(context, {"page": 1, "ayahKey": ayahKey});
-                 }
+                if (widget.onOpenLocation != null) {
+                  final p = getPageNumber(ayahKey) ?? 1;
+                  widget.onOpenLocation!(p, ayahKey);
+                } else {
+                  Navigator.pop(context, {"page": 1, "ayahKey": ayahKey});
+                }
               },
             );
           },

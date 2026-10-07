@@ -5,6 +5,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:gap/gap.dart";
 import "package:flutter_animate/flutter_animate.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 // ═══════════════════════════════════════════════════════════════════
 //  IDRISIUM Ayah Repeat Bottom Sheet — تكرار الآية أو النطاق
@@ -47,13 +48,13 @@ class AyahRepeatBottomSheet extends StatelessWidget {
 
               // ─── Title ───
               Directionality(
-                textDirection: TextDirection.rtl,
+                textDirection: UiL10n.rtl(context),
                 child: Row(
                   children: [
                     Icon(Icons.repeat_rounded, color: accent, size: 22),
                     const Gap(10),
                     Text(
-                      "تكرار التلاوة",
+                      UiL10n.t(context, "تكرار التلاوة"),
                       style: TextStyle(
                         color: isDark ? const Color(0xFFF8F9FA) : const Color(0xFF212529),
                         fontWeight: FontWeight.w800,
@@ -77,9 +78,9 @@ class AyahRepeatBottomSheet extends StatelessWidget {
 
               // ─── Repeat Single Ayah ───
               Directionality(
-                textDirection: TextDirection.rtl,
+                textDirection: UiL10n.rtl(context),
                 child: Text(
-                  "تكرار الآية الحالية",
+                  UiL10n.t(context, "تكرار الآية الحالية"),
                   style: TextStyle(
                     color: isDark ? const Color(0xFFADB5BD) : const Color(0xFF495057),
                     fontWeight: FontWeight.w600,
@@ -112,9 +113,9 @@ class AyahRepeatBottomSheet extends StatelessWidget {
 
               // ─── Repeat Current Surah Range ───
               Directionality(
-                textDirection: TextDirection.rtl,
+                textDirection: UiL10n.rtl(context),
                 child: Text(
-                  "تكرار السورة الحالية",
+                  UiL10n.t(context, "تكرار السورة الحالية"),
                   style: TextStyle(
                     color: isDark ? const Color(0xFFADB5BD) : const Color(0xFF495057),
                     fontWeight: FontWeight.w600,
@@ -170,7 +171,7 @@ class AyahRepeatBottomSheet extends StatelessWidget {
         border: Border.all(color: accent.withValues(alpha: 0.25)),
       ),
       child: Directionality(
-        textDirection: TextDirection.rtl,
+        textDirection: UiL10n.rtlStatic(),
         child: Row(
           children: [
             Icon(Icons.repeat_one_rounded, color: accent, size: 20),
@@ -180,7 +181,7 @@ class AyahRepeatBottomSheet extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "التكرار نشط",
+                    UiL10n.tStatic("التكرار نشط"),
                     style: TextStyle(color: accent, fontWeight: FontWeight.w700, fontSize: 14),
                   ),
                   const Gap(2),
@@ -244,8 +245,8 @@ class AyahRepeatBottomSheet extends StatelessWidget {
           borderRadius: BorderRadius.circular(8),
           border: Border.all(color: Colors.red.withValues(alpha: 0.3)),
         ),
-        child: const Text(
-          "إلغاء",
+        child: Text(
+          UiL10n.t(context, "إلغاء"),
           style: TextStyle(color: Colors.red, fontWeight: FontWeight.w600, fontSize: 12),
         ),
       ),

@@ -7,6 +7,7 @@ import '../../core/theme/sunnah_theme.dart';
 import '../../models/image_customization_model.dart';
 import '../../services/sunnah_share_service.dart';
 import '../widgets/customization_widgets.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 /// 🎨 شاشة تخصيص الصورة - تصميم احترافي كامل متكامل
 /// 
@@ -237,7 +238,7 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
     return Container(
       width: double.infinity,
       height: double.infinity,
-      color: isDark ? const Color(0xFF0A0E14) : const Color(0xFFF5F7FA),
+      color: isDark ? Color(0xFF0A0E14) : const Color(0xFFF5F7FA),
       child: _buildPreviewContent(isDark),
     );
   }
@@ -254,7 +255,7 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
             ),
             const Gap(16),
             Text(
-              'جاري إنشاء المعاينة...',
+              UiL10n.t(context, 'جاري إنشاء المعاينة...'),
               style: GoogleFonts.cairo(
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
@@ -278,7 +279,7 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
             ),
             const Gap(16),
             Text(
-              'لا توجد معاينة',
+              UiL10n.t(context, 'لا توجد معاينة'),
               style: GoogleFonts.cairo(
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
@@ -297,7 +298,7 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
     // عرض الصورة بالـ aspect ratio الصحيح
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.all(16),
         child: AspectRatio(
           aspectRatio: aspectRatio,
           child: Container(
@@ -350,9 +351,9 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
 
   Widget _buildTabBar(bool isDark) {
     return Container(
-      margin: const EdgeInsets.all(16),
+      margin: EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1A1F2E) : Colors.white,
+        color: isDark ? Color(0xFF1A1F2E) : Colors.white,
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
@@ -375,14 +376,14 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
         unselectedLabelColor: isDark ? Colors.white60 : Colors.black54,
         labelStyle: GoogleFonts.cairo(fontSize: 13, fontWeight: FontWeight.w700),
         unselectedLabelStyle: GoogleFonts.cairo(fontSize: 13, fontWeight: FontWeight.w600),
-        padding: const EdgeInsets.all(6),
-        tabs: const [
-          Tab(icon: Icon(Icons.palette_rounded, size: 20), text: 'الخلفية'),
-          Tab(icon: Icon(Icons.dashboard_rounded, size: 20), text: 'التخطيط'),
-          Tab(icon: Icon(Icons.text_fields_rounded, size: 20), text: 'النصوص'),
-          Tab(icon: Icon(Icons.widgets_rounded, size: 20), text: 'العناصر'),
-          Tab(icon: Icon(Icons.auto_awesome_rounded, size: 20), text: 'الزخارف'),
-          Tab(icon: Icon(Icons.photo_size_select_large_rounded, size: 20), text: 'الحجم'),
+        padding: EdgeInsets.all(6),
+        tabs: [
+          Tab(icon: Icon(Icons.palette_rounded, size: 20), text: UiL10n.t(context, 'الخلفية')),
+          Tab(icon: Icon(Icons.dashboard_rounded, size: 20), text: UiL10n.t(context, 'التخطيط')),
+          Tab(icon: Icon(Icons.text_fields_rounded, size: 20), text: UiL10n.t(context, 'النصوص')),
+          Tab(icon: Icon(Icons.widgets_rounded, size: 20), text: UiL10n.t(context, 'العناصر')),
+          Tab(icon: Icon(Icons.auto_awesome_rounded, size: 20), text: UiL10n.t(context, 'الزخارف')),
+          Tab(icon: Icon(Icons.photo_size_select_large_rounded, size: 20), text: UiL10n.t(context, 'الحجم')),
         ],
       ),
     );
@@ -398,7 +399,7 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
       children: [
         _buildSectionCard(
           isDark: isDark,
-          title: 'نوع الخلفية',
+          title: UiL10n.t(context, 'نوع الخلفية'),
           icon: Icons.layers_rounded,
           child: BackgroundTypeSelector(
             selected: _settings.backgroundType,
@@ -410,10 +411,10 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
         if (_settings.backgroundType == BackgroundType.solid)
           _buildSectionCard(
             isDark: isDark,
-            title: 'لون الخلفية',
+            title: UiL10n.t(context, 'لون الخلفية'),
             icon: Icons.color_lens_rounded,
             child: ColorPickerTile(
-              label: 'اللون',
+              label: UiL10n.t(context, 'اللون'),
               color: _settings.backgroundColor,
               onChanged: (color) => _updateSettings(_settings.copyWith(backgroundColor: color)),
               isDark: isDark,
@@ -422,19 +423,19 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
         if (_settings.backgroundType == BackgroundType.gradient) ...[
           _buildSectionCard(
             isDark: isDark,
-            title: 'ألوان التدرج',
+            title: UiL10n.t(context, 'ألوان التدرج'),
             icon: Icons.gradient_rounded,
             child: Column(
               children: [
                 ColorPickerTile(
-                  label: 'اللون الأول',
+                  label: UiL10n.t(context, 'اللون الأول'),
                   color: _settings.gradientStartColor,
                   onChanged: (color) => _updateSettings(_settings.copyWith(gradientStartColor: color)),
                   isDark: isDark,
                 ),
                 const Gap(12),
                 ColorPickerTile(
-                  label: 'اللون الثاني',
+                  label: UiL10n.t(context, 'اللون الثاني'),
                   color: _settings.gradientEndColor,
                   onChanged: (color) => _updateSettings(_settings.copyWith(gradientEndColor: color)),
                   isDark: isDark,
@@ -446,12 +447,12 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
         if (_settings.backgroundType == BackgroundType.pattern) ...[
           _buildSectionCard(
             isDark: isDark,
-            title: 'النمط',
+            title: UiL10n.t(context, 'النمط'),
             icon: Icons.pattern_rounded,
             child: Column(
               children: [
                 ColorPickerTile(
-                  label: 'لون الخلفية',
+                  label: UiL10n.t(context, 'لون الخلفية'),
                   color: _settings.backgroundColor,
                   onChanged: (color) => _updateSettings(_settings.copyWith(backgroundColor: color)),
                   isDark: isDark,
@@ -464,7 +465,7 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
                 ),
                 const Gap(16),
                 _buildSliderTile(
-                  label: 'شفافية النمط',
+                  label: UiL10n.t(context, 'شفافية النمط'),
                   value: _settings.patternOpacity * 100,
                   min: 0,
                   max: 100,
@@ -488,7 +489,7 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
       children: [
         _buildSectionCard(
           isDark: isDark,
-          title: 'نمط التخطيط',
+          title: UiL10n.t(context, 'نمط التخطيط'),
           icon: Icons.dashboard_customize_rounded,
           child: LayoutStyleSelector(
             selected: _settings.layoutStyle,
@@ -499,10 +500,10 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
         const Gap(16),
         _buildSectionCard(
           isDark: isDark,
-          title: 'استدارة الزوايا',
+          title: UiL10n.t(context, 'استدارة الزوايا'),
           icon: Icons.rounded_corner_rounded,
           child: _buildSliderTile(
-            label: 'الاستدارة',
+            label: UiL10n.t(context, 'الاستدارة'),
             value: _settings.cardRadius,
             min: 0,
             max: 40,
@@ -515,10 +516,10 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
         const Gap(16),
         _buildSectionCard(
           isDark: isDark,
-          title: 'المسافات',
+          title: UiL10n.t(context, 'المسافات'),
           icon: Icons.space_bar_rounded,
           child: _buildSliderTile(
-            label: 'المسافة الداخلية',
+            label: UiL10n.t(context, 'المسافة الداخلية'),
             value: _settings.cardPadding,
             min: 12,
             max: 48,
@@ -539,7 +540,7 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
       children: [
         _buildSectionCard(
           isDark: isDark,
-          title: 'نوع الخط',
+          title: UiL10n.t(context, 'نوع الخط'),
           icon: Icons.font_download_rounded,
           child: FontFamilySelector(
             selected: _settings.fontFamily,
@@ -550,12 +551,12 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
         const Gap(16),
         _buildSectionCard(
           isDark: isDark,
-          title: 'خط العنوان',
+          title: UiL10n.t(context, 'خط العنوان'),
           icon: Icons.title_rounded,
           child: Column(
             children: [
               _buildSliderTile(
-                label: 'الحجم',
+                label: UiL10n.t(context, 'الحجم'),
                 value: _settings.titleFontSize,
                 min: 20,
                 max: 48,
@@ -566,7 +567,7 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
               ),
               const Gap(12),
               ColorPickerTile(
-                label: 'اللون',
+                label: UiL10n.t(context, 'اللون'),
                 color: _settings.titleColor,
                 onChanged: (color) => _updateSettings(_settings.copyWith(titleColor: color)),
                 isDark: isDark,
@@ -577,12 +578,12 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
         const Gap(16),
         _buildSectionCard(
           isDark: isDark,
-          title: 'خط الوصف',
+          title: UiL10n.t(context, 'خط الوصف'),
           icon: Icons.description_rounded,
           child: Column(
             children: [
               _buildSliderTile(
-                label: 'الحجم',
+                label: UiL10n.t(context, 'الحجم'),
                 value: _settings.descriptionFontSize,
                 min: 14,
                 max: 32,
@@ -593,7 +594,7 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
               ),
               const Gap(12),
               ColorPickerTile(
-                label: 'اللون',
+                label: UiL10n.t(context, 'اللون'),
                 color: _settings.descriptionColor,
                 onChanged: (color) => _updateSettings(_settings.copyWith(descriptionColor: color)),
                 isDark: isDark,
@@ -604,12 +605,12 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
         const Gap(16),
         _buildSectionCard(
           isDark: isDark,
-          title: 'خط الدليل',
+          title: UiL10n.t(context, 'خط الدليل'),
           icon: Icons.menu_book_rounded,
           child: Column(
             children: [
               _buildSliderTile(
-                label: 'الحجم',
+                label: UiL10n.t(context, 'الحجم'),
                 value: _settings.evidenceFontSize,
                 min: 12,
                 max: 24,
@@ -620,7 +621,7 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
               ),
               const Gap(12),
               ColorPickerTile(
-                label: 'اللون',
+                label: UiL10n.t(context, 'اللون'),
                 color: _settings.evidenceColor,
                 onChanged: (color) => _updateSettings(_settings.copyWith(evidenceColor: color)),
                 isDark: isDark,
@@ -639,10 +640,10 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
       children: [
         _buildSectionCard(
           isDark: isDark,
-          title: 'الهيدر',
+          title: UiL10n.t(context, 'الهيدر'),
           icon: Icons.view_headline_rounded,
           child: _buildSwitchTile(
-            title: 'إظهار الهيدر',
+            title: UiL10n.t(context, 'إظهار الهيدر'),
             value: _settings.showHeader,
             onChanged: (value) => _updateSettings(_settings.copyWith(showHeader: value)),
             isDark: isDark,
@@ -651,12 +652,12 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
         const Gap(16),
         _buildSectionCard(
           isDark: isDark,
-          title: 'البادج',
+          title: UiL10n.t(context, 'البادج'),
           icon: Icons.label_rounded,
           child: Column(
             children: [
               _buildSwitchTile(
-                title: 'إظهار البادج',
+                title: UiL10n.t(context, 'إظهار البادج'),
                 value: _settings.showBadge,
                 onChanged: (value) => _updateSettings(_settings.copyWith(showBadge: value)),
                 isDark: isDark,
@@ -664,7 +665,7 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
               if (_settings.showBadge) ...[
                 const Gap(12),
                 ColorPickerTile(
-                  label: 'لون البادج',
+                  label: UiL10n.t(context, 'لون البادج'),
                   color: _settings.badgeColor,
                   onChanged: (color) => _updateSettings(_settings.copyWith(badgeColor: color)),
                   isDark: isDark,
@@ -676,12 +677,12 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
         const Gap(16),
         _buildSectionCard(
           isDark: isDark,
-          title: 'الفوتر',
+          title: UiL10n.t(context, 'الفوتر'),
           icon: Icons.view_agenda_rounded,
           child: Column(
             children: [
               _buildSwitchTile(
-                title: 'إظهار الفوتر',
+                title: UiL10n.t(context, 'إظهار الفوتر'),
                 value: _settings.showFooter,
                 onChanged: (value) => _updateSettings(_settings.copyWith(showFooter: value)),
                 isDark: isDark,
@@ -689,7 +690,7 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
               if (_settings.showFooter) ...[
                 const Gap(12),
                 ColorPickerTile(
-                  label: 'لون الفوتر',
+                  label: UiL10n.t(context, 'لون الفوتر'),
                   color: _settings.footerColor,
                   onChanged: (color) => _updateSettings(_settings.copyWith(footerColor: color)),
                   isDark: isDark,
@@ -709,19 +710,19 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
       children: [
         _buildSectionCard(
           isDark: isDark,
-          title: 'الزخارف',
+          title: UiL10n.t(context, 'الزخارف'),
           icon: Icons.auto_awesome_rounded,
           child: Column(
             children: [
               _buildSwitchTile(
-                title: 'زخرفة علوية',
+                title: UiL10n.t(context, 'زخرفة علوية'),
                 value: _settings.showTopDecoration,
                 onChanged: (value) => _updateSettings(_settings.copyWith(showTopDecoration: value)),
                 isDark: isDark,
               ),
               const Gap(12),
               _buildSwitchTile(
-                title: 'زخرفة سفلية',
+                title: UiL10n.t(context, 'زخرفة سفلية'),
                 value: _settings.showBottomDecoration,
                 onChanged: (value) => _updateSettings(_settings.copyWith(showBottomDecoration: value)),
                 isDark: isDark,
@@ -732,10 +733,10 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
         const Gap(16),
         _buildSectionCard(
           isDark: isDark,
-          title: 'لون الزخرفة',
+          title: UiL10n.t(context, 'لون الزخرفة'),
           icon: Icons.color_lens_rounded,
           child: ColorPickerTile(
-            label: 'اللون',
+            label: UiL10n.t(context, 'اللون'),
             color: _settings.decorationColor,
             onChanged: (color) => _updateSettings(_settings.copyWith(decorationColor: color)),
             isDark: isDark,
@@ -752,7 +753,7 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
       children: [
         _buildSectionCard(
           isDark: isDark,
-          title: 'حجم الصورة',
+          title: UiL10n.t(context, 'حجم الصورة'),
           icon: Icons.photo_size_select_large_rounded,
           child: ImageSizeSelector(
             selected: _settings.imageSize,
@@ -795,7 +796,7 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
               )
             : const Icon(Icons.share_rounded, size: 20),
         label: Text(
-          _isGenerating ? 'جاري الإنشاء...' : 'إنشاء ومشاركة',
+          _isGenerating ? UiL10n.t(context, 'جاري الإنشاء...') : UiL10n.t(context, 'إنشاء ومشاركة'),
           style: GoogleFonts.cairo(fontSize: 15, fontWeight: FontWeight.w700),
         ),
         style: ElevatedButton.styleFrom(
@@ -965,7 +966,7 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
           children: [
             const Icon(Icons.refresh_rounded, color: Colors.white),
             const Gap(12),
-            Text('تم إعادة تعيين الإعدادات', style: GoogleFonts.cairo(fontWeight: FontWeight.w700)),
+            Text(UiL10n.t(context, 'تم إعادة تعيين الإعدادات'), style: GoogleFonts.cairo(fontWeight: FontWeight.w700)),
           ],
         ),
         behavior: SnackBarBehavior.floating,
@@ -1000,7 +1001,7 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
                 const Gap(12),
                 Expanded(
                   child: Text(
-                    'تم إنشاء الصورة ومشاركتها بنجاح',
+                    UiL10n.t(context, 'تم إنشاء الصورة ومشاركتها بنجاح'),
                     style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
                   ),
                 ),
@@ -1021,7 +1022,7 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
                 const Icon(Icons.error_rounded, color: Colors.white),
                 const Gap(12),
                 Expanded(
-                  child: Text('حدث خطأ: ${e.toString()}', style: GoogleFonts.cairo(fontWeight: FontWeight.w700)),
+                  child: Text('', style: GoogleFonts.cairo(fontWeight: FontWeight.w700)),
                 ),
               ],
             ),
@@ -1059,7 +1060,7 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
                   Icon(Icons.dashboard_customize_rounded, color: SunnahTheme.gold),
                   const Gap(12),
                   Text(
-                    'قوالب جاهزة',
+                    UiL10n.t(context, 'قوالب جاهزة'),
                     style: GoogleFonts.cairo(
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
@@ -1079,8 +1080,8 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
                   children: [
                     _buildTemplateCard(
                       isDark: isDark,
-                      title: 'كلاسيكي',
-                      description: 'تصميم تقليدي أنيق',
+                      title: UiL10n.t(context, 'كلاسيكي'),
+                      description: UiL10n.t(context, 'تصميم تقليدي أنيق'),
                       icon: Icons.menu_book_rounded,
                       onTap: () {
                         _applyTemplate(_getClassicTemplate());
@@ -1090,8 +1091,8 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
                     const Gap(12),
                     _buildTemplateCard(
                       isDark: isDark,
-                      title: 'عصري',
-                      description: 'تصميم حديث وجذاب',
+                      title: UiL10n.t(context, 'عصري'),
+                      description: UiL10n.t(context, 'تصميم حديث وجذاب'),
                       icon: Icons.auto_awesome_rounded,
                       onTap: () {
                         _applyTemplate(_getModernTemplate());
@@ -1101,8 +1102,8 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
                     const Gap(12),
                     _buildTemplateCard(
                       isDark: isDark,
-                      title: 'بسيط',
-                      description: 'تصميم نظيف ومباشر',
+                      title: UiL10n.t(context, 'بسيط'),
+                      description: UiL10n.t(context, 'تصميم نظيف ومباشر'),
                       icon: Icons.minimize_rounded,
                       onTap: () {
                         _applyTemplate(_getMinimalTemplate());
@@ -1112,8 +1113,8 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
                     const Gap(12),
                     _buildTemplateCard(
                       isDark: isDark,
-                      title: 'فاخر',
-                      description: 'تصميم راقي بألوان ذهبية',
+                      title: UiL10n.t(context, 'فاخر'),
+                      description: UiL10n.t(context, 'تصميم راقي بألوان ذهبية'),
                       icon: Icons.diamond_rounded,
                       onTap: () {
                         _applyTemplate(_getLuxuryTemplate());
@@ -1204,7 +1205,7 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
           children: [
             const Icon(Icons.check_circle_rounded, color: Colors.white),
             const Gap(12),
-            Text('تم تطبيق القالب', style: GoogleFonts.cairo(fontWeight: FontWeight.w700)),
+            Text(UiL10n.t(context, 'تم تطبيق القالب'), style: GoogleFonts.cairo(fontWeight: FontWeight.w700)),
           ],
         ),
         behavior: SnackBarBehavior.floating,

@@ -6,6 +6,7 @@ import "package:al_furkan/src/core/audio/cubit/segmented_quran_reciter_cubit.dar
 import "package:al_furkan/src/screen/settings/cubit/quran_script_view_cubit.dart";
 import "package:al_furkan/src/screen/settings/settings_page.dart";
 import "package:al_furkan/src/screen/setup/book_select_popup.dart";
+import "package:al_furkan/src/utils/quran_resources/preinstalled_translations.dart";
 import "package:al_furkan/src/utils/quran_resources/quran_script_function.dart";
 import "package:al_furkan/src/utils/quran_resources/quran_tafsir_function.dart";
 import "package:al_furkan/src/utils/quran_resources/quran_translation_function.dart";
@@ -147,7 +148,7 @@ class _AppSetupPageState extends State<AppSetupPage> {
     if (userBox.get("is_setup_complete", defaultValue: false)) {
       Navigator.pushAndRemoveUntil(
         context,
-        MaterialPageRoute(builder: (context) => const MushafScreen()),
+        MaterialPageRoute(builder: (context) => MushafScreen()),
         (route) => false,
       );
     }
@@ -474,16 +475,29 @@ class _AppSetupPageState extends State<AppSetupPage> {
       fullscreenDialog: true,
       builder: (context) => dialogForShowDownloadProcess(),
     );
+    // Offline-first substitution: when a bundled resource covers the
+    // requested language/book, use it instead of the online catalog entry.
+    // The download functions short-circuit on already-installed books, so
+    // setup completes with zero network access for Chinese users.
+    final TranslationBookModel requestedTranslation =
+        processState.translationBookModel!;
+    final TranslationBookModel translationBook =
+        PreinstalledTranslations.bookForLanguage(requestedTranslation.language) ??
+            requestedTranslation;
+    final TafsirBookModel tafsirBook =
+        PreinstalledTranslations.substituteTafsir(processState.tafsirBookModel!) ??
+            processState.tafsirBookModel!;
+
     final bool success1 = await QuranTranslationFunction.downloadResources(
       // ignore: use_build_context_synchronously
       context: context,
-      translationBook: processState.translationBookModel!,
+      translationBook: translationBook,
       isSetupProcess: true,
     );
     final bool success2 = await QuranTafsirFunction.downloadResources(
       // ignore: use_build_context_synchronously
       context: context,
-      tafsirBook: processState.tafsirBookModel!,
+      tafsirBook: tafsirBook,
       isSetupProcess: true,
     );
     final bool success3 = await SegmentedResourcesManager.downloadResources(
@@ -503,7 +517,7 @@ class _AppSetupPageState extends State<AppSetupPage> {
       if (!mounted) return;
       Navigator.pushAndRemoveUntil(
         context,
-        MaterialPageRoute(builder: (context) => const MushafScreen()),
+        MaterialPageRoute(builder: (context) => MushafScreen()),
         (route) => false,
       );
 

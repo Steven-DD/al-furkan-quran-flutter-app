@@ -5,6 +5,7 @@ import "package:flutter_animate/flutter_animate.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flex_color_picker/flex_color_picker.dart";
 import "package:gap/gap.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class QuranSettingsBottomSheet extends StatelessWidget {
   const QuranSettingsBottomSheet({super.key});
@@ -26,7 +27,7 @@ class QuranSettingsBottomSheet extends StatelessWidget {
     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: UiL10n.rtl(context),
       child: BlocBuilder<QuranSettingsCubit, QuranSettingsState>(
         builder: (context, state) {
           final primary = Theme.of(context).colorScheme.primary;
@@ -54,204 +55,244 @@ class QuranSettingsBottomSheet extends StatelessWidget {
                   top: Radius.circular(30),
                 ),
                 child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: surface.withValues(alpha: 0.98),
-                      borderRadius: const BorderRadius.vertical(
-                        top: Radius.circular(30),
-                      ),
-                      border: Border(top: BorderSide(color: stroke)),
+                  decoration: BoxDecoration(
+                    color: surface.withValues(alpha: 0.98),
+                    borderRadius: const BorderRadius.vertical(
+                      top: Radius.circular(30),
                     ),
-                    child: ListView(
-                      controller: controller,
-                      padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
-                      children: [
-                        Center(
-                          child: Container(
-                            width: 42,
-                            height: 4,
-                            decoration: BoxDecoration(
-                              color: isDarkMode
-                                  ? Colors.white24
-                                  : Colors.black12,
-                              borderRadius: BorderRadius.circular(999),
-                            ),
-                          ),
-                        ),
-                        const Gap(18),
-                        Row(
-                          children: [
-                            _CircleActionButton(
-                              icon: Icons.close_rounded,
-                              onTap: () => Navigator.of(context).pop(),
-                              color: onSurface,
-                              backgroundColor: cardColor,
-                            ),
-                            const Spacer(),
-                            Column(
-                              children: [
-                                Text(
-                                  "إعدادات المصحف",
-                                  style: TextStyle(
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.w800,
-                                    color: onSurface,
-                                  ),
-                                ),
-                                Text(
-                                  "تحكم في القراءة والمظهر",
-                                  style: TextStyle(
-                                    fontSize: 12.5,
-                                    fontWeight: FontWeight.w600,
-                                    color: onSurface.withValues(alpha: 0.55),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const Spacer(),
-                            _CircleActionButton(
-                              icon: Icons.restart_alt_rounded,
-                              onTap: () => context
-                                  .read<QuranSettingsCubit>()
-                                  .resetToDefaults(),
-                              color: primary,
-                              backgroundColor: primary.withValues(alpha: 0.12),
-                            ),
-                          ],
-                        ),
-                        const Gap(18),
-                        _PreviewCard(
-                          state: state,
-                          cardColor: cardColor,
-                          stroke: stroke,
-                          primary: primary,
-                        ),
-                        const Gap(18),
-                        _SectionCard(
-                          title: "خلفيات المصحف",
-                          subtitle: "اختر من الخلفيات الجاهزة أو أضف خلفيتك الخاصة.",
-                          icon: FluentIcons.color_background_24_regular,
-                          child: _UnifiedBackgroundsSection(
-                            state: state,
-                            primary: primary,
-                            isDark: isDarkMode,
-                          ),
-                        ),
-                        const Gap(14),
-                        _SectionCard(
-                          title: "لون التظليل",
-                          subtitle:
-                              "لون إبراز الكلمة أو الآية أثناء التفاعل أو الاستماع.",
-                          icon: FluentIcons.highlight_24_regular,
-                          child: _HighlightColorSection(
-                            state: state,
-                            primary: primary,
-                            isDark: isDarkMode,
-                          ),
-                        ),
-                        const Gap(14),
-                        _SectionCard(
-                          title: "القراءة",
-                          subtitle:
-                              "تكبير الخط يوسّع الإحساس البصري للصفحة.",
-                          icon: FluentIcons.text_font_size_24_regular,
-                          child: _SliderSettingCard(
-                            label: "حجم الخط",
-                            valueLabel: state.fontSize.toStringAsFixed(0),
-                            icon: FluentIcons.text_font_size_24_regular,
-                            min: 18,
-                            max: 34,
-                            divisions: 16,
-                            value: state.fontSize,
-                            primary: primary,
-                            isDark: isDarkMode,
-                            onChanged: (value) => context
-                                .read<QuranSettingsCubit>()
-                                .updateFontSize(value),
-                          ),
-                        ),
-                        const Gap(14),
-                        _SectionCard(
-                          title: "طريقة العرض",
-                          subtitle: "اختر كيف تظهر صفحات المصحف أثناء القراءة.",
-                          icon: FluentIcons.document_landscape_24_regular,
-                          child: _LayoutModeSection(
-                            state: state,
-                            primary: primary,
-                            isDark: isDarkMode,
-                          ),
-                        ),
-                        const Gap(14),
-                        _SectionCard(
-                          title: "خط القرآن",
-                          subtitle: "اختر خط عرض النص القرآني في وضع الآيات.",
-                          icon: FluentIcons.text_font_24_regular,
-                          child: _FontFamilySection(
-                            state: state,
-                            primary: primary,
-                            isDark: isDarkMode,
-                          ),
-                        ),
-                        const Gap(14),
-                        _SectionCard(
-                          title: "أدوات القراءة",
-                          subtitle: "كل مفتاح هنا ينعكس مباشرة داخل المصحف.",
-                          icon: FluentIcons.book_open_24_regular,
-                          child: Column(
-                            children: [
-                              _SwitchTile(
-                                icon: FluentIcons.number_symbol_24_regular,
-                                title: "أرقام الآيات",
-                                subtitle: "إظهار رموز أرقام الآيات وعلاماتها.",
-                                value: state.showVerseNumbers,
-                                onChanged: (value) => context
-                                    .read<QuranSettingsCubit>()
-                                    .toggleVerseNumbers(value),
-                                primary: primary,
-                                isDark: isDarkMode,
-                              ),
-                              const Gap(10),
-                              _SwitchTile(
-                                icon: FluentIcons.document_header_24_regular,
-                                title: "زخرفة السورة",
-                                subtitle: "إظهار عنوان السورة في بداية الصفحة.",
-                                value: state.showSurahHeader,
-                                onChanged: (value) => context
-                                    .read<QuranSettingsCubit>()
-                                    .toggleSurahHeader(value),
-                                primary: primary,
-                                isDark: isDarkMode,
-                              ),
-                              const Gap(10),
-                              _SwitchTile(
-                                icon:
-                                    FluentIcons.text_bullet_list_ltr_24_regular,
-                                title: "معلومات الصفحة",
-                                subtitle: "اسم السورة والجزء والصفحة والحزب.",
-                                value: state.showPageInfo,
-                                onChanged: (value) => context
-                                    .read<QuranSettingsCubit>()
-                                    .togglePageInfo(value),
-                                primary: primary,
-                                isDark: isDarkMode,
-                              ),
-                              const Gap(10),
-                              _SwitchTile(
-                                icon: Icons.short_text_rounded,
-                                title: "البسملة",
-                                subtitle: "إظهار البسملة في مواضعها المعتادة.",
-                                value: state.showBasmala,
-                                onChanged: (value) => context
-                                    .read<QuranSettingsCubit>()
-                                    .toggleBasmala(value),
-                                primary: primary,
-                                isDark: isDarkMode,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ].animate(interval: 50.ms).fade(duration: 400.ms, curve: Curves.easeOutCubic).slideY(begin: 0.1, curve: Curves.easeOutCubic),
-                    ),
+                    border: Border(top: BorderSide(color: stroke)),
                   ),
+                  child: ListView(
+                    controller: controller,
+                    padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+                    children:
+                        [
+                              Center(
+                                child: Container(
+                                  width: 42,
+                                  height: 4,
+                                  decoration: BoxDecoration(
+                                    color: isDarkMode
+                                        ? Colors.white24
+                                        : Colors.black12,
+                                    borderRadius: BorderRadius.circular(999),
+                                  ),
+                                ),
+                              ),
+                              const Gap(18),
+                              Row(
+                                children: [
+                                  _CircleActionButton(
+                                    icon: Icons.close_rounded,
+                                    onTap: () => Navigator.of(context).pop(),
+                                    color: onSurface,
+                                    backgroundColor: cardColor,
+                                  ),
+                                  const Spacer(),
+                                  Column(
+                                    children: [
+                                      Text(
+                                        UiL10n.t(context, "إعدادات المصحف"),
+                                        style: TextStyle(
+                                          fontSize: 20,
+                                          fontWeight: FontWeight.w800,
+                                          color: onSurface,
+                                        ),
+                                      ),
+                                      Text(
+                                        UiL10n.t(
+                                          context,
+                                          "تحكم في القراءة والمظهر",
+                                        ),
+                                        style: TextStyle(
+                                          fontSize: 12.5,
+                                          fontWeight: FontWeight.w600,
+                                          color: onSurface.withValues(
+                                            alpha: 0.55,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  const Spacer(),
+                                  _CircleActionButton(
+                                    icon: Icons.restart_alt_rounded,
+                                    onTap: () => context
+                                        .read<QuranSettingsCubit>()
+                                        .resetToDefaults(),
+                                    color: primary,
+                                    backgroundColor: primary.withValues(
+                                      alpha: 0.12,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const Gap(18),
+                              _PreviewCard(
+                                state: state,
+                                cardColor: cardColor,
+                                stroke: stroke,
+                                primary: primary,
+                              ),
+                              const Gap(18),
+                              _SectionCard(
+                                title: UiL10n.t(context, "خلفيات المصحف"),
+                                subtitle:
+                                    "اختر من الخلفيات الجاهزة أو أضف خلفيتك الخاصة.",
+                                icon: FluentIcons.color_background_24_regular,
+                                child: _UnifiedBackgroundsSection(
+                                  state: state,
+                                  primary: primary,
+                                  isDark: isDarkMode,
+                                ),
+                              ),
+                              const Gap(14),
+                              _SectionCard(
+                                title: UiL10n.t(context, "لون التظليل"),
+                                subtitle:
+                                    "لون إبراز الكلمة أو الآية أثناء التفاعل أو الاستماع.",
+                                icon: FluentIcons.highlight_24_regular,
+                                child: _HighlightColorSection(
+                                  state: state,
+                                  primary: primary,
+                                  isDark: isDarkMode,
+                                ),
+                              ),
+                              const Gap(14),
+                              _SectionCard(
+                                title: UiL10n.t(context, "القراءة"),
+                                subtitle: UiL10n.t(
+                                  context,
+                                  "تكبير الخط يوسّع الإحساس البصري للصفحة.",
+                                ),
+                                icon: FluentIcons.text_font_size_24_regular,
+                                child: _SliderSettingCard(
+                                  label: UiL10n.t(context, "حجم الخط"),
+                                  valueLabel: state.fontSize.toStringAsFixed(0),
+                                  icon: FluentIcons.text_font_size_24_regular,
+                                  min: 18,
+                                  max: 34,
+                                  divisions: 16,
+                                  value: state.fontSize,
+                                  primary: primary,
+                                  isDark: isDarkMode,
+                                  onChanged: (value) => context
+                                      .read<QuranSettingsCubit>()
+                                      .updateFontSize(value),
+                                ),
+                              ),
+                              const Gap(14),
+                              _SectionCard(
+                                title: UiL10n.t(context, "طريقة العرض"),
+                                subtitle: UiL10n.t(
+                                  context,
+                                  "اختر كيف تظهر صفحات المصحف أثناء القراءة.",
+                                ),
+                                icon: FluentIcons.document_landscape_24_regular,
+                                child: _LayoutModeSection(
+                                  state: state,
+                                  primary: primary,
+                                  isDark: isDarkMode,
+                                ),
+                              ),
+                              const Gap(14),
+                              _SectionCard(
+                                title: UiL10n.t(context, "خط القرآن"),
+                                subtitle: UiL10n.t(
+                                  context,
+                                  "اختر خط عرض النص القرآني في وضع الآيات.",
+                                ),
+                                icon: FluentIcons.text_font_24_regular,
+                                child: _FontFamilySection(
+                                  state: state,
+                                  primary: primary,
+                                  isDark: isDarkMode,
+                                ),
+                              ),
+                              const Gap(14),
+                              _SectionCard(
+                                title: UiL10n.t(context, "أدوات القراءة"),
+                                subtitle: UiL10n.t(
+                                  context,
+                                  "كل مفتاح هنا ينعكس مباشرة داخل المصحف.",
+                                ),
+                                icon: FluentIcons.book_open_24_regular,
+                                child: Column(
+                                  children: [
+                                    _SwitchTile(
+                                      icon:
+                                          FluentIcons.number_symbol_24_regular,
+                                      title: UiL10n.t(context, "أرقام الآيات"),
+                                      subtitle: UiL10n.t(
+                                        context,
+                                        "إظهار رموز أرقام الآيات وعلاماتها.",
+                                      ),
+                                      value: state.showVerseNumbers,
+                                      onChanged: (value) => context
+                                          .read<QuranSettingsCubit>()
+                                          .toggleVerseNumbers(value),
+                                      primary: primary,
+                                      isDark: isDarkMode,
+                                    ),
+                                    const Gap(10),
+                                    _SwitchTile(
+                                      icon: FluentIcons
+                                          .document_header_24_regular,
+                                      title: UiL10n.t(context, "زخرفة السورة"),
+                                      subtitle: UiL10n.t(
+                                        context,
+                                        "إظهار عنوان السورة في بداية الصفحة.",
+                                      ),
+                                      value: state.showSurahHeader,
+                                      onChanged: (value) => context
+                                          .read<QuranSettingsCubit>()
+                                          .toggleSurahHeader(value),
+                                      primary: primary,
+                                      isDark: isDarkMode,
+                                    ),
+                                    const Gap(10),
+                                    _SwitchTile(
+                                      icon: FluentIcons
+                                          .text_bullet_list_ltr_24_regular,
+                                      title: UiL10n.t(
+                                        context,
+                                        "معلومات الصفحة",
+                                      ),
+                                      subtitle: UiL10n.t(
+                                        context,
+                                        "اسم السورة والجزء والصفحة والحزب.",
+                                      ),
+                                      value: state.showPageInfo,
+                                      onChanged: (value) => context
+                                          .read<QuranSettingsCubit>()
+                                          .togglePageInfo(value),
+                                      primary: primary,
+                                      isDark: isDarkMode,
+                                    ),
+                                    const Gap(10),
+                                    _SwitchTile(
+                                      icon: Icons.short_text_rounded,
+                                      title: UiL10n.t(context, "البسملة"),
+                                      subtitle: UiL10n.t(
+                                        context,
+                                        "إظهار البسملة في مواضعها المعتادة.",
+                                      ),
+                                      value: state.showBasmala,
+                                      onChanged: (value) => context
+                                          .read<QuranSettingsCubit>()
+                                          .toggleBasmala(value),
+                                      primary: primary,
+                                      isDark: isDarkMode,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ]
+                            .animate(interval: 50.ms)
+                            .fade(duration: 400.ms, curve: Curves.easeOutCubic)
+                            .slideY(begin: 0.1, curve: Curves.easeOutCubic),
+                  ),
+                ),
               );
             },
           );
@@ -296,7 +337,7 @@ class _PreviewCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            "سورة الفاتحة • آية ٦",
+            UiL10n.t(context, "سورة الفاتحة • آية ٦"),
             textAlign: TextAlign.center,
             style: TextStyle(
               color: state.textColor.withValues(alpha: 0.55),
@@ -664,7 +705,8 @@ class _HighlightColorSectionState extends State<_HighlightColorSection> {
             ..._highlightColors.map(
               (color) => _HighlightColorDot(
                 color: color,
-                selected: widget.state.highlightColor.toARGB32() == color.toARGB32(),
+                selected:
+                    widget.state.highlightColor.toARGB32() == color.toARGB32(),
                 primary: widget.primary,
                 onTap: () => context
                     .read<QuranSettingsCubit>()
@@ -698,10 +740,14 @@ class _HighlightColorSectionState extends State<_HighlightColorSection> {
                             Colors.red,
                           ],
                         ),
-                  color: _showColorPicker ? widget.primary.withValues(alpha: 0.2) : null,
+                  color: _showColorPicker
+                      ? widget.primary.withValues(alpha: 0.2)
+                      : null,
                 ),
                 child: Icon(
-                  _showColorPicker ? Icons.close_rounded : Icons.colorize_rounded,
+                  _showColorPicker
+                      ? Icons.close_rounded
+                      : Icons.colorize_rounded,
                   size: 20,
                   color: Colors.white,
                 ),
@@ -712,75 +758,85 @@ class _HighlightColorSectionState extends State<_HighlightColorSection> {
         if (_showColorPicker) ...[
           const Gap(14),
           AnimatedContainer(
-            duration: const Duration(milliseconds: 300),
-            curve: Curves.easeOutCubic,
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: widget.isDark
-                  ? Colors.white.withValues(alpha: 0.05)
-                  : Colors.black.withValues(alpha: 0.03),
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                color: widget.primary.withValues(alpha: 0.2),
-                width: 1.5,
-              ),
-            ),
-            child: Column(
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                duration: const Duration(milliseconds: 300),
+                curve: Curves.easeOutCubic,
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: widget.isDark
+                      ? Colors.white.withValues(alpha: 0.05)
+                      : Colors.black.withValues(alpha: 0.03),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(
+                    color: widget.primary.withValues(alpha: 0.2),
+                    width: 1.5,
+                  ),
+                ),
+                child: Column(
                   children: [
-                    IconButton(
-                      onPressed: () {
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        IconButton(
+                          onPressed: () {
+                            setState(() {
+                              _showColorPicker = false;
+                            });
+                          },
+                          icon: const Icon(Icons.close_rounded),
+                        ),
+                        Text(
+                          UiL10n.t(context, "اختر لون التظليل"),
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w800,
+                            color: widget.isDark
+                                ? Colors.white
+                                : Colors.black87,
+                          ),
+                        ),
+                        IconButton(
+                          onPressed: () {
+                            context
+                                .read<QuranSettingsCubit>()
+                                .updateHighlightColor(_pickerColor);
+                            setState(() {
+                              _showColorPicker = false;
+                            });
+                          },
+                          icon: Icon(
+                            Icons.check_rounded,
+                            color: widget.primary,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const Gap(12),
+                    ColorPicker(
+                      color: _pickerColor,
+                      onColorChanged: (color) {
                         setState(() {
-                          _showColorPicker = false;
+                          _pickerColor = color;
                         });
                       },
-                      icon: const Icon(Icons.close_rounded),
-                    ),
-                    Text(
-                      "اختر لون التظليل",
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w800,
-                        color: widget.isDark ? Colors.white : Colors.black87,
-                      ),
-                    ),
-                    IconButton(
-                      onPressed: () {
-                        context.read<QuranSettingsCubit>().updateHighlightColor(_pickerColor);
-                        setState(() {
-                          _showColorPicker = false;
-                        });
+                      enableOpacity: false,
+                      borderRadius: 16,
+                      padding: EdgeInsets.zero,
+                      showColorCode: true,
+                      pickersEnabled: const {
+                        ColorPickerType.both: false,
+                        ColorPickerType.primary: true,
+                        ColorPickerType.accent: true,
+                        ColorPickerType.bw: false,
+                        ColorPickerType.custom: false,
+                        ColorPickerType.wheel: true,
                       },
-                      icon: Icon(Icons.check_rounded, color: widget.primary),
                     ),
                   ],
                 ),
-                const Gap(12),
-                ColorPicker(
-                  color: _pickerColor,
-                  onColorChanged: (color) {
-                    setState(() {
-                      _pickerColor = color;
-                    });
-                  },
-                  enableOpacity: false,
-                  borderRadius: 16,
-                  padding: EdgeInsets.zero,
-                  showColorCode: true,
-                  pickersEnabled: const {
-                    ColorPickerType.both: false,
-                    ColorPickerType.primary: true,
-                    ColorPickerType.accent: true,
-                    ColorPickerType.bw: false,
-                    ColorPickerType.custom: false,
-                    ColorPickerType.wheel: true,
-                  },
-                ),
-              ],
-            ),
-          ).animate().scale(duration: 300.ms, curve: Curves.easeOutCubic).fade(),
+              )
+              .animate()
+              .scale(duration: 300.ms, curve: Curves.easeOutCubic)
+              .fade(),
         ],
       ],
     );
@@ -839,45 +895,51 @@ Future<Color?> showAlFurkanColorPicker(
   BuildContext context,
   Color currentColor, {
   bool allowOpacity = false,
-  String heading = "اختر اللون",
+  String? heading,
 }) async {
   Color newColor = currentColor;
-  final confirmed = await ColorPicker(
-    color: newColor,
-    onColorChanged: (c) => newColor = c,
-    enableOpacity: allowOpacity,
-    borderRadius: 22,
-    padding: const EdgeInsets.all(20),
-    heading: Text(
-      heading,
-      textDirection: TextDirection.rtl,
-      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-    ),
-    wheelSubheading: const Text(
-      "الاختيار الحر",
-      textDirection: TextDirection.rtl,
-      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-    ),
-    showColorCode: true,
-    showMaterialName: true,
-    actionButtons: const ColorPickerActionButtons(
-      okButton: true,
-      closeButton: true,
-      dialogActionButtons: false,
-    ),
-    pickersEnabled: const {
-      ColorPickerType.both: false,
-      ColorPickerType.primary: true,
-      ColorPickerType.accent: true,
-      ColorPickerType.bw: false,
-      ColorPickerType.custom: false,
-      ColorPickerType.wheel: true,
-    },
-  ).showPickerDialog(
-    context,
-    constraints: const BoxConstraints(minHeight: 460, minWidth: 320, maxWidth: 320),
-    barrierColor: Colors.black.withValues(alpha: 0.5),
-  );
+  final resolvedHeading = UiL10n.tStatic(heading ?? "اختر اللون");
+  final confirmed =
+      await ColorPicker(
+        color: newColor,
+        onColorChanged: (c) => newColor = c,
+        enableOpacity: allowOpacity,
+        borderRadius: 22,
+        padding: const EdgeInsets.all(20),
+        heading: Text(
+          resolvedHeading,
+          textDirection: UiL10n.rtl(context),
+          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+        ),
+        wheelSubheading: Text(
+          UiL10n.t(context, "الاختيار الحر"),
+          textDirection: UiL10n.rtl(context),
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+        ),
+        showColorCode: true,
+        showMaterialName: true,
+        actionButtons: const ColorPickerActionButtons(
+          okButton: true,
+          closeButton: true,
+          dialogActionButtons: false,
+        ),
+        pickersEnabled: const {
+          ColorPickerType.both: false,
+          ColorPickerType.primary: true,
+          ColorPickerType.accent: true,
+          ColorPickerType.bw: false,
+          ColorPickerType.custom: false,
+          ColorPickerType.wheel: true,
+        },
+      ).showPickerDialog(
+        context,
+        constraints: const BoxConstraints(
+          minHeight: 460,
+          minWidth: 320,
+          maxWidth: 320,
+        ),
+        barrierColor: Colors.black.withValues(alpha: 0.5),
+      );
   return confirmed ? newColor : null;
 }
 
@@ -900,9 +962,7 @@ class _LayoutModeSection extends StatelessWidget {
         final isSelected = state.layoutMode == mode;
         return Expanded(
           child: Padding(
-            padding: EdgeInsets.only(
-              right: mode != modes.last ? 10 : 0,
-            ),
+            padding: EdgeInsets.only(right: mode != modes.last ? 10 : 0),
             child: InkWell(
               onTap: () =>
                   context.read<QuranSettingsCubit>().updateLayoutMode(mode),
@@ -910,20 +970,23 @@ class _LayoutModeSection extends StatelessWidget {
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 250),
                 curve: Curves.easeOutCubic,
-                padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
+                padding: const EdgeInsets.symmetric(
+                  vertical: 14,
+                  horizontal: 10,
+                ),
                 decoration: BoxDecoration(
                   color: isSelected
                       ? primary.withValues(alpha: 0.15)
                       : (isDark
-                          ? Colors.white.withValues(alpha: 0.035)
-                          : Colors.black.withValues(alpha: 0.025)),
+                            ? Colors.white.withValues(alpha: 0.035)
+                            : Colors.black.withValues(alpha: 0.025)),
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
                     color: isSelected
                         ? primary.withValues(alpha: 0.6)
                         : (isDark
-                            ? Colors.white.withValues(alpha: 0.08)
-                            : Colors.black.withValues(alpha: 0.04)),
+                              ? Colors.white.withValues(alpha: 0.08)
+                              : Colors.black.withValues(alpha: 0.04)),
                     width: isSelected ? 2 : 1,
                   ),
                 ),
@@ -932,7 +995,9 @@ class _LayoutModeSection extends StatelessWidget {
                     Icon(
                       mode.icon,
                       size: 26,
-                      color: isSelected ? primary : (isDark ? Colors.white60 : Colors.black45),
+                      color: isSelected
+                          ? primary
+                          : (isDark ? Colors.white60 : Colors.black45),
                     ),
                     const Gap(8),
                     Text(
@@ -940,7 +1005,9 @@ class _LayoutModeSection extends StatelessWidget {
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 12,
-                        fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
+                        fontWeight: isSelected
+                            ? FontWeight.w800
+                            : FontWeight.w600,
                         color: isSelected
                             ? primary
                             : (isDark ? Colors.white70 : Colors.black54),
@@ -988,15 +1055,15 @@ class _FontFamilySection extends StatelessWidget {
               color: isSelected
                   ? primary.withValues(alpha: 0.15)
                   : (isDark
-                      ? Colors.white.withValues(alpha: 0.035)
-                      : Colors.black.withValues(alpha: 0.025)),
+                        ? Colors.white.withValues(alpha: 0.035)
+                        : Colors.black.withValues(alpha: 0.025)),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
                 color: isSelected
                     ? primary.withValues(alpha: 0.6)
                     : (isDark
-                        ? Colors.white.withValues(alpha: 0.08)
-                        : Colors.black.withValues(alpha: 0.04)),
+                          ? Colors.white.withValues(alpha: 0.08)
+                          : Colors.black.withValues(alpha: 0.04)),
                 width: isSelected ? 2 : 1,
               ),
             ),
@@ -1004,7 +1071,7 @@ class _FontFamilySection extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  "بِسْمِ اللَّهِ",
+                  UiL10n.t(context, "بِسْمِ اللَّهِ"),
                   style: TextStyle(
                     fontFamily: font.flutterFontFamily,
                     fontSize: 18,
@@ -1072,10 +1139,12 @@ class _UnifiedBackgroundsSectionContent extends StatefulWidget {
   });
 
   @override
-  State<_UnifiedBackgroundsSectionContent> createState() => _UnifiedBackgroundsSectionContentState();
+  State<_UnifiedBackgroundsSectionContent> createState() =>
+      _UnifiedBackgroundsSectionContentState();
 }
 
-class _UnifiedBackgroundsSectionContentState extends State<_UnifiedBackgroundsSectionContent> {
+class _UnifiedBackgroundsSectionContentState
+    extends State<_UnifiedBackgroundsSectionContent> {
   bool _showColorPicker = false;
   Color _pickerColor = Colors.blue;
 
@@ -1085,7 +1154,6 @@ class _UnifiedBackgroundsSectionContentState extends State<_UnifiedBackgroundsSe
     final currentBrightness = Theme.of(context).brightness;
     final isCurrentlyDark = currentBrightness == Brightness.dark;
 
-    
     // Filter themes based on CURRENT mode using the theme's isDark property
     final presetThemes = _themeOptions.where((entry) {
       final theme = entry.$1;
@@ -1097,7 +1165,7 @@ class _UnifiedBackgroundsSectionContentState extends State<_UnifiedBackgroundsSe
 
     // Combine preset and custom backgrounds
     final allBackgrounds = <Widget>[];
-    
+
     // Add preset themes
     for (final entry in presetThemes) {
       final theme = entry.$1;
@@ -1114,20 +1182,22 @@ class _UnifiedBackgroundsSectionContentState extends State<_UnifiedBackgroundsSe
           primary: widget.primary,
           isDark: widget.isDark,
           onTap: () {
-
             final cubit = context.read<QuranSettingsCubit>();
             cubit.updateTheme(theme);
           },
         ),
       );
     }
-    
+
     // Add custom backgrounds
     for (var i = 0; i < widget.state.customBackgroundColors.length; i++) {
       final color = widget.state.customBackgroundColors[i];
-      final textColor = color.computeLuminance() > 0.5 ? Colors.black87 : Colors.white;
-      final isSelected = widget.state.theme == QuranTheme.custom && 
-                         widget.state.customBackgroundColor.toARGB32() == color.toARGB32();
+      final textColor = color.computeLuminance() > 0.5
+          ? Colors.black87
+          : Colors.white;
+      final isSelected =
+          widget.state.theme == QuranTheme.custom &&
+          widget.state.customBackgroundColor.toARGB32() == color.toARGB32();
 
       allBackgrounds.add(
         _BackgroundCard(
@@ -1139,25 +1209,30 @@ class _UnifiedBackgroundsSectionContentState extends State<_UnifiedBackgroundsSe
           isDark: widget.isDark,
           isCustom: true,
           onTap: () {
-            context.read<QuranSettingsCubit>().applyCustomBackground(color, textColor);
+            context.read<QuranSettingsCubit>().applyCustomBackground(
+              color,
+              textColor,
+            );
           },
           onDelete: () async {
             final confirmed = await showDialog<bool>(
               context: context,
               builder: (context) => Directionality(
-                textDirection: TextDirection.rtl,
+                textDirection: UiL10n.rtl(context),
                 child: AlertDialog(
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-                  title: const Text("تأكيد الحذف"),
-                  content: const Text("هل تريد حذف هذه الخلفية؟"),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                  title: Text(UiL10n.t(context, "تأكيد الحذف")),
+                  content: Text(UiL10n.t(context, "هل تريد حذف هذه الخلفية؟")),
                   actions: [
                     TextButton(
                       onPressed: () => Navigator.pop(context, false),
-                      child: const Text("إلغاء"),
+                      child: Text(UiL10n.t(context, "إلغاء")),
                     ),
                     TextButton(
                       onPressed: () => Navigator.pop(context, true),
-                      child: const Text("حذف"),
+                      child: Text(UiL10n.t(context, "حذف")),
                     ),
                   ],
                 ),
@@ -1216,7 +1291,7 @@ class _UnifiedBackgroundsSectionContentState extends State<_UnifiedBackgroundsSe
                       icon: const Icon(Icons.close_rounded),
                     ),
                     Text(
-                      "اختر لون الخلفية",
+                      UiL10n.t(context, "اختر لون الخلفية"),
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w800,
@@ -1229,8 +1304,8 @@ class _UnifiedBackgroundsSectionContentState extends State<_UnifiedBackgroundsSe
                         // Add to the list first
                         cubit.addCustomBackgroundColor(_pickerColor);
                         // Then switch to custom theme with this color (single atomic emit)
-                        final textColor = _pickerColor.computeLuminance() > 0.5 
-                            ? Colors.black87 
+                        final textColor = _pickerColor.computeLuminance() > 0.5
+                            ? Colors.black87
                             : Colors.white;
                         cubit.applyCustomBackground(_pickerColor, textColor);
                         setState(() {
@@ -1271,8 +1346,8 @@ class _UnifiedBackgroundsSectionContentState extends State<_UnifiedBackgroundsSe
           onTap: () {
             setState(() {
               _showColorPicker = !_showColorPicker;
-              _pickerColor = widget.isDark 
-                  ? const Color(0xFF1A1A1A) 
+              _pickerColor = widget.isDark
+                  ? const Color(0xFF1A1A1A)
                   : const Color(0xFFFFF8E7);
             });
           },
@@ -1291,13 +1366,15 @@ class _UnifiedBackgroundsSectionContentState extends State<_UnifiedBackgroundsSe
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Icon(
-                  _showColorPicker ? Icons.close_rounded : Icons.add_rounded, 
-                  size: 20, 
+                  _showColorPicker ? Icons.close_rounded : Icons.add_rounded,
+                  size: 20,
                   color: widget.primary,
                 ),
                 const Gap(8),
                 Text(
-                  _showColorPicker ? "إلغاء" : "إضافة خلفية مخصصة",
+                  _showColorPicker
+                      ? UiL10n.t(context, "إلغاء")
+                      : UiL10n.t(context, "إضافة خلفية مخصصة"),
                   style: TextStyle(
                     fontSize: 13.5,
                     fontWeight: FontWeight.w800,
@@ -1339,90 +1416,97 @@ class _BackgroundCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(16),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 250),
-        curve: Curves.easeOutCubic,
-        width: 110,
-        height: 100,
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          color: backgroundColor,
+          onTap: onTap,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: isSelected ? primary : textColor.withValues(alpha: 0.2),
-            width: isSelected ? 2.5 : 1.5,
-          ),
-          boxShadow: isSelected
-              ? [
-                  BoxShadow(
-                    color: primary.withValues(alpha: 0.25),
-                    blurRadius: 16,
-                    offset: const Offset(0, 6),
-                  ),
-                ]
-              : [
-                  BoxShadow(
-                    color: backgroundColor.withValues(alpha: 0.15),
-                    blurRadius: 8,
-                    offset: const Offset(0, 3),
-                  ),
-                ],
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 250),
+            curve: Curves.easeOutCubic,
+            width: 110,
+            height: 100,
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: backgroundColor,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: isSelected ? primary : textColor.withValues(alpha: 0.2),
+                width: isSelected ? 2.5 : 1.5,
+              ),
+              boxShadow: isSelected
+                  ? [
+                      BoxShadow(
+                        color: primary.withValues(alpha: 0.25),
+                        blurRadius: 16,
+                        offset: const Offset(0, 6),
+                      ),
+                    ]
+                  : [
+                      BoxShadow(
+                        color: backgroundColor.withValues(alpha: 0.15),
+                        blurRadius: 8,
+                        offset: const Offset(0, 3),
+                      ),
+                    ],
+            ),
+            child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (isCustom && onDelete != null)
-                  InkWell(
-                    onTap: onDelete,
-                    borderRadius: BorderRadius.circular(8),
-                    child: Container(
-                      padding: const EdgeInsets.all(4),
-                      decoration: BoxDecoration(
-                        color: Colors.red.shade400.withValues(alpha: 0.2),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    if (isCustom && onDelete != null)
+                      InkWell(
+                        onTap: onDelete,
                         borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Icon(
-                        Icons.close_rounded,
-                        size: 14,
-                        color: Colors.red.shade400,
-                      ),
+                        child: Container(
+                          padding: const EdgeInsets.all(4),
+                          decoration: BoxDecoration(
+                            color: Colors.red.shade400.withValues(alpha: 0.2),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Icon(
+                            Icons.close_rounded,
+                            size: 14,
+                            color: Colors.red.shade400,
+                          ),
+                        ),
+                      )
+                    else
+                      const SizedBox(width: 22),
+                    Icon(
+                      isSelected
+                          ? Icons.check_circle_rounded
+                          : Icons.circle_outlined,
+                      size: 18,
+                      color: isSelected
+                          ? primary
+                          : textColor.withValues(alpha: 0.4),
                     ),
-                  )
-                else
-                  const SizedBox(width: 22),
-                Icon(
-                  isSelected ? Icons.check_circle_rounded : Icons.circle_outlined,
-                  size: 18,
-                  color: isSelected ? primary : textColor.withValues(alpha: 0.4),
+                  ],
+                ),
+                Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w800,
+                    color: textColor,
+                    height: 1.2,
+                  ),
                 ),
               ],
             ),
-            Text(
-              label,
-              textAlign: TextAlign.center,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 11.5,
-                fontWeight: FontWeight.w800,
-                color: textColor,
-                height: 1.2,
-              ),
-            ),
-          ],
-        ),
-      ),
-    ).animate(delay: (isCustom ? 100 : 0).ms).scale(
-      begin: const Offset(0.9, 0.9),
-      duration: 300.ms,
-      curve: Curves.easeOutCubic,
-    ).fade(duration: 300.ms);
+          ),
+        )
+        .animate(delay: (isCustom ? 100 : 0).ms)
+        .scale(
+          begin: const Offset(0.9, 0.9),
+          duration: 300.ms,
+          curve: Curves.easeOutCubic,
+        )
+        .fade(duration: 300.ms);
   }
 }
 
@@ -1432,23 +1516,23 @@ extension on QuranTheme {
       case QuranTheme.oled:
         return "OLED";
       case QuranTheme.charcoal:
-        return "فحمي";
+        return UiL10n.tStatic("فحمي");
       case QuranTheme.nightBlue:
-        return "أزرق ليلي";
+        return UiL10n.tStatic("أزرق ليلي");
       case QuranTheme.custom:
-        return "مخصص";
+        return UiL10n.tStatic("مخصص");
       case QuranTheme.graphite:
-        return "جرافيت";
+        return UiL10n.tStatic("جرافيت");
       case QuranTheme.midnightPurple:
-        return "ليلي بنفسجي";
+        return UiL10n.tStatic("ليلي بنفسجي");
       case QuranTheme.sepia:
-        return "سيبيا";
+        return UiL10n.tStatic("سيبيا");
       case QuranTheme.cream:
-        return "كريمي";
+        return UiL10n.tStatic("كريمي");
       case QuranTheme.paperWhite:
-        return "ورقي أبيض";
+        return UiL10n.tStatic("ورقي أبيض");
       case QuranTheme.sand:
-        return "رملي";
+        return UiL10n.tStatic("رملي");
     }
   }
 
@@ -1498,11 +1582,11 @@ extension on MushafLayoutMode {
   String get label {
     switch (this) {
       case MushafLayoutMode.singlePage:
-        return "صفحة واحدة";
+        return UiL10n.tStatic("صفحة واحدة");
       case MushafLayoutMode.doublePage:
-        return "صفحتان";
+        return UiL10n.tStatic("صفحتان");
       case MushafLayoutMode.continuousScroll:
-        return "سكرول متواصل";
+        return UiL10n.tStatic("سكرول متواصل");
     }
   }
 
@@ -1517,4 +1601,3 @@ extension on MushafLayoutMode {
     }
   }
 }
-

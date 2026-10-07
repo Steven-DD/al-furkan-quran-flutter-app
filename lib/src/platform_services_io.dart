@@ -4,6 +4,7 @@ import "package:al_furkan/src/core/notifications/wahy_notification_service.dart"
 import "package:flutter/material.dart";
 import "package:path_provider/path_provider.dart";
 import "package:window_manager/window_manager.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 void hideLoadingIndicator() {
   // no-op
@@ -17,8 +18,8 @@ Future<void> initAwesomeNotification() async {
 Future<void> initializePlatform() async {
   if (Platform.isLinux || Platform.isWindows || Platform.isMacOS) {
     await windowManager.ensureInitialized();
-    const windowOptions = WindowOptions(
-      title: "الفُرقان",
+    final windowOptions = WindowOptions(
+      title: UiL10n.tStatic("الفُرقان"),
       minimumSize: Size(400, 600),
       center: true,
       backgroundColor: Colors.transparent,

@@ -7,6 +7,7 @@ import '../../../theme/app_colors.dart';
 import '../../../constants/app_sizes.dart';
 import '../domain/entities/tafsir.dart';
 import 'tafsir_bloc.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 /// Tafsir Screen — browse tafsirs and view ayah-level commentary
 class TafsirScreen extends StatelessWidget {
@@ -15,7 +16,8 @@ class TafsirScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => context.read<TafsirBloc>()..add(const LoadAllTafsirs()),
+      create: (context) =>
+          context.read<TafsirBloc>()..add(const LoadAllTafsirs()),
       child: const _TafsirView(),
     );
   }
@@ -29,7 +31,9 @@ class _TafsirView extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          Directionality.of(context) == TextDirection.rtl ? 'التفسير' : 'Tafsir',
+          Directionality.of(context) == TextDirection.rtl
+              ? UiL10n.t(context, 'التفسير')
+              : 'Tafsir',
         ),
         elevation: 0,
       ),
@@ -42,7 +46,8 @@ class _TafsirView extends StatelessWidget {
             case TafsirStatus.error:
               return ErrorStateWidget(
                 message: state.errorMessage ?? 'Failed to load tafsirs',
-                onRetry: () => context.read<TafsirBloc>().add(const LoadAllTafsirs()),
+                onRetry: () =>
+                    context.read<TafsirBloc>().add(const LoadAllTafsirs()),
               );
             case TafsirStatus.loaded:
               if (state.tafsirs.isEmpty) {
@@ -70,7 +75,7 @@ class _TafsirList extends StatelessWidget {
     return ListView.separated(
       padding: EdgeInsets.all(AppSizes.paddingM.w),
       itemCount: tafsirs.length,
-      separatorBuilder: (_, __) => SizedBox(height: AppSizes.paddingS.h),
+      separatorBuilder: (_, _) => SizedBox(height: AppSizes.paddingS.h),
       itemBuilder: (context, index) {
         final tafsir = tafsirs[index];
         return _TafsirCard(tafsir: tafsir);
@@ -97,7 +102,9 @@ class _TafsirCard extends StatelessWidget {
             Container(
               padding: EdgeInsets.all(AppSizes.paddingM.w),
               decoration: BoxDecoration(
-                color: isDark ? AppColors.darkPrimaryContainer : AppColors.lightPrimaryContainer,
+                color: isDark
+                    ? AppColors.darkPrimaryContainer
+                    : AppColors.lightPrimaryContainer,
                 borderRadius: BorderRadius.circular(AppSizes.radiusS.r),
               ),
               child: Icon(
@@ -114,8 +121,10 @@ class _TafsirCard extends StatelessWidget {
                   Text(
                     tafsir.nameEnglish,
                     style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                          color: isDark ? AppColors.darkTextMain : AppColors.lightTextMain,
-                        ),
+                      color: isDark
+                          ? AppColors.darkTextMain
+                          : AppColors.lightTextMain,
+                    ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -129,7 +138,9 @@ class _TafsirCard extends StatelessWidget {
             Icon(
               Icons.chevron_right_rounded,
               size: AppSizes.iconL.w,
-              color: isDark ? AppColors.darkTextMuted : AppColors.lightTextMuted,
+              color: isDark
+                  ? AppColors.darkTextMuted
+                  : AppColors.lightTextMuted,
             ),
           ],
         ),
@@ -152,8 +163,9 @@ class TafsirDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => context.read<TafsirBloc>()
-        ..add(LoadTafsirForSurah(tafsirId: tafsirId, surahId: surahId)),
+      create: (context) =>
+          context.read<TafsirBloc>()
+            ..add(LoadTafsirForSurah(tafsirId: tafsirId, surahId: surahId)),
       child: const _TafsirDetailView(),
     );
   }
@@ -175,7 +187,8 @@ class _TafsirDetailView extends StatelessWidget {
             case TafsirStatus.error:
               return ErrorStateWidget(
                 message: state.errorMessage ?? 'Failed to load tafsir',
-                onRetry: () => context.read<TafsirBloc>().add(const LoadAllTafsirs()),
+                onRetry: () =>
+                    context.read<TafsirBloc>().add(const LoadAllTafsirs()),
               );
             case TafsirStatus.loaded:
               if (state.currentEntries.isEmpty) {
@@ -187,7 +200,7 @@ class _TafsirDetailView extends StatelessWidget {
               return ListView.separated(
                 padding: EdgeInsets.all(AppSizes.paddingM.w),
                 itemCount: state.currentEntries.length,
-                separatorBuilder: (_, __) => Divider(
+                separatorBuilder: (_, _) => Divider(
                   height: AppSizes.paddingM.h,
                   color: AppColors.lightBorderSubtle,
                 ),
@@ -226,9 +239,11 @@ class _TafsirEntryCard extends StatelessWidget {
               entry.text,
               textAlign: TextAlign.right,
               style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: isDark ? AppColors.darkTextMain : AppColors.lightTextMain,
-                    height: 1.8,
-                  ),
+                color: isDark
+                    ? AppColors.darkTextMain
+                    : AppColors.lightTextMain,
+                height: 1.8,
+              ),
             ),
         ],
       ),

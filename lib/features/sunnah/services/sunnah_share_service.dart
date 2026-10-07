@@ -6,6 +6,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../models/image_customization_model.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 /// خدمة مشاركة السنن
 /// 
@@ -140,13 +141,13 @@ class SunnahShareService {
     
     if (evidence != null && evidence.isNotEmpty) {
       buffer.writeln();
-      buffer.writeln('📖 الدليل:');
+      buffer.writeln(UiL10n.tStatic('📖 الدليل:'));
       buffer.writeln(evidence);
     }
     
     buffer.writeln();
     buffer.writeln('━━━━━━━━━━━━━━━');
-    buffer.writeln('تطبيق الفرقان للقرآن الكريم');
+    buffer.writeln(UiL10n.tStatic('تطبيق الفرقان للقرآن الكريم'));
     
     return buffer.toString();
   }
@@ -293,7 +294,7 @@ class SunnahShareService {
     
     final badgeTextPainter = TextPainter(
       text: TextSpan(
-        text: badgeText ?? 'سنة',
+        text: badgeText ?? UiL10n.tStatic('سنة'),
         style: GoogleFonts.cairo(
           fontSize: badgeTextSize,
           fontWeight: FontWeight.w700,

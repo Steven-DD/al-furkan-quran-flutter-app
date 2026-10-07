@@ -8,6 +8,7 @@ import '../../../constants/app_sizes.dart';
 import '../domain/entities/hifz.dart';
 import '../domain/repositories/hifz_repository.dart' show HifzStats;
 import 'hifz_bloc.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 /// Hifz Dashboard Screen — memorization progress overview
 /// Visual hierarchy: Stats cards → Due for review → All progress list
@@ -34,7 +35,7 @@ class _HifzDashboardView extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          Directionality.of(context) == TextDirection.rtl ? 'الحفظ' : 'Hifz',
+          Directionality.of(context) == TextDirection.rtl ? UiL10n.t(context, 'الحفظ') : 'Hifz',
         ),
         elevation: 0,
       ),
@@ -98,7 +99,7 @@ class _HifzContent extends StatelessWidget {
         // Due for review section
         if (state.dueForReview.isNotEmpty) ...[
           SectionHeader(
-            title: isRtl ? 'مراجعة اليوم' : 'Due for Review',
+            title: isRtl ? UiL10n.t(context, 'مراجعة اليوم') : 'Due for Review',
             subtitle: '${state.dueForReview.length} ${isRtl ? 'سور' : 'surahs'}',
           ),
           ...state.dueForReview.map((progress) => _ProgressCard(progress: progress)),
@@ -106,7 +107,7 @@ class _HifzContent extends StatelessWidget {
         ],
         // All progress section
         SectionHeader(
-          title: isRtl ? 'كل التقدم' : 'All Progress',
+          title: isRtl ? UiL10n.t(context, 'كل التقدم') : 'All Progress',
           subtitle: '${state.allProgress.length} ${isRtl ? 'سور' : 'surahs'}',
         ),
         if (state.allProgress.isEmpty)

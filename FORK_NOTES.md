@@ -1,0 +1,125 @@
+# 本 Fork 改动说明（readapp）
+
+基于 [al-furkan-quran-flutter-app](https://github.com/IDRISIUMCorp/al-furkan-quran-flutter-app)（MIT + Apache-2.0）。
+目标：**古兰经原文 + 马坚译本（麦地那校审版）逐节/段落对照阅读，全中文界面，完全离线可用。**
+
+## 0b. 首启完全离线（Offline-first Setup）
+
+首启联网的唯一强制链路是 setup 向导的三步下载（译文/经注/分段数据）。处理：
+
+- **在线资源盘点**（`ApisUrls.base` = Render/Vercel 后端）：
+  - 译文 bzip2 包（setup 下载）→ 中文已由预装译本覆盖；
+  - 经注 bzip2 包（setup 下载）→ 已打包 QUL 中文《古兰经简明注解》（425KB）至 `assets/wahy/preinstalled/tafsir_zh_abridged.json.txt`；
+  - 分段诵读数据（逐词高亮用，setup 下载默认诵读者 Abdul Basit Murattal）→ 已打包至 `assets/wahy/preinstalled/segments_abdul_basit_murattal.json.txt`（331KB）；
+  - surah_info：仅译文下载成功后拉取，且 zh 不在其语言列表（章名走内置 `surah_name_localization.json`），无影响；
+  - 按需/死代码：音频（用户触发）、worldcities.json（城市选择器）、mutashabihat/transliteration fallback、`UpdateCheckCubit` 与 `remote_font_loader`（无引用死代码）、Firebase（离线时静默降级）。
+- **实施**：
+  - `PreinstalledTranslations` 扩展：中文经注模型 + `ensureTafsirInstalled()`（首启 seed）+ `bookForLanguage()` / `substituteTafsir()`（中文→预装译文/中文经注；阿语萨阿迪→内置经注副本）；
+  - `SegmentedResourcesManager.downloadResources` 增加内置资产分支（`bundledSegments` 映射），命中时零网络安装；
+  - `setup_page.downloadResources` 在调用下载前做上述替换——飞行模式下 setup 三步全部短路径成功。
+- 重新安装 App 后首次打开（含飞行模式）：译文、中文经注、逐词高亮分段数据全部来自 APK 内置资产。
+- **启动阻塞修复**：`FirebaseService.init()` 原本在 runApp 之前 `await subscribeToTopic('all')`（FCM 网络调用），离线时挂起导致卡首屏。已改为：init 只做本地初始化（Firebase.initializeApp + timeago），FCM 权限弹窗/主题订阅/前台展示配置全部 fire-and-forget 并带 10s 超时，`getToken` 也加超时。启动路径现已 100% 本地化。
+- **默认语言 = 简体中文**：`applyFirstRunDefaults` 首次写入 "zh"；`LanguageCubit` 两处回退与 `languages.dart` 的 `defaultAppLocalization` 均指向 zh_CN。
+- **语言切换热重启**：`RestartWidget`（`lib/src/utils/restart_widget.dart`）包装应用，`main()` 重构为幂等的 `buildConfiguredApp()`；语言设置页切换后弹窗询问"立即重启"，确认后重建整棵树并从偏好重读语言（未重启前已失效的静态缓存也已改为 getter：`defaultTafsirSaadi`、诵读者筛选标签）。
+
+## 0c. 全本音频 + 中文资源离线打包
+
+- **文库中文资源清单与状态**：译文=马坚（预装✓）+ 马金（后端两个实例均 404，文件缺失，跳过——马坚已全覆盖 6236 节）；经注=古兰经简明注解（预装✓）；逐词语法/转写/相似经文均为阿语内容，无中文版本，不涉及。
+- **全本音频（逐句逐词朗读用）**：分段时间轴经 ffprobe 实测与 **verses.quran.foundation 的 AbdulBaset/Murattal（192kbps）** 精确对齐（1:1：4368ms vs 分段 4360ms），everyayah 与 tarteel CDN 在当前网络不可达。全本 6236 文件已从 quran.foundation 下载。
+- **体积优化**：ffmpeg 统一转码 64kbps（时间轴不变），按章分 114 个 zip（STORED）打包进 `assets/audio_bundled/SSS.zip`，总体积约 550-700MB。
+- **运行时**：`AudioBundleService.ensureExtracted()`（后台 unawaited）按章解包到 `OfflineAudioService` 的目录结构（`recitations/Abdul Basit Abdus Samad/Murattal/SSS/NNN.mp3`），逐章幂等跳过；同时静默安装内置分段数据 box。解包完成后下载管理器显示全章已下载，飞行模式下逐词朗读可用。用户删除章节后不会自动重建（flag 已置位），可清数据恢复。
+- **工具链**：`tools/gen_audio_urls.dart`（清单）、`tools/pack_audio_zips.dart`（分章打包）、`tools/segments_check.dart`（分段时间轴校验）、`dl_audio.sh`/`post_audio.sh`（下载/转码流水线）。
+
+## 0d. 预装资源身份统一（真机反馈修复）
+### 资源列表排序修复（真机反馈 v1.3.5）：
+- 经注/译文资源管理页按语言分组时**硬编码把 "Arabic" 组置顶**（上游阿语优先逻辑），导致萨阿德经注永远显示在最前、中文资源被埋在后面。改为：**含激活资源的组最优先 → 含已下载资源的组次之 → 其余按名称排序**。经注与译文两个管理页共用此组件，一处修复两处生效。
+- zh 默认经注迁移 v2 增加语言门槛（读取持久化的 selectedLanguageCode），只对中文用户生效，不影响其他语言用户。
+
+### 经注专项（真机反馈 v1.3.4）：
+- **默认经注仍是萨阿德**：老设备上 `selected_tafsir_list` 已存在（早期自动写入萨阿德），"key 不存在才自动选择"的逻辑不会覆盖。新增迁移 v2（flag `preinstalled_zh_tafsir_default_v2`）：中文界面且选中列表含萨阿德默认、不含中文注解时，将《古兰经简明注解》插到首位（萨阿德保留可选）。
+- **经注丢失/标点错乱**：QUL 中文经注值结构为 `{"text": ...}`，而 mushaf 内嵌经注面板读 `["t"]`（全屏阅读器读 `["text"]`）→ 内嵌面板为空。清洗工具 `tools/clean_zh_tafsir.dart`：转双键格式 `{"t":..., "text":...}`；去除每节开头的分句残留顿号；孤立引号清理；半角标点邻接中文时转全角（数字间的半角逗号保留）。6236 节全覆盖，可疑标记清零。
+
+## 0e. 乱码修复 + 界面方向 LTR（真机反馈）
+
+- **通读模块乱码**：`smart_khatma_page.dart` 的阿语字符串在上游就是双重编码损坏（UTF-8→CP1252→再存 UTF-8）。`tools/fix_mojibake.dart` 循环反向解码还原阿语原文后走汉化管道，46 条字符串全部恢复并翻译（含通读删除确认、推荐方案、每日功课页数等）。
+- **界面方向**：上游把 RTL 硬编码进各 widget（196 处 `textDirection: TextDirection.rtl`）。`tools/rtl_flip.dart` 将 UI 骨架文件（45 个文件 146 处）翻转为 `UiL10n.rtl(context)`（阿语界面仍 RTL，中文等其他语言 LTR）；**保留 RTL 不动**：经文渲染（quran_script/mushaf 经文视图/ayah 卡片/段落卡片）、分享图片生成器（阿语内容）、经文翻页方向。`UiL10n.rtl/rtlStatic` 由生成器模板输出，无 context 站点自动转 `rtlStatic()`。
+
+
+真机反馈：译文/经注"没下载对"、经注显示的是列表第一项。根因：预装资源使用自造 fullPath（`preinstalled/...`、`bundled/...`），与在线目录条目身份不一致——资源页按目录身份查"已下载"状态对不上；阅读面板的经注默认落到目录第一项（萨阿迪），其 box 同样不存在。
+
+修复（身份统一到目录条目）：
+- 预装马坚译本采用目录身份（file_name/full_path = `.../Chinese/Chinese_Translation_(Simplified)_-_Ma_Jain.simple.json.txt`），Hive box 名随之与目录一致 → 资源页正确显示"已下载"，阅读面板正确显示；目录显示名改为"马坚译本（麦地那校审版）"以反映实际内置内容（数据源=用户校审版数据）。
+- 内置中文经注、内置萨阿迪经注同样对齐目录 fullPath；三处萨阿迪身份副本统一收口到 `QuranTafsirFunction.defaultSaadiTafsir/zhTafsir`（canonical getters）。
+- 中文 UI 默认经注 = 中文注解（`UiL10n.zhEnabled` 分支，init/ensureInstalled 双处）。
+- 一次性迁移（`_migrateIdentities`，flag `preinstalled_identity_migration_v1`）：改写 user box 中旧身份注册表（下载列表/选中列表），删除孤儿 box。升级安装无需清数据。
+- 马金译本：经代理（127.0.0.1:7890）验证 Render=404、Vercel=HTML 404，后端确实缺失该文件（上游目录坏条目），跳过。中文译文覆盖由马坚承担（6236 节全）。
+
+## 0a. 全量汉化（UiL10n 体系）
+
+
+上游 arb 层本就有完整中文（345/345 词条），缺口在**硬编码在 Dart 代码里的 UI 文案**（作者阿语/波斯/普什图多语硬编码，约 2335 处/117 文件）。解决方案：
+
+- **翻译表**：`tools/ui_l10n_zh/part1~13.tsv`（2532 条，键=原字符串，值=中文；术语按马坚译本体系：安拉/拜功/宣礼/晨礼/晌礼/晡礼/昏礼/宵礼/经注/赞词/莱麦丹/朝觐…）。
+- **运行时层**：`lib/src/utils/ui_l10n.dart`（由 `tools/ui_l10n_gen.dart` 生成，勿手改）：
+  - `UiL10n.t(context, s)`：widget 内使用，按当前 locale 判定；
+  - `UiL10n.tStatic(s)`：无 context 场景（通知、后台任务），由 `LanguageCubit` 同步 `zhEnabled` 开关。
+- **批量替换**：`tools/ui_l10n_apply.dart`（幂等，含枚举行豁免）+ `apply2.dart`（插值串按文本段包裹）+ `ui_l10n_fix.dart`（context→tStatic、const 级联自动修复）+ `ui_l10n_enum_fix.dart`（enum 常量上下文豁免）。
+- **校对/审查**：`tools/glossary_check.dart`（术语一致性，0 缺失）、`hardcoded_scan.dart`/`literal_extract.dart`/`literal_bucket.dart`（残留扫描，注意 Windows 路径需归一化）。
+- **有意保留阿语的内容**：古兰经经文与字体预览、azkar/祷词正文（念词属性）、诵经者专名（数据层）、正则/归一化映射/日期模板等功能字符串。
+- 圣训/功修说明文字（sunnah 各页 description/evidence）已全部译为中文，圣训引文按马坚译本风格译出并保留出处标注。
+
+## 1. 预装汉译（数据零网络依赖）
+
+- 数据源：`D:\quran_arabic_chinese_authoritative.json`（114 章 / 6236 节，已校验完整）。
+- 转换脚本：`tools/convert_translation.dart`
+  运行：`dart run tools/convert_translation.dart <input.json>` → 生成
+  `assets/preinstalled_translations/Chinese_Madinah_Reviewed_MaJian.simple.json`
+  （格式 `{"章:节": {"t": "译文"}}`，与 App 译文存储一致）。
+- 首启动预装：`lib/src/utils/quran_resources/preinstalled_translations.dart`
+  → 在 `main.dart` 中 `PreinstalledTranslations.seed()` 调用；把资产解包进
+  Hive box（`translation_Chinese_Chinese_Madinah_Reviewed_MaJian.simple.json`），
+  注册为"已下载译本"，无选中译本时自动选中。
+- 在线译文目录未动，仍可下载其他译本对照。
+
+## 2. 段落阅读模式
+
+- `lib/src/widget/ayah_paragraph/ayah_paragraph_card.dart`：新组件，把连续多节
+  阿语合并为一段（乌斯曼体 + ﴿N﴾ 标记，点词弹出经文选项），所选译本各合并成一段
+  译文（带节号）。
+- `AyahByAyahInScrollInfoState.paragraphMergeCount`：1=逐节（默认）、5/10/20=按 N 节合并、
+  -1=按 mushaf 页合并；持久化于 user box `ayahParagraphMergeCount`。
+- 设置入口：经文阅读页右上角设置 → "段落阅读"（循环切换粒度）；横滑模式不受影响。
+- 跟随朗诵滚动已适配（ayah→chunk 映射）。
+
+## 3. 裁剪（按"必须联网才能用才裁"标准）
+
+删除：
+- `lib/features/content_feed` + `content_repository.dart` + `content_post.dart`（Firestore 在线信息流，原本就无入口）
+- `lib/features/analytics` + `analytics_repository.dart` + `analytics_data.dart` + main.dart 中 AnalyticsTracker 调用
+- `lib/src/features/prayer`（Aladhan 在线 API 版祈祷数据源，死代码；对应 test 一并删除）
+- pubspec 依赖：`google_sign_in`（零引用）
+
+保留（离线可用）：azkar（内置 JSON）、祈祷时间（adhan_dart 本地计算）、朝向罗盘（传感器）、
+sunnah（内置内容）、通知/桌面小组件、经注/译文/音频下载、Firebase（auth/firestore/messaging）、
+背诵模式、书签笔记等。
+
+## 4. 身份与构建
+
+- 包名：`com.readapp.quran`（原 `com.idrisium.alfurkan`，含 manifest 组件名、
+  google-services.json 主 client、proguard、appGroupId 已同步）
+- 应用名：`古兰经诵读`（AndroidManifest android:label；翻译表中 الفُرقان 及各处应用名引用同步改为"古兰经诵读"）
+- 依赖适配 Flutter 3.47.5：Kotlin 2.1.21→2.2.20（settings.gradle.kts）、
+  `dependency_overrides: html 0.15.5`（flutter_html 3.0.0 兼容）、simple_icons ^16.23.0
+- 补建了上游缺失的 `lib/core/constants/service_account_key.dart`（空 stub，
+  FCM 发送会优雅降级，本地通知不受影响）
+- 构建：`flutter build apk --release`（无 keystore 时自动用 debug 签名；上架需自建 keystore 并在
+  `android/key.properties` 配置）
+- 国内构建环境：`FLUTTER_STORAGE_BASE_URL=https://storage.flutter-io.cn`、
+  `PUB_HOSTED_URL=https://pub.flutter-io.cn`；Gradle 用腾讯镜像（gradle-wrapper.properties）
+
+## 5. 后续可选
+
+- 逐字（词级）中文对照：需词级对齐数据（QUL 无中文逐词）；现有译文 JSON 的阿语部分
+  可作分词基础，接入方案 = 自定义词级数据源 + 点词面板替换。
+- 全文搜索：`arabic_normalized`（转换脚本暂未输出，可扩展）建索引。
+- 中文 UI 补全：l10n 缺词条回退英文，可逐步补 `lib/l10n/app_zh.arb`。

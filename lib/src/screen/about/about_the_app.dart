@@ -9,6 +9,7 @@ import 'package:gap/gap.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:simple_icons/simple_icons.dart';
 import 'package:url_launcher/url_launcher.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class AboutAppPage extends StatefulWidget {
   const AboutAppPage({super.key});
@@ -18,7 +19,7 @@ class AboutAppPage extends StatefulWidget {
 }
 
 class _AboutAppPageState extends State<AboutAppPage> {
-  String _appVersion = "جاري التحميل...";
+  String _appVersion = UiL10n.tStatic("جاري التحميل...");
 
   @override
   void initState() {
@@ -208,8 +209,8 @@ class _AboutAppPageState extends State<AboutAppPage> {
                             children: [
                               Icon(Icons.favorite_rounded, color: primary, size: 24),
                               const Gap(8),
-                              const Text(
-                                "رسالة التطبيق",
+                              Text(
+                                UiL10n.t(context, "رسالة التطبيق"),
                                 style: TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.w900,
@@ -282,7 +283,7 @@ class _AboutAppPageState extends State<AboutAppPage> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    "الكود المصدري المفتوح",
+                                    UiL10n.t(context, "الكود المصدري المفتوح"),
                                     style: TextStyle(
                                       fontSize: 17,
                                       fontWeight: FontWeight.w900,
@@ -317,7 +318,7 @@ class _AboutAppPageState extends State<AboutAppPage> {
                     Align(
                       alignment: Alignment.centerRight,
                       child: Text(
-                        "مميزات التطبيق",
+                        UiL10n.t(context, "مميزات التطبيق"),
                         style: TextStyle(
                           fontSize: 22,
                           fontWeight: FontWeight.w900,
@@ -328,12 +329,12 @@ class _AboutAppPageState extends State<AboutAppPage> {
                     const Gap(16),
                     _buildFeatureCategory(
                       icon: Icons.menu_book_rounded,
-                      title: "القراءة والتصفح",
+                      title: UiL10n.t(context, "القراءة والتصفح"),
                       items: [
-                        "وضع المصحف المطابق للورقي",
-                        "تفاعل آية بآية المتقدم",
-                        "خطوط قرآنية (حفص، ورش، التجويد)",
-                        "بحث فوري بدقة تفاعلية",
+                        UiL10n.t(context, "وضع المصحف المطابق للورقي"),
+                        UiL10n.t(context, "تفاعل آية بآية المتقدم"),
+                        UiL10n.t(context, "خطوط قرآنية (حفص، ورش، التجويد)"),
+                        UiL10n.t(context, "بحث فوري بدقة تفاعلية"),
                       ],
                       primary: primary,
                       isDark: isDark,
@@ -341,11 +342,11 @@ class _AboutAppPageState extends State<AboutAppPage> {
                     const Gap(16),
                     _buildFeatureCategory(
                       icon: Icons.headset_rounded,
-                      title: "الصوتيات والتلاوة",
+                      title: UiL10n.t(context, "الصوتيات والتلاوة"),
                       items: [
-                        "أكثر من 40 قارئاً معتمداً",
-                        "تلاوة للآيات أو الكلمات بتحديد ذكي",
-                        "تحميل السمعيات للعمل بدون إنترنت",
+                        UiL10n.t(context, "أكثر من 40 قارئاً معتمداً"),
+                        UiL10n.t(context, "تلاوة للآيات أو الكلمات بتحديد ذكي"),
+                        UiL10n.t(context, "تحميل السمعيات للعمل بدون إنترنت"),
                       ],
                       primary: primary,
                       isDark: isDark,
@@ -353,11 +354,11 @@ class _AboutAppPageState extends State<AboutAppPage> {
                     const Gap(16),
                     _buildFeatureCategory(
                       icon: Icons.library_books_rounded,
-                      title: "الموارد والتفاسير",
+                      title: UiL10n.t(context, "الموارد والتفاسير"),
                       items: [
-                        "متعدد التفاسير (الميسر، ابن كثير للمختصين)",
-                        "إعراب وصرف متكامل للآيات",
-                        "تراجم بأكثر من لغة حية",
+                        UiL10n.t(context, "متعدد التفاسير (الميسر، ابن كثير للمختصين)"),
+                        UiL10n.t(context, "إعراب وصرف متكامل للآيات"),
+                        UiL10n.t(context, "تراجم بأكثر من لغة حية"),
                       ],
                       primary: primary,
                       isDark: isDark,
@@ -551,10 +552,10 @@ class _AboutAppPageState extends State<AboutAppPage> {
             ],
           ),
           const Gap(20),
-          const Text(
-            "إدريس غامد",
+          Text(
+            UiL10n.t(context, "إدريس غامد"),
             style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900),
-            textDirection: TextDirection.rtl,
+            textDirection: UiL10n.rtl(context),
           ),
           const Gap(4),
           Text(

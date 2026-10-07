@@ -3,6 +3,7 @@ import "package:al_furkan/src/core/audio/cubit/segmented_quran_reciter_cubit.dar
 import "package:al_furkan/src/core/audio/model/ayahkey_management.dart";
 import "package:al_furkan/src/core/audio/model/recitation_info_model.dart";
 import "package:al_furkan/src/core/audio/services/audio_playback_service_access.dart";
+import "package:al_furkan/src/screen/quran_script_view/cubit/ayah_by_ayah_in_scroll_info_cubit.dart";
 import "package:al_furkan/src/theme/controller/theme_cubit.dart";
 import "package:al_furkan/src/theme/values/values.dart";
 import "package:al_furkan/src/widget/audio/reciter_overview.dart";
@@ -60,6 +61,34 @@ class QuranScriptSettings extends StatelessWidget {
                             appLocalizations.quranTranslationAyahOneMustEnabled,
                       );
                     }
+                  },
+                );
+              },
+            ),
+            const Gap(10),
+            BlocBuilder<
+              AyahByAyahInScrollInfoCubit,
+              AyahByAyahInScrollInfoState
+            >(
+              builder: (context, scrollInfoState) {
+                final int merge = scrollInfoState.paragraphMergeCount;
+                final String modeLabel = switch (merge) {
+                  1 => appLocalizations.paragraphModeOff,
+                  -1 => appLocalizations.paragraphModePage,
+                  _ => appLocalizations.paragraphModeAyahs(merge),
+                };
+                return ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(appLocalizations.paragraphMode),
+                  subtitle: Text(modeLabel),
+                  trailing: const Icon(Icons.format_align_center_rounded),
+                  onTap: () {
+                    const List<int> cycle = [1, 5, 10, 20, -1];
+                    final int next =
+                        cycle[(cycle.indexOf(merge) + 1) % cycle.length];
+                    context
+                        .read<AyahByAyahInScrollInfoCubit>()
+                        .setParagraphMergeCount(next);
                   },
                 );
               },

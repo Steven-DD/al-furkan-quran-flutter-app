@@ -1,12 +1,12 @@
 import "dart:ui";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 List<MyAppLocalization> usedAppLanguageMap = [
   MyAppLocalization(
     english: "Arabic",
-    native: "العربية",
+    native: UiL10n.tStatic("العربية"),
     locale: const Locale("ar"),
   ),
-
   MyAppLocalization(
     english: "English",
     native: "English",
@@ -15,7 +15,7 @@ List<MyAppLocalization> usedAppLanguageMap = [
 
   MyAppLocalization(
     english: "Urdu",
-    native: "اُردُو",
+    native: UiL10n.tStatic("اُردُو"),
     locale: const Locale("ur", "PK"),
   ),
 
@@ -39,7 +39,7 @@ List<MyAppLocalization> usedAppLanguageMap = [
 
   MyAppLocalization(
     english: "Persian",
-    native: "فارسی",
+    native: UiL10n.tStatic("فارسی"),
     locale: const Locale("fa", "IR"),
   ),
 
@@ -197,4 +197,12 @@ class MyAppLocalization {
 
   @override
   int get hashCode => english.hashCode ^ native.hashCode ^ locale.hashCode;
+}
+/// Fork default: Simplified Chinese. Used whenever the saved/device language
+/// cannot be matched, so first launch starts in Chinese.
+MyAppLocalization get defaultAppLocalization {
+  for (final MyAppLocalization l in usedAppLanguageMap) {
+    if (l.locale.languageCode == "zh") return l;
+  }
+  return usedAppLanguageMap.first;
 }

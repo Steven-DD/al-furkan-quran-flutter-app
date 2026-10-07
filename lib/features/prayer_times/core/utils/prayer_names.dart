@@ -1,4 +1,5 @@
 import 'package:adhan_dart/adhan_dart.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 /// 📝 أسماء الصلوات بالعربية والإنجليزية
 class PrayerNames {
@@ -6,17 +7,17 @@ class PrayerNames {
   static String getArabicName(Prayer prayer) {
     switch (prayer) {
       case Prayer.fajr:
-        return 'الفجر';
+        return UiL10n.tStatic('الفجر');
       case Prayer.sunrise:
-        return 'الشروق';
+        return UiL10n.tStatic('الشروق');
       case Prayer.dhuhr:
-        return 'الظهر';
+        return UiL10n.tStatic('الظهر');
       case Prayer.asr:
-        return 'العصر';
+        return UiL10n.tStatic('العصر');
       case Prayer.maghrib:
-        return 'المغرب';
+        return UiL10n.tStatic('المغرب');
       case Prayer.isha:
-        return 'العشاء';
+        return UiL10n.tStatic('العشاء');
       default:
         return '';
     }
@@ -46,17 +47,17 @@ class PrayerNames {
   static String getShortArabicName(Prayer prayer) {
     switch (prayer) {
       case Prayer.fajr:
-        return 'فجر';
+        return UiL10n.tStatic('فجر');
       case Prayer.sunrise:
-        return 'شروق';
+        return UiL10n.tStatic('شروق');
       case Prayer.dhuhr:
-        return 'ظهر';
+        return UiL10n.tStatic('ظهر');
       case Prayer.asr:
-        return 'عصر';
+        return UiL10n.tStatic('عصر');
       case Prayer.maghrib:
-        return 'مغرب';
+        return UiL10n.tStatic('مغرب');
       case Prayer.isha:
-        return 'عشاء';
+        return UiL10n.tStatic('عشاء');
       default:
         return '';
     }
@@ -66,17 +67,17 @@ class PrayerNames {
   static String getArabicDescription(Prayer prayer) {
     switch (prayer) {
       case Prayer.fajr:
-        return 'صلاة الفجر - من طلوع الفجر إلى شروق الشمس';
+        return UiL10n.tStatic('صلاة الفجر - من طلوع الفجر إلى شروق الشمس');
       case Prayer.sunrise:
-        return 'وقت الشروق - بداية النهار';
+        return UiL10n.tStatic('وقت الشروق - بداية النهار');
       case Prayer.dhuhr:
-        return 'صلاة الظهر - من زوال الشمس إلى العصر';
+        return UiL10n.tStatic('صلاة الظهر - من زوال الشمس إلى العصر');
       case Prayer.asr:
-        return 'صلاة العصر - من منتصف النهار إلى المغرب';
+        return UiL10n.tStatic('صلاة العصر - من منتصف النهار إلى المغرب');
       case Prayer.maghrib:
-        return 'صلاة المغرب - من غروب الشمس إلى العشاء';
+        return UiL10n.tStatic('صلاة المغرب - من غروب الشمس إلى العشاء');
       case Prayer.isha:
-        return 'صلاة العشاء - من مغيب الشفق إلى منتصف الليل';
+        return UiL10n.tStatic('صلاة العشاء - من مغيب الشفق إلى منتصف الليل');
       default:
         return '';
     }

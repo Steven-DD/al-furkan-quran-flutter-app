@@ -7,6 +7,7 @@ import '../../../theme/app_colors.dart';
 import '../../../constants/app_sizes.dart';
 import '../domain/entities/reciter.dart';
 import 'audio_bloc.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 /// Audio Screen — browse reciters and manage audio playback
 class AudioScreen extends StatelessWidget {
@@ -29,7 +30,9 @@ class _AudioView extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          Directionality.of(context) == TextDirection.rtl ? 'القراء' : 'Reciters',
+          Directionality.of(context) == TextDirection.rtl
+              ? UiL10n.t(context, 'القراء')
+              : 'Reciters',
         ),
         elevation: 0,
       ),
@@ -42,7 +45,8 @@ class _AudioView extends StatelessWidget {
             case AudioStatus.error:
               return ErrorStateWidget(
                 message: state.errorMessage ?? 'Failed to load reciters',
-                onRetry: () => context.read<AudioBloc>().add(const LoadReciters()),
+                onRetry: () =>
+                    context.read<AudioBloc>().add(const LoadReciters()),
               );
             case AudioStatus.loaded:
             case AudioStatus.playing:
@@ -72,7 +76,7 @@ class _ReciterList extends StatelessWidget {
     return ListView.separated(
       padding: EdgeInsets.all(AppSizes.paddingM.w),
       itemCount: reciters.length,
-      separatorBuilder: (_, __) => SizedBox(height: AppSizes.paddingS.h),
+      separatorBuilder: (_, _) => SizedBox(height: AppSizes.paddingS.h),
       itemBuilder: (context, index) {
         return _ReciterCard(reciter: reciters[index]);
       },
@@ -86,11 +90,11 @@ class _ReciterCard extends StatelessWidget {
   const _ReciterCard({required this.reciter});
 
   String _styleLabel() => switch (reciter.style) {
-        ReciterStyle.murattal => 'Murattal',
-        ReciterStyle.mujawwad => 'Mujawwad',
-        ReciterStyle.muallim => 'Muallim',
-        ReciterStyle.warsh => 'Warsh',
-      };
+    ReciterStyle.murattal => 'Murattal',
+    ReciterStyle.mujawwad => 'Mujawwad',
+    ReciterStyle.muallim => 'Muallim',
+    ReciterStyle.warsh => 'Warsh',
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -108,7 +112,9 @@ class _ReciterCard extends StatelessWidget {
               width: AppSizes.avatarL.w,
               height: AppSizes.avatarL.w,
               decoration: BoxDecoration(
-                color: isDark ? AppColors.darkPrimaryContainer : AppColors.lightPrimaryContainer,
+                color: isDark
+                    ? AppColors.darkPrimaryContainer
+                    : AppColors.lightPrimaryContainer,
                 shape: BoxShape.circle,
               ),
               child: Icon(
@@ -125,8 +131,10 @@ class _ReciterCard extends StatelessWidget {
                   Text(
                     isRtl ? reciter.nameArabic : reciter.nameEnglish,
                     style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                          color: isDark ? AppColors.darkTextMain : AppColors.lightTextMain,
-                        ),
+                      color: isDark
+                          ? AppColors.darkTextMain
+                          : AppColors.lightTextMain,
+                    ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -139,7 +147,9 @@ class _ReciterCard extends StatelessWidget {
                         Icon(
                           Icons.download_done_rounded,
                           size: AppSizes.iconS.w,
-                          color: isDark ? AppColors.successDark : AppColors.success,
+                          color: isDark
+                              ? AppColors.successDark
+                              : AppColors.success,
                         ),
                       ],
                     ],

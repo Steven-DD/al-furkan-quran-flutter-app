@@ -10,6 +10,7 @@ import '../../../theme/app_colors.dart';
 import '../../../constants/app_sizes.dart';
 import '../domain/entities/qibla.dart';
 import 'qibla_bloc.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 /// Qibla Screen — compass with qibla direction indicator
 class QiblaScreen extends StatelessWidget {
@@ -32,7 +33,7 @@ class _QiblaView extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          Directionality.of(context) == TextDirection.rtl ? 'القبلة' : 'Qibla',
+          Directionality.of(context) == TextDirection.rtl ? UiL10n.t(context, 'القبلة') : 'Qibla',
         ),
         elevation: 0,
       ),
@@ -119,7 +120,7 @@ class _QiblaCompass extends StatelessWidget {
             Padding(
               padding: EdgeInsets.all(AppSizes.paddingM.w),
               child: Text(
-                '${qiblaInfo.qiblaBearing.toStringAsFixed(1)}\u00b0 ${Directionality.of(context) == TextDirection.rtl ? "من الشمال" : "from North"}',
+                '\u00b0 ',
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(color: accentColor),
               ),
             ),

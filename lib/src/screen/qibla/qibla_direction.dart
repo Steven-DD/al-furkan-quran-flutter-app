@@ -19,6 +19,7 @@ import "package:gap/gap.dart";
 import "package:vibration/vibration.dart";
 import "package:google_fonts/google_fonts.dart";
 import "package:vector_math/vector_math.dart" as vector;
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class QiblaDirection extends StatefulWidget {
   final bool showAppBar;
@@ -37,11 +38,11 @@ class _QiblaDirectionState extends State<QiblaDirection> {
   bool _hasAmplitudeSupport = false;
   int _calibrationProgress = 0;
   Timer? _calibrationTimer;
-  
+
   // EMA smoothing for INSTANT response
-  static const double _emaAlpha = 0.5; // Much higher = instant response
+  static final double _emaAlpha = 0.5; // Much higher = instant response
   double? _emaValue;
-  
+
   // New features
   bool _showAdvancedStats = false;
   bool _compassLocked = false;
@@ -52,12 +53,12 @@ class _QiblaDirectionState extends State<QiblaDirection> {
   bool _autoVibrate = true;
   bool _showDistance = true;
   double _distanceToKaaba = 0.0;
-  
+
   // Performance tracking
   DateTime? _lastUpdateTime;
   double _updateFrequency = 0.0;
   final List<double> _frequencyHistory = [];
-  
+
   // Sound effects
   bool _soundEffects = false;
 
@@ -80,20 +81,20 @@ class _QiblaDirectionState extends State<QiblaDirection> {
       _emaValue = rawHeading;
       return rawHeading;
     }
-    
+
     final double diff = shortestSignedAngleDifference(_emaValue!, rawHeading);
     _emaValue = normalizeDegrees(_emaValue! + _emaAlpha * diff);
-    
+
     return _emaValue!;
   }
-  
+
   // Start calibration mode
   void _startCalibration() {
     setState(() {
       _calibrationProgress = 0;
     });
-    
-    _calibrationTimer = Timer.periodic(const Duration(milliseconds: 100), (timer) {
+
+    _calibrationTimer = Timer.periodic(Duration(milliseconds: 100), (timer) {
       setState(() {
         _calibrationProgress++;
         if (_calibrationProgress >= 100) {
@@ -101,7 +102,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(
-                "تمت المعايرة بنجاح!",
+                UiL10n.t(context, "تمت المعايرة بنجاح!"),
                 style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
               ),
               behavior: SnackBarBehavior.floating,
@@ -126,8 +127,8 @@ class _QiblaDirectionState extends State<QiblaDirection> {
     await context.read<LocationQiblaPrayerDataCubit>().getLocation();
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text("تم تحديث الموقع واتجاه القبلة."),
+      SnackBar(
+        content: Text(UiL10n.t(context, "تم تحديث الموقع واتجاه القبلة.")),
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -145,18 +146,22 @@ class _QiblaDirectionState extends State<QiblaDirection> {
   void _handleAlignment(QiblaGuidance guidance) {
     // Track update frequency
     if (_lastUpdateTime != null) {
-      final timeDiff = DateTime.now().difference(_lastUpdateTime!).inMilliseconds;
+      final timeDiff = DateTime.now()
+          .difference(_lastUpdateTime!)
+          .inMilliseconds;
       if (timeDiff > 0) {
         final double freq = 1000 / timeDiff; // Updates per second
         _frequencyHistory.add(freq);
         if (_frequencyHistory.length > 10) {
           _frequencyHistory.removeAt(0);
         }
-        _updateFrequency = _frequencyHistory.reduce((a, b) => a + b) / _frequencyHistory.length;
+        _updateFrequency =
+            _frequencyHistory.reduce((a, b) => a + b) /
+            _frequencyHistory.length;
       }
     }
     _lastUpdateTime = DateTime.now();
-    
+
     if (guidance.isAligned) {
       if (_autoVibrate) {
         _vibrateOnAlignment();
@@ -168,30 +173,34 @@ class _QiblaDirectionState extends State<QiblaDirection> {
     } else {
       _alignedLatch = false;
     }
-    
+
     // Calculate compass accuracy
     _accuracyHistory.add(guidance.absoluteDifference);
     if (_accuracyHistory.length > 10) {
       _accuracyHistory.removeAt(0);
     }
-    
+
     if (_accuracyHistory.isNotEmpty) {
-      final double avgDiff = _accuracyHistory.reduce((a, b) => a + b) / _accuracyHistory.length;
+      final double avgDiff =
+          _accuracyHistory.reduce((a, b) => a + b) / _accuracyHistory.length;
       _compassAccuracy = (1 - (avgDiff / 180)) * 100;
       _compassAccuracy = _compassAccuracy.clamp(0, 100);
     }
   }
-  
+
   void _calculateDistance(double userLat, double userLon) {
     // Haversine formula to calculate distance
-    const double earthRadius = 6371; // km
+    final double earthRadius = 6371; // km
     final double dLat = (kaabaLatDegrees - userLat) * math.pi / 180;
     final double dLon = (kaabaLonDegrees - userLon) * math.pi / 180;
-    
-    final double a = math.sin(dLat / 2) * math.sin(dLat / 2) +
-        math.cos(userLat * math.pi / 180) * math.cos(kaabaLatDegrees * math.pi / 180) *
-        math.sin(dLon / 2) * math.sin(dLon / 2);
-    
+
+    final double a =
+        math.sin(dLat / 2) * math.sin(dLat / 2) +
+        math.cos(userLat * math.pi / 180) *
+            math.cos(kaabaLatDegrees * math.pi / 180) *
+            math.sin(dLon / 2) *
+            math.sin(dLon / 2);
+
     final double c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a));
     _distanceToKaaba = earthRadius * c;
   }
@@ -229,7 +238,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
         leading: IconButton(
           onPressed: () => _scaffoldKey.currentState?.openDrawer(),
           icon: Icon(Icons.menu_rounded, color: cs.primary),
-          tooltip: "القائمة الرئيسية",
+          tooltip: UiL10n.t(context, "القائمة الرئيسية"),
         ),
         actions: [
           IconButton(
@@ -240,32 +249,36 @@ class _QiblaDirectionState extends State<QiblaDirection> {
               );
             },
             icon: Icon(Icons.view_in_ar_rounded, color: cs.primary),
-            tooltip: "القبلة بالواقع المعزز",
+            tooltip: UiL10n.t(context, "القبلة بالواقع المعزز"),
           ),
           const Gap(4),
         ],
       ),
-      body: BlocBuilder<LocationQiblaPrayerDataCubit, LocationQiblaPrayerDataState>(
-        builder: (context, state) {
-          if (state.latLon == null) {
-            return const LocationAcquire();
-          }
-          if (state.kaabaAngle == null) {
-            return Center(
-              child: CircularProgressIndicator(
-                color: themeState.primary,
-                backgroundColor: themeState.primaryShade100,
-              ),
-            );
-          }
+      body:
+          BlocBuilder<
+            LocationQiblaPrayerDataCubit,
+            LocationQiblaPrayerDataState
+          >(
+            builder: (context, state) {
+              if (state.latLon == null) {
+                return const LocationAcquire();
+              }
+              if (state.kaabaAngle == null) {
+                return Center(
+                  child: CircularProgressIndicator(
+                    color: themeState.primary,
+                    backgroundColor: themeState.primaryShade100,
+                  ),
+                );
+              }
 
-          return StreamBuilder<CompassEvent>(
-            stream: FlutterCompass.events,
-            builder: (context, snapshot) {
+              return StreamBuilder<CompassEvent>(
+                stream: FlutterCompass.events,
+                builder: (context, snapshot) {
                   if (snapshot.hasError) {
                     return _buildUnavailableState(
                       icon: Icons.explore_off_rounded,
-                      title: "تعذر قراءة بيانات البوصلة",
+                      title: UiL10n.t(context, "تعذر قراءة بيانات البوصلة"),
                       subtitle: l10n.unableToGetCompassData,
                     );
                   }
@@ -274,7 +287,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                   if (direction == null || !direction.isFinite) {
                     return _buildUnavailableState(
                       icon: Icons.sensors_off_rounded,
-                      title: "الحساسات غير متاحة",
+                      title: UiL10n.t(context, "الحساسات غير متاحة"),
                       subtitle: l10n.deviceDoesNotHaveSensors,
                     );
                   }
@@ -293,10 +306,13 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                     qiblaDegrees: state.kaabaAngle!,
                   );
                   _handleAlignment(guidance);
-                  
+
                   // Calculate distance to Kaaba
                   if (_showDistance && state.latLon != null) {
-                    _calculateDistance(state.latLon!.latitude, state.latLon!.longitude);
+                    _calculateDistance(
+                      state.latLon!.latitude,
+                      state.latLon!.longitude,
+                    );
                   }
 
                   return _buildQiblaBody(
@@ -307,8 +323,8 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                   );
                 },
               );
-        },
-      ),
+            },
+          ),
     );
   }
 
@@ -335,16 +351,10 @@ class _QiblaDirectionState extends State<QiblaDirection> {
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [
-                const Color(0xFFFEF3C7),
-                const Color(0xFFFDE68A),
-              ],
+              colors: [const Color(0xFFFEF3C7), const Color(0xFFFDE68A)],
             ),
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: const Color(0xFFF59E0B),
-              width: 2,
-            ),
+            border: Border.all(color: const Color(0xFFF59E0B), width: 2),
             boxShadow: [
               BoxShadow(
                 color: const Color(0xFFF59E0B).withValues(alpha: 0.2),
@@ -381,7 +391,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "⚠️ تنبيه مهم",
+                          UiL10n.t(context, "⚠️ تنبيه مهم"),
                           style: GoogleFonts.cairo(
                             fontSize: 16,
                             fontWeight: FontWeight.w900,
@@ -390,7 +400,10 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                         ),
                         const Gap(4),
                         Text(
-                          "البوصلة الإلكترونية قد تحتوي على أخطاء",
+                          UiL10n.t(
+                            context,
+                            "البوصلة الإلكترونية قد تحتوي على أخطاء",
+                          ),
                           style: GoogleFonts.cairo(
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
@@ -423,7 +436,10 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                     ),
                     const Gap(6),
                     Text(
-                      "• استخدم وسائل أخرى للتأكد من الاتجاه الصحيح",
+                      UiL10n.t(
+                        context,
+                        "• استخدم وسائل أخرى للتأكد من الاتجاه الصحيح",
+                      ),
                       style: GoogleFonts.cairo(
                         fontSize: 12,
                         height: 1.7,
@@ -467,7 +483,9 @@ class _QiblaDirectionState extends State<QiblaDirection> {
             ),
             boxShadow: [
               BoxShadow(
-                color: isDark ? Colors.black.withValues(alpha: 0.3) : Colors.black.withValues(alpha: 0.08),
+                color: isDark
+                    ? Colors.black.withValues(alpha: 0.3)
+                    : Colors.black.withValues(alpha: 0.08),
                 blurRadius: 20,
                 offset: const Offset(0, 8),
               ),
@@ -497,17 +515,14 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                         ),
                       ),
                     ),
-                    
+
                     // Center Kaaba Icon
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
                         color: statusColor.withValues(alpha: 0.15),
                         shape: BoxShape.circle,
-                        border: Border.all(
-                          color: statusColor,
-                          width: 3,
-                        ),
+                        border: Border.all(color: statusColor, width: 3),
                         boxShadow: [
                           BoxShadow(
                             color: statusColor.withValues(alpha: 0.3),
@@ -530,12 +545,15 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                   ],
                 ),
               ),
-              
+
               const Gap(20),
-              
+
               // Guidance Text
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 12,
+                ),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [statusColor, statusColor.withValues(alpha: 0.85)],
@@ -559,9 +577,9 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                   ),
                 ),
               ),
-              
+
               const Gap(20),
-              
+
               // Progress Bar
               Column(
                 children: [
@@ -569,7 +587,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        "الدقة",
+                        UiL10n.t(context, "الدقة"),
                         style: GoogleFonts.cairo(
                           fontSize: 13,
                           fontWeight: FontWeight.w700,
@@ -592,7 +610,9 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                     child: LinearProgressIndicator(
                       value: guidance.progress,
                       minHeight: 10,
-                      backgroundColor: isDark ? Colors.white.withValues(alpha: 0.1) : Colors.black.withValues(alpha: 0.08),
+                      backgroundColor: isDark
+                          ? Colors.white.withValues(alpha: 0.1)
+                          : Colors.black.withValues(alpha: 0.08),
                       valueColor: AlwaysStoppedAnimation<Color>(statusColor),
                     ),
                   ),
@@ -606,7 +626,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
           children: [
             Expanded(
               child: _buildStatCard(
-                title: "زاوية القبلة",
+                title: UiL10n.t(context, "زاوية القبلة"),
                 value: "${guidance.bearing.round()}°",
                 subtitle: _getCardinalDirection(guidance.bearing),
                 icon: Icons.explore_rounded,
@@ -617,7 +637,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
             const Gap(10),
             Expanded(
               child: _buildStatCard(
-                title: "اتجاه الهاتف",
+                title: UiL10n.t(context, "اتجاه الهاتف"),
                 value: "${guidance.heading.round()}°",
                 subtitle: _getCardinalDirection(guidance.heading),
                 icon: Icons.phone_android_rounded,
@@ -628,9 +648,11 @@ class _QiblaDirectionState extends State<QiblaDirection> {
             const Gap(10),
             Expanded(
               child: _buildStatCard(
-                title: "الفرق الحالي",
+                title: UiL10n.t(context, "الفرق الحالي"),
                 value: "${guidance.absoluteDifference.round()}°",
-                subtitle: guidance.isAligned ? "مطابق ✓" : "قابل للتحسين",
+                subtitle: guidance.isAligned
+                    ? UiL10n.t(context, "مطابق ✓")
+                    : UiL10n.t(context, "قابل للتحسين"),
                 icon: Icons.compare_arrows_rounded,
                 color: statusColor,
                 isDark: isDark,
@@ -644,8 +666,8 @@ class _QiblaDirectionState extends State<QiblaDirection> {
             Expanded(
               child: _buildActionCard(
                 icon: Icons.autorenew_rounded,
-                title: "معايرة البوصلة",
-                subtitle: "تحسين الدقة",
+                title: UiL10n.t(context, "معايرة البوصلة"),
+                subtitle: UiL10n.t(context, "تحسين الدقة"),
                 color: const Color(0xFF3B82F6),
                 onTap: () => _startCalibration(),
                 isDark: isDark,
@@ -655,8 +677,8 @@ class _QiblaDirectionState extends State<QiblaDirection> {
             Expanded(
               child: _buildActionCard(
                 icon: Icons.my_location_rounded,
-                title: "تحديث الموقع",
-                subtitle: "إعادة حساب القبلة",
+                title: UiL10n.t(context, "تحديث الموقع"),
+                subtitle: UiL10n.t(context, "إعادة حساب القبلة"),
                 color: const Color(0xFF10B981),
                 onTap: () => _refreshLocation(),
                 isDark: isDark,
@@ -670,8 +692,8 @@ class _QiblaDirectionState extends State<QiblaDirection> {
             Expanded(
               child: _buildActionCard(
                 icon: Icons.view_in_ar_rounded,
-                title: "وضع AR",
-                subtitle: "رؤية إرشادية مباشرة",
+                title: UiL10n.t(context, "وضع AR"),
+                subtitle: UiL10n.t(context, "رؤية إرشادية مباشرة"),
                 color: statusColor,
                 onTap: () {
                   Navigator.push(
@@ -708,10 +730,14 @@ class _QiblaDirectionState extends State<QiblaDirection> {
               children: [
                 Row(
                   children: [
-                    Icon(Icons.analytics_rounded, color: themeState.primary, size: 20),
+                    Icon(
+                      Icons.analytics_rounded,
+                      color: themeState.primary,
+                      size: 20,
+                    ),
                     const Gap(10),
                     Text(
-                      "إحصائيات متقدمة",
+                      UiL10n.t(context, "إحصائيات متقدمة"),
                       style: GoogleFonts.cairo(
                         fontSize: 16,
                         fontWeight: FontWeight.w900,
@@ -720,7 +746,8 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                     ),
                     const Spacer(),
                     IconButton(
-                      onPressed: () => setState(() => _showAdvancedStats = false),
+                      onPressed: () =>
+                          setState(() => _showAdvancedStats = false),
                       icon: Icon(
                         Icons.close_rounded,
                         color: isDark ? Colors.white54 : Colors.black45,
@@ -733,7 +760,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                   children: [
                     Expanded(
                       child: _buildMiniStat(
-                        "دقة البوصلة",
+                        UiL10n.t(context, "دقة البوصلة"),
                         "${_compassAccuracy.toStringAsFixed(1)}%",
                         Icons.speed_rounded,
                         themeState.primary,
@@ -743,7 +770,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                     const Gap(10),
                     Expanded(
                       child: _buildMiniStat(
-                        "مرات المحاذاة",
+                        UiL10n.t(context, "مرات المحاذاة"),
                         "$_alignmentCount",
                         Icons.check_circle_rounded,
                         const Color(0xFF10B981),
@@ -755,7 +782,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                 const Gap(10),
                 if (_showDistance)
                   _buildMiniStat(
-                    "المسافة إلى الكعبة",
+                    UiL10n.t(context, "المسافة إلى الكعبة"),
                     "${_distanceToKaaba.toStringAsFixed(0)} كم",
                     Icons.social_distance_rounded,
                     const Color(0xFFC6922D),
@@ -764,7 +791,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                 if (_lastAlignmentTime != null) ...[
                   const Gap(10),
                   _buildMiniStat(
-                    "آخر محاذاة",
+                    UiL10n.t(context, "آخر محاذاة"),
                     _formatTimeSince(_lastAlignmentTime!),
                     Icons.access_time_rounded,
                     const Color(0xFF3B82F6),
@@ -773,7 +800,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                 ],
                 const Gap(10),
                 _buildMiniStat(
-                  "سرعة التحديث",
+                  UiL10n.t(context, "سرعة التحديث"),
                   "${_updateFrequency.toStringAsFixed(1)} Hz",
                   Icons.speed_rounded,
                   const Color(0xFF8B5CF6),
@@ -805,10 +832,14 @@ class _QiblaDirectionState extends State<QiblaDirection> {
             children: [
               Row(
                 children: [
-                  Icon(Icons.settings_rounded, color: themeState.primary, size: 20),
+                  Icon(
+                    Icons.settings_rounded,
+                    color: themeState.primary,
+                    size: 20,
+                  ),
                   const Gap(10),
                   Text(
-                    "إعدادات البوصلة",
+                    UiL10n.t(context, "إعدادات البوصلة"),
                     style: GoogleFonts.cairo(
                       fontSize: 16,
                       fontWeight: FontWeight.w900,
@@ -819,7 +850,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
               ),
               const Gap(14),
               _buildSettingRow(
-                "اهتزاز تلقائي عند المحاذاة",
+                UiL10n.t(context, "اهتزاز تلقائي عند المحاذاة"),
                 _autoVibrate,
                 (value) => setState(() => _autoVibrate = value),
                 Icons.vibration_rounded,
@@ -827,7 +858,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
               ),
               const Gap(10),
               _buildSettingRow(
-                "عرض المسافة إلى الكعبة",
+                UiL10n.t(context, "عرض المسافة إلى الكعبة"),
                 _showDistance,
                 (value) => setState(() => _showDistance = value),
                 Icons.social_distance_rounded,
@@ -835,7 +866,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
               ),
               const Gap(10),
               _buildSettingRow(
-                "عرض الإحصائيات المتقدمة",
+                UiL10n.t(context, "عرض الإحصائيات المتقدمة"),
                 _showAdvancedStats,
                 (value) => setState(() => _showAdvancedStats = value),
                 Icons.analytics_rounded,
@@ -843,7 +874,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
               ),
               const Gap(10),
               _buildSettingRow(
-                "قفل البوصلة (منع الدوران)",
+                UiL10n.t(context, "قفل البوصلة (منع الدوران)"),
                 _compassLocked,
                 (value) => setState(() => _compassLocked = value),
                 Icons.lock_rounded,
@@ -851,7 +882,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
               ),
               const Gap(10),
               _buildSettingRow(
-                "تأثيرات صوتية عند المحاذاة",
+                UiL10n.t(context, "تأثيرات صوتية عند المحاذاة"),
                 _soundEffects,
                 (value) => setState(() => _soundEffects = value),
                 Icons.volume_up_rounded,
@@ -874,7 +905,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                       ),
                       icon: const Icon(Icons.share_rounded, size: 18),
                       label: Text(
-                        "مشاركة",
+                        UiL10n.t(context, "مشاركة"),
                         style: GoogleFonts.cairo(
                           fontSize: 13,
                           fontWeight: FontWeight.w800,
@@ -896,7 +927,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                       ),
                       icon: const Icon(Icons.refresh_rounded, size: 18),
                       label: Text(
-                        "إعادة تعيين",
+                        UiL10n.t(context, "إعادة تعيين"),
                         style: GoogleFonts.cairo(
                           fontSize: 13,
                           fontWeight: FontWeight.w800,
@@ -950,11 +981,14 @@ class _QiblaDirectionState extends State<QiblaDirection> {
       ],
     );
   }
-  
-  void _shareQiblaInfo(QiblaGuidance guidance, LocationQiblaPrayerDataState state) {
+
+  void _shareQiblaInfo(
+    QiblaGuidance guidance,
+    LocationQiblaPrayerDataState state,
+  ) {
     final latitude = state.latLon!.latitude.toStringAsFixed(4);
     final longitude = state.latLon!.longitude.toStringAsFixed(4);
-    
+
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
@@ -968,13 +1002,13 @@ class _QiblaDirectionState extends State<QiblaDirection> {
         behavior: SnackBarBehavior.floating,
         duration: const Duration(seconds: 5),
         action: SnackBarAction(
-          label: "نسخ",
+          label: UiL10n.t(context, "نسخ"),
           onPressed: () {},
         ),
       ),
     );
   }
-  
+
   void _resetStatistics() {
     setState(() {
       _alignmentCount = 0;
@@ -982,11 +1016,11 @@ class _QiblaDirectionState extends State<QiblaDirection> {
       _accuracyHistory.clear();
       _compassAccuracy = 0.0;
     });
-    
+
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          "تم إعادة تعيين الإحصائيات بنجاح",
+          UiL10n.t(context, "تم إعادة تعيين الإحصائيات بنجاح"),
           style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
         ),
         behavior: SnackBarBehavior.floating,
@@ -994,16 +1028,20 @@ class _QiblaDirectionState extends State<QiblaDirection> {
       ),
     );
   }
-  
-  Widget _buildMiniStat(String title, String value, IconData icon, Color color, bool isDark) {
+
+  Widget _buildMiniStat(
+    String title,
+    String value,
+    IconData icon,
+    Color color,
+    bool isDark,
+  ) {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: color.withValues(alpha: 0.2),
-        ),
+        border: Border.all(color: color.withValues(alpha: 0.2)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1038,7 +1076,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
       ),
     );
   }
-  
+
   Widget _buildSettingRow(
     String title,
     bool value,
@@ -1068,7 +1106,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
       ],
     );
   }
-  
+
   String _formatTimeSince(DateTime time) {
     final diff = DateTime.now().difference(time);
     if (diff.inSeconds < 60) {
@@ -1097,14 +1135,8 @@ class _QiblaDirectionState extends State<QiblaDirection> {
           begin: Alignment.topRight,
           end: Alignment.bottomLeft,
           colors: isDark
-              ? [
-                  const Color(0xFF1A1F26),
-                  statusColor.withValues(alpha: 0.15),
-                ]
-              : [
-                  Colors.white,
-                  statusColor.withValues(alpha: 0.08),
-                ],
+              ? [const Color(0xFF1A1F26), statusColor.withValues(alpha: 0.15)]
+              : [Colors.white, statusColor.withValues(alpha: 0.08)],
         ),
         borderRadius: BorderRadius.circular(28),
         border: Border.all(
@@ -1125,7 +1157,10 @@ class _QiblaDirectionState extends State<QiblaDirection> {
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 8,
+                ),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [statusColor, statusColor.withValues(alpha: 0.8)],
@@ -1143,7 +1178,9 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(
-                      guidance.isAligned ? Icons.check_circle_rounded : Icons.adjust_rounded,
+                      guidance.isAligned
+                          ? Icons.check_circle_rounded
+                          : Icons.adjust_rounded,
                       color: Colors.white,
                       size: 18,
                     ),
@@ -1167,7 +1204,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                     Icons.close_rounded,
                     color: isDark ? Colors.white54 : Colors.black45,
                   ),
-                  tooltip: "إخفاء النصائح",
+                  tooltip: UiL10n.t(context, "إخفاء النصائح"),
                 ),
             ],
           ),
@@ -1192,11 +1229,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
             ),
             child: Row(
               children: [
-                Icon(
-                  Icons.location_on_rounded,
-                  size: 18,
-                  color: statusColor,
-                ),
+                Icon(Icons.location_on_rounded, size: 18, color: statusColor),
                 const Gap(8),
                 Expanded(
                   child: Text(
@@ -1236,10 +1269,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
           ],
         ),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: color.withValues(alpha: 0.2),
-          width: 1.5,
-        ),
+        border: Border.all(color: color.withValues(alpha: 0.2), width: 1.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1317,10 +1347,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
               ],
             ),
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: color.withValues(alpha: 0.3),
-              width: 1.5,
-            ),
+            border: Border.all(color: color.withValues(alpha: 0.3), width: 1.5),
           ),
           child: Row(
             children: [
@@ -1364,11 +1391,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                   ],
                 ),
               ),
-              Icon(
-                Icons.arrow_forward_ios_rounded,
-                size: 16,
-                color: color,
-              ),
+              Icon(Icons.arrow_forward_ios_rounded, size: 16, color: color),
             ],
           ),
         ),
@@ -1425,17 +1448,17 @@ class _QiblaDirectionState extends State<QiblaDirection> {
   String _statusLabel(QiblaGuidance guidance) {
     switch (guidance.alignment) {
       case QiblaAlignment.aligned:
-        return "محاذاة ممتازة";
+        return UiL10n.t(context, "محاذاة ممتازة");
       case QiblaAlignment.close:
-        return "قريب جدًا";
+        return UiL10n.t(context, "قريب جدًا");
       case QiblaAlignment.adjusting:
-        return "يحتاج ضبط";
+        return UiL10n.t(context, "يحتاج ضبط");
     }
   }
 
   String _guidanceText(QiblaGuidance guidance) {
     if (guidance.isAligned) {
-      return "القبلة أمامك الآن";
+      return UiL10n.t(context, "القبلة أمامك الآن");
     }
     if (guidance.turn == QiblaTurn.right) {
       return "لف يمين ${guidance.absoluteDifference.round()}°";
@@ -1443,13 +1466,19 @@ class _QiblaDirectionState extends State<QiblaDirection> {
     if (guidance.turn == QiblaTurn.left) {
       return "لف يسار ${guidance.absoluteDifference.round()}°";
     }
-    return "ثبّت الهاتف";
+    return UiL10n.t(context, "ثبّت الهاتف");
   }
-  
+
   String _getCardinalDirection(double degrees) {
-    const directions = [
-      "شمال", "شمال شرقي", "شرق", "جنوب شرقي",
-      "جنوب", "جنوب غربي", "غرب", "شمال غربي"
+    final directions = [
+      UiL10n.t(context, "شمال"),
+      UiL10n.t(context, "شمال شرقي"),
+      UiL10n.t(context, "شرق"),
+      UiL10n.t(context, "جنوب شرقي"),
+      UiL10n.t(context, "جنوب"),
+      UiL10n.t(context, "جنوب غربي"),
+      UiL10n.t(context, "غرب"),
+      UiL10n.t(context, "شمال غربي"),
     ];
     final int index = ((degrees + 22.5) / 45).floor() % 8;
     return directions[index];
@@ -1545,8 +1574,10 @@ class _CompassPainter extends CustomPainter {
         final double radian = vector.radians(degree.toDouble());
         final double maxX = math.sin(radian) * degreeDistanceFromCenter;
         final double maxY = -math.cos(radian) * degreeDistanceFromCenter;
-        final double minX = math.sin(radian) * (degreeDistanceFromCenter - length);
-        final double minY = -math.cos(radian) * (degreeDistanceFromCenter - length);
+        final double minX =
+            math.sin(radian) * (degreeDistanceFromCenter - length);
+        final double minY =
+            -math.cos(radian) * (degreeDistanceFromCenter - length);
 
         canvas.drawLine(
           Offset(maxX, maxY),
@@ -1575,10 +1606,7 @@ class _CompassPainter extends CustomPainter {
           canvas.rotate(radian);
           textPainter.paint(
             canvas,
-            Offset(
-              -textPainter.width / 2,
-              -(degreeDistanceFromCenter - 25),
-            ),
+            Offset(-textPainter.width / 2, -(degreeDistanceFromCenter - 25)),
           );
 
           // Draw cardinal directions [N, E, S, W]
@@ -1607,10 +1635,7 @@ class _CompassPainter extends CustomPainter {
             textPainter.layout();
             textPainter.paint(
               canvas,
-              Offset(
-                -textPainter.width / 2,
-                -(degreeDistanceFromCenter - 50),
-              ),
+              Offset(-textPainter.width / 2, -(degreeDistanceFromCenter - 50)),
             );
           }
 

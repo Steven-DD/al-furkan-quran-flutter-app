@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:al_furkan/src/screen/smart_khatma/smart_khatma_page.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 Future<void> showKhatmaSheet({
   required BuildContext context,
@@ -13,7 +14,7 @@ Future<void> showKhatmaSheet({
     backgroundColor: Colors.transparent,
     builder: (ctx) {
       return Directionality(
-        textDirection: TextDirection.rtl,
+        textDirection: UiL10n.rtl(context),
         child: DraggableScrollableSheet(
           initialChildSize: 0.95,
           minChildSize: 0.5,
@@ -44,7 +45,7 @@ Future<void> showKhatmaSheet({
                     child: Align(
                       alignment: Alignment.centerRight,
                       child: Text(
-                        "الختمة",
+                        UiL10n.t(context, "الختمة"),
                         style: TextStyle(
                           fontSize: 28,
                           fontWeight: FontWeight.w900,

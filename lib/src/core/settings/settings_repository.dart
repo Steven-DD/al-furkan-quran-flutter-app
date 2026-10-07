@@ -66,7 +66,7 @@ class LocalSettingsRepository implements SettingsRepository {
 
     final futures = <Future<dynamic>>[];
     if (prefs.getString(_selectedLanguageCodeKey) == null) {
-      futures.add(prefs.setString(_selectedLanguageCodeKey, "ar"));
+      futures.add(prefs.setString(_selectedLanguageCodeKey, "zh"));
     }
     if (prefs.getString(_themeModeKey) == null) {
       futures.add(prefs.setString(_themeModeKey, ThemeMode.light.toString()));

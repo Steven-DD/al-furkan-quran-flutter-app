@@ -6,6 +6,7 @@ import "package:al_furkan/src/screen/setup/cubit/resources_progress_cubit_state.
 import "package:al_furkan/src/utils/quran_resources/quran_translation_function.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class TranslationResourcesView extends StatefulWidget {
   const TranslationResourcesView({super.key});
@@ -97,7 +98,7 @@ class _TranslationResourcesViewState extends State<TranslationResourcesView> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text("حذف الترجمة", textAlign: TextAlign.right),
+        title: Text(UiL10n.t(context, "حذف الترجمة"), textAlign: TextAlign.right),
         content: Text(
           "سيتم حذف ترجمة ${book.name} من الجهاز.",
           textAlign: TextAlign.right,
@@ -105,11 +106,11 @@ class _TranslationResourcesViewState extends State<TranslationResourcesView> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text("إلغاء"),
+            child: Text(UiL10n.t(context, "إلغاء")),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text("حذف", style: TextStyle(color: Colors.red)),
+            child: Text(UiL10n.t(context, "حذف"), style: TextStyle(color: Colors.red)),
           ),
         ],
       ),
@@ -163,10 +164,10 @@ class _TranslationResourcesViewState extends State<TranslationResourcesView> {
     return BlocBuilder<ResourcesProgressCubit, ResourcesProgressCubitState>(
       builder: (context, state) {
         return ManagedResourcesCatalog(
-          title: "إدارة الترجمات",
+          title: UiL10n.t(context, "إدارة الترجمات"),
           description:
-              "اختَر ترجمة واحدة أو أكثر وفعّلها فورًا.",
-          emptyMessage: "لا توجد ترجمات.",
+              UiL10n.t(context, "اختَر ترجمة واحدة أو أكثر وفعّلها فورًا."),
+          emptyMessage: UiL10n.t(context, "لا توجد ترجمات."),
           activationBehavior: ResourceActivationBehavior.multi,
           items: _buildItems(state),
           onRefresh: _loadData,

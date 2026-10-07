@@ -8,6 +8,7 @@ import '../../core/theme/prayer_theme_colors.dart';
 import '../../core/theme/prayer_dimensions.dart';
 import '../../core/theme/prayer_text_styles.dart';
 import '../../core/utils/prayer_names.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 /// 🌟 Hero Card - عرض الصلاة القادمة مع العد التنازلي
 /// Features:
@@ -68,7 +69,7 @@ class NextPrayerHeroCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Header - "الصلاة القادمة"
+                    // Header - UiL10n.t(context, "الصلاة القادمة")
                     Row(
                       children: [
                         // Animated Pulse Indicator
@@ -97,7 +98,7 @@ class NextPrayerHeroCard extends StatelessWidget {
                         SizedBox(width: PrayerDimensions.space12),
                         
                         Text(
-                          'الصلاة القادمة',
+                          UiL10n.t(context, 'الصلاة القادمة'),
                           style: PrayerTextStyles.arabicBody(
                             color: PrayerThemeColors.getTextColor(
                               'secondary',
@@ -183,7 +184,7 @@ class NextPrayerHeroCard extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Text(
-                            'متبقي',
+                            UiL10n.t(context, 'متبقي'),
                             style: PrayerTextStyles.arabicCaption(
                               color: PrayerThemeColors.getTextColor(
                                 'secondary',

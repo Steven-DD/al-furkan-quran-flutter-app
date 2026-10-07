@@ -1067,6 +1067,20 @@ class AppLocalizationsRu extends AppLocalizations {
       'Когда включено, аяты Корана будут автоматически прокручиваться в синхронизации с аудио чтением.';
 
   @override
+  String get paragraphMode => 'Paragraph reading';
+
+  @override
+  String get paragraphModeOff => 'Ayah by ayah (no merging)';
+
+  @override
+  String paragraphModeAyahs(int n) {
+    return 'Merged every $n ayahs';
+  }
+
+  @override
+  String get paragraphModePage => 'Merged per mushaf page';
+
+  @override
   String get configuration => 'Конфигурация';
 
   @override

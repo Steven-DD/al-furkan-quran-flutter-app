@@ -13,6 +13,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:adhan_dart/adhan_dart.dart';
 import 'package:intl/intl.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 @pragma('vm:entry-point')
 void ayahWidgetCallbackDispatcher() {
@@ -51,7 +52,7 @@ class AyahOfTheDayService {
   }
 
   static String buildWidgetSurahName(int surah, int verse) {
-    return "سورة ${getSurahNameArabic(surah)} - آية ${_toArabicDigits(verse.toString())}";
+    return "${UiL10n.tStatic('سورة ')}${UiL10n.tStatic(' - آية ')}";
   }
 
   static Future<Map<String, String>?> _getRandomZekr({String? category}) async {
@@ -63,11 +64,11 @@ class AyahOfTheDayService {
       List<dynamic> filteredAzkar = azkarList;
       if (category != null && category != 'random') {
         final categoryMap = {
-          'morning': 'أذكار الصباح',
-          'evening': 'أذكار المساء',
-          'sleep': 'أذكار النوم',
-          'wakeup': 'أذكار الاستيقاظ من النوم',
-          'prayer': 'أذكار الصلاة',
+          'morning': UiL10n.tStatic('أذكار الصباح'),
+          'evening': UiL10n.tStatic('أذكار المساء'),
+          'sleep': UiL10n.tStatic('أذكار النوم'),
+          'wakeup': UiL10n.tStatic('أذكار الاستيقاظ من النوم'),
+          'prayer': UiL10n.tStatic('أذكار الصلاة'),
         };
         final categoryName = categoryMap[category] ?? category;
         filteredAzkar = azkarList.where((z) => z['category'] == categoryName).toList();
@@ -139,30 +140,30 @@ class AyahOfTheDayService {
         if (time == null) return "٠٠:٠٠";
         final f = DateFormat('hh:mm a', 'en'); // en layout so we can format AM/PM manually 
         String raw = f.format(time);
-        raw = raw.replaceAll("AM", "ص").replaceAll("PM", "م");
+        raw = raw.replaceAll("AM", UiL10n.tStatic(UiL10n.tStatic("ص"))).replaceAll("PM", UiL10n.tStatic(UiL10n.tStatic("م")));
         return _toArabicDigits(raw);
       }
 
       final prayerNames = {
-        Prayer.fajr: "الفجر",
-        Prayer.sunrise: "الشروق",
-        Prayer.dhuhr: "الظهر",
-        Prayer.asr: "العصر",
-        Prayer.maghrib: "المغرب",
-        Prayer.isha: "العشاء",
+        Prayer.fajr: UiL10n.tStatic(UiL10n.tStatic("الفجر")),
+        Prayer.sunrise: UiL10n.tStatic(UiL10n.tStatic("الشروق")),
+        Prayer.dhuhr: UiL10n.tStatic(UiL10n.tStatic("الظهر")),
+        Prayer.asr: UiL10n.tStatic(UiL10n.tStatic("العصر")),
+        Prayer.maghrib: UiL10n.tStatic(UiL10n.tStatic("المغرب")),
+        Prayer.isha: UiL10n.tStatic(UiL10n.tStatic("العشاء")),
       };
 
       final Map<String, String> formattedTimes = {
-        "الفجر": formatTime(prayerTimes.fajr),
-        "الشروق": formatTime(prayerTimes.sunrise),
-        "الظهر": formatTime(prayerTimes.dhuhr),
-        "العصر": formatTime(prayerTimes.asr),
-        "المغرب": formatTime(prayerTimes.maghrib),
-        "العشاء": formatTime(prayerTimes.isha),
+        UiL10n.tStatic(UiL10n.tStatic("الفجر")): formatTime(prayerTimes.fajr),
+        UiL10n.tStatic(UiL10n.tStatic("الشروق")): formatTime(prayerTimes.sunrise),
+        UiL10n.tStatic(UiL10n.tStatic("الظهر")): formatTime(prayerTimes.dhuhr),
+        UiL10n.tStatic(UiL10n.tStatic("العصر")): formatTime(prayerTimes.asr),
+        UiL10n.tStatic(UiL10n.tStatic("المغرب")): formatTime(prayerTimes.maghrib),
+        UiL10n.tStatic(UiL10n.tStatic("العشاء")): formatTime(prayerTimes.isha),
       };
 
       final next = prayerTimes.nextPrayer(date: date);
-      String nextPrayerStr = prayerNames[next] ?? "الفجر";
+      String nextPrayerStr = prayerNames[next] ?? UiL10n.tStatic(UiL10n.tStatic("الفجر"));
       
       if (date.isAfter(prayerTimes.isha)) {
         // If all prayers passed, next is Fajr tomorrow
@@ -173,8 +174,8 @@ class AyahOfTheDayService {
           calculationParameters: params, 
           precision: true
         );
-        formattedTimes["الفجر"] = formatTime(tomorrowTimes.fajr); 
-        nextPrayerStr = "الفجر";
+        formattedTimes[UiL10n.tStatic(UiL10n.tStatic("الفجر"))] = formatTime(tomorrowTimes.fajr); 
+        nextPrayerStr = UiL10n.tStatic(UiL10n.tStatic("الفجر"));
       }
 
       return {
@@ -240,11 +241,11 @@ class AyahOfTheDayService {
         contentText = zekrData['text']!;
         final count = zekrData['count']!;
         contentReference = count != "1" 
-            ? "${zekrData['reference']!} (${_toArabicDigits(count)} مرات)"
+            ? " (${UiL10n.tStatic(' مرات)')}"
             : zekrData['reference']!;
       } else {
-        contentText = "سبحان الله وبحمده، سبحان الله العظيم";
-        contentReference = "ذكر عشوائي";
+        contentText = UiL10n.tStatic(UiL10n.tStatic("سبحان الله وبحمده، سبحان الله العظيم"));
+        contentReference = UiL10n.tStatic(UiL10n.tStatic("ذكر عشوائي"));
       }
     } else {
       if (surah == null || verse == null) {

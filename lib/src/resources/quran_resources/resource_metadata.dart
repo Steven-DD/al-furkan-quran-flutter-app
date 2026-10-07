@@ -1,3 +1,4 @@
+import "package:al_furkan/src/utils/ui_l10n.dart";
 // معلومات تفصيلية عن موارد القرآن (التفاسير والترجمات)
 // تحتوي على المؤلف، المصدر، الوصف لكل مورد
 
@@ -16,55 +17,55 @@ class ResourceMetadata {
 /// معلومات التفاسير العربية
 final Map<String, ResourceMetadata> tafsirMetadata = {
   // التفاسير العربية
-  "تفسير السعدي": ResourceMetadata(
-    author: "عبد الرحمن بن ناصر السعدي (المتوفى 1376هـ)",
-    source: "تيسير الكريم الرحمن في تفسير كلام المنان",
-    description: "تفسير مختصر وواضح يجمع بين السهولة والعمق",
+  UiL10n.tStatic("تفسير السعدي"): ResourceMetadata(
+    author: UiL10n.tStatic("عبد الرحمن بن ناصر السعدي (المتوفى 1376هـ)"),
+    source: UiL10n.tStatic("تيسير الكريم الرحمن في تفسير كلام المنان"),
+    description: UiL10n.tStatic("تفسير مختصر وواضح يجمع بين السهولة والعمق"),
   ),
-  "التفسير الميسر": ResourceMetadata(
-    author: "مجمع الملك فهد لطباعة المصحف الشريف",
-    source: "المدينة المنورة، المملكة العربية السعودية",
-    description: "تفسير مبسط وسهل الفهم صادر عن مجمع الملك فهد",
+  UiL10n.tStatic("التفسير الميسر"): ResourceMetadata(
+    author: UiL10n.tStatic("مجمع الملك فهد لطباعة المصحف الشريف"),
+    source: UiL10n.tStatic("المدينة المنورة، المملكة العربية السعودية"),
+    description: UiL10n.tStatic("تفسير مبسط وسهل الفهم صادر عن مجمع الملك فهد"),
   ),
-  "تفسير ابن كثير": ResourceMetadata(
-    author: "إسماعيل بن عمر بن كثير (المتوفى 774هـ)",
-    source: "تفسير القرآن العظيم",
+  UiL10n.tStatic("تفسير ابن كثير"): ResourceMetadata(
+    author: UiL10n.tStatic("إسماعيل بن عمر بن كثير (المتوفى 774هـ)"),
+    source: UiL10n.tStatic("تفسير القرآن العظيم"),
     description: "من أشهر التفاسير بالمأثور، يعتمد على الأحاديث والآثار",
   ),
-  "تفسير الطبري": ResourceMetadata(
-    author: "محمد بن جرير الطبري (المتوفى 310هـ)",
-    source: "جامع البيان في تأويل القرآن",
-    description: "أول تفسير شامل للقرآن، يجمع أقوال السلف",
+  UiL10n.tStatic("تفسير الطبري"): ResourceMetadata(
+    author: UiL10n.tStatic("محمد بن جرير الطبري (المتوفى 310هـ)"),
+    source: UiL10n.tStatic("جامع البيان في تأويل القرآن"),
+    description: UiL10n.tStatic("أول تفسير شامل للقرآن، يجمع أقوال السلف"),
   ),
-  "تفسير القرطبي": ResourceMetadata(
-    author: "محمد بن أحمد القرطبي (المتوفى 671هـ)",
-    source: "الجامع لأحكام القرآن",
+  UiL10n.tStatic("تفسير القرطبي"): ResourceMetadata(
+    author: UiL10n.tStatic("محمد بن أحمد القرطبي (المتوفى 671هـ)"),
+    source: UiL10n.tStatic("الجامع لأحكام القرآن"),
     description: "تفسير يركز على الأحكام الفقهية المستنبطة من الآيات",
   ),
-  "تفسير البغوي": ResourceMetadata(
-    author: "الحسين بن مسعود البغوي (المتوفى 516هـ)",
-    source: "معالم التنزيل في تفسير القرآن",
-    description: "تفسير معتدل يجمع بين التفسير بالمأثور والرأي",
+  UiL10n.tStatic("تفسير البغوي"): ResourceMetadata(
+    author: UiL10n.tStatic("الحسين بن مسعود البغوي (المتوفى 516هـ)"),
+    source: UiL10n.tStatic("معالم التنزيل في تفسير القرآن"),
+    description: UiL10n.tStatic("تفسير معتدل يجمع بين التفسير بالمأثور والرأي"),
   ),
-  "التفسير الوسيط": ResourceMetadata(
-    author: "مجموعة من العلماء",
-    source: "مجمع البحوث الإسلامية بالأزهر",
-    description: "تفسير معاصر يجمع بين الأصالة والمعاصرة",
+  UiL10n.tStatic("التفسير الوسيط"): ResourceMetadata(
+    author: UiL10n.tStatic("مجموعة من العلماء"),
+    source: UiL10n.tStatic("مجمع البحوث الإسلامية بالأزهر"),
+    description: UiL10n.tStatic("تفسير معاصر يجمع بين الأصالة والمعاصرة"),
   ),
-  "المختصر في تفسير القرآن الكريم": ResourceMetadata(
-    author: "مركز تفسير للدراسات القرآنية",
-    source: "الرياض، المملكة العربية السعودية",
-    description: "تفسير مختصر معاصر يجمع أقوال المفسرين",
+  UiL10n.tStatic("المختصر في تفسير القرآن الكريم"): ResourceMetadata(
+    author: UiL10n.tStatic("مركز تفسير للدراسات القرآنية"),
+    source: UiL10n.tStatic("الرياض، المملكة العربية السعودية"),
+    description: UiL10n.tStatic("تفسير مختصر معاصر يجمع أقوال المفسرين"),
   ),
-  "السراج في بيان غريب القرآن": ResourceMetadata(
-    author: "محمد بن عبد العزيز الخضيري",
-    source: "دار ابن الجوزي",
-    description: "تفسير يركز على شرح الكلمات الغريبة في القرآن",
+  UiL10n.tStatic("السراج في بيان غريب القرآن"): ResourceMetadata(
+    author: UiL10n.tStatic("محمد بن عبد العزيز الخضيري"),
+    source: UiL10n.tStatic("دار ابن الجوزي"),
+    description: UiL10n.tStatic("تفسير يركز على شرح الكلمات الغريبة في القرآن"),
   ),
-  "تفسير تنوير المقباس": ResourceMetadata(
-    author: "عبد الله بن عباس (منسوب إليه)",
-    source: "تنوير المقباس من تفسير ابن عباس",
-    description: "تفسير مختصر منسوب لابن عباس رضي الله عنهما",
+  UiL10n.tStatic("تفسير تنوير المقباس"): ResourceMetadata(
+    author: UiL10n.tStatic("عبد الله بن عباس (منسوب إليه)"),
+    source: UiL10n.tStatic("تنوير المقباس من تفسير ابن عباس"),
+    description: UiL10n.tStatic("تفسير مختصر منسوب لابن عباس رضي الله عنهما"),
   ),
 
   // التفاسير الإنجليزية
@@ -90,31 +91,31 @@ final Map<String, ResourceMetadata> tafsirMetadata = {
   ),
 
   // التفاسير الأردية
-  "فی ظلال القرآن": ResourceMetadata(
-    author: "سید قطب شہید (متوفی 1966ء)",
-    source: "فی ظلال القرآن",
+  UiL10n.tStatic("فی ظلال القرآن"): ResourceMetadata(
+    author: UiL10n.tStatic("سید قطب شہید (متوفی 1966ء)"),
+    source: UiL10n.tStatic("فی ظلال القرآن"),
     description: "تفسیر عصری جو قرآن کی روحانی اور عملی تعلیمات پر زور دیتی ہے",
   ),
-  "تفسیر بیان القرآن": ResourceMetadata(
-    author: "اشرف علی تھانوی (متوفی 1943ء)",
-    source: "بیان القرآن",
-    description: "سادہ اور آسان اردو تفسیر",
+  UiL10n.tStatic("تفسیر بیان القرآن"): ResourceMetadata(
+    author: UiL10n.tStatic("اشرف علی تھانوی (متوفی 1943ء)"),
+    source: UiL10n.tStatic("بیان القرآن"),
+    description: UiL10n.tStatic("سادہ اور آسان اردو تفسیر"),
   ),
-  "تفسیر السعدی - اردو": ResourceMetadata(
-    author: "عبد الرحمن بن ناصر السعدی (متوفی 1376ھ)",
-    source: "تیسیر الکریم الرحمن - اردو ترجمہ",
-    description: "تفسیر سعدی کا اردو ترجمہ",
+  UiL10n.tStatic("تفسیر السعدی - اردو"): ResourceMetadata(
+    author: UiL10n.tStatic("عبد الرحمن بن ناصر السعدی (متوفی 1376ھ)"),
+    source: UiL10n.tStatic("تیسیر الکریم الرحمن - اردو ترجمہ"),
+    description: UiL10n.tStatic("تفسیر سعدی کا اردو ترجمہ"),
   ),
-  "تذکیر القرآن (مولانا وحید الدین خان)": ResourceMetadata(
-    author: "مولانا وحید الدین خان",
-    source: "گڈورڈ بکس",
+  UiL10n.tStatic("تذکیر القرآن (مولانا وحید الدین خان)"): ResourceMetadata(
+    author: UiL10n.tStatic("مولانا وحید الدین خان"),
+    source: UiL10n.tStatic("گڈورڈ بکس"),
     description: "عصری تفسیر جو روحانی اور عملی رہنمائی پر زور دیتی ہے",
   ),
 
   // التفاسير الفارسية
-  "المختصر فی تفسیر قرآن کریم": ResourceMetadata(
-    author: "مرکز تفسیر برای مطالعات قرآنی",
-    source: "ریاض، عربستان سعودی",
+  UiL10n.tStatic("المختصر فی تفسیر قرآن کریم"): ResourceMetadata(
+    author: UiL10n.tStatic("مرکز تفسیر برای مطالعات قرآنی"),
+    source: UiL10n.tStatic("ریاض، عربستان سعودی"),
     description: "تفسیر مختصر معاصر که تفاسیر کلاسیک را خلاصه می‌کند",
   ),
 
@@ -197,10 +198,10 @@ final Map<String, ResourceMetadata> tafsirMetadata = {
     source: "利雅得，沙特阿拉伯",
     description: "简明现代古兰经注释",
   ),
-  "تەفسیری کوردی ڕێبەر": ResourceMetadata(
-    author: "ناوەندی تەفسیر",
-    source: "ڕیاز، عەرەبستانی سەعوودی",
-    description: "تەفسیری کورت و مۆدێرن",
+  UiL10n.tStatic("تەفسیری کوردی ڕێبەر"): ResourceMetadata(
+    author: UiL10n.tStatic("ناوەندی تەفسیر"),
+    source: UiL10n.tStatic("ڕیاز، عەرەبستانی سەعوودی"),
+    description: UiL10n.tStatic("تەفسیری کورت و مۆدێرن"),
   ),
   "ഖുർആനിന്റെ സംക്ഷിപ്ത വിശദീകരണം": ResourceMetadata(
     author: "തഫ്സീർ കേന്ദ്രം",
@@ -247,10 +248,10 @@ final Map<String, ResourceMetadata> tafsirMetadata = {
 /// معلومات الترجمات
 final Map<String, ResourceMetadata> translationMetadata = {
   // الترجمات العربية (للمقارنة)
-  "المصحف المفسر": ResourceMetadata(
-    author: "مجموعة من العلماء",
-    source: "مجمع الملك فهد",
-    description: "ترجمة تفسيرية للمعاني",
+  UiL10n.tStatic("المصحف المفسر"): ResourceMetadata(
+    author: UiL10n.tStatic("مجموعة من العلماء"),
+    source: UiL10n.tStatic("مجمع الملك فهد"),
+    description: UiL10n.tStatic("ترجمة تفسيرية للمعاني"),
   ),
 
   // الترجمات الإنجليزية
@@ -276,32 +277,32 @@ final Map<String, ResourceMetadata> translationMetadata = {
   ),
 
   // الترجمات الأردية
-  "احمد رضا خان": ResourceMetadata(
-    author: "احمد رضا خان بریلوی (متوفی 1921ء)",
-    source: "کنز الایمان",
-    description: "مشہور اردو ترجمہ",
+  UiL10n.tStatic("احمد رضا خان"): ResourceMetadata(
+    author: UiL10n.tStatic("احمد رضا خان بریلوی (متوفی 1921ء)"),
+    source: UiL10n.tStatic("کنز الایمان"),
+    description: UiL10n.tStatic("مشہور اردو ترجمہ"),
   ),
-  "فتح محمد جالندھری": ResourceMetadata(
-    author: "فتح محمد جالندھری (متوفی 1988ء)",
-    source: "ترجمہ جالندھری",
-    description: "سادہ اور آسان اردو ترجمہ",
+  UiL10n.tStatic("فتح محمد جالندھری"): ResourceMetadata(
+    author: UiL10n.tStatic("فتح محمد جالندھری (متوفی 1988ء)"),
+    source: UiL10n.tStatic("ترجمہ جالندھری"),
+    description: UiL10n.tStatic("سادہ اور آسان اردو ترجمہ"),
   ),
-  "محمد جوناگڑھی": ResourceMetadata(
-    author: "محمد جوناگڑھی",
-    source: "ترجمہ جوناگڑھی",
-    description: "واضح اردو ترجمہ",
+  UiL10n.tStatic("محمد جوناگڑھی"): ResourceMetadata(
+    author: UiL10n.tStatic("محمد جوناگڑھی"),
+    source: UiL10n.tStatic("ترجمہ جوناگڑھی"),
+    description: UiL10n.tStatic("واضح اردو ترجمہ"),
   ),
 
   // الترجمات الفارسية
-  "حسین انصاریان": ResourceMetadata(
-    author: "حسین انصاریان",
-    source: "ترجمه انصاریان",
-    description: "ترجمه فارسی معاصر",
+  UiL10n.tStatic("حسین انصاریان"): ResourceMetadata(
+    author: UiL10n.tStatic("حسین انصاریان"),
+    source: UiL10n.tStatic("ترجمه انصاریان"),
+    description: UiL10n.tStatic("ترجمه فارسی معاصر"),
   ),
-  "مهدی الهی قمشه‌ای": ResourceMetadata(
-    author: "مهدی الهی قمشه‌ای",
-    source: "ترجمه الهی قمشه‌ای",
-    description: "ترجمه فارسی روان",
+  UiL10n.tStatic("مهدی الهی قمشه‌ای"): ResourceMetadata(
+    author: UiL10n.tStatic("مهدی الهی قمشه‌ای"),
+    source: UiL10n.tStatic("ترجمه الهی قمشه‌ای"),
+    description: UiL10n.tStatic("ترجمه فارسی روان"),
   ),
 
   // الترجمات البنغالية
@@ -439,10 +440,10 @@ final Map<String, ResourceMetadata> translationMetadata = {
   ),
 
   // الترجمات البشتوية
-  "عبدالولي": ResourceMetadata(
-    author: "عبدالولي",
-    source: "قرآن کریم",
-    description: "د پښتو ژباړه",
+  UiL10n.tStatic("عبدالولي"): ResourceMetadata(
+    author: UiL10n.tStatic("عبدالولي"),
+    source: UiL10n.tStatic("قرآن کریم"),
+    description: UiL10n.tStatic("د پښتو ژباړه"),
   ),
 };
 

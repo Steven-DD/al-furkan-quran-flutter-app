@@ -1,4 +1,5 @@
 import "package:al_furkan/src/resources/translation/languages.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 import "package:dartx/dartx.dart";
 import "package:flutter/widgets.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -12,8 +13,10 @@ class LanguageCubit extends Cubit<MyAppLocalization> {
                   element.locale.languageCode ==
                   initialLocale.locale.languageCode,
             ) ??
-            usedAppLanguageMap.first,
-      );
+            defaultAppLocalization,
+      ) {
+    UiL10n.zhEnabled = state.locale.languageCode == "zh";
+  }
 
   static const String _selectedLanguageCodeKey = "selectedLanguageCode";
 
@@ -24,6 +27,7 @@ class LanguageCubit extends Cubit<MyAppLocalization> {
       localeInfo.locale.languageCode,
     );
 
+    UiL10n.zhEnabled = localeInfo.locale.languageCode == "zh";
     emit(localeInfo);
     
     // Force app rebuild by emitting again after a short delay
@@ -41,7 +45,7 @@ class LanguageCubit extends Cubit<MyAppLocalization> {
       return usedAppLanguageMap.firstOrNullWhere(
             (element) => element.locale.languageCode == languageCode,
           ) ??
-          usedAppLanguageMap.first;
+          defaultAppLocalization;
     }
 
     final deviceLanguageCode =
@@ -49,6 +53,6 @@ class LanguageCubit extends Cubit<MyAppLocalization> {
     return usedAppLanguageMap.firstOrNullWhere(
           (element) => element.locale.languageCode == deviceLanguageCode,
         ) ??
-        usedAppLanguageMap.first;
+        defaultAppLocalization;
   }
 }

@@ -1060,6 +1060,20 @@ class AppLocalizationsHi extends AppLocalizations {
       'चालू करने पर, कुरान आयत ऑडियो तिलावत के साथ ऑटोमैटिक स्क्रॉल होगी।';
 
   @override
+  String get paragraphMode => 'Paragraph reading';
+
+  @override
+  String get paragraphModeOff => 'Ayah by ayah (no merging)';
+
+  @override
+  String paragraphModeAyahs(int n) {
+    return 'Merged every $n ayahs';
+  }
+
+  @override
+  String get paragraphModePage => 'Merged per mushaf page';
+
+  @override
   String get configuration => 'कॉन्फिगरेशन';
 
   @override

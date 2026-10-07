@@ -1,6 +1,7 @@
 import "dart:ui" as ui;
 
 import "package:flutter/material.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 enum WahyMushafMenuAction {
   quranSettings,
@@ -76,7 +77,7 @@ class WahyMushafTopHeader extends StatelessWidget {
                     ),
                   ),
                   child: Directionality(
-                    textDirection: TextDirection.rtl,
+                    textDirection: UiL10n.rtl(context),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -137,7 +138,7 @@ class WahyMushafMoreMenuButton extends StatelessWidget {
     required this.onSelected,
   });
 
-  static const List<
+  static final List<
     ({WahyMushafMenuAction action, IconData icon, String label})
   >
   _menuItems = [
@@ -145,48 +146,48 @@ class WahyMushafMoreMenuButton extends StatelessWidget {
     (
       action: WahyMushafMenuAction.offlinePlayer,
       icon: Icons.download_rounded,
-      label: "المشغّل الأوفلاين",
+      label: UiL10n.tStatic("المشغّل الأوفلاين"),
     ),
     (
       action: WahyMushafMenuAction.library,
       icon: Icons.library_books_rounded,
-      label: "المكتبة",
+      label: UiL10n.tStatic("المكتبة"),
     ),
     (
       action: WahyMushafMenuAction.quranSettings,
       icon: Icons.auto_awesome_rounded,
-      label: "إعدادات المصحف",
+      label: UiL10n.tStatic("إعدادات المصحف"),
     ),
     (
       action: WahyMushafMenuAction.azkar,
       icon: Icons.auto_stories_rounded,
-      label: "أذكار المسلم",
+      label: UiL10n.tStatic("أذكار المسلم"),
     ),
     (
       action: WahyMushafMenuAction.prayerTimes,
       icon: Icons.access_time_filled_rounded,
-      label: "مواقيت الصلاة",
+      label: UiL10n.tStatic("مواقيت الصلاة"),
     ),
     (
       action: WahyMushafMenuAction.qibla,
       icon: Icons.explore_rounded,
-      label: "القبلة",
+      label: UiL10n.tStatic("القبلة"),
     ),
     // ── النظام ──
     (
       action: WahyMushafMenuAction.settings,
       icon: Icons.settings_rounded,
-      label: "الإعدادات",
+      label: UiL10n.tStatic("الإعدادات"),
     ),
     (
       action: WahyMushafMenuAction.about,
       icon: Icons.info_outline_rounded,
-      label: "عن التطبيق",
+      label: UiL10n.tStatic("عن التطبيق"),
     ),
     (
       action: WahyMushafMenuAction.feedback,
       icon: Icons.bug_report_rounded,
-      label: "إرسال ملاحظة",
+      label: UiL10n.tStatic("إرسال ملاحظة"),
     ),
   ];
 
@@ -198,7 +199,7 @@ class WahyMushafMoreMenuButton extends StatelessWidget {
       value: entry.action,
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
       child: Directionality(
-        textDirection: TextDirection.rtl,
+        textDirection: UiL10n.rtlStatic(),
         child: Row(
           children: [
             Container(
@@ -239,7 +240,9 @@ class WahyMushafMoreMenuButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bgColor = isDark ? Theme.of(context).colorScheme.surface : const Color(0xFFF7F5EC);
+    final bgColor = isDark
+        ? Theme.of(context).colorScheme.surface
+        : const Color(0xFFF7F5EC);
 
     return Theme(
       data: Theme.of(context).copyWith(

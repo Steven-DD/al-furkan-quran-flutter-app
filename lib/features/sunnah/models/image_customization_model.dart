@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 /// 🎨 موديل إعدادات تخصيص الصورة
 class ImageCustomizationSettings {
@@ -352,20 +353,20 @@ extension ImageSizeExtension on ImageSize {
   String get label {
     switch (this) {
       case ImageSize.square1080:
-        return 'مربع متوسط (1080×1080)';
+        return UiL10n.tStatic('مربع متوسط (1080×1080)');
       case ImageSize.square800:
-        return 'مربع صغير (800×800)';
+        return UiL10n.tStatic('مربع صغير (800×800)');
       case ImageSize.square1200:
-        return 'مربع كبير (1200×1200)';
+        return UiL10n.tStatic('مربع كبير (1200×1200)');
       case ImageSize.instagram:
-        return 'إنستجرام (1080×1920)';
+        return UiL10n.tStatic('إنستجرام (1080×1920)');
       case ImageSize.facebook:
-        return 'فيسبوك (1200×630)';
+        return UiL10n.tStatic('فيسبوك (1200×630)');
       case ImageSize.twitter:
-        return 'تويتر (1200×675)';
+        return UiL10n.tStatic('تويتر (1200×675)');
       case ImageSize.custom:
         final s = _customSize;
-        return 'مخصص (${s.width.toInt()}×${s.height.toInt()})';
+        return '×)';
     }
   }
   
@@ -389,13 +390,13 @@ extension BackgroundTypeExtension on BackgroundType {
   String get label {
     switch (this) {
       case BackgroundType.solid:
-        return 'لون واحد';
+        return UiL10n.tStatic('لون واحد');
       case BackgroundType.gradient:
-        return 'تدرج لوني';
+        return UiL10n.tStatic('تدرج لوني');
       case BackgroundType.pattern:
-        return 'نمط';
+        return UiL10n.tStatic('نمط');
       case BackgroundType.image:
-        return 'صورة';
+        return UiL10n.tStatic('صورة');
     }
   }
 }
@@ -404,17 +405,17 @@ extension LayoutStyleExtension on LayoutStyle {
   String get label {
     switch (this) {
       case LayoutStyle.modern:
-        return 'عصري';
+        return UiL10n.tStatic('عصري');
       case LayoutStyle.classic:
-        return 'كلاسيكي';
+        return UiL10n.tStatic('كلاسيكي');
       case LayoutStyle.minimal:
-        return 'بسيط';
+        return UiL10n.tStatic('بسيط');
       case LayoutStyle.elegant:
-        return 'أنيق';
+        return UiL10n.tStatic('أنيق');
       case LayoutStyle.bold:
-        return 'جريء';
+        return UiL10n.tStatic('جريء');
       case LayoutStyle.card:
-        return 'بطاقة';
+        return UiL10n.tStatic('بطاقة');
     }
   }
 }

@@ -14,6 +14,7 @@ import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:gap/gap.dart";
 import "package:qcf_quran/qcf_quran.dart" as qcf;
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 // ═══════════════════════════════════════════════════════════════════
 //  IDRISIUM Offline Player Screen — Full Music Player Experience
@@ -64,7 +65,7 @@ class _OfflinePlayerScreenState extends State<OfflinePlayerScreen>
         backgroundColor: _bg(isDark),
         centerTitle: true,
         title: Text(
-          "المشغّل",
+          UiL10n.t(context, "المشغّل"),
           style: TextStyle(
             fontWeight: FontWeight.w800,
             fontSize: 20,
@@ -78,12 +79,12 @@ class _OfflinePlayerScreenState extends State<OfflinePlayerScreen>
           unselectedLabelColor: _sub(isDark),
           indicatorColor: accent,
           indicatorSize: TabBarIndicatorSize.label,
-          labelStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
-          unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.w500, fontSize: 13),
-          tabs: const [
-            Tab(text: "المحمّل"),
-            Tab(text: "حمّل سورة"),
-            Tab(text: "إدارة المساحة"),
+          labelStyle: TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
+          unselectedLabelStyle: TextStyle(fontWeight: FontWeight.w500, fontSize: 13),
+          tabs: [
+            Tab(text: UiL10n.t(context, "المحمّل")),
+            Tab(text: UiL10n.t(context, "حمّل سورة")),
+            Tab(text: UiL10n.t(context, "إدارة المساحة")),
           ],
         ),
         actions: [
@@ -122,7 +123,7 @@ class _OfflinePlayerScreenState extends State<OfflinePlayerScreen>
                 Icon(Icons.cloud_download_outlined, size: 64, color: _sub(isDark).withValues(alpha: 0.3)),
                 const Gap(16),
                 Text(
-                  "لا توجد تلاوات محمّلة",
+                  UiL10n.t(context, "لا توجد تلاوات محمّلة"),
                   style: TextStyle(color: _sub(isDark), fontSize: 16, fontWeight: FontWeight.w600),
                 ),
                 const Gap(8),
@@ -142,7 +143,7 @@ class _OfflinePlayerScreenState extends State<OfflinePlayerScreen>
                       border: Border.all(color: accent.withValues(alpha: 0.3)),
                     ),
                     child: Text(
-                      "حمّل الآن",
+                      UiL10n.t(context, "حمّل الآن"),
                       style: TextStyle(color: accent, fontWeight: FontWeight.w700, fontSize: 14),
                     ),
                   ),
@@ -155,7 +156,7 @@ class _OfflinePlayerScreenState extends State<OfflinePlayerScreen>
         final byReciter = state.byReciter;
 
         return Directionality(
-          textDirection: TextDirection.rtl,
+          textDirection: UiL10n.rtl(context),
           child: ListView.builder(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 100),
             itemCount: byReciter.length,
@@ -319,7 +320,7 @@ class _OfflinePlayerScreenState extends State<OfflinePlayerScreen>
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            "القارئ الحالي",
+                            UiL10n.t(context, "القارئ الحالي"),
                             style: TextStyle(fontSize: 11, color: _sub(isDark), fontWeight: FontWeight.w500),
                           ),
                           const Gap(2),
@@ -364,7 +365,7 @@ class _OfflinePlayerScreenState extends State<OfflinePlayerScreen>
                       Icon(Icons.download_for_offline_rounded, color: accent, size: 20),
                       const Gap(8),
                       Text(
-                        "حمّل كل السور",
+                        UiL10n.t(context, "حمّل كل السور"),
                         style: TextStyle(
                           color: accent,
                           fontWeight: FontWeight.w700,
@@ -381,7 +382,7 @@ class _OfflinePlayerScreenState extends State<OfflinePlayerScreen>
             // ─── Surah Grid ───
             Expanded(
               child: Directionality(
-                textDirection: TextDirection.rtl,
+                textDirection: UiL10n.rtl(context),
                 child: GridView.builder(
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 100),
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -507,7 +508,7 @@ class _OfflinePlayerScreenState extends State<OfflinePlayerScreen>
         final surahCount = state.downloadedSurahs.length;
 
         return Directionality(
-          textDirection: TextDirection.rtl,
+          textDirection: UiL10n.rtl(context),
           child: ListView(
             padding: const EdgeInsets.fromLTRB(16, 20, 16, 100),
             children: [
@@ -534,17 +535,17 @@ class _OfflinePlayerScreenState extends State<OfflinePlayerScreen>
                     ),
                     const Gap(4),
                     Text(
-                      "إجمالي المساحة المستخدمة",
+                      UiL10n.t(context, "إجمالي المساحة المستخدمة"),
                       style: TextStyle(fontSize: 13, color: _sub(isDark)),
                     ),
                     const Gap(16),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
-                        _statItem("سور محمّلة", "$surahCount", isDark),
+                        _statItem(UiL10n.t(context, "سور محمّلة"), "$surahCount", isDark),
                         Container(width: 1, height: 30, color: _border(isDark)),
                         _statItem(
-                          "قراء",
+                          UiL10n.t(context, "قراء"),
                           "${state.byReciter.length}",
                           isDark,
                         ),
@@ -558,7 +559,7 @@ class _OfflinePlayerScreenState extends State<OfflinePlayerScreen>
               // ─── Per-Reciter Breakdown ───
               if (state.byReciter.isNotEmpty) ...[
                 Text(
-                  "تفاصيل القراء",
+                  UiL10n.t(context, "تفاصيل القراء"),
                   style: TextStyle(
                     fontWeight: FontWeight.w700,
                     fontSize: 16,
@@ -623,7 +624,7 @@ class _OfflinePlayerScreenState extends State<OfflinePlayerScreen>
                         Icon(Icons.warning_amber_rounded, color: Colors.red.shade400, size: 20),
                         const Gap(8),
                         Text(
-                          "منطقة الخطر",
+                          UiL10n.t(context, "منطقة الخطر"),
                           style: TextStyle(
                             fontWeight: FontWeight.w700,
                             fontSize: 14,
@@ -638,7 +639,7 @@ class _OfflinePlayerScreenState extends State<OfflinePlayerScreen>
                       child: OutlinedButton.icon(
                         icon: Icon(Icons.delete_forever_rounded, size: 18, color: Colors.red.shade400),
                         label: Text(
-                          "حذف جميع التلاوات المحمّلة",
+                          UiL10n.t(context, "حذف جميع التلاوات المحمّلة"),
                           style: TextStyle(color: Colors.red.shade400, fontWeight: FontWeight.w600),
                         ),
                         style: OutlinedButton.styleFrom(
@@ -723,16 +724,16 @@ class _OfflinePlayerScreenState extends State<OfflinePlayerScreen>
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         backgroundColor: isDark ? const Color(0xFF1E1E1E) : Colors.white,
         
-        title: Text("تحميل كل السور؟", style: TextStyle(color: _text(isDark), fontWeight: FontWeight.w800)),
+        title: Text(UiL10n.t(context, "تحميل كل السور؟"), style: TextStyle(color: _text(isDark), fontWeight: FontWeight.w800)),
         content: Directionality(
-          textDirection: TextDirection.rtl,
+          textDirection: UiL10n.rtl(context),
           child: Text(
             "سيتم تحميل 114 سورة للقارئ ${reciter.name}. قد يستغرق ذلك وقتاً ومساحة كبيرة.",
             style: TextStyle(color: _sub(isDark)),
           ),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: Text("إلغاء", style: TextStyle(color: _sub(isDark)))),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(UiL10n.t(context, "إلغاء"), style: TextStyle(color: _sub(isDark)))),
           TextButton(
             onPressed: () {
               Navigator.pop(ctx);
@@ -742,7 +743,7 @@ class _OfflinePlayerScreenState extends State<OfflinePlayerScreen>
                     surahNumbers: surahNumbers,
                   );
             },
-            child: Text("حمّل الكل", style: TextStyle(color: context.read<ThemeCubit>().state.primary, fontWeight: FontWeight.w700)),
+            child: Text(UiL10n.t(context, "حمّل الكل"), style: TextStyle(color: context.read<ThemeCubit>().state.primary, fontWeight: FontWeight.w700)),
           ),
         ],
       ),
@@ -766,21 +767,21 @@ class _OfflinePlayerScreenState extends State<OfflinePlayerScreen>
         backgroundColor: isDark ? const Color(0xFF1E1E1E) : Colors.white,
         
         title: Directionality(
-          textDirection: TextDirection.rtl,
-          child: Text("تشغيل السورة", style: TextStyle(color: _text(isDark), fontWeight: FontWeight.w800)),
+          textDirection: UiL10n.rtl(context),
+          child: Text(UiL10n.t(context, "تشغيل السورة"), style: TextStyle(color: _text(isDark), fontWeight: FontWeight.w800)),
         ),
         content: Directionality(
-          textDirection: TextDirection.rtl,
+          textDirection: UiL10n.rtl(context),
           child: Text("عايز تروح للسورة وتشغلها من أولها، ولا تشغلها من مكانك الحالي؟", style: TextStyle(color: _sub(isDark))),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: Text("شغّل هنا", style: TextStyle(color: accent, fontWeight: FontWeight.w700)),
+            child: Text(UiL10n.t(context, "شغّل هنا"), style: TextStyle(color: accent, fontWeight: FontWeight.w700)),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: Text("روح للسورة", style: TextStyle(color: _text(isDark))),
+            child: Text(UiL10n.t(context, "روح للسورة"), style: TextStyle(color: _text(isDark))),
           ),
         ],
       ),
@@ -831,13 +832,13 @@ class _OfflinePlayerScreenState extends State<OfflinePlayerScreen>
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         backgroundColor: isDark ? const Color(0xFF1E1E1E) : Colors.white,
         
-        title: Text("حذف السورة؟", style: TextStyle(color: _text(isDark))),
+        title: Text(UiL10n.t(context, "حذف السورة؟"), style: TextStyle(color: _text(isDark))),
         content: Text(
           "سيتم حذف سورة ${qcf.getSurahNameArabic(info.surahNumber)} للقارئ ${info.reciterLabel} من التخزين",
           style: TextStyle(color: _sub(isDark)),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: Text("إلغاء", style: TextStyle(color: _sub(isDark)))),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(UiL10n.t(context, "إلغاء"), style: TextStyle(color: _sub(isDark)))),
           TextButton(
             onPressed: () {
               Navigator.pop(ctx);
@@ -846,7 +847,7 @@ class _OfflinePlayerScreenState extends State<OfflinePlayerScreen>
                     surahNumber: info.surahNumber,
                   );
             },
-            child: Text("حذف", style: TextStyle(color: Colors.red.shade400)),
+            child: Text(UiL10n.t(context, "حذف"), style: TextStyle(color: Colors.red.shade400)),
           ),
         ],
       ),
@@ -861,13 +862,13 @@ class _OfflinePlayerScreenState extends State<OfflinePlayerScreen>
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         backgroundColor: isDark ? const Color(0xFF1E1E1E) : Colors.white,
         
-        title: Text("حذف السورة؟", style: TextStyle(color: _text(isDark))),
+        title: Text(UiL10n.t(context, "حذف السورة؟"), style: TextStyle(color: _text(isDark))),
         content: Text(
           "سيتم حذف سورة ${qcf.getSurahNameArabic(surahNum)} من التخزين",
           style: TextStyle(color: _sub(isDark)),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: Text("إلغاء", style: TextStyle(color: _sub(isDark)))),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(UiL10n.t(context, "إلغاء"), style: TextStyle(color: _sub(isDark)))),
           TextButton(
             onPressed: () {
               Navigator.pop(ctx);
@@ -876,7 +877,7 @@ class _OfflinePlayerScreenState extends State<OfflinePlayerScreen>
                     surahNumber: surahNum,
                   );
             },
-            child: Text("حذف", style: TextStyle(color: Colors.red.shade400)),
+            child: Text(UiL10n.t(context, "حذف"), style: TextStyle(color: Colors.red.shade400)),
           ),
         ],
       ),
@@ -890,19 +891,19 @@ class _OfflinePlayerScreenState extends State<OfflinePlayerScreen>
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         backgroundColor: isDark ? const Color(0xFF1E1E1E) : Colors.white,
         
-        title: Text("حذف جميع سور القارئ؟", style: TextStyle(color: _text(isDark))),
+        title: Text(UiL10n.t(context, "حذف جميع سور القارئ؟"), style: TextStyle(color: _text(isDark))),
         content: Text(
           "سيتم حذف جميع السور المحمّلة للقارئ ${reciter.name}",
           style: TextStyle(color: _sub(isDark)),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: Text("إلغاء", style: TextStyle(color: _sub(isDark)))),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(UiL10n.t(context, "إلغاء"), style: TextStyle(color: _sub(isDark)))),
           TextButton(
             onPressed: () {
               Navigator.pop(ctx);
               context.read<OfflineDownloadCubit>().deleteReciter(reciter);
             },
-            child: Text("حذف الكل", style: TextStyle(color: Colors.red.shade400)),
+            child: Text(UiL10n.t(context, "حذف الكل"), style: TextStyle(color: Colors.red.shade400)),
           ),
         ],
       ),
@@ -916,19 +917,19 @@ class _OfflinePlayerScreenState extends State<OfflinePlayerScreen>
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         backgroundColor: isDark ? const Color(0xFF1E1E1E) : Colors.white,
         
-        title: Text("حذف جميع التلاوات؟", style: TextStyle(color: _text(isDark), fontWeight: FontWeight.w800)),
+        title: Text(UiL10n.t(context, "حذف جميع التلاوات؟"), style: TextStyle(color: _text(isDark), fontWeight: FontWeight.w800)),
         content: Text(
           "سيتم حذف جميع التلاوات المحمّلة من التخزين. لا يمكن التراجع عن هذا الإجراء.",
           style: TextStyle(color: _sub(isDark)),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: Text("إلغاء", style: TextStyle(color: _sub(isDark)))),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(UiL10n.t(context, "إلغاء"), style: TextStyle(color: _sub(isDark)))),
           TextButton(
             onPressed: () {
               Navigator.pop(ctx);
               context.read<OfflineDownloadCubit>().deleteAll();
             },
-            child: Text("حذف الكل", style: TextStyle(color: Colors.red.shade400, fontWeight: FontWeight.w700)),
+            child: Text(UiL10n.t(context, "حذف الكل"), style: TextStyle(color: Colors.red.shade400, fontWeight: FontWeight.w700)),
           ),
         ],
       ),
@@ -945,29 +946,29 @@ class _OfflinePlayerScreenState extends State<OfflinePlayerScreen>
           children: [
             Icon(Icons.info_outline_rounded, color: accent),
             const Gap(8),
-            Text("المشغّل الأوفلاين", style: TextStyle(color: _text(isDark), fontWeight: FontWeight.w800)),
+            Text(UiL10n.t(context, "المشغّل الأوفلاين"), style: TextStyle(color: _text(isDark), fontWeight: FontWeight.w800)),
           ],
         ),
         content: Directionality(
-          textDirection: TextDirection.rtl,
+          textDirection: UiL10n.rtl(context),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _infoRow(Icons.download_rounded, "حمّل سور أي قارئ للاستماع بدون إنترنت", isDark),
+              _infoRow(Icons.download_rounded, UiL10n.t(context, "حمّل سور أي قارئ للاستماع بدون إنترنت"), isDark),
               const Gap(8),
-              _infoRow(Icons.play_circle_rounded, "شغّل السور المحمّلة مباشرة من التخزين", isDark),
+              _infoRow(Icons.play_circle_rounded, UiL10n.t(context, "شغّل السور المحمّلة مباشرة من التخزين"), isDark),
               const Gap(8),
-              _infoRow(Icons.delete_outline_rounded, "تحكّم في المساحة واحذف اللي مش محتاجه", isDark),
+              _infoRow(Icons.delete_outline_rounded, UiL10n.t(context, "تحكّم في المساحة واحذف اللي مش محتاجه"), isDark),
               const Gap(8),
-              _infoRow(Icons.graphic_eq_rounded, "التظليل كلمة بكلمة يعمل أوتوماتك لو متاح", isDark),
+              _infoRow(Icons.graphic_eq_rounded, UiL10n.t(context, "التظليل كلمة بكلمة يعمل أوتوماتك لو متاح"), isDark),
             ],
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: Text("فهمت", style: TextStyle(color: accent, fontWeight: FontWeight.w700)),
+            child: Text(UiL10n.t(context, "فهمت"), style: TextStyle(color: accent, fontWeight: FontWeight.w700)),
           ),
         ],
       ),

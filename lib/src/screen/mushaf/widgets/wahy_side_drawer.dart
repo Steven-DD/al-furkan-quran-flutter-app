@@ -15,6 +15,7 @@ import "package:al_furkan/src/screen/settings/widgets/home_widget_studio_screen.
 import "package:al_furkan/features/sunnah/presentation/screens/sunnah_prayer_screen_v2.dart";
 import "package:al_furkan/src/screen/offline_player/offline_player_screen.dart";
 import "package:al_furkan/src/screen/mushaf/widgets/wahy_feedback_dialog.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class WahySideDrawer extends StatefulWidget {
   final Color primary;
@@ -97,7 +98,7 @@ class _WahySideDrawerState extends State<WahySideDrawer>
     int i = 0;
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: UiL10n.rtl(context),
       child: Drawer(
         width: 310,
         backgroundColor: bg,
@@ -124,7 +125,7 @@ class _WahySideDrawerState extends State<WahySideDrawer>
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      "الفرقان",
+                                      UiL10n.t(context, "الفرقان"),
                                       style: TextStyle(
                                         fontSize: 24,
                                         fontWeight: FontWeight.w900,
@@ -167,7 +168,7 @@ class _WahySideDrawerState extends State<WahySideDrawer>
                         physics: const BouncingScrollPhysics(),
                         children: [
                           // ── القسم الرئيسي ──
-                          _buildAnimItem(i++, _sectionLabel("الرئيسية", sectionLabelColor)),
+                          _buildAnimItem(i++, _sectionLabel(UiL10n.t(context, "الرئيسية"), sectionLabelColor)),
                           const SizedBox(height: 6),
                           _buildAnimItem(
                             i++,
@@ -177,8 +178,8 @@ class _WahySideDrawerState extends State<WahySideDrawer>
                               chevronColor: chevronColor,
                               items: [
                                 _AyahDrawerItemData(
-                                  title: "المصحف المعلم",
-                                  subtitle: "تلاوة وتفسير",
+                                  title: UiL10n.t(context, "المصحف المعلم"),
+                                  subtitle: UiL10n.t(context, "تلاوة وتفسير"),
                                   icon: Icons.menu_book_rounded,
                                   primary: widget.primary,
                                   onTap: () => Navigator.pop(context),
@@ -189,7 +190,7 @@ class _WahySideDrawerState extends State<WahySideDrawer>
                           const SizedBox(height: 18),
 
                           // ── الخدمات والمميزات ──
-                          _buildAnimItem(i++, _sectionLabel("الخدمات والمميزات", sectionLabelColor)),
+                          _buildAnimItem(i++, _sectionLabel(UiL10n.t(context, "الخدمات والمميزات"), sectionLabelColor)),
                           const SizedBox(height: 6),
                           _buildAnimItem(
                             i++,
@@ -199,50 +200,50 @@ class _WahySideDrawerState extends State<WahySideDrawer>
                               chevronColor: chevronColor,
                               items: [
                                 _AyahDrawerItemData(
-                                  title: "المكتبة",
-                                  subtitle: "ترجمات وتفاسير ومصادر",
+                                  title: UiL10n.t(context, "المكتبة"),
+                                  subtitle: UiL10n.t(context, "ترجمات وتفاسير ومصادر"),
                                   icon: Icons.library_books_rounded,
                                   primary: widget.primary,
-                                  onTap: () => _closeThenPush(context, const QuranResourcesView()),
+                                  onTap: () => _closeThenPush(context, QuranResourcesView()),
                                 ),
                                 _AyahDrawerItemData(
-                                  title: "المشغّل الأوفلاين",
-                                  subtitle: "تحميل التلاوات",
+                                  title: UiL10n.t(context, "المشغّل الأوفلاين"),
+                                  subtitle: UiL10n.t(context, "تحميل التلاوات"),
                                   icon: Icons.download_rounded,
                                   primary: widget.primary,
                                   onTap: () => _closeThenPush(context, const OfflinePlayerScreen()),
                                 ),
                                 _AyahDrawerItemData(
-                                  title: "مواقيت الصلاة",
-                                  subtitle: "مواعيد وتنبيهات",
+                                  title: UiL10n.t(context, "مواقيت الصلاة"),
+                                  subtitle: UiL10n.t(context, "مواعيد وتنبيهات"),
                                   icon: Icons.access_time_filled_rounded,
                                   primary: widget.primary,
                                   onTap: () => _closeThenPush(context, const PrayerTimePage()),
                                 ),
                                 _AyahDrawerItemData(
-                                  title: "اتجاه القبلة",
-                                  subtitle: "البوصلة الذكية",
+                                  title: UiL10n.t(context, "اتجاه القبلة"),
+                                  subtitle: UiL10n.t(context, "البوصلة الذكية"),
                                   icon: Icons.explore_rounded,
                                   primary: widget.primary,
-                                  onTap: () => _closeThenPush(context, const QiblaDirection()),
+                                  onTap: () => _closeThenPush(context, QiblaDirection()),
                                 ),
                                 _AyahDrawerItemData(
-                                  title: "الأذكار",
-                                  subtitle: "أذكار الصباح والمساء",
+                                  title: UiL10n.t(context, "الأذكار"),
+                                  subtitle: UiL10n.t(context, "أذكار الصباح والمساء"),
                                   icon: Icons.auto_stories_rounded,
                                   primary: widget.primary,
                                   onTap: () => _closeThenPush(context, const AzkarCategoriesScreen()),
                                 ),
                                 _AyahDrawerItemData(
-                                  title: "ويدجت آية اليوم",
-                                  subtitle: "تخصيص الشكل والتحديث",
+                                  title: UiL10n.t(context, "ويدجت آية اليوم"),
+                                  subtitle: UiL10n.t(context, "تخصيص الشكل والتحديث"),
                                   icon: Icons.widgets_rounded,
                                   primary: widget.primary,
                                   onTap: () => _closeThenPush(context, const HomeWidgetStudioScreen()),
                                 ),
                                 _AyahDrawerItemData(
-                                  title: "السنن",
-                                  subtitle: "سنن الصلاة والوضوء",
+                                  title: UiL10n.t(context, "السنن"),
+                                  subtitle: UiL10n.t(context, "سنن الصلاة والوضوء"),
                                   icon: Icons.favorite_rounded,
                                   primary: widget.primary,
                                   onTap: () => _closeThenPush(context, const SunnahPrayerScreenV2()),
@@ -253,7 +254,7 @@ class _WahySideDrawerState extends State<WahySideDrawer>
                           const SizedBox(height: 18),
 
                           // ─ـ الإدارة السريعة ──
-                          _buildAnimItem(i++, _sectionLabel("الإدارة السريعة", sectionLabelColor)),
+                          _buildAnimItem(i++, _sectionLabel(UiL10n.t(context, "الإدارة السريعة"), sectionLabelColor)),
                           const SizedBox(height: 6),
                           _buildAnimItem(
                             i++,
@@ -263,29 +264,29 @@ class _WahySideDrawerState extends State<WahySideDrawer>
                               chevronColor: chevronColor,
                               items: [
                                 _AyahDrawerItemData(
-                                  title: "الفهرس والانتقال",
-                                  subtitle: "سورة / آية / صفحة",
+                                  title: UiL10n.t(context, "الفهرس والانتقال"),
+                                  subtitle: UiL10n.t(context, "سورة / آية / صفحة"),
                                   icon: Icons.format_list_bulleted_rounded,
                                   primary: widget.primary,
                                   onTap: () => _closeThen(context, widget.onOpenIndex),
                                 ),
                                 _AyahDrawerItemData(
-                                  title: "مساحة الختمة",
-                                  subtitle: "متابعة الحفظ",
+                                  title: UiL10n.t(context, "مساحة الختمة"),
+                                  subtitle: UiL10n.t(context, "متابعة الحفظ"),
                                   icon: Icons.auto_awesome_rounded,
                                   primary: widget.primary,
                                   onTap: () => _closeThenPush(context, const SmartKhatmaPage()),
                                 ),
                                 _AyahDrawerItemData(
-                                  title: "إحصائيات القراءة",
-                                  subtitle: "صفحات وآيات وسلسلة",
+                                  title: UiL10n.t(context, "إحصائيات القراءة"),
+                                  subtitle: UiL10n.t(context, "صفحات وآيات وسلسلة"),
                                   icon: Icons.bar_chart_rounded,
                                   primary: widget.primary,
                                   onTap: () => _closeThenPush(context, const ReadingStatsScreen()),
                                 ),
                                 _AyahDrawerItemData(
-                                  title: "قوائم التشغيل",
-                                  subtitle: "إنشاء وتشغيل قوائم مخصصة",
+                                  title: UiL10n.t(context, "قوائم التشغيل"),
+                                  subtitle: UiL10n.t(context, "إنشاء وتشغيل قوائم مخصصة"),
                                   icon: Icons.queue_music_rounded,
                                   primary: widget.primary,
                                   onTap: () => _closeThenPush(context, const CustomPlaylistScreen()),
@@ -306,7 +307,7 @@ class _WahySideDrawerState extends State<WahySideDrawer>
                           const SizedBox(height: 18),
 
                           // ─ـ النظام ──
-                          _buildAnimItem(i++, _sectionLabel("النظام", sectionLabelColor)),
+                          _buildAnimItem(i++, _sectionLabel(UiL10n.t(context, "النظام"), sectionLabelColor)),
                           const SizedBox(height: 6),
                           _buildAnimItem(
                             i++,
@@ -316,22 +317,22 @@ class _WahySideDrawerState extends State<WahySideDrawer>
                               chevronColor: chevronColor,
                               items: [
                                 _AyahDrawerItemData(
-                                  title: "الإعدادات",
-                                  subtitle: "تخصيص التطبيق",
+                                  title: UiL10n.t(context, "الإعدادات"),
+                                  subtitle: UiL10n.t(context, "تخصيص التطبيق"),
                                   icon: Icons.settings_rounded,
                                   primary: widget.primary,
                                   onTap: () => _closeThenPush(context, const SettingsPage()),
                                 ),
                                 _AyahDrawerItemData(
-                                  title: "عن التطبيق",
-                                  subtitle: "الإصدار والمطور",
+                                  title: UiL10n.t(context, "عن التطبيق"),
+                                  subtitle: UiL10n.t(context, "الإصدار والمطور"),
                                   icon: Icons.info_outline_rounded,
                                   primary: widget.primary,
                                   onTap: () => _closeThenPush(context, const AboutAppPage()),
                                 ),
                                 _AyahDrawerItemData(
-                                  title: "إرسال ملاحظة",
-                                  subtitle: "ساعدنا في التحسن",
+                                  title: UiL10n.t(context, "إرسال ملاحظة"),
+                                  subtitle: UiL10n.t(context, "ساعدنا في التحسن"),
                                   icon: Icons.bug_report_rounded,
                                   primary: widget.primary,
                                   onTap: () {
@@ -340,7 +341,7 @@ class _WahySideDrawerState extends State<WahySideDrawer>
                                     showGeneralDialog(
                                       context: context,
                                       barrierDismissible: true,
-                                      barrierLabel: "إغلاق الملاحظة",
+                                      barrierLabel: UiL10n.t(context, "إغلاق الملاحظة"),
                                       transitionDuration: const Duration(milliseconds: 320),
                                       pageBuilder: (ctx, anim1, anim2) =>
                                           WahyFeedbackDialog(primary: primaryColor),

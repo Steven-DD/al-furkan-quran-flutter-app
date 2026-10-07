@@ -21,6 +21,7 @@ import "package:flutter_animate/flutter_animate.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_screenutil/flutter_screenutil.dart";
 import "package:qcf_quran/qcf_quran.dart" as qcf hide getPageNumber;
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 enum _LibraryWordTab { translation, eerab, tasreef, recitations }
 
@@ -28,13 +29,13 @@ extension on _LibraryWordTab {
   String get label {
     switch (this) {
       case _LibraryWordTab.translation:
-        return "الترجمة";
+        return UiL10n.tStatic("الترجمة");
       case _LibraryWordTab.eerab:
-        return "الإعراب";
+        return UiL10n.tStatic("الإعراب");
       case _LibraryWordTab.tasreef:
-        return "الصرف";
+        return UiL10n.tStatic("الصرف");
       case _LibraryWordTab.recitations:
-        return "القراءات";
+        return UiL10n.tStatic("القراءات");
     }
   }
 
@@ -274,11 +275,11 @@ class _WahyLibrarySheetViewState extends State<WahyLibrarySheetView> {
   String _wordInfoLabel(WordInfoKind kind) {
     switch (kind) {
       case WordInfoKind.eerab:
-        return "الإعراب";
+        return UiL10n.t(context, "الإعراب");
       case WordInfoKind.tasreef:
-        return "الصرف";
+        return UiL10n.t(context, "الصرف");
       case WordInfoKind.recitations:
-        return "القراءات";
+        return UiL10n.t(context, "القراءات");
     }
   }
 
@@ -361,7 +362,7 @@ class _WahyLibrarySheetViewState extends State<WahyLibrarySheetView> {
   String _formatTafsirTitle(TafsirBookModel book) {
     final language = _normalizeWhitespace(book.language);
     final displayLanguage = language.toLowerCase() == "arabic"
-        ? "العربية"
+        ? UiL10n.t(context, "العربية")
         : language;
     return language.isEmpty ? book.name : "${book.name} ($displayLanguage)";
   }
@@ -615,7 +616,7 @@ class _WahyLibrarySheetViewState extends State<WahyLibrarySheetView> {
             color: isDark ? Colors.white70 : Colors.black87,
           ),
           Text(
-            "المكتبة",
+            UiL10n.t(context, "المكتبة"),
             style: TextStyle(
               fontSize: 20.sp,
               fontWeight: FontWeight.w800,
@@ -626,14 +627,14 @@ class _WahyLibrarySheetViewState extends State<WahyLibrarySheetView> {
             onPressed: () async {
               await Navigator.of(context, rootNavigator: true).push(
                 MaterialPageRoute(
-                  builder: (_) => const QuranResourcesView(initTab: 0),
+                  builder: (_) => QuranResourcesView(initTab: 0),
                 ),
               );
               if (!mounted) return;
               setState(() {});
             },
             child: Text(
-              "تحرير",
+              UiL10n.t(context, "تحرير"),
               style: TextStyle(
                 fontSize: 16.sp,
                 fontWeight: FontWeight.w700,
@@ -690,7 +691,7 @@ class _WahyLibrarySheetViewState extends State<WahyLibrarySheetView> {
         padding: EdgeInsets.symmetric(horizontal: 12.w),
         child: Row(
           mainAxisSize: MainAxisSize.min,
-          textDirection: TextDirection.rtl,
+          textDirection: UiL10n.rtl(context),
           children: [
             for (int i = 0; i < words.length; i++)
               _buildWordItem(
@@ -1040,10 +1041,10 @@ class _WahyLibrarySheetViewState extends State<WahyLibrarySheetView> {
                   isDark: isDark,
                   themeState: themeState,
                   icon: Icons.lock_outline_rounded,
-                  title: "الإعراب غير مفعل",
+                  title: UiL10n.t(context, "الإعراب غير مفعل"),
                   message:
                       "فعّل تبويب الإعراب والتحليل من إعدادات المصحف ليظهر هذا المحتوى مباشرة داخل المكتبة.",
-                  actionLabel: "تفعيل الآن",
+                  actionLabel: UiL10n.t(context, "تفعيل الآن"),
                   onAction: () {},
                 )
               : _buildWordInfoTab(
@@ -1087,7 +1088,7 @@ class _WahyLibrarySheetViewState extends State<WahyLibrarySheetView> {
               );
               if (text.isEmpty) return null;
               final title = translation.bookInfo == null
-                  ? "ترجمة الآية"
+                  ? UiL10n.t(context, "ترجمة الآية")
                   : "${translation.bookInfo!.name} (${translation.bookInfo!.language})";
               return _TranslationCardData(title: title, text: text);
             })
@@ -1101,7 +1102,7 @@ class _WahyLibrarySheetViewState extends State<WahyLibrarySheetView> {
               _buildInlineMessage(
                 isDark: isDark,
                 icon: Icons.translate_rounded,
-                message: "لا توجد ترجمات مفعّلة حاليًا.",
+                message: UiL10n.t(context, "لا توجد ترجمات مفعّلة حاليًا."),
               ),
               SizedBox(height: 8.h),
               FilledButton.tonal(
@@ -1109,7 +1110,7 @@ class _WahyLibrarySheetViewState extends State<WahyLibrarySheetView> {
                   Navigator.of(context).pop();
                   Navigator.of(context).push(
                     MaterialPageRoute(
-                      builder: (_) => const QuranResourcesView(),
+                      builder: (_) => QuranResourcesView(),
                     ),
                   );
                 },
@@ -1121,7 +1122,7 @@ class _WahyLibrarySheetViewState extends State<WahyLibrarySheetView> {
                   ),
                 ),
                 child: Text(
-                  "اختيار ترجمة",
+                  UiL10n.t(context, "اختيار ترجمة"),
                   style: TextStyle(
                     fontSize: 12.5.sp,
                     fontWeight: FontWeight.w800,
@@ -1586,10 +1587,10 @@ class _WahyLibrarySheetViewState extends State<WahyLibrarySheetView> {
           isDark: isDark,
           themeState: themeState,
           icon: Icons.menu_book_outlined,
-          title: "التفسير متوقف",
+          title: UiL10n.t(context, "التفسير متوقف"),
           message:
               "فعّل عرض التفاسير من إعدادات المصحف ليظهر هذا القسم تلقائيًا في المكتبة.",
-          actionLabel: "تفعيل الآن",
+          actionLabel: UiL10n.t(context, "تفعيل الآن"),
           onAction: () {},
         ),
       );
@@ -1752,7 +1753,7 @@ class _WahyLibrarySheetViewState extends State<WahyLibrarySheetView> {
       return Text(
         text,
         textAlign: TextAlign.right,
-        textDirection: TextDirection.rtl,
+        textDirection: UiL10n.rtl(context),
         style: baseStyle,
       );
     }
@@ -1817,7 +1818,7 @@ class _WahyLibrarySheetViewState extends State<WahyLibrarySheetView> {
     return Text.rich(
       TextSpan(children: spans),
       textAlign: TextAlign.right,
-      textDirection: TextDirection.rtl,
+      textDirection: UiL10n.rtl(context),
       style: baseStyle,
     );
   }

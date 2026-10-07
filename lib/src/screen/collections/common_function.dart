@@ -10,6 +10,7 @@ import "models/note_collection_model.dart";
 import "models/note_model.dart";
 import "models/pinned_collection_model.dart";
 import "models/sorting_methods_type.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 Future<List<PinnedCollectionModel>> fetchPinnedCollections() async {
   final box = Hive.box(CollectionType.pinned.name);
@@ -209,7 +210,7 @@ Future<void> syncWahyNoteToCollection(String ayahKey, String text, [String? cate
   
   for (var value in box.values) {
     final col = NoteCollectionModel.fromJson(Map<String, dynamic>.from(value as Map));
-    if (col.name == "ملاحظات الآيات") {
+    if (col.name == UiL10n.tStatic("ملاحظات الآيات")) {
       targetCollection = col;
       break;
     }
@@ -218,7 +219,7 @@ Future<void> syncWahyNoteToCollection(String ayahKey, String text, [String? cate
   final now = DateTime.now();
   targetCollection ??= NoteCollectionModel(
     id: "wahy_notes_col_${now.millisecondsSinceEpoch}",
-    name: "ملاحظات الآيات",
+    name: UiL10n.tStatic("ملاحظات الآيات"),
     notes: [],
     createdAt: now,
     updatedAt: now,

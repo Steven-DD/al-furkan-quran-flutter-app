@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../core/theme/sunnah_theme.dart';
 import '../../services/sunnah_share_service.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 /// 📤 Bottom Sheet للمشاركة
 /// 
@@ -90,7 +91,7 @@ class SunnahShareBottomSheet extends StatelessWidget {
                 
                 Expanded(
                   child: Text(
-                    "مشاركة السنة",
+                    UiL10n.t(context, "مشاركة السنة"),
                     style: GoogleFonts.cairo(
                       fontSize: 20.sp,
                       fontWeight: FontWeight.w700,
@@ -109,7 +110,7 @@ class SunnahShareBottomSheet extends StatelessWidget {
             // Share Options
             _ShareOptionButton(
               icon: Icons.text_fields_rounded,
-              label: "مشاركة كنص",
+              label: UiL10n.t(context, "مشاركة كنص"),
               color: SunnahTheme.info,
               isDark: isDark,
               onTap: () => _shareAsText(context),
@@ -122,7 +123,7 @@ class SunnahShareBottomSheet extends StatelessWidget {
             
             _ShareOptionButton(
               icon: Icons.image_rounded,
-              label: "مشاركة كصورة",
+              label: UiL10n.t(context, "مشاركة كصورة"),
               color: const Color(0xFFEC4899),
               isDark: isDark,
               onTap: () => _shareAsImage(context),
@@ -135,7 +136,7 @@ class SunnahShareBottomSheet extends StatelessWidget {
             
             _ShareOptionButton(
               icon: Icons.send_rounded,
-              label: "مشاركة مباشرة",
+              label: UiL10n.t(context, "مشاركة مباشرة"),
               color: SunnahTheme.success,
               isDark: isDark,
               onTap: () => _shareDirect(context),
@@ -163,7 +164,7 @@ class SunnahShareBottomSheet extends StatelessWidget {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              "تم نسخ النص بنجاح ✓",
+              UiL10n.t(context, "تم نسخ النص بنجاح ✓"),
               style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
             ),
             behavior: SnackBarBehavior.floating,
@@ -177,7 +178,7 @@ class SunnahShareBottomSheet extends StatelessWidget {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              "حدث خطأ أثناء النسخ",
+              UiL10n.t(context, "حدث خطأ أثناء النسخ"),
               style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
             ),
             behavior: SnackBarBehavior.floating,
@@ -210,7 +211,7 @@ class SunnahShareBottomSheet extends StatelessWidget {
               ),
               SizedBox(height: SunnahTheme.space16),
               Text(
-                "جاري إنشاء الصورة...",
+                UiL10n.t(context, "جاري إنشاء الصورة..."),
                 style: GoogleFonts.cairo(
                   fontSize: 16.sp,
                   fontWeight: FontWeight.w700,
@@ -239,7 +240,7 @@ class SunnahShareBottomSheet extends StatelessWidget {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              "تم إنشاء الصورة بنجاح ✓",
+              UiL10n.t(context, "تم إنشاء الصورة بنجاح ✓"),
               style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
             ),
             behavior: SnackBarBehavior.floating,
@@ -253,7 +254,7 @@ class SunnahShareBottomSheet extends StatelessWidget {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              "حدث خطأ أثناء إنشاء الصورة",
+              UiL10n.t(context, "حدث خطأ أثناء إنشاء الصورة"),
               style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
             ),
             behavior: SnackBarBehavior.floating,
@@ -281,7 +282,7 @@ class SunnahShareBottomSheet extends StatelessWidget {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              "حدث خطأ أثناء المشاركة",
+              UiL10n.t(context, "حدث خطأ أثناء المشاركة"),
               style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
             ),
             behavior: SnackBarBehavior.floating,

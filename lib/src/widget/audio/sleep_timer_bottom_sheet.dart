@@ -4,6 +4,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:gap/gap.dart";
 import "package:flutter_animate/flutter_animate.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 // ═══════════════════════════════════════════════════════════════════
 //  IDRISIUM Sleep Timer Bottom Sheet — مؤقت النوم
@@ -46,13 +47,13 @@ class SleepTimerBottomSheet extends StatelessWidget {
 
               // ─── Title ───
               Directionality(
-                textDirection: TextDirection.rtl,
+                textDirection: UiL10n.rtl(context),
                 child: Row(
                   children: [
                     Icon(Icons.bedtime_rounded, color: accent, size: 22),
                     const Gap(10),
                     Text(
-                      "مؤقت النوم",
+                      UiL10n.t(context, "مؤقت النوم"),
                       style: TextStyle(
                         color: isDark ? const Color(0xFFF8F9FA) : const Color(0xFF212529),
                         fontWeight: FontWeight.w800,
@@ -76,9 +77,9 @@ class SleepTimerBottomSheet extends StatelessWidget {
 
               // ─── Preset Buttons ───
               Directionality(
-                textDirection: TextDirection.rtl,
+                textDirection: UiL10n.rtl(context),
                 child: Text(
-                  "اختر الوقت",
+                  UiL10n.t(context, "اختر الوقت"),
                   style: TextStyle(
                     color: isDark ? const Color(0xFFADB5BD) : const Color(0xFF495057),
                     fontWeight: FontWeight.w600,
@@ -129,12 +130,12 @@ class SleepTimerBottomSheet extends StatelessWidget {
 
     String label;
     if (state.mode == SleepTimerMode.endOfSurah) {
-      label = "نهاية السورة الحالية";
+      label = UiL10n.tStatic("نهاية السورة الحالية");
     } else {
       final mins = state.remainingMinutes;
       final hrs = mins ~/ 60;
       final rem = mins % 60;
-      label = hrs > 0 ? "$hrs ساعة ${rem > 0 ? 'و $rem دقيقة' : ''}" : "$mins دقيقة";
+      label = hrs > 0 ? "$hrs ساعة ${rem > 0 ? '' : ''}" : "$mins دقيقة";
     }
 
     return Container(
@@ -145,7 +146,7 @@ class SleepTimerBottomSheet extends StatelessWidget {
         border: Border.all(color: accent.withValues(alpha: 0.25)),
       ),
       child: Directionality(
-        textDirection: TextDirection.rtl,
+        textDirection: UiL10n.rtlStatic(),
         child: Row(
           children: [
             Icon(Icons.timer_rounded, color: accent, size: 20),
@@ -155,7 +156,7 @@ class SleepTimerBottomSheet extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "المؤقت نشط",
+                    UiL10n.tStatic("المؤقت نشط"),
                     style: TextStyle(color: accent, fontWeight: FontWeight.w700, fontSize: 14),
                   ),
                   const Gap(2),
@@ -254,14 +255,14 @@ class SleepTimerBottomSheet extends StatelessWidget {
           ),
         ),
         child: Directionality(
-          textDirection: TextDirection.rtl,
+          textDirection: UiL10n.rtl(context),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(Icons.stop_circle_rounded, color: isActive ? accent : isDark ? const Color(0xFFADB5BD) : const Color(0xFF495057), size: 18),
               const Gap(8),
               Text(
-                "نهاية السورة الحالية",
+                UiL10n.t(context, "نهاية السورة الحالية"),
                 style: TextStyle(
                   color: isActive ? accent : isDark ? const Color(0xFFADB5BD) : const Color(0xFF495057),
                   fontWeight: isActive ? FontWeight.w700 : FontWeight.w500,
@@ -285,8 +286,8 @@ class SleepTimerBottomSheet extends StatelessWidget {
           borderRadius: BorderRadius.circular(8),
           border: Border.all(color: Colors.red.withValues(alpha: 0.3)),
         ),
-        child: const Text(
-          "إلغاء",
+        child: Text(
+          UiL10n.t(context, "إلغاء"),
           style: TextStyle(color: Colors.red, fontWeight: FontWeight.w600, fontSize: 12),
         ),
       ),

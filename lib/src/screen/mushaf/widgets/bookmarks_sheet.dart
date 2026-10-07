@@ -6,6 +6,7 @@ import 'package:al_furkan/src/theme/app_colors.dart';
 import 'package:al_furkan/src/theme/controller/theme_cubit.dart';
 import 'package:al_furkan/src/core/audio/cubit/ayah_key_cubit.dart';
 import 'package:qcf_quran/qcf_quran.dart' hide getPageNumber;
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 Future<void> showBookmarksSheet({
   required BuildContext context,
@@ -26,10 +27,10 @@ Future<void> showBookmarksSheet({
     builder: (ctx) {
       const card = AppColors.lightCard;
       final colors = <String, ({String name, Color color})>{
-        "red": (name: "الأحمر", color: const Color(0xFFB3261E)),
-        "yellow": (name: "الأصفر", color: const Color(0xFFB68A00)),
-        "green": (name: "الأخضر", color: themeState.primary),
-        "blue": (name: "الأزرق", color: const Color(0xFF2962FF)),
+        "red": (name: UiL10n.t(context, "الأحمر"), color: Color(0xFFB3261E)),
+        "yellow": (name: UiL10n.t(context, "الأصفر"), color: Color(0xFFB68A00)),
+        "green": (name: UiL10n.t(context, "الأخضر"), color: themeState.primary),
+        "blue": (name: UiL10n.t(context, "الأزرق"), color: Color(0xFF2962FF)),
       };
 
       String formatTime(String iso) {
@@ -38,12 +39,12 @@ Future<void> showBookmarksSheet({
         final hourOfPeriod = dt.hour % 12;
         final h = hourOfPeriod == 0 ? 12 : hourOfPeriod;
         final mm = dt.minute.toString().padLeft(2, "0");
-        final suffix = dt.hour < 12 ? "ص" : "م";
+        final suffix = dt.hour < 12 ? UiL10n.t(context, "ص") : UiL10n.t(context, "م");
         return "${localizedNumber(ctx, h)}:$mm $suffix";
       }
 
       return Directionality(
-        textDirection: TextDirection.rtl,
+        textDirection: UiL10n.rtl(context),
         child: Container(
           decoration: BoxDecoration(
             color: bg,
@@ -154,10 +155,10 @@ Future<void> showBookmarksSheet({
                             ),
                           ),
                           if (list.isEmpty)
-                            const Padding(
+                            Padding(
                               padding: EdgeInsets.only(bottom: 14),
                               child: Text(
-                                "لا توجد فواصل",
+                                UiL10n.t(context, "لا توجد فواصل"),
                                 style: TextStyle(
                                   fontWeight: FontWeight.w800,
                                   color: AppColors.lightTextMuted,
@@ -225,7 +226,7 @@ Future<void> showBookmarksSheet({
                         children: [
                           Expanded(
                             child: Text(
-                              "الفواصل",
+                              UiL10n.t(context, "الفواصل"),
                               style: TextStyle(
                                 fontSize: 28,
                                 fontWeight: FontWeight.w900,
@@ -240,7 +241,7 @@ Future<void> showBookmarksSheet({
                               });
                             },
                             child: Text(
-                              "تحرير",
+                              UiL10n.t(context, "تحرير"),
                               style: TextStyle(
                                 fontWeight: FontWeight.w900,
                                 color: themeState.primary,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../core/theme/sunnah_theme.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 /// 📦 مجموعة ويدجتس السنن
 /// 
@@ -108,7 +109,7 @@ class SunnahImportanceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: 'فضل الصلاة',
+      label: UiL10n.t(context, 'فضل الصلاة'),
       child: Container(
         padding: EdgeInsets.all(SunnahTheme.space20),
         decoration: BoxDecoration(
@@ -139,7 +140,7 @@ class SunnahImportanceCard extends StatelessWidget {
                 SizedBox(width: SunnahTheme.space12),
                 Expanded(
                   child: Text(
-                    'فضل الصلاة',
+                    UiL10n.t(context, 'فضل الصلاة'),
                     style: GoogleFonts.cairo(
                       fontSize: 18.sp,
                       fontWeight: FontWeight.w900,
@@ -152,7 +153,7 @@ class SunnahImportanceCard extends StatelessWidget {
             SizedBox(height: SunnahTheme.space16),
             _buildHadithBox(
               'عن أبي هريرة رضي الله عنه قال: سمعت رسول الله ﷺ يقول: "أرأيتم لو أن نهراً بباب أحدكم يغتسل منه كل يوم خمس مرات، هل يبقى من درنه شيء؟" قالوا: لا يبقى من درنه شيء. قال: "فذلك مثل الصلوات الخمس، يمحو الله بهن الخطايا"',
-              'متفق عليه',
+              UiL10n.t(context, 'متفق عليه'),
               isDark,
             ),
           ],
@@ -184,7 +185,7 @@ class SunnahImportanceCard extends StatelessWidget {
               ),
               SizedBox(width: SunnahTheme.space8),
               Text(
-                "حديث شريف",
+                UiL10n.tStatic("حديث شريف"),
                 style: GoogleFonts.cairo(
                   fontSize: 13.sp,
                   fontWeight: FontWeight.w800,
@@ -398,13 +399,13 @@ class SunnahStepCard extends StatelessWidget {
                 // Share Button
                 Semantics(
                   button: true,
-                  label: 'مشاركة $title',
+                  label: '',
                   child: IconButton(
                     onPressed: onShare,
                     icon: const Icon(Icons.share_rounded),
                     iconSize: SunnahTheme.iconMedium,
                     color: SunnahTheme.success,
-                    tooltip: "مشاركة",
+                    tooltip: UiL10n.t(context, "مشاركة"),
                     constraints: BoxConstraints(
                       minWidth: SunnahTheme.touchTarget,
                       minHeight: SunnahTheme.touchTarget,

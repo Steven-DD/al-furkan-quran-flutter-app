@@ -12,6 +12,7 @@ import '../widgets/sunnah_step_card.dart';
 import '../widgets/sunnah_scholar_card.dart';
 import '../widgets/sunnah_benefit_card.dart';
 import '../widgets/sunnah_share_bottom_sheet.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 /// 🕌 شاشة سنن الصلاة - النسخة المحسّنة V2
 /// 
@@ -102,12 +103,12 @@ class _SunnahPrayerScreenV2State extends State<SunnahPrayerScreenV2>
   PreferredSizeWidget _buildAppBar(bool isDark, ColorScheme cs) {
     return AppBar(
       title: Text(
-        'سنن الصلاة وآدابها',
+        UiL10n.t(context, 'سنن الصلاة وآدابها'),
         style: GoogleFonts.cairo(
           fontWeight: FontWeight.w900,
           fontSize: 20.sp,
         ),
-        semanticsLabel: 'سنن الصلاة وآدابها',
+        semanticsLabel: UiL10n.t(context, 'سنن الصلاة وآدابها'),
       ),
       centerTitle: true,
       backgroundColor: SunnahTheme.getSurfaceColor(isDark),
@@ -115,14 +116,14 @@ class _SunnahPrayerScreenV2State extends State<SunnahPrayerScreenV2>
       leading: IconButton(
         icon: const Icon(Icons.menu_rounded),
         onPressed: () => _scaffoldKey.currentState?.openDrawer(),
-        tooltip: 'القائمة الرئيسية',
+        tooltip: UiL10n.t(context, 'القائمة الرئيسية'),
         iconSize: SunnahTheme.iconLarge,
       ),
       actions: [
         IconButton(
           icon: const Icon(Icons.share_rounded),
           onPressed: () => _shareScreen(),
-          tooltip: 'مشاركة',
+          tooltip: UiL10n.t(context, 'مشاركة'),
           iconSize: SunnahTheme.iconLarge,
         ),
         SizedBox(width: SunnahTheme.space8),
@@ -145,7 +146,7 @@ class _SunnahPrayerScreenV2State extends State<SunnahPrayerScreenV2>
             // Intro Card
             SunnahIntroCard(
               icon: Icons.book_rounded,
-              title: "الصلاة عماد الدين",
+              title: UiL10n.t(context, "الصلاة عماد الدين"),
               description: "الصلاة هي الركن الثاني من أركان الإسلام، وهي أول ما يحاسب عليه العبد يوم القيامة. وقد أمر الله تعالى بإقامتها وحث النبي ﷺ على إتقانها وإحسانها.",
               isDark: isDark,
             )
@@ -172,7 +173,7 @@ class _SunnahPrayerScreenV2State extends State<SunnahPrayerScreenV2>
             
             // Section: أركان الصلاة وسننها
             SunnahSectionHeader(
-              title: "أركان الصلاة وسننها",
+              title: UiL10n.t(context, "أركان الصلاة وسننها"),
               icon: Icons.format_list_numbered_rounded,
               isDark: isDark,
             )
@@ -192,7 +193,7 @@ class _SunnahPrayerScreenV2State extends State<SunnahPrayerScreenV2>
             
             // Section: أقوال العلماء
             SunnahSectionHeader(
-              title: "أقوال العلماء",
+              title: UiL10n.t(context, "أقوال العلماء"),
               icon: Icons.school_rounded,
               isDark: isDark,
             )
@@ -211,7 +212,7 @@ class _SunnahPrayerScreenV2State extends State<SunnahPrayerScreenV2>
             
             // Section: فوائد وآداب
             SunnahSectionHeader(
-              title: "فوائد وآداب",
+              title: UiL10n.t(context, "فوائد وآداب"),
               icon: Icons.lightbulb_rounded,
               isDark: isDark,
             )
@@ -246,7 +247,7 @@ class _SunnahPrayerScreenV2State extends State<SunnahPrayerScreenV2>
           description: step.description,
           evidence: step.evidence,
           badgeText: step.type,
-          badgeColor: step.type == 'ركن' 
+          badgeColor: step.type == UiL10n.t(context, 'ركن') 
               ? SunnahTheme.badgeRukn 
               : SunnahTheme.badgeSunnah,
           isDark: isDark,
@@ -314,7 +315,7 @@ class _SunnahPrayerScreenV2State extends State<SunnahPrayerScreenV2>
       child: FloatingActionButton(
         onPressed: _scrollToTop,
         backgroundColor: SunnahTheme.green,
-        tooltip: 'العودة للأعلى',
+        tooltip: UiL10n.t(context, 'العودة للأعلى'),
         child: const Icon(
           Icons.arrow_upward_rounded,
           color: Colors.white,
@@ -332,9 +333,9 @@ class _SunnahPrayerScreenV2State extends State<SunnahPrayerScreenV2>
         title: step.title,
         description: step.description,
         evidence: step.evidence,
-        type: "سنن الصلاة",
+        type: UiL10n.t(context, "سنن الصلاة"),
         badgeText: step.type,
-        badgeColor: step.type == 'ركن' 
+        badgeColor: step.type == UiL10n.t(context, 'ركن') 
             ? SunnahTheme.badgeRukn 
             : SunnahTheme.badgeSunnah,
       ),
@@ -343,9 +344,9 @@ class _SunnahPrayerScreenV2State extends State<SunnahPrayerScreenV2>
 
   void _shareScreen() {
     SunnahShareService.shareAsText(
-      title: "سنن الصلاة وآدابها",
-      description: "دليل شامل لأركان الصلاة وسننها وآدابها",
-      type: "سنن الصلاة",
+      title: UiL10n.t(context, "سنن الصلاة وآدابها"),
+      description: UiL10n.t(context, "دليل شامل لأركان الصلاة وسننها وآدابها"),
+      type: UiL10n.t(context, "سنن الصلاة"),
     );
   }
 }
@@ -385,82 +386,82 @@ class ScholarStatement {
 // ═══════════════════════════════════════════
 
 final List<PrayerStep> _prayerSteps = [
-  const PrayerStep(
-    title: 'القيام مع القدرة',
-    description: 'القيام في الصلاة المفروضة ركن من أركانها لمن قدر عليه، فإن لم يستطع صلى قاعداً، فإن لم يستطع فعلى جنب.',
-    evidence: 'قال النبي ﷺ لعمران بن حصين: "صل قائماً، فإن لم تستطع فقاعداً، فإن لم تستطع فعلى جنب" - رواه البخاري',
-    type: 'ركن',
+  PrayerStep(
+    title: UiL10n.tStatic('القيام مع القدرة'),
+    description: UiL10n.tStatic('القيام في الصلاة المفروضة ركن من أركانها لمن قدر عليه، فإن لم يستطع صلى قاعداً، فإن لم يستطع فعلى جنب.'),
+    evidence: UiL10n.tStatic('قال النبي ﷺ لعمران بن حصين: "صل قائماً، فإن لم تستطع فقاعداً، فإن لم تستطع فعلى جنب" - رواه البخاري'),
+    type: UiL10n.tStatic('ركن'),
   ),
-  const PrayerStep(
-    title: 'تكبيرة الإحرام',
-    description: 'يقول: "الله أكبر" وهي ركن من أركان الصلاة، ولا تنعقد الصلاة بدونها.',
-    evidence: 'قال النبي ﷺ: "مفتاح الصلاة الطهور، وتحريمها التكبير، وتحليلها التسليم" - رواه أبو داود وصححه الألباني',
-    type: 'ركن',
+  PrayerStep(
+    title: UiL10n.tStatic('تكبيرة الإحرام'),
+    description: UiL10n.tStatic('يقول: "الله أكبر" وهي ركن من أركان الصلاة، ولا تنعقد الصلاة بدونها.'),
+    evidence: UiL10n.tStatic('قال النبي ﷺ: "مفتاح الصلاة الطهور، وتحريمها التكبير، وتحليلها التسليم" - رواه أبو داود وصححه الألباني'),
+    type: UiL10n.tStatic('ركن'),
   ),
-  const PrayerStep(
-    title: 'رفع اليدين عند التكبير',
-    description: 'يرفع يديه حذو منكبيه أو إلى فروع أذنيه عند تكبيرة الإحرام، وعند الركوع، وعند الرفع منه، وعند القيام من التشهد الأول.',
-    evidence: 'كان النبي ﷺ يرفع يديه في هذه المواضع - متفق عليه',
-    type: 'سنة',
+  PrayerStep(
+    title: UiL10n.tStatic('رفع اليدين عند التكبير'),
+    description: UiL10n.tStatic('يرفع يديه حذو منكبيه أو إلى فروع أذنيه عند تكبيرة الإحرام، وعند الركوع، وعند الرفع منه، وعند القيام من التشهد الأول.'),
+    evidence: UiL10n.tStatic('كان النبي ﷺ يرفع يديه في هذه المواضع - متفق عليه'),
+    type: UiL10n.tStatic('سنة'),
   ),
-  const PrayerStep(
-    title: 'وضع اليمنى على اليسرى',
-    description: 'يضع يده اليمنى على اليسرى على صدره بعد تكبيرة الإحرام.',
-    evidence: 'كان النبي ﷺ إذا قام في الصلاة وضع يده اليمنى على اليسرى - رواه البخاري',
-    type: 'سنة',
+  PrayerStep(
+    title: UiL10n.tStatic('وضع اليمنى على اليسرى'),
+    description: UiL10n.tStatic('يضع يده اليمنى على اليسرى على صدره بعد تكبيرة الإحرام.'),
+    evidence: UiL10n.tStatic('كان النبي ﷺ إذا قام في الصلاة وضع يده اليمنى على اليسرى - رواه البخاري'),
+    type: UiL10n.tStatic('سنة'),
   ),
-  const PrayerStep(
-    title: 'دعاء الاستفتاح',
-    description: 'يقول بعد تكبيرة الإحرام: "سبحانك اللهم وبحمدك، وتبارك اسمك، وتعالى جدك، ولا إله غيرك".',
-    evidence: 'كان النبي ﷺ يستفتح الصلاة بهذا الدعاء - رواه مسلم',
-    type: 'سنة',
+  PrayerStep(
+    title: UiL10n.tStatic('دعاء الاستفتاح'),
+    description: UiL10n.tStatic('يقول بعد تكبيرة الإحرام: "سبحانك اللهم وبحمدك، وتبارك اسمك، وتعالى جدك، ولا إله غيرك".'),
+    evidence: UiL10n.tStatic('كان النبي ﷺ يستفتح الصلاة بهذا الدعاء - رواه مسلم'),
+    type: UiL10n.tStatic('سنة'),
   ),
-  const PrayerStep(
-    title: 'قراءة الفاتحة',
-    description: 'يقرأ سورة الفاتحة في كل ركعة، وهي ركن من أركان الصلاة.',
-    evidence: 'قال النبي ﷺ: "لا صلاة لمن لم يقرأ بفاتحة الكتاب" - متفق عليه',
-    type: 'ركن',
+  PrayerStep(
+    title: UiL10n.tStatic('قراءة الفاتحة'),
+    description: UiL10n.tStatic('يقرأ سورة الفاتحة في كل ركعة، وهي ركن من أركان الصلاة.'),
+    evidence: UiL10n.tStatic('قال النبي ﷺ: "لا صلاة لمن لم يقرأ بفاتحة الكتاب" - متفق عليه'),
+    type: UiL10n.tStatic('ركن'),
   ),
-  const PrayerStep(
-    title: 'الركوع',
-    description: 'يركع مكبراً، ويجعل رأسه حيال ظهره، ويضع يديه على ركبتيه مفرجتي الأصابع.',
-    evidence: 'كان النبي ﷺ إذا ركع لم يشخص رأسه ولم يصوبه، ولكن بين ذلك - رواه مسلم',
-    type: 'ركن',
+  PrayerStep(
+    title: UiL10n.tStatic('الركوع'),
+    description: UiL10n.tStatic('يركع مكبراً، ويجعل رأسه حيال ظهره، ويضع يديه على ركبتيه مفرجتي الأصابع.'),
+    evidence: UiL10n.tStatic('كان النبي ﷺ إذا ركع لم يشخص رأسه ولم يصوبه، ولكن بين ذلك - رواه مسلم'),
+    type: UiL10n.tStatic('ركن'),
   ),
-  const PrayerStep(
-    title: 'السجود',
-    description: 'يسجد على سبعة أعظم: الجبهة مع الأنف، والكفين، والركبتين، وأطراف القدمين.',
-    evidence: 'قال النبي ﷺ: "أمرت أن أسجد على سبعة أعظم" - متفق عليه',
-    type: 'ركن',
+  PrayerStep(
+    title: UiL10n.tStatic('السجود'),
+    description: UiL10n.tStatic('يسجد على سبعة أعظم: الجبهة مع الأنف، والكفين، والركبتين، وأطراف القدمين.'),
+    evidence: UiL10n.tStatic('قال النبي ﷺ: "أمرت أن أسجد على سبعة أعظم" - متفق عليه'),
+    type: UiL10n.tStatic('ركن'),
   ),
-  const PrayerStep(
-    title: 'التشهد الأخير',
-    description: 'يجلس للتشهد الأخير ويقرأ التحيات والصلاة الإبراهيمية.',
-    evidence: 'قال النبي ﷺ: "إذا تشهد أحدكم فليستعذ بالله من أربع..." - رواه مسلم',
-    type: 'ركن',
+  PrayerStep(
+    title: UiL10n.tStatic('التشهد الأخير'),
+    description: UiL10n.tStatic('يجلس للتشهد الأخير ويقرأ التحيات والصلاة الإبراهيمية.'),
+    evidence: UiL10n.tStatic('قال النبي ﷺ: "إذا تشهد أحدكم فليستعذ بالله من أربع..." - رواه مسلم'),
+    type: UiL10n.tStatic('ركن'),
   ),
-  const PrayerStep(
-    title: 'التسليم',
-    description: 'يسلم عن يمينه وشماله قائلاً: "السلام عليكم ورحمة الله".',
-    evidence: 'كان النبي ﷺ يسلم عن يمينه وعن شماله - رواه مسلم',
-    type: 'ركن',
+  PrayerStep(
+    title: UiL10n.tStatic('التسليم'),
+    description: UiL10n.tStatic('يسلم عن يمينه وشماله قائلاً: "السلام عليكم ورحمة الله".'),
+    evidence: UiL10n.tStatic('كان النبي ﷺ يسلم عن يمينه وعن شماله - رواه مسلم'),
+    type: UiL10n.tStatic('ركن'),
   ),
 ];
 
 final List<ScholarStatement> _scholarStatements = [
-  const ScholarStatement(
-    scholar: 'الإمام ابن القيم',
-    title: 'رحمه الله (المتوفى 751هـ)',
+  ScholarStatement(
+    scholar: UiL10n.tStatic('الإمام ابن القيم'),
+    title: UiL10n.tStatic('رحمه الله (المتوفى 751هـ)'),
     statement: 'قال في كتاب الصلاة: "الصلاة قرة عيون المحبين، وسرور أرواح الموحدين، ولذة نفوس العارفين، وبستان العابدين، ولذة نفوس الخاشعين، وهي محك أحوال الصادقين".',
   ),
-  const ScholarStatement(
-    scholar: 'الإمام النووي',
-    title: 'رحمه الله (المتوفى 676هـ)',
+  ScholarStatement(
+    scholar: UiL10n.tStatic('الإمام النووي'),
+    title: UiL10n.tStatic('رحمه الله (المتوفى 676هـ)'),
     statement: 'قال في المجموع: "ينبغي للمصلي أن يحضر قلبه في جميع أقوال الصلاة وأفعالها، ويتدبر ما يقوله ويفعله، فإن ذلك روح الصلاة ولبها".',
   ),
-  const ScholarStatement(
-    scholar: 'الشيخ ابن عثيمين',
-    title: 'رحمه الله (المتوفى 1421هـ)',
+  ScholarStatement(
+    scholar: UiL10n.tStatic('الشيخ ابن عثيمين'),
+    title: UiL10n.tStatic('رحمه الله (المتوفى 1421هـ)'),
     statement: 'قال: "الصلاة عمود الإسلام، وهي الصلة بين العبد وربه، فينبغي للمسلم أن يعتني بها غاية العناية، وأن يؤديها على الوجه الذي شرعه الله تعالى".',
   ),
 ];

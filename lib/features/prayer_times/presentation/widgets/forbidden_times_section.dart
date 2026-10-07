@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import '../../core/theme/prayer_theme_colors.dart';
 import '../../core/theme/prayer_dimensions.dart';
 import '../../core/theme/prayer_text_styles.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 /// ⛔ Forbidden Times Section - أوقات النهي عن الصلاة
 /// Features:
@@ -66,7 +67,7 @@ class ForbiddenTimesSection extends StatelessWidget {
                 SizedBox(width: PrayerDimensions.space12),
                 Expanded(
                   child: Text(
-                    'أوقات يُكره فيها الصلاة',
+                    UiL10n.t(context, 'أوقات يُكره فيها الصلاة'),
                     style: PrayerTextStyles.arabicBody(
                       color: PrayerThemeColors.getTextColor('primary', isDark),
                     ),
@@ -88,8 +89,8 @@ class ForbiddenTimesSection extends StatelessWidget {
               children: [
                 _buildForbiddenTimeItem(
                   context,
-                  'من بعد طلوع الشمس',
-                  'حتى ارتفاعها قيد رمح',
+                  UiL10n.t(context, 'من بعد طلوع الشمس'),
+                  UiL10n.t(context, 'حتى ارتفاعها قيد رمح'),
                   sunriseTime,
                   sunriseEnd,
                   'assets/img/sunrise_forbidden_time.png',
@@ -100,8 +101,8 @@ class ForbiddenTimesSection extends StatelessWidget {
                 
                 _buildForbiddenTimeItem(
                   context,
-                  'عند استواء الشمس',
-                  'حتى تزول عن وسط السماء',
+                  UiL10n.t(context, 'عند استواء الشمس'),
+                  UiL10n.t(context, 'حتى تزول عن وسط السماء'),
                   noonStart,
                   noonEnd,
                   'assets/img/noon_forbidden_time.png',
@@ -112,8 +113,8 @@ class ForbiddenTimesSection extends StatelessWidget {
                 
                 _buildForbiddenTimeItem(
                   context,
-                  'من بعد صلاة العصر',
-                  'حتى غروب الشمس',
+                  UiL10n.t(context, 'من بعد صلاة العصر'),
+                  UiL10n.t(context, 'حتى غروب الشمس'),
                   sunsetStart,
                   sunsetTime,
                   'assets/img/sunset_forbidden_time.png',

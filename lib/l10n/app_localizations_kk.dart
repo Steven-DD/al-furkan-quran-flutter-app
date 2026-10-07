@@ -1058,6 +1058,20 @@ class AppLocalizationsKk extends AppLocalizations {
       'Қосылса, Құран аяты аудио оқуымен синхронды түрде автоматты айналады.';
 
   @override
+  String get paragraphMode => 'Paragraph reading';
+
+  @override
+  String get paragraphModeOff => 'Ayah by ayah (no merging)';
+
+  @override
+  String paragraphModeAyahs(int n) {
+    return 'Merged every $n ayahs';
+  }
+
+  @override
+  String get paragraphModePage => 'Merged per mushaf page';
+
+  @override
   String get configuration => 'Конфигурация';
 
   @override

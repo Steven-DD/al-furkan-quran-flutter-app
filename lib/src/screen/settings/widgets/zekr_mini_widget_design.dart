@@ -1,5 +1,6 @@
 import "package:auto_size_text/auto_size_text.dart";
 import "package:flutter/material.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 /// تصميم المصغر للويدجيت - مخصص أكثر لشاشة القفل أو المساحات الصغيرة
 class ZekrMiniWidgetDesign extends StatelessWidget {
@@ -51,7 +52,7 @@ class ZekrMiniWidgetDesign extends StatelessWidget {
                 child: AutoSizeText(
                   zekrText,
                   textAlign: TextAlign.center,
-                  textDirection: TextDirection.rtl,
+                  textDirection: UiL10n.rtl(context),
                   minFontSize: 16,
                   maxFontSize: (40 * fontSizeMultiplier).roundToDouble(),
                   maxLines: 4,

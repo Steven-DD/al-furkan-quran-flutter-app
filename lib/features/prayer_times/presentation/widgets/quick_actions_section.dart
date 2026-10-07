@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../core/theme/prayer_theme_colors.dart';
 import '../../core/theme/prayer_dimensions.dart';
 import '../../core/theme/prayer_text_styles.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 /// ⚡ Quick Actions Section - الإجراءات السريعة
 /// Features:
@@ -38,28 +39,28 @@ class QuickActionsSection extends StatelessWidget {
       children: [
         _QuickActionButton(
           icon: Icons.explore_rounded,
-          label: 'اتجاه القبلة',
+          label: UiL10n.t(context, 'اتجاه القبلة'),
           color: PrayerThemeColors.green,
           onTap: onQiblaTap,
           isDark: isDark,
         ),
         _QuickActionButton(
           icon: Icons.volume_up_rounded,
-          label: 'الأذان',
+          label: UiL10n.t(context, 'الأذان'),
           color: PrayerThemeColors.gold,
           onTap: onAdhanTap,
           isDark: isDark,
         ),
         _QuickActionButton(
           icon: Icons.calendar_month_rounded,
-          label: 'التقويم الإسلامي',
+          label: UiL10n.t(context, 'التقويم الإسلامي'),
           color: PrayerThemeColors.info,
           onTap: onCalendarTap,
           isDark: isDark,
         ),
         _QuickActionButton(
           icon: Icons.settings_rounded,
-          label: 'إعدادات الصلاة',
+          label: UiL10n.t(context, 'إعدادات الصلاة'),
           color: PrayerThemeColors.getTextColor('secondary', isDark),
           onTap: onSettingsTap,
           isDark: isDark,

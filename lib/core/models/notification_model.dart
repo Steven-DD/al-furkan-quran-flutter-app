@@ -52,10 +52,7 @@ class NotificationLog {
       targetAudience: audience,
       topicOrToken: topicOrToken,
       data: data,
-      stats: NotificationStats(
-        sent: sentCount,
-        failed: failedCount,
-      ),
+      stats: NotificationStats(sent: sentCount, failed: failedCount),
     );
   }
 
@@ -71,28 +68,27 @@ class NotificationLog {
       body: d['body'] as String? ?? '',
       imageUrl: d['imageUrl'] as String?,
       deepLink: d['deepLink'] as String?,
-      targetAudience:
-          NotificationAudience.fromString(d['targetAudience'] as String?),
+      targetAudience: NotificationAudience.fromString(
+        d['targetAudience'] as String?,
+      ),
       topicOrToken: d['topicOrToken'] as String? ?? '',
       sentAt: _ts(d['sentAt']),
       sentBy: d['sentBy'] as String? ?? '',
-      stats: NotificationStats.fromMap(
-        d['stats'] as Map<String, dynamic>?,
-      ),
+      stats: NotificationStats.fromMap(d['stats'] as Map<String, dynamic>?),
     );
   }
 
   Map<String, dynamic> toFirestore() => {
-        'title': title,
-        'body': body,
-        if (imageUrl != null) 'imageUrl': imageUrl,
-        if (deepLink != null) 'deepLink': deepLink,
-        'targetAudience': targetAudience.name,
-        'topicOrToken': topicOrToken,
-        'sentAt': FieldValue.serverTimestamp(),
-        'sentBy': sentBy,
-        'stats': stats.toMap(),
-      };
+    'title': title,
+    'body': body,
+    if (imageUrl != null) 'imageUrl': imageUrl,
+    if (deepLink != null) 'deepLink': deepLink,
+    'targetAudience': targetAudience.name,
+    'topicOrToken': topicOrToken,
+    'sentAt': FieldValue.serverTimestamp(),
+    'sentBy': sentBy,
+    'stats': stats.toMap(),
+  };
 
   static DateTime? _ts(dynamic v) {
     if (v is Timestamp) return v.toDate();
@@ -135,12 +131,12 @@ class NotificationStats {
   }
 
   Map<String, dynamic> toMap() => {
-        'sent': sent,
-        'failed': failed,
-        'delivered': delivered,
-        'opened': opened,
-        'openRate': openRate,
-      };
+    'sent': sent,
+    'failed': failed,
+    'delivered': delivered,
+    'opened': opened,
+    'openRate': openRate,
+  };
 }
 
 // ─────────────────────────────────────────────────────────────

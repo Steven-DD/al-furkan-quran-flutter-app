@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:gap/gap.dart';
 import '../../core/theme/sunnah_theme.dart';
 import '../../models/image_customization_model.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 /// 🎨 Color Picker Widget
 class ColorPickerTile extends StatelessWidget {
@@ -76,7 +77,7 @@ class ColorPickerTile extends StatelessWidget {
       context: context,
       builder: (context) => AlertDialog(
         title: Text(
-          'اختر اللون',
+          UiL10n.t(context, 'اختر اللون'),
           style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
         ),
         content: SingleChildScrollView(
@@ -340,17 +341,17 @@ class PatternSelector extends StatelessWidget {
   String _getPatternLabel(PatternType type) {
     switch (type) {
       case PatternType.none:
-        return 'بدون';
+        return UiL10n.tStatic('بدون');
       case PatternType.geometric:
-        return 'هندسي';
+        return UiL10n.tStatic('هندسي');
       case PatternType.islamic:
-        return 'إسلامي';
+        return UiL10n.tStatic('إسلامي');
       case PatternType.dots:
-        return 'نقاط';
+        return UiL10n.tStatic('نقاط');
       case PatternType.lines:
-        return 'خطوط';
+        return UiL10n.tStatic('خطوط');
       case PatternType.waves:
-        return 'موجات';
+        return UiL10n.tStatic('موجات');
     }
   }
 }
@@ -457,7 +458,7 @@ class ImageSizeSelector extends StatelessWidget {
       context: context,
       builder: (context) => AlertDialog(
         title: Text(
-          'حجم مخصص',
+          UiL10n.t(context, 'حجم مخصص'),
           style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
         ),
         content: Column(
@@ -467,7 +468,7 @@ class ImageSizeSelector extends StatelessWidget {
               controller: widthController,
               keyboardType: TextInputType.number,
               decoration: InputDecoration(
-                labelText: 'العرض (px)',
+                labelText: UiL10n.t(context, 'العرض (px)'),
                 labelStyle: GoogleFonts.cairo(),
                 border: const OutlineInputBorder(),
               ),
@@ -477,7 +478,7 @@ class ImageSizeSelector extends StatelessWidget {
               controller: heightController,
               keyboardType: TextInputType.number,
               decoration: InputDecoration(
-                labelText: 'الارتفاع (px)',
+                labelText: UiL10n.t(context, 'الارتفاع (px)'),
                 labelStyle: GoogleFonts.cairo(),
                 border: const OutlineInputBorder(),
               ),
@@ -487,7 +488,7 @@ class ImageSizeSelector extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text('إلغاء', style: GoogleFonts.cairo()),
+            child: Text(UiL10n.t(context, 'إلغاء'), style: GoogleFonts.cairo()),
           ),
           ElevatedButton(
             onPressed: () {
@@ -500,7 +501,7 @@ class ImageSizeSelector extends StatelessWidget {
             style: ElevatedButton.styleFrom(
               backgroundColor: SunnahTheme.green,
             ),
-            child: Text('تطبيق', style: GoogleFonts.cairo()),
+            child: Text(UiL10n.t(context, 'تطبيق'), style: GoogleFonts.cairo()),
           ),
         ],
       ),
@@ -572,7 +573,7 @@ class FontFamilySelector extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      'نموذج نص بخط $font',
+                      '',
                       style: GoogleFonts.getFont(
                         font.replaceAll(' ', ''),
                         fontSize: 16,
@@ -598,4 +599,3 @@ class FontFamilySelector extends StatelessWidget {
     );
   }
 }
-

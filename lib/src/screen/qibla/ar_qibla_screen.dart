@@ -15,6 +15,7 @@ import "package:flutter_qiblah/flutter_qiblah.dart" as fq;
 import "package:flutter_svg/flutter_svg.dart";
 import "package:gap/gap.dart";
 import "package:vibration/vibration.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class ARQiblaScreen extends StatefulWidget {
   const ARQiblaScreen({super.key});
@@ -273,7 +274,7 @@ class _ARQiblaScreenState extends State<ARQiblaScreen> {
 
                         if (supportSnapshot.data == false) {
                           return _buildUnavailableOverlay(
-                            title: "حساسات القبلة غير مدعومة",
+                            title: UiL10n.t(context, "حساسات القبلة غير مدعومة"),
                             subtitle:
                                 "هذا الجهاز لا يوفّر حساس اتجاه مناسب لقراءة قبلة دقيقة.",
                           );
@@ -284,7 +285,7 @@ class _ARQiblaScreenState extends State<ARQiblaScreen> {
                           builder: (context, snapshot) {
                             if (snapshot.hasError) {
                               return _buildUnavailableOverlay(
-                                title: "تعذر قراءة البوصلة",
+                                title: UiL10n.t(context, "تعذر قراءة البوصلة"),
                                 subtitle: l10n.unableToGetCompassData,
                               );
                             }
@@ -292,7 +293,7 @@ class _ARQiblaScreenState extends State<ARQiblaScreen> {
                             final rawHeading = snapshot.data?.direction;
                             if (rawHeading == null || !rawHeading.isFinite) {
                               return _buildUnavailableOverlay(
-                                title: "الحساسات غير متاحة",
+                                title: UiL10n.t(context, "الحساسات غير متاحة"),
                                 subtitle: l10n.deviceDoesNotHaveSensors,
                               );
                             }
@@ -507,8 +508,8 @@ class _ARQiblaScreenState extends State<ARQiblaScreen> {
                                   ),
                                 ],
                               ),
-                              child: const Text(
-                                "القبلة في المنتصف",
+                              child: Text(
+                                UiL10n.t(context, "القبلة في المنتصف"),
                                 style: TextStyle(
                                   color: Colors.white,
                                   fontWeight: FontWeight.w800,
@@ -594,19 +595,19 @@ class _ARQiblaScreenState extends State<ARQiblaScreen> {
                         children: [
                           Expanded(
                             child: _buildBottomMetric(
-                              title: "فرق الزاوية",
+                              title: UiL10n.t(context, "فرق الزاوية"),
                               value: "${guidance.absoluteDifference.round()}°",
                             ),
                           ),
                           const Gap(10),
                           Expanded(
                             child: _buildBottomMetric(
-                              title: "الحالة",
+                              title: UiL10n.t(context, "الحالة"),
                               value: guidance.isAligned
-                                  ? "مطابق"
+                                  ? UiL10n.t(context, "مطابق")
                                   : guidance.isClose
-                                  ? "قريب"
-                                  : "اضبط الاتجاه",
+                                  ? UiL10n.t(context, "قريب")
+                                  : UiL10n.t(context, "اضبط الاتجاه"),
                             ),
                           ),
                         ],
@@ -727,10 +728,10 @@ class _ARQiblaScreenState extends State<ARQiblaScreen> {
       ),
       child: Text(
         guidance.isAligned
-            ? "مطابق"
+            ? UiL10n.t(context, "مطابق")
             : guidance.isClose
-            ? "قريب"
-            : "وجّه الهاتف",
+            ? UiL10n.t(context, "قريب")
+            : UiL10n.t(context, "وجّه الهاتف"),
         style: TextStyle(
           fontSize: 12.5,
           fontWeight: FontWeight.w800,
@@ -788,9 +789,9 @@ class _ARQiblaScreenState extends State<ARQiblaScreen> {
 
   String _guidanceLabel(QiblaGuidance guidance) {
     if (guidance.isAligned) {
-      return "القبلة أمامك مباشرة";
+      return UiL10n.t(context, "القبلة أمامك مباشرة");
     }
-    final direction = guidance.turn == QiblaTurn.right ? "اليمين" : "اليسار";
+    final direction = guidance.turn == QiblaTurn.right ? UiL10n.t(context, "اليمين") : UiL10n.t(context, "اليسار");
     return "اتجه إلى $direction ${math.max(1, guidance.absoluteDifference.round())}°";
   }
 }

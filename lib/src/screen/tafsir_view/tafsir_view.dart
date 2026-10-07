@@ -23,6 +23,7 @@ import "package:gap/gap.dart";
 import "package:share_plus/share_plus.dart";
 import "package:al_furkan/src/resources/quran_resources/quran_ayah_count.dart";
 import "package:al_furkan/src/utils/quran_resources/quran_irab_function.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class TafsirView extends StatefulWidget {
   final String ayahKey;
@@ -40,12 +41,12 @@ class _TafsirViewState extends State<TafsirView>
   late List<TafsirBookModel> tafsirBookList;
   late TabController _tabController;
 
-  static const List<String> _tabLabels = [
-    "التفسير",
-    "الإعراب",
-    "الصرف",
-    "القراءات",
-    "المتشابهات",
+  static final List<String> _tabLabels = [
+    UiL10n.tStatic("التفسير"),
+    UiL10n.tStatic("الإعراب"),
+    UiL10n.tStatic("الصرف"),
+    UiL10n.tStatic("القراءات"),
+    UiL10n.tStatic("المتشابهات"),
   ];
 
   final WordInfoRepository _wordInfoRepo = WordInfoRepository();
@@ -57,8 +58,10 @@ class _TafsirViewState extends State<TafsirView>
   /// Tabs pinned as always-visible panels above the main content.
   /// Only ayah-level tabs (0,4) can be pinned.
   final Set<int> _pinnedTabs = {};
+
   /// Which pinned panels are currently collapsed.
   final Set<int> _collapsedPins = {};
+
   /// Custom tab order (original indices). Defaults to [0,1,2,3,4].
   List<int> _tabOrder = [0, 1, 2, 3, 4];
 
@@ -68,7 +71,8 @@ class _TafsirViewState extends State<TafsirView>
   static bool _isAyahLevelIndex(int i) => i == 0 || i == 4;
 
   /// The original tab index for the currently selected position.
-  int get _selectedOriginalTab => _tabOrder[_selectedTab.clamp(0, _tabOrder.length - 1)];
+  int get _selectedOriginalTab =>
+      _tabOrder[_selectedTab.clamp(0, _tabOrder.length - 1)];
 
   @override
   void initState() {
@@ -111,7 +115,8 @@ class _TafsirViewState extends State<TafsirView>
   /// Whether the current tab shows ayah-level info (not word-level).
   /// Tabs 0 (tafsir), 4 (mutashabihat) are ayah-level.
   /// Tabs 1 (irab), 2 (sarf), 3 (qiraat) are word-level.
-  bool get _isAyahLevelTab => _selectedOriginalTab == 0 || _selectedOriginalTab == 4;
+  bool get _isAyahLevelTab =>
+      _selectedOriginalTab == 0 || _selectedOriginalTab == 4;
 
   /// Update the highlight in the reading view based on the selected tab.
   /// Ayah-level tabs → highlight the entire ayah (clear wordKey).
@@ -128,8 +133,8 @@ class _TafsirViewState extends State<TafsirView>
       } else {
         // Word-level tab: restore word highlight if it was previously set
         // The word key format is ayahKey:wordIndex (e.g. "1:1:3")
-        final wordKey = currentState.activeWordKey ??
-            "${currentState.activeAyahKey}:1";
+        final wordKey =
+            currentState.activeWordKey ?? "${currentState.activeAyahKey}:1";
         cubit.updateHighlight(currentState.activeAyahKey, wordKey);
       }
     } catch (_) {
@@ -233,7 +238,11 @@ class _TafsirViewState extends State<TafsirView>
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             if (isPinned) ...[
-                              Icon(Icons.push_pin_rounded, size: 12, color: context.read<ThemeCubit>().state.primary),
+                              Icon(
+                                Icons.push_pin_rounded,
+                                size: 12,
+                                color: context.read<ThemeCubit>().state.primary,
+                              ),
                               const Gap(3),
                             ],
                             Text(_tabLabels[originalIdx]),
@@ -250,18 +259,34 @@ class _TafsirViewState extends State<TafsirView>
               padding: const EdgeInsetsDirectional.fromSTEB(14, 0, 14, 4),
               child: Row(
                 children: [
-                  Icon(Icons.touch_app_rounded, size: 11, color: isDark ? Colors.white24 : Colors.black26),
+                  Icon(
+                    Icons.touch_app_rounded,
+                    size: 11,
+                    color: isDark ? Colors.white24 : Colors.black26,
+                  ),
                   const Gap(3),
                   Text(
-                    "ضغطة مطولة = تثبيت",
-                    style: TextStyle(fontSize: 9, fontWeight: FontWeight.w500, color: isDark ? Colors.white24 : Colors.black26),
+                    UiL10n.t(context, "ضغطة مطولة = تثبيت"),
+                    style: TextStyle(
+                      fontSize: 9,
+                      fontWeight: FontWeight.w500,
+                      color: isDark ? Colors.white24 : Colors.black26,
+                    ),
                   ),
                   const Gap(10),
-                  Icon(Icons.reorder_rounded, size: 11, color: isDark ? Colors.white24 : Colors.black26),
+                  Icon(
+                    Icons.reorder_rounded,
+                    size: 11,
+                    color: isDark ? Colors.white24 : Colors.black26,
+                  ),
                   const Gap(3),
                   Text(
-                    "ترتيب = سحب",
-                    style: TextStyle(fontSize: 9, fontWeight: FontWeight.w500, color: isDark ? Colors.white24 : Colors.black26),
+                    UiL10n.t(context, "ترتيب = سحب"),
+                    style: TextStyle(
+                      fontSize: 9,
+                      fontWeight: FontWeight.w500,
+                      color: isDark ? Colors.white24 : Colors.black26,
+                    ),
                   ),
                 ],
               ),
@@ -276,60 +301,64 @@ class _TafsirViewState extends State<TafsirView>
         decoration: BoxDecoration(
           color: Theme.of(context).colorScheme.surface,
           boxShadow: [
-            BoxShadow(color: Colors.black.withValues(alpha: 0.08), blurRadius: 12, offset: const Offset(0, -2)),
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.08),
+              blurRadius: 12,
+              offset: const Offset(0, -2),
+            ),
           ],
         ),
         child: SafeArea(
           top: false,
           child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-          child: Row(
-            children: [
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: _getPreviousAyahKey(widget.ayahKey) == null
-                      ? null
-                      : () {
-                          final prev = _getPreviousAyahKey(widget.ayahKey);
-                          if (prev == null) return;
-                          Navigator.pushReplacement(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => TafsirView(ayahKey: prev),
-                            ),
-                          );
-                        },
-                  icon: const Icon(Icons.arrow_back_rounded),
-                  label: const Text("السابق"),
-                ),
-              ),
-              const Gap(10),
-              Expanded(
-                child: FilledButton.icon(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: context.read<ThemeCubit>().state.primary,
-                    foregroundColor: Colors.white,
+            padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+            child: Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: _getPreviousAyahKey(widget.ayahKey) == null
+                        ? null
+                        : () {
+                            final prev = _getPreviousAyahKey(widget.ayahKey);
+                            if (prev == null) return;
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => TafsirView(ayahKey: prev),
+                              ),
+                            );
+                          },
+                    icon: const Icon(Icons.arrow_back_rounded),
+                    label: Text(UiL10n.t(context, "السابق")),
                   ),
-                  onPressed: _getNextAyahKey(widget.ayahKey) == null
-                      ? null
-                      : () {
-                          final next = _getNextAyahKey(widget.ayahKey);
-                          if (next == null) return;
-                          Navigator.pushReplacement(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => TafsirView(ayahKey: next),
-                            ),
-                          );
-                        },
-                  icon: const Icon(Icons.arrow_forward_rounded),
-                  label: const Text("التالي"),
                 ),
-              ),
-            ],
+                const Gap(10),
+                Expanded(
+                  child: FilledButton.icon(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: context.read<ThemeCubit>().state.primary,
+                      foregroundColor: Colors.white,
+                    ),
+                    onPressed: _getNextAyahKey(widget.ayahKey) == null
+                        ? null
+                        : () {
+                            final next = _getNextAyahKey(widget.ayahKey);
+                            if (next == null) return;
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => TafsirView(ayahKey: next),
+                              ),
+                            );
+                          },
+                    icon: const Icon(Icons.arrow_forward_rounded),
+                    label: Text(UiL10n.t(context, "التالي")),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
-      ),
       ),
     );
   }
@@ -345,7 +374,7 @@ class _TafsirViewState extends State<TafsirView>
               await Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => const QuranResourcesView(initTab: 1),
+                  builder: (context) => QuranResourcesView(initTab: 1),
                 ),
               );
               if (!mounted) return;
@@ -355,7 +384,7 @@ class _TafsirViewState extends State<TafsirView>
               await _initBooks();
             },
             child: Text(
-              "تحرير",
+              UiL10n.t(context, "تحرير"),
               style: TextStyle(
                 fontWeight: FontWeight.w800,
                 color: themeState.primary,
@@ -364,9 +393,13 @@ class _TafsirViewState extends State<TafsirView>
           ),
           TextButton.icon(
             onPressed: _showReorderSheet,
-            icon: Icon(Icons.reorder_rounded, size: 18, color: themeState.primary),
+            icon: Icon(
+              Icons.reorder_rounded,
+              size: 18,
+              color: themeState.primary,
+            ),
             label: Text(
-              "ترتيب",
+              UiL10n.t(context, "ترتيب"),
               style: TextStyle(
                 fontWeight: FontWeight.w800,
                 color: themeState.primary,
@@ -374,8 +407,8 @@ class _TafsirViewState extends State<TafsirView>
             ),
           ),
           const Spacer(),
-          const Text(
-            "الموارد",
+          Text(
+            UiL10n.t(context, "الموارد"),
             style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
           ),
           const Spacer(),
@@ -427,151 +460,187 @@ class _TafsirViewState extends State<TafsirView>
         ),
         child: StatefulBuilder(
           builder: (context, setSheetState) => DraggableScrollableSheet(
-          initialChildSize: 0.55,
-          minChildSize: 0.3,
-          maxChildSize: 0.8,
-          expand: false,
-          builder: (context, scrollController) => Column(
-            children: [
-              Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 16, 8),
-                child: Row(
-                  children: [
-                    Text(
-                      "ترتيب التبويبات",
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w900,
-                        color: isDark ? Colors.white : Colors.black87,
-                      ),
-                    ),
-                    const Spacer(),
-                    TextButton(
-                      onPressed: () {
-                        setSheetState(() => workingOrder = [0, 1, 2, 3, 4, 5, 6, 7]);
-                      },
-                      child: Text(
-                        "إعادة تعيين",
-                        style: TextStyle(color: themeState.primary, fontWeight: FontWeight.w700),
-                      ),
-                    ),
-                    const Gap(8),
-                    FilledButton(
-                      style: FilledButton.styleFrom(
-                        backgroundColor: themeState.primary,
-                        foregroundColor: Colors.white,
-                      ),
-                      onPressed: () {
-                        // Track which original index was selected before reorder
-                        final selectedOriginal = _tabOrder[_selectedTab];
-                        setState(() {
-                          _tabOrder = List.from(workingOrder);
-                          // Find the new position of the previously selected tab
-                          _selectedTab = _tabOrder.indexOf(selectedOriginal).clamp(0, _tabOrder.length - 1);
-                        });
-                        _tabController.animateTo(_selectedTab);
-                        Navigator.pop(context);
-                      },
-                      child: const Text("تطبيق"),
-                    ),
-                  ],
-                ),
-              ),
-              const Divider(height: 1),
-              Expanded(
-                child: ReorderableListView.builder(
-                  scrollController: scrollController,
-                  itemCount: workingOrder.length,
-                  onReorder: (oldIndex, newIndex) {
-                    setSheetState(() {
-                      var adjustedIndex = newIndex;
-                      if (adjustedIndex > oldIndex) adjustedIndex -= 1;
-                      final item = workingOrder.removeAt(oldIndex);
-                      workingOrder.insert(adjustedIndex, item);
-                    });
-                  },
-                  proxyDecorator: (child, index, animation) => AnimatedBuilder(
-                    animation: animation,
-                    builder: (context, child) => Transform.scale(
-                      scale: 1.03 + 0.02 * animation.value,
-                      child: child,
-                    ),
-                    child: child,
-                  ),
-                  itemBuilder: (context, index) {
-                    final originalIdx = workingOrder[index];
-                    final label = _tabLabels[originalIdx];
-                    final isAyahLevel = _isAyahLevelIndex(originalIdx);
-                    final isSelected = index == _selectedTab;
-                    return Container(
-                      key: ValueKey('reorder_$originalIdx'),
-                      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
-                      decoration: BoxDecoration(
-                        color: isSelected
-                            ? themeState.primary.withValues(alpha: isDark ? 0.15 : 0.08)
-                            : isDark ? const Color(0xFF2A2A2A) : const Color(0xFFF5F0E8),
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(
-                          color: isSelected
-                              ? themeState.primary.withValues(alpha: 0.5)
-                              : Colors.transparent,
+            initialChildSize: 0.55,
+            minChildSize: 0.3,
+            maxChildSize: 0.8,
+            expand: false,
+            builder: (context, scrollController) => Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 16, 8),
+                  child: Row(
+                    children: [
+                      Text(
+                        UiL10n.t(context, "ترتيب التبويبات"),
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w900,
+                          color: isDark ? Colors.white : Colors.black87,
                         ),
                       ),
-                      child: ListTile(
-                        dense: true,
-                        leading: Icon(
-                          Icons.drag_handle_rounded,
-                          color: isDark ? Colors.white38 : Colors.black26,
-                        ),
-                        title: Text(
-                          label,
+                      const Spacer(),
+                      TextButton(
+                        onPressed: () {
+                          setSheetState(
+                            () => workingOrder = [0, 1, 2, 3, 4, 5, 6, 7],
+                          );
+                        },
+                        child: Text(
+                          UiL10n.t(context, "إعادة تعيين"),
                           style: TextStyle(
-                            fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
-                            color: isSelected
-                                ? themeState.primary
-                                : isDark ? Colors.white70 : Colors.black87,
+                            color: themeState.primary,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
-                        trailing: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            if (isAyahLevel)
-                              Icon(
-                                Icons.push_pin_rounded,
-                                size: 14,
-                                color: _pinnedTabs.contains(originalIdx)
-                                    ? themeState.primary
-                                    : isDark ? Colors.white24 : Colors.black12,
-                              ),
-                            const Gap(4),
-                            Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                              decoration: BoxDecoration(
-                                color: isAyahLevel
-                                    ? themeState.primary.withValues(alpha: 0.12)
-                                    : (isDark ? Colors.white10 : Colors.black.withValues(alpha: 0.06)),
-                                borderRadius: BorderRadius.circular(6),
-                              ),
-                              child: Text(
-                                isAyahLevel ? "آية" : "كلمة",
-                                style: TextStyle(
-                                  fontSize: 9,
-                                  fontWeight: FontWeight.w700,
-                                  color: isAyahLevel ? themeState.primary : (isDark ? Colors.white38 : Colors.black38),
+                      ),
+                      const Gap(8),
+                      FilledButton(
+                        style: FilledButton.styleFrom(
+                          backgroundColor: themeState.primary,
+                          foregroundColor: Colors.white,
+                        ),
+                        onPressed: () {
+                          // Track which original index was selected before reorder
+                          final selectedOriginal = _tabOrder[_selectedTab];
+                          setState(() {
+                            _tabOrder = List.from(workingOrder);
+                            // Find the new position of the previously selected tab
+                            _selectedTab = _tabOrder
+                                .indexOf(selectedOriginal)
+                                .clamp(0, _tabOrder.length - 1);
+                          });
+                          _tabController.animateTo(_selectedTab);
+                          Navigator.pop(context);
+                        },
+                        child: Text(UiL10n.t(context, "تطبيق")),
+                      ),
+                    ],
+                  ),
+                ),
+                const Divider(height: 1),
+                Expanded(
+                  child: ReorderableListView.builder(
+                    scrollController: scrollController,
+                    itemCount: workingOrder.length,
+                    onReorder: (oldIndex, newIndex) {
+                      setSheetState(() {
+                        var adjustedIndex = newIndex;
+                        if (adjustedIndex > oldIndex) adjustedIndex -= 1;
+                        final item = workingOrder.removeAt(oldIndex);
+                        workingOrder.insert(adjustedIndex, item);
+                      });
+                    },
+                    proxyDecorator: (child, index, animation) =>
+                        AnimatedBuilder(
+                          animation: animation,
+                          builder: (context, child) => Transform.scale(
+                            scale: 1.03 + 0.02 * animation.value,
+                            child: child,
+                          ),
+                          child: child,
+                        ),
+                    itemBuilder: (context, index) {
+                      final originalIdx = workingOrder[index];
+                      final label = _tabLabels[originalIdx];
+                      final isAyahLevel = _isAyahLevelIndex(originalIdx);
+                      final isSelected = index == _selectedTab;
+                      return Container(
+                        key: ValueKey('reorder_$originalIdx'),
+                        margin: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 3,
+                        ),
+                        decoration: BoxDecoration(
+                          color: isSelected
+                              ? themeState.primary.withValues(
+                                  alpha: isDark ? 0.15 : 0.08,
+                                )
+                              : isDark
+                              ? const Color(0xFF2A2A2A)
+                              : const Color(0xFFF5F0E8),
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: isSelected
+                                ? themeState.primary.withValues(alpha: 0.5)
+                                : Colors.transparent,
+                          ),
+                        ),
+                        child: ListTile(
+                          dense: true,
+                          leading: Icon(
+                            Icons.drag_handle_rounded,
+                            color: isDark ? Colors.white38 : Colors.black26,
+                          ),
+                          title: Text(
+                            label,
+                            style: TextStyle(
+                              fontWeight: isSelected
+                                  ? FontWeight.w800
+                                  : FontWeight.w600,
+                              color: isSelected
+                                  ? themeState.primary
+                                  : isDark
+                                  ? Colors.white70
+                                  : Colors.black87,
+                            ),
+                          ),
+                          trailing: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (isAyahLevel)
+                                Icon(
+                                  Icons.push_pin_rounded,
+                                  size: 14,
+                                  color: _pinnedTabs.contains(originalIdx)
+                                      ? themeState.primary
+                                      : isDark
+                                      ? Colors.white24
+                                      : Colors.black12,
+                                ),
+                              const Gap(4),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 6,
+                                  vertical: 2,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: isAyahLevel
+                                      ? themeState.primary.withValues(
+                                          alpha: 0.12,
+                                        )
+                                      : (isDark
+                                            ? Colors.white10
+                                            : Colors.black.withValues(
+                                                alpha: 0.06,
+                                              )),
+                                  borderRadius: BorderRadius.circular(6),
+                                ),
+                                child: Text(
+                                  isAyahLevel
+                                      ? UiL10n.t(context, "آية")
+                                      : UiL10n.t(context, "كلمة"),
+                                  style: TextStyle(
+                                    fontSize: 9,
+                                    fontWeight: FontWeight.w700,
+                                    color: isAyahLevel
+                                        ? themeState.primary
+                                        : (isDark
+                                              ? Colors.white38
+                                              : Colors.black38),
+                                  ),
                                 ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
-                    );
-                  },
+                      );
+                    },
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
-      ),
       ),
     );
   }
@@ -592,9 +661,7 @@ class _TafsirViewState extends State<TafsirView>
         decoration: BoxDecoration(
           color: Theme.of(context).colorScheme.surface,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(
-            color: themeState.primary.withValues(alpha: 0.18),
-          ),
+          border: Border.all(color: themeState.primary.withValues(alpha: 0.18)),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -612,7 +679,9 @@ class _TafsirViewState extends State<TafsirView>
               child: Container(
                 padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 12, 8),
                 decoration: BoxDecoration(
-                  color: themeState.primary.withValues(alpha: isDark ? 0.10 : 0.06),
+                  color: themeState.primary.withValues(
+                    alpha: isDark ? 0.10 : 0.06,
+                  ),
                   borderRadius: BorderRadius.vertical(
                     top: const Radius.circular(14),
                     bottom: isCollapsed
@@ -630,7 +699,11 @@ class _TafsirViewState extends State<TafsirView>
                       color: themeState.primary,
                     ),
                     const Gap(6),
-                    Icon(Icons.push_pin_rounded, size: 14, color: themeState.primary),
+                    Icon(
+                      Icons.push_pin_rounded,
+                      size: 14,
+                      color: themeState.primary,
+                    ),
                     const Gap(6),
                     Text(
                       label,
@@ -642,7 +715,9 @@ class _TafsirViewState extends State<TafsirView>
                     ),
                     const Spacer(),
                     Text(
-                      isCollapsed ? "مطوي" : "مثبّت",
+                      isCollapsed
+                          ? UiL10n.t(context, "مطوي")
+                          : UiL10n.t(context, "مثبّت"),
                       style: TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.w600,
@@ -667,22 +742,36 @@ class _TafsirViewState extends State<TafsirView>
   }
 
   /// Build the content widget for a pinned tab.
-  Widget _buildPinnedTabContent(int tabIndex, _TafsirSectionsData data, bool isDark) {
+  Widget _buildPinnedTabContent(
+    int tabIndex,
+    _TafsirSectionsData data,
+    bool isDark,
+  ) {
     switch (tabIndex) {
       case 0: // التفسير
         final html = _removeBasmala(data.ayahTafsirHtml ?? "");
-        if (html.isEmpty) return _emptyResourceCard("لا يوجد تفسير لهذه الآية.");
-        return _sectionCard(title: "التفسير", html: html, shareTitle: "التفسير");
+        if (html.isEmpty)
+          return _emptyResourceCard(
+            UiL10n.t(context, "لا يوجد تفسير لهذه الآية."),
+          );
+        return _sectionCard(
+          title: UiL10n.t(context, "التفسير"),
+          html: html,
+          shareTitle: UiL10n.t(context, "التفسير"),
+        );
       case 4: // المتشابهات
-        if (data.mutashabihatEntries == null || data.mutashabihatEntries!.isEmpty) {
+        if (data.mutashabihatEntries == null ||
+            data.mutashabihatEntries!.isEmpty) {
           return _emptyResourceCard(
             QuranMutashabihatFunction.getDownloadedMutashabihatBooks().isEmpty
-              ? "حمّل كتب المتشابهات من الموارد لعرض بيانات هذه الآية."
-              : "لا توجد متشابهات مسجّلة لهذه الآية في الكتب المحملة.",
+                ? "حمّل كتب المتشابهات من الموارد لعرض بيانات هذه الآية."
+                : "لا توجد متشابهات مسجّلة لهذه الآية في الكتب المحملة.",
           );
         }
         return Column(
-          children: data.mutashabihatEntries!.map((e) => _mutashabihatCard(e)).toList(),
+          children: data.mutashabihatEntries!
+              .map((e) => _mutashabihatCard(e))
+              .toList(),
         );
       default:
         return const SizedBox.shrink();
@@ -702,12 +791,15 @@ class _TafsirViewState extends State<TafsirView>
             ? snapshot.data
             : _cachedSectionsData;
 
-        if (snapshot.connectionState == ConnectionState.done && snapshot.data != null) {
+        if (snapshot.connectionState == ConnectionState.done &&
+            snapshot.data != null) {
           _cachedSectionsData = snapshot.data;
         }
 
         if (data == null) {
-          return Center(child: Text(appLocalizations.tafsirNotAvailable(widget.ayahKey)));
+          return Center(
+            child: Text(appLocalizations.tafsirNotAvailable(widget.ayahKey)),
+          );
         }
 
         return ListView(
@@ -729,7 +821,9 @@ class _TafsirViewState extends State<TafsirView>
                     offset: const Offset(0, 8),
                   ),
                 ],
-                border: Border.all(color: context.read<ThemeCubit>().state.primaryShade100),
+                border: Border.all(
+                  color: context.read<ThemeCubit>().state.primaryShade100,
+                ),
               ),
               padding: const EdgeInsets.all(16),
               child: BlocBuilder<QuranViewCubit, QuranViewState>(
@@ -744,13 +838,24 @@ class _TafsirViewState extends State<TafsirView>
                   final text = words.isNotEmpty
                       ? words.join(" ")
                       : qcf.getVerse(surah, ayah, verseEndSymbol: false);
+                  // 经注页字号跟随统一"字号"设置（默认 23 → 经注 14）。
+                  final double tafsirBaseFontSize =
+                      (context.watch<QuranSettingsCubit>().state.fontSize *
+                              14.0 /
+                              23.0)
+                          .clamp(11.0, 26.0)
+                          .toDouble();
 
                   return Text(
                     text,
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontFamily: context.watch<QuranSettingsCubit>().state.fontFamily.flutterFontFamily,
-                      fontSize: state.translationFontSize + 6,
+                      fontFamily: context
+                          .watch<QuranSettingsCubit>()
+                          .state
+                          .fontFamily
+                          .flutterFontFamily,
+                      fontSize: tafsirBaseFontSize + 6,
                       color: isDark ? Colors.white : Colors.black,
                       height: 1.8,
                     ),
@@ -760,69 +865,102 @@ class _TafsirViewState extends State<TafsirView>
             ),
             const Gap(12),
 
-            if (data.surahNamingHtml != null && data.surahNamingHtml!.trim().isNotEmpty)
+            if (data.surahNamingHtml != null &&
+                data.surahNamingHtml!.trim().isNotEmpty)
               _sectionCard(
-                title: "التفسير (العربية)",
+                title: UiL10n.t(context, "التفسير (العربية)"),
                 html: data.surahNamingHtml!,
-                shareTitle: "تسمية السورة",
+                shareTitle: UiL10n.t(context, "تسمية السورة"),
               ),
 
             if (data.surahObjectivesHtml != null &&
                 data.surahObjectivesHtml!.trim().isNotEmpty) ...[
               const Gap(12),
               _sectionCard(
-                title: "التفسير (العربية)",
+                title: UiL10n.t(context, "التفسير (العربية)"),
                 html: data.surahObjectivesHtml!,
-                shareTitle: "مقاصد السورة",
+                shareTitle: UiL10n.t(context, "مقاصد السورة"),
               ),
             ],
 
             const Gap(12),
             if (_selectedOriginalTab == 0)
               _sectionCard(
-                title: "التفسير (العربية)",
+                title: UiL10n.t(context, "التفسير (العربية)"),
                 html: _removeBasmala(data.ayahTafsirHtml ?? ""),
-                shareTitle: "التفسير",
+                shareTitle: UiL10n.t(context, "التفسير"),
               ),
 
             if (_selectedOriginalTab == 1) ...[
               // Word-level Irab from WordInfoRepository (downloadable)
               if (data.eerabWords != null && data.eerabWords!.words.isNotEmpty)
                 for (final w in data.eerabWords!.words)
-                  _wordInfoCard(word: w.word, content: w.content, title: "الإعراب", hasKhilaf: w.hasKhilaf),
+                  _wordInfoCard(
+                    word: w.word,
+                    content: w.content,
+                    title: UiL10n.t(context, "الإعراب"),
+                    hasKhilaf: w.hasKhilaf,
+                  ),
               // Fallback to bundled Irab
               if (data.eerabWords == null || data.eerabWords!.words.isEmpty)
-                if (data.ayahTafsirHtml != null && data.ayahTafsirHtml!.isNotEmpty)
-                  _sectionCard(title: "إعراب القرآن (الدعاس)", html: data.ayahTafsirHtml!, shareTitle: "الإعراب"),
-              if ((data.eerabWords == null || data.eerabWords!.words.isEmpty) && (data.ayahTafsirHtml == null || data.ayahTafsirHtml!.isEmpty))
-                _emptyResourceCard("لا توجد بيانات إعراب لهذه الآية. حمّل الإعراب من الموارد."),
+                if (data.ayahTafsirHtml != null &&
+                    data.ayahTafsirHtml!.isNotEmpty)
+                  _sectionCard(
+                    title: UiL10n.t(context, "إعراب القرآن (الدعاس)"),
+                    html: data.ayahTafsirHtml!,
+                    shareTitle: UiL10n.t(context, "الإعراب"),
+                  ),
+              if ((data.eerabWords == null || data.eerabWords!.words.isEmpty) &&
+                  (data.ayahTafsirHtml == null || data.ayahTafsirHtml!.isEmpty))
+                _emptyResourceCard(
+                  "لا توجد بيانات إعراب لهذه الآية. حمّل الإعراب من الموارد.",
+                ),
             ],
 
             if (_selectedOriginalTab == 2) ...[
-              if (data.tasreefWords != null && data.tasreefWords!.words.isNotEmpty)
+              if (data.tasreefWords != null &&
+                  data.tasreefWords!.words.isNotEmpty)
                 for (final w in data.tasreefWords!.words)
-                  _wordInfoCard(word: w.word, content: w.content, title: "الصرف", hasKhilaf: w.hasKhilaf),
+                  _wordInfoCard(
+                    word: w.word,
+                    content: w.content,
+                    title: UiL10n.t(context, "الصرف"),
+                    hasKhilaf: w.hasKhilaf,
+                  ),
               if (data.tasreefWords == null || data.tasreefWords!.words.isEmpty)
-                _emptyResourceCard("لا توجد بيانات صرف لهذه الآية. حمّل الصرف من الموارد."),
+                _emptyResourceCard(
+                  "لا توجد بيانات صرف لهذه الآية. حمّل الصرف من الموارد.",
+                ),
             ],
 
             if (_selectedOriginalTab == 3) ...[
-              if (data.qiraatWords != null && data.qiraatWords!.words.isNotEmpty)
+              if (data.qiraatWords != null &&
+                  data.qiraatWords!.words.isNotEmpty)
                 for (final w in data.qiraatWords!.words)
-                  _wordInfoCard(word: w.word, content: w.content, title: "القراءات", hasKhilaf: w.hasKhilaf),
+                  _wordInfoCard(
+                    word: w.word,
+                    content: w.content,
+                    title: UiL10n.t(context, "القراءات"),
+                    hasKhilaf: w.hasKhilaf,
+                  ),
               if (data.qiraatWords == null || data.qiraatWords!.words.isEmpty)
-                _emptyResourceCard("لا توجد بيانات قراءات لهذه الآية. حمّل القراءات من الموارد."),
+                _emptyResourceCard(
+                  "لا توجد بيانات قراءات لهذه الآية. حمّل القراءات من الموارد.",
+                ),
             ],
 
             if (_selectedOriginalTab == 4) ...[
-              if (data.mutashabihatEntries != null && data.mutashabihatEntries!.isNotEmpty)
+              if (data.mutashabihatEntries != null &&
+                  data.mutashabihatEntries!.isNotEmpty)
                 for (final entry in data.mutashabihatEntries!)
                   _mutashabihatCard(entry),
-              if (data.mutashabihatEntries == null || data.mutashabihatEntries!.isEmpty)
+              if (data.mutashabihatEntries == null ||
+                  data.mutashabihatEntries!.isEmpty)
                 _emptyResourceCard(
-                  QuranMutashabihatFunction.getDownloadedMutashabihatBooks().isEmpty
-                    ? "حمّل كتب المتشابهات من الموارد لعرض بيانات هذه الآية."
-                    : "لا توجد متشابهات مسجّلة لهذه الآية في الكتب المحملة.",
+                  QuranMutashabihatFunction.getDownloadedMutashabihatBooks()
+                          .isEmpty
+                      ? "حمّل كتب المتشابهات من الموارد لعرض بيانات هذه الآية."
+                      : "لا توجد متشابهات مسجّلة لهذه الآية في الكتب المحملة.",
                 ),
             ],
 
@@ -833,10 +971,15 @@ class _TafsirViewState extends State<TafsirView>
     );
   }
 
-  Future<_TafsirSectionsData> _loadSections({required String surahIntroAyahKey}) async {
-    final TafsirBookModel? tafsirBook = tafsirBookList.isEmpty ? null : tafsirBookList.first;
+  Future<_TafsirSectionsData> _loadSections({
+    required String surahIntroAyahKey,
+  }) async {
+    final TafsirBookModel? tafsirBook = tafsirBookList.isEmpty
+        ? null
+        : tafsirBookList.first;
 
-    final String? surahIntroTafsirHtml = tafsirBook == null || !_tabsNeedTafsirBook()
+    final String? surahIntroTafsirHtml =
+        tafsirBook == null || !_tabsNeedTafsirBook()
         ? null
         : await QuranTafsirFunction.getResolvedTafsirTextForBook(
             tafsirBook,
@@ -858,38 +1001,52 @@ class _TafsirViewState extends State<TafsirView>
     for (final tab in tabsToLoad) {
       if (tab == 0) {
         if (tafsirBook != null && ayahTafsirHtml == null) {
-          ayahTafsirHtml = await QuranTafsirFunction.getResolvedTafsirTextForBook(
-            tafsirBook,
-            widget.ayahKey,
-          );
+          ayahTafsirHtml =
+              await QuranTafsirFunction.getResolvedTafsirTextForBook(
+                tafsirBook,
+                widget.ayahKey,
+              );
         }
       } else if (tab == 1) {
-        if (_wordInfoRepo.isKindDownloaded(WordInfoKind.eerab) && eerabWords == null) {
+        if (_wordInfoRepo.isKindDownloaded(WordInfoKind.eerab) &&
+            eerabWords == null) {
           eerabWords = await _wordInfoRepo.getAyahWords(
-            kind: WordInfoKind.eerab, surahNumber: surahNum, ayahNumber: ayahNum,
+            kind: WordInfoKind.eerab,
+            surahNumber: surahNum,
+            ayahNumber: ayahNum,
           );
         }
         ayahTafsirHtml ??= await QuranIrabFunction.getIrabText(widget.ayahKey);
       } else if (tab == 2) {
-        if (_wordInfoRepo.isKindDownloaded(WordInfoKind.tasreef) && tasreefWords == null) {
+        if (_wordInfoRepo.isKindDownloaded(WordInfoKind.tasreef) &&
+            tasreefWords == null) {
           tasreefWords = await _wordInfoRepo.getAyahWords(
-            kind: WordInfoKind.tasreef, surahNumber: surahNum, ayahNumber: ayahNum,
+            kind: WordInfoKind.tasreef,
+            surahNumber: surahNum,
+            ayahNumber: ayahNum,
           );
         }
       } else if (tab == 3) {
-        if (_wordInfoRepo.isKindDownloaded(WordInfoKind.recitations) && qiraatWords == null) {
+        if (_wordInfoRepo.isKindDownloaded(WordInfoKind.recitations) &&
+            qiraatWords == null) {
           qiraatWords = await _wordInfoRepo.getAyahWords(
-            kind: WordInfoKind.recitations, surahNumber: surahNum, ayahNumber: ayahNum,
+            kind: WordInfoKind.recitations,
+            surahNumber: surahNum,
+            ayahNumber: ayahNum,
           );
         }
       } else if (tab == 4) {
         if (mutashabihatEntries == null) {
-          var books = await QuranMutashabihatFunction.getMutashabihatSelections() ?? [];
+          var books =
+              await QuranMutashabihatFunction.getMutashabihatSelections() ?? [];
           if (books.isEmpty) {
             books = QuranMutashabihatFunction.getDownloadedMutashabihatBooks();
           }
           for (final book in books) {
-            final data = await QuranMutashabihatFunction.getMutashabihatForAyah(book, widget.ayahKey);
+            final data = await QuranMutashabihatFunction.getMutashabihatForAyah(
+              book,
+              widget.ayahKey,
+            );
             if (data != null && data.isNotEmpty) {
               mutashabihatEntries ??= [];
               mutashabihatEntries.addAll(data);
@@ -900,8 +1057,14 @@ class _TafsirViewState extends State<TafsirView>
     }
 
     return _TafsirSectionsData(
-      surahNamingHtml: _extractSectionHtml(surahIntroTafsirHtml, "تسمية السورة"),
-      surahObjectivesHtml: _extractSectionHtml(surahIntroTafsirHtml, "من مقاصد السورة"),
+      surahNamingHtml: _extractSectionHtml(
+        surahIntroTafsirHtml,
+        UiL10n.t(context, "تسمية السورة"),
+      ),
+      surahObjectivesHtml: _extractSectionHtml(
+        surahIntroTafsirHtml,
+        UiL10n.t(context, "من مقاصد السورة"),
+      ),
       ayahTafsirHtml: ayahTafsirHtml,
       eerabWords: eerabWords,
       tasreefWords: tasreefWords,
@@ -981,7 +1144,18 @@ class _TafsirViewState extends State<TafsirView>
             child: BlocBuilder<QuranViewCubit, QuranViewState>(
               builder: (context, state) {
                 final themeState = context.read<ThemeCubit>().state;
-                final processedHtml = _wrapBracketsWithQuranStyle(html, themeState.primary, isDark: isDark);
+                // 经注正文字号跟随统一"字号"设置（默认 23 → 经注 14）。
+                final double tafsirBaseFontSize =
+                    (context.watch<QuranSettingsCubit>().state.fontSize *
+                            14.0 /
+                            23.0)
+                        .clamp(11.0, 26.0)
+                        .toDouble();
+                final processedHtml = _wrapBracketsWithQuranStyle(
+                  html,
+                  themeState.primary,
+                  isDark: isDark,
+                );
                 return Html(
                   data: processedHtml.isEmpty
                       ? "<div class=ar lang=ar><p>${appLocalizations.tafsirNotAvailable(widget.ayahKey)}</p></div>"
@@ -990,22 +1164,28 @@ class _TafsirViewState extends State<TafsirView>
                     "*": Style(
                       padding: HtmlPaddings.zero,
                       margin: Margins.zero,
-                      fontSize: FontSize(state.translationFontSize),
+                      fontSize: FontSize(tafsirBaseFontSize),
                       lineHeight: const LineHeight(1.8),
                       textAlign: TextAlign.justify,
                       color: isDark ? Colors.white : Colors.black,
                     ),
-                    "p": Style(
-                      textAlign: TextAlign.justify,
-                    ),
+                    "p": Style(textAlign: TextAlign.justify),
                     ".quran-ayah": Style(
-                      fontFamily: context.watch<QuranSettingsCubit>().state.fontFamily.flutterFontFamily,
-                      fontSize: FontSize(state.translationFontSize + 2),
-                      color: isDark ? themeState.primary : const Color(0xFF9E7C0A),
+                      fontFamily: context
+                          .watch<QuranSettingsCubit>()
+                          .state
+                          .fontFamily
+                          .flutterFontFamily,
+                      fontSize: FontSize(tafsirBaseFontSize + 2),
+                      color: isDark
+                          ? themeState.primary
+                          : const Color(0xFF9E7C0A),
                       fontWeight: FontWeight.w500,
                     ),
                     ".bracket-accent": Style(
-                      color: isDark ? const Color(0xFFCD853F) : const Color(0xFF8B5E3C),
+                      color: isDark
+                          ? const Color(0xFFCD853F)
+                          : const Color(0xFF8B5E3C),
                       fontWeight: FontWeight.w700,
                     ),
                   },
@@ -1022,13 +1202,19 @@ class _TafsirViewState extends State<TafsirView>
   /// - ﴿...﴾ / ﴁ...ﴂ → Uthmani font + primary color (Quran ayah)
   /// - {...} → Uthmani font + primary color (curly brackets)
   /// - [...] → primary color only (square brackets)
-  String _wrapBracketsWithQuranStyle(String html, Color primaryColor, {bool isDark = false}) {
+  String _wrapBracketsWithQuranStyle(
+    String html,
+    Color primaryColor, {
+    bool isDark = false,
+  }) {
     if (html.trim().isEmpty) return html;
 
     // {} → golden yellow, [] → warm amber
     final curlyHex = isDark ? '#E6B422' : '#9E7C0A';
     final squareHex = isDark ? '#CD853F' : '#8B5E3C';
-    final quranHex = isDark ? '#${primaryColor.toARGB32().toRadixString(16).padLeft(8, '').substring(2)}' : curlyHex;
+    final quranHex = isDark
+        ? '#${primaryColor.toARGB32().toRadixString(16).padLeft(8, '').substring(2)}'
+        : curlyHex;
 
     // Wrap ﴿...﴾ and ﴁ...ﴂ patterns (Quran ayah)
     final quranPattern = RegExp(r'[﴿ﴁ][\s\S]*?[﴾ﴂ]', unicode: true);
@@ -1141,9 +1327,10 @@ class _TafsirViewState extends State<TafsirView>
                 MaterialPageRoute(
                   builder: (context) => QuranResourcesView(
                     initTab: switch (_selectedOriginalTab) {
-                      0 => 1,      // tafsir → resources tab 1 (التفاسير)
-                      1 || 2 || 3 => 2, // irab/sarf/qiraat → resources tab 2 (بيانات الكلمات)
-                      4 => 3,      // mutashabihat → resources tab 3 (المتشابهات)
+                      0 => 1, // tafsir → resources tab 1 (التفاسير)
+                      1 || 2 || 3 =>
+                        2, // irab/sarf/qiraat → resources tab 2 (بيانات الكلمات)
+                      4 => 3, // mutashabihat → resources tab 3 (المتشابهات)
                       _ => 0,
                     },
                   ),
@@ -1151,11 +1338,15 @@ class _TafsirViewState extends State<TafsirView>
               );
             },
             icon: const Icon(Icons.download_rounded, size: 18),
-            label: const Text("تحميل الموارد"),
+            label: Text(UiL10n.t(context, "تحميل الموارد")),
             style: FilledButton.styleFrom(
-              backgroundColor: themeState.primary.withValues(alpha: isDark ? 0.15 : 0.08),
+              backgroundColor: themeState.primary.withValues(
+                alpha: isDark ? 0.15 : 0.08,
+              ),
               foregroundColor: themeState.primary,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
             ),
           ),
         ],
@@ -1230,13 +1421,16 @@ extension _WordInfoCard on _TafsirViewState {
                 if (hasKhilaf)
                   Container(
                     margin: const EdgeInsetsDirectional.only(end: 6),
-                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 2,
+                    ),
                     decoration: BoxDecoration(
                       color: themeState.primary.withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
-                      'خلاف',
+                      UiL10n.t(context, 'خلاف'),
                       style: TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.w700,
@@ -1248,7 +1442,11 @@ extension _WordInfoCard on _TafsirViewState {
                 Text(
                   word,
                   style: TextStyle(
-                    fontFamily: context.watch<QuranSettingsCubit>().state.fontFamily.flutterFontFamily,
+                    fontFamily: context
+                        .watch<QuranSettingsCubit>()
+                        .state
+                        .fontFamily
+                        .flutterFontFamily,
                     fontSize: 16,
                     fontWeight: FontWeight.w800,
                     color: themeState.primary.withValues(alpha: 0.70),
@@ -1262,7 +1460,7 @@ extension _WordInfoCard on _TafsirViewState {
               padding: const EdgeInsetsDirectional.fromSTEB(14, 0, 14, 16),
               child: Text(
                 content,
-                textDirection: TextDirection.rtl,
+                textDirection: UiL10n.rtl(context),
                 style: TextStyle(
                   fontSize: 15,
                   height: 1.8,
@@ -1281,8 +1479,10 @@ extension _MutashabihatCard on _TafsirViewState {
   Widget _mutashabihatCard(Map<String, dynamic> entry) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final themeState = context.read<ThemeCubit>().state;
-    final text = entry['text']?.toString() ?? entry['ayah_text']?.toString() ?? '';
-    final surah = entry['surah']?.toString() ?? entry['surah_name']?.toString() ?? '';
+    final text =
+        entry['text']?.toString() ?? entry['ayah_text']?.toString() ?? '';
+    final surah =
+        entry['surah']?.toString() ?? entry['surah_name']?.toString() ?? '';
     // Build display from muts (similar ayahs)
     final muts = entry['muts'];
     final mutsDisplay = <String>[];
@@ -1318,14 +1518,21 @@ extension _MutashabihatCard on _TafsirViewState {
                 IconButton(
                   onPressed: () async {
                     await SharePlus.instance.share(
-                      ShareParams(text: text.isNotEmpty ? text : surah.isNotEmpty ? surah : 'متشابهات', subject: 'متشابهات'),
+                      ShareParams(
+                        text: text.isNotEmpty
+                            ? text
+                            : surah.isNotEmpty
+                            ? surah
+                            : UiL10n.t(context, 'متشابهات'),
+                        subject: UiL10n.t(context, 'متشابهات'),
+                      ),
                     );
                   },
                   icon: Icon(Icons.share_rounded, color: themeState.primary),
                 ),
                 const Spacer(),
                 Text(
-                  surah.isNotEmpty ? surah : 'متشابهات',
+                  surah.isNotEmpty ? surah : UiL10n.t(context, 'متشابهات'),
                   style: TextStyle(
                     fontWeight: FontWeight.w800,
                     color: themeState.primary.withValues(alpha: 0.70),
@@ -1336,12 +1543,21 @@ extension _MutashabihatCard on _TafsirViewState {
           ),
           if (text.isNotEmpty)
             Padding(
-              padding: EdgeInsetsDirectional.fromSTEB(14, 0, 14, mutsDisplay.isNotEmpty ? 8.0 : 16.0),
+              padding: EdgeInsetsDirectional.fromSTEB(
+                14,
+                0,
+                14,
+                mutsDisplay.isNotEmpty ? 8.0 : 16.0,
+              ),
               child: Text(
                 text,
-                textDirection: TextDirection.rtl,
+                textDirection: UiL10n.rtl(context),
                 style: TextStyle(
-                  fontFamily: context.watch<QuranSettingsCubit>().state.fontFamily.flutterFontFamily,
+                  fontFamily: context
+                      .watch<QuranSettingsCubit>()
+                      .state
+                      .fontFamily
+                      .flutterFontFamily,
                   fontSize: 18,
                   height: 1.9,
                   color: isDark ? Colors.white : Colors.black87,
@@ -1357,8 +1573,8 @@ extension _MutashabihatCard on _TafsirViewState {
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Text(
-                'متشابهات: ${mutsDisplay.join("، ")}',
-                textDirection: TextDirection.rtl,
+                '',
+                textDirection: UiL10n.rtl(context),
                 style: TextStyle(
                   fontSize: 13,
                   height: 1.6,

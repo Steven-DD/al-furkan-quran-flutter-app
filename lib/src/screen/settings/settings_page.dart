@@ -15,6 +15,7 @@ import "package:google_fonts/google_fonts.dart";
 
 import "../../theme/controller/theme_cubit.dart";
 import "../../theme/controller/theme_state.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});
@@ -91,7 +92,7 @@ class _SettingsPageState extends State<SettingsPage> with SingleTickerProviderSt
                       
                       // Theme & Appearance Section
                       _SettingsSectionCard(
-                        title: "المظهر العام",
+                        title: UiL10n.t(context, "المظهر العام"),
                         icon: Icons.palette_rounded,
                         themeState: themeState,
                         isDark: isDark,
@@ -105,7 +106,7 @@ class _SettingsPageState extends State<SettingsPage> with SingleTickerProviderSt
                       
                       // Auto Scroll Settings
                       _SettingsSectionCard(
-                        title: "التمرير التلقائي",
+                        title: UiL10n.t(context, "التمرير التلقائي"),
                         icon: Icons.auto_mode_rounded,
                         themeState: themeState,
                         isDark: isDark,
@@ -115,7 +116,7 @@ class _SettingsPageState extends State<SettingsPage> with SingleTickerProviderSt
                       
                       // Quick Shortcuts Section
                       _SettingsSectionCard(
-                        title: "اختصارات سريعة",
+                        title: UiL10n.t(context, "اختصارات سريعة"),
                         icon: Icons.dashboard_customize_rounded,
                         themeState: themeState,
                         isDark: isDark,
@@ -123,7 +124,7 @@ class _SettingsPageState extends State<SettingsPage> with SingleTickerProviderSt
                           children: [
                             _SettingsShortcutTile(
                               icon: Icons.widgets_rounded,
-                              title: "ويدجيت آية اليوم",
+                              title: UiL10n.t(context, "ويدجيت آية اليوم"),
                               subtitle: "تصميم حي، ثيمات، تحديث تلقائي، وآية أو فئة مخصصة.",
                               themeState: themeState,
                               isDark: isDark,
@@ -137,7 +138,7 @@ class _SettingsPageState extends State<SettingsPage> with SingleTickerProviderSt
                             Gap(10.h),
                             _SettingsShortcutTile(
                               icon: Icons.language_rounded,
-                              title: "لغة التطبيق",
+                              title: UiL10n.t(context, "لغة التطبيق"),
                               subtitle: "اختيار اللغة الأساسية للتجربة والمحتوى المدعوم.",
                               themeState: themeState,
                               isDark: isDark,
@@ -152,8 +153,8 @@ class _SettingsPageState extends State<SettingsPage> with SingleTickerProviderSt
                             Gap(10.h),
                             _SettingsShortcutTile(
                               icon: Icons.notifications_active_rounded,
-                              title: "الإشعارات",
-                              subtitle: "تحكم كامل في جميع أنواع الإشعارات والتنبيهات.",
+                              title: UiL10n.t(context, "الإشعارات"),
+                              subtitle: UiL10n.t(context, "تحكم كامل في جميع أنواع الإشعارات والتنبيهات."),
                               themeState: themeState,
                               isDark: isDark,
                               onTap: () => Navigator.push(
@@ -170,7 +171,7 @@ class _SettingsPageState extends State<SettingsPage> with SingleTickerProviderSt
 
                       // Reading Modes Section
                       _SettingsSectionCard(
-                        title: "أوضاع القراءة",
+                        title: UiL10n.t(context, "أوضاع القراءة"),
                         icon: Icons.auto_stories_rounded,
                         themeState: themeState,
                         isDark: isDark,
@@ -181,10 +182,10 @@ class _SettingsPageState extends State<SettingsPage> with SingleTickerProviderSt
                               builder: (context, hifzState) {
                                 return _SettingsShortcutTile(
                                   icon: Icons.visibility_off_rounded,
-                                  title: "وضع الحفظ",
+                                  title: UiL10n.t(context, "وضع الحفظ"),
                                   subtitle: hifzState.isActive
-                                      ? "نشط — ${hifzState.hideLevel == HifzHideLevel.blurred ? 'ضبابي' : hifzState.hideLevel == HifzHideLevel.hidden ? 'مخفي' : 'مرئي'}"
-                                      : "إخفاء تدريجي للآيات واختبار الحفظ",
+                                      ? "نشط — ${hifzState.hideLevel == HifzHideLevel.blurred ? UiL10n.t(context, 'ضبابي') : hifzState.hideLevel == HifzHideLevel.hidden ? UiL10n.t(context, 'مخفي') : UiL10n.t(context, 'مرئي')}"
+                                      : UiL10n.t(context, "إخفاء تدريجي للآيات واختبار الحفظ"),
                                   themeState: themeState,
                                   isDark: isDark,
                                   trailing: Switch(
@@ -202,10 +203,10 @@ class _SettingsPageState extends State<SettingsPage> with SingleTickerProviderSt
                               builder: (context, nightState) {
                                 return _SettingsShortcutTile(
                                   icon: Icons.bedtime_rounded,
-                                  title: "وضع القراءة الليلية",
+                                  title: UiL10n.t(context, "وضع القراءة الليلية"),
                                   subtitle: nightState.isActive
-                                      ? "نشط — ألوان دافئة لحماية العين"
-                                      : "ألوان كهرمانية دافئة وتقليل الإضاءة",
+                                      ? UiL10n.t(context, "نشط — ألوان دافئة لحماية العين")
+                                      : UiL10n.t(context, "ألوان كهرمانية دافئة وتقليل الإضاءة"),
                                   themeState: themeState,
                                   isDark: isDark,
                                   trailing: Switch(
@@ -272,7 +273,7 @@ class _SettingsPageState extends State<SettingsPage> with SingleTickerProviderSt
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "💡 اقتراح",
+                  UiL10n.t(context, "💡 اقتراح"),
                   style: GoogleFonts.cairo(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w900,
@@ -332,7 +333,7 @@ class _SettingsPageState extends State<SettingsPage> with SingleTickerProviderSt
             child: _buildThemeModeButton(
               context,
               icon: Icons.light_mode_rounded,
-              label: "فاتح",
+              label: UiL10n.t(context, "فاتح"),
               isSelected: themeState.themeMode == ThemeMode.light,
               themeState: themeState,
               isDark: isDark,
@@ -344,7 +345,7 @@ class _SettingsPageState extends State<SettingsPage> with SingleTickerProviderSt
             child: _buildThemeModeButton(
               context,
               icon: Icons.dark_mode_rounded,
-              label: "داكن",
+              label: UiL10n.t(context, "داكن"),
               isSelected: themeState.themeMode == ThemeMode.dark,
               themeState: themeState,
               isDark: isDark,
@@ -356,7 +357,7 @@ class _SettingsPageState extends State<SettingsPage> with SingleTickerProviderSt
             child: _buildThemeModeButton(
               context,
               icon: Icons.brightness_auto_rounded,
-              label: "تلقائي",
+              label: UiL10n.t(context, "تلقائي"),
               isSelected: themeState.themeMode == ThemeMode.system,
               themeState: themeState,
               isDark: isDark,
@@ -420,7 +421,7 @@ class _SettingsPageState extends State<SettingsPage> with SingleTickerProviderSt
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "تفعيل التمرير التلقائي",
+                    UiL10n.t(context, "تفعيل التمرير التلقائي"),
                     style: GoogleFonts.cairo(
                       fontSize: 14.sp,
                       fontWeight: FontWeight.w800,
@@ -429,7 +430,7 @@ class _SettingsPageState extends State<SettingsPage> with SingleTickerProviderSt
                   ),
                   Gap(4.h),
                   Text(
-                    "التمرير التلقائي أثناء القراءة دائماً مفعّل",
+                    UiL10n.t(context, "التمرير التلقائي أثناء القراءة دائماً مفعّل"),
                     style: GoogleFonts.cairo(
                       fontSize: 11.sp,
                       color: isDark ? Colors.white54 : Colors.black54,
@@ -459,7 +460,7 @@ class _SettingsPageState extends State<SettingsPage> with SingleTickerProviderSt
                 Gap(10.w),
                 Expanded(
                   child: Text(
-                    "التمرير التلقائي مفعّل ويعمل بشكل سلس",
+                    UiL10n.t(context, "التمرير التلقائي مفعّل ويعمل بشكل سلس"),
                     style: GoogleFonts.cairo(
                       fontSize: 12.sp,
                       fontWeight: FontWeight.w700,
@@ -482,7 +483,7 @@ class _SettingsPageState extends State<SettingsPage> with SingleTickerProviderSt
       builder: (ctx) => Padding(
           padding: const EdgeInsets.all(20),
           child: Directionality(
-          textDirection: TextDirection.rtl,
+          textDirection: UiL10n.rtl(context),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -491,15 +492,15 @@ class _SettingsPageState extends State<SettingsPage> with SingleTickerProviderSt
                 child: Container(width: 40, height: 4, decoration: BoxDecoration(color: Colors.grey, borderRadius: BorderRadius.circular(2))),
               ),
               const Gap(16),
-              Text("إعدادات وضع الحفظ", style: TextStyle(color: isDark ? const Color(0xFFF8F9FA) : const Color(0xFF212529), fontWeight: FontWeight.w800, fontSize: 18)),
+              Text(UiL10n.t(context, "إعدادات وضع الحفظ"), style: TextStyle(color: isDark ? Color(0xFFF8F9FA) : Color(0xFF212529), fontWeight: FontWeight.w800, fontSize: 18)),
               const Gap(16),
-              Text("مستوى الإخفاء:", style: TextStyle(color: isDark ? const Color(0xFFADB5BD) : const Color(0xFF495057), fontWeight: FontWeight.w600)),
+              Text(UiL10n.t(context, "مستوى الإخفاء:"), style: TextStyle(color: isDark ? Color(0xFFADB5BD) : Color(0xFF495057), fontWeight: FontWeight.w600)),
               const Gap(8),
               BlocBuilder<HifzCubit, HifzState>(
                 builder: (context, state) => Wrap(
                   spacing: 8,
                   children: HifzHideLevel.values.map((level) {
-                    final labels = {HifzHideLevel.visible: "مرئي", HifzHideLevel.blurred: "ضبابي", HifzHideLevel.hidden: "مخفي"};
+                    final labels = {HifzHideLevel.visible: UiL10n.t(context, "مرئي"), HifzHideLevel.blurred: UiL10n.t(context, "ضبابي"), HifzHideLevel.hidden: UiL10n.t(context, "مخفي")};
                     final isSelected = state.hideLevel == level;
                     return ChoiceChip(
                       label: Text(labels[level]!),
@@ -514,8 +515,8 @@ class _SettingsPageState extends State<SettingsPage> with SingleTickerProviderSt
               const Gap(16),
               BlocBuilder<HifzCubit, HifzState>(
                 builder: (context, state) => SwitchListTile(
-                  title: Text("وضع الاختبار", style: TextStyle(color: isDark ? const Color(0xFFF8F9FA) : const Color(0xFF212529), fontWeight: FontWeight.w600)),
-                  subtitle: Text("اضغط على الآية لإظهارها", style: TextStyle(color: isDark ? const Color(0xFFADB5BD) : const Color(0xFF495057), fontSize: 12)),
+                  title: Text(UiL10n.t(context, "وضع الاختبار"), style: TextStyle(color: isDark ? Color(0xFFF8F9FA) : Color(0xFF212529), fontWeight: FontWeight.w600)),
+                  subtitle: Text(UiL10n.t(context, "اضغط على الآية لإظهارها"), style: TextStyle(color: isDark ? Color(0xFFADB5BD) : Color(0xFF495057), fontSize: 12)),
                   value: state.isTestMode,
                   activeThumbColor: themeState.primary,
                   onChanged: (_) => context.read<HifzCubit>().toggleTestMode(),
@@ -537,7 +538,7 @@ class _SettingsPageState extends State<SettingsPage> with SingleTickerProviderSt
       builder: (ctx) => Padding(
           padding: const EdgeInsets.all(20),
           child: Directionality(
-          textDirection: TextDirection.rtl,
+          textDirection: UiL10n.rtl(context),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -546,7 +547,7 @@ class _SettingsPageState extends State<SettingsPage> with SingleTickerProviderSt
                 child: Container(width: 40, height: 4, decoration: BoxDecoration(color: Colors.grey, borderRadius: BorderRadius.circular(2))),
               ),
               const Gap(16),
-              Text("إعدادات الوضع الليلي", style: TextStyle(color: isDark ? const Color(0xFFF8F9FA) : const Color(0xFF212529), fontWeight: FontWeight.w800, fontSize: 18)),
+              Text(UiL10n.t(context, "إعدادات الوضع الليلي"), style: TextStyle(color: isDark ? Color(0xFFF8F9FA) : Color(0xFF212529), fontWeight: FontWeight.w800, fontSize: 18)),
               const Gap(16),
               BlocBuilder<NightReadingCubit, NightReadingState>(
                 builder: (context, state) => Column(
@@ -566,7 +567,7 @@ class _SettingsPageState extends State<SettingsPage> with SingleTickerProviderSt
                     ),
                     const Gap(8),
                     SwitchListTile(
-                      title: Text("تفعيل تلقائي عند الغروب", style: TextStyle(color: isDark ? const Color(0xFFF8F9FA) : const Color(0xFF212529), fontWeight: FontWeight.w600)),
+                      title: Text(UiL10n.t(context, "تفعيل تلقائي عند الغروب"), style: TextStyle(color: isDark ? Color(0xFFF8F9FA) : Color(0xFF212529), fontWeight: FontWeight.w600)),
                       value: state.autoAtSunset,
                       activeThumbColor: themeState.primary,
                       onChanged: (_) => context.read<NightReadingCubit>().setAutoAtSunset(!state.autoAtSunset),

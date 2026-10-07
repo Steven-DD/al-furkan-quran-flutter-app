@@ -1,4 +1,5 @@
 import "package:flutter/material.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 /// إعدادات تخصيص صورة الآية للمشاركة
 class AyahImageSettings {
@@ -205,11 +206,11 @@ extension AyahImageHeaderAlignExt on AyahImageHeaderAlign {
   String getDisplayName() {
     switch (this) {
       case AyahImageHeaderAlign.center:
-        return "وسط";
+        return UiL10n.tStatic("وسط");
       case AyahImageHeaderAlign.right:
-        return "يمين";
+        return UiL10n.tStatic("يمين");
       case AyahImageHeaderAlign.left:
-        return "يسار";
+        return UiL10n.tStatic("يسار");
     }
   }
 
@@ -231,11 +232,11 @@ extension AyahImageTextAlignExt on AyahImageTextAlign {
   String getDisplayName() {
     switch (this) {
       case AyahImageTextAlign.center:
-        return "وسط";
+        return UiL10n.tStatic("وسط");
       case AyahImageTextAlign.right:
-        return "يمين";
+        return UiL10n.tStatic("يمين");
       case AyahImageTextAlign.justify:
-        return "ضبط";
+        return UiL10n.tStatic("ضبط");
     }
   }
 
@@ -313,7 +314,7 @@ extension AyahImageAspectRatioExt on AyahImageAspectRatio {
   String getDisplayName() {
     switch (this) {
       case AyahImageAspectRatio.auto:
-        return "تلقائي";
+        return UiL10n.tStatic("تلقائي");
       case AyahImageAspectRatio.square:
         return "1:1";
       case AyahImageAspectRatio.post:
@@ -355,11 +356,11 @@ extension AyahImageHeaderStyleExt on AyahImageHeaderStyle {
   String getDisplayName() {
     switch (this) {
       case AyahImageHeaderStyle.none:
-        return "إخفاء";
+        return UiL10n.tStatic("إخفاء");
       case AyahImageHeaderStyle.simple:
-        return "بسيط";
+        return UiL10n.tStatic("بسيط");
       case AyahImageHeaderStyle.banner:
-        return "بانر";
+        return UiL10n.tStatic("بانر");
     }
   }
 }
@@ -493,13 +494,13 @@ extension AyahImageFontTypeExt on AyahImageFontType {
   String getDisplayName() {
     switch (this) {
       case AyahImageFontType.uthmanic:
-        return "خط عثماني";
+        return UiL10n.tStatic("خط عثماني");
       case AyahImageFontType.amiri:
-        return "أميري";
+        return UiL10n.tStatic("أميري");
       case AyahImageFontType.noto:
-        return "نوتو نسخ";
+        return UiL10n.tStatic("نوتو نسخ");
       case AyahImageFontType.scheherazade:
-        return "شهرزاد";
+        return UiL10n.tStatic("شهرزاد");
     }
   }
 }

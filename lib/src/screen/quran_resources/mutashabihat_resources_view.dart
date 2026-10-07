@@ -6,6 +6,7 @@ import "package:al_furkan/src/screen/setup/cubit/resources_progress_cubit_state.
 import "package:al_furkan/src/utils/quran_resources/quran_mutashabihat_function.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class MutashabihatResourcesView extends StatefulWidget {
   const MutashabihatResourcesView({super.key});
@@ -102,7 +103,7 @@ class _MutashabihatResourcesViewState
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         backgroundColor: Theme.of(context).brightness == Brightness.dark ? const Color(0xFF1E1E1E) : Colors.white,
-        title: const Text("حذف المورد", textAlign: TextAlign.right),
+        title: Text(UiL10n.t(context, "حذف المورد"), textAlign: TextAlign.right),
         content: Text(
           "سيتم حذف ${book.name} من الجهاز.",
           textAlign: TextAlign.right,
@@ -110,11 +111,11 @@ class _MutashabihatResourcesViewState
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text("إلغاء"),
+            child: Text(UiL10n.t(context, "إلغاء")),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text("حذف", style: TextStyle(color: Colors.red)),
+            child: Text(UiL10n.t(context, "حذف"), style: TextStyle(color: Colors.red)),
           ),
         ],
       ),
@@ -172,10 +173,10 @@ class _MutashabihatResourcesViewState
     return BlocBuilder<ResourcesProgressCubit, ResourcesProgressCubitState>(
       builder: (context, state) {
         return ManagedResourcesCatalog(
-          title: "إدارة المتشابهات",
+          title: UiL10n.t(context, "إدارة المتشابهات"),
           description:
               "آيات متشابهة في المعنى أو اللفظ — فعّل أكثر من مصدر للمقارنة.",
-          emptyMessage: "لا توجد متشابهات.",
+          emptyMessage: UiL10n.t(context, "لا توجد متشابهات."),
           activationBehavior: ResourceActivationBehavior.multi,
           items: _buildItems(state),
           onRefresh: _loadData,

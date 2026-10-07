@@ -20,6 +20,7 @@ import 'package:al_furkan/src/resources/quran_resources/models/tafsir_book_model
 import 'package:al_furkan/src/utils/quran_resources/quran_tafsir_function.dart';
 import 'package:al_furkan/src/core/constants/app_fonts.dart';
 import 'package:google_fonts/google_fonts.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class UnifiedShareBottomSheet extends StatefulWidget {
   final int initialSurahNumber;
@@ -140,8 +141,8 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
       // Auto-select Default Tafsir Built-in
       final books = _getUniqueTafsirBooks();
       if (books.isNotEmpty) {
-        final sadi = books.where((b) => b.name.contains("سعدي")).toList();
-        final muyassar = books.where((b) => b.name.contains("ميسر")).toList();
+        final sadi = books.where((b) => b.name.contains(UiL10n.t(context, "سعدي"))).toList();
+        final muyassar = books.where((b) => b.name.contains(UiL10n.t(context, "ميسر"))).toList();
         if (muyassar.isNotEmpty) {
           _selectedTafsirBook = muyassar.first;
         } else if (sadi.isNotEmpty) {
@@ -240,10 +241,10 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
           _resolvedTafsirText = null;
         });
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
+          SnackBar(
             content: Text(
               "النص طويل جداً لإضافة تفسير — الصورة هتكون أكبر من المسموح",
-              textDirection: TextDirection.rtl,
+              textDirection: UiL10n.rtl(context),
             ),
             behavior: SnackBarBehavior.floating,
           ),
@@ -353,7 +354,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
       }
 
       if (_resolvedTafsirText != null) {
-        final tafsirName = _selectedTafsirBook?.name ?? "التفسير";
+        final tafsirName = _selectedTafsirBook?.name ?? UiL10n.t(context, "التفسير");
         buffer.writeln();
         buffer.writeln("──────");
         buffer.writeln("$tafsirName:");
@@ -363,7 +364,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
       if (_showBranding) {
         buffer.writeln();
         buffer.writeln(
-          "تمت المشاركة من تطبيق الفرقان",
+          UiL10n.t(context, "تمت المشاركة من تطبيق الفرقان"),
         );
         buffer.writeln("github.com/IDRISIUMCorp/al-furkan-quran-flutter-app");
       }
@@ -415,7 +416,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
                     child: Column(
                       children: [
                         Text(
-                          "مشاركة",
+                          UiL10n.t(context, "مشاركة"),
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 18,
@@ -424,7 +425,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
                           ),
                         ),
                         Text(
-                          "شارك الآيات كصورة أو نص",
+                          UiL10n.t(context, "شارك الآيات كصورة أو نص"),
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 11.5,
@@ -456,7 +457,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
                   children: [
                     _buildTab(
                       1,
-                      "نص",
+                      UiL10n.t(context, "نص"),
                       Icons.text_snippet_rounded,
                       primary,
                       _cardColor,
@@ -464,7 +465,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
                     ),
                     _buildTab(
                       0,
-                      "صورة",
+                      UiL10n.t(context, "صورة"),
                       Icons.image_rounded,
                       primary,
                       _cardColor,
@@ -504,7 +505,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
                             ],
                           ),
                           child: Directionality(
-                            textDirection: TextDirection.rtl,
+                            textDirection: UiL10n.rtl(context),
                             child: Row(
                               children: [
                                 // Surah
@@ -514,8 +515,8 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      const Text(
-                                        "سورة",
+                                      Text(
+                                        UiL10n.t(context, "سورة"),
                                         style: TextStyle(
                                           fontWeight: FontWeight.w700,
                                           fontSize: 13,
@@ -575,8 +576,8 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      const Text(
-                                        "من",
+                                      Text(
+                                        UiL10n.t(context, "من"),
                                         style: TextStyle(
                                           fontWeight: FontWeight.w700,
                                           fontSize: 13,
@@ -638,8 +639,8 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      const Text(
-                                        "إلى",
+                                      Text(
+                                        UiL10n.t(context, "إلى"),
                                         style: TextStyle(
                                           fontWeight: FontWeight.w700,
                                           fontSize: 13,
@@ -715,7 +716,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
                   ],
                 ),
                 child: Directionality(
-                  textDirection: TextDirection.rtl,
+                  textDirection: UiL10n.rtl(context),
                   child: SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
                     child: Row(
@@ -732,7 +733,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
                                         .document_page_bottom_center_24_regular,
                               color: _shareFullPage ? primary : null,
                             ),
-                            tooltip: 'مشاركة الصفحة كاملة',
+                            tooltip: UiL10n.t(context, 'مشاركة الصفحة كاملة'),
                             onPressed: () {
                               setState(() {
                                 _shareFullPage = !_shareFullPage;
@@ -764,7 +765,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
                                 : FluentIcons.person_board_24_regular,
                             color: _showBranding ? primary : null,
                           ),
-                          tooltip: 'إظهار الهوية',
+                          tooltip: UiL10n.t(context, 'إظهار الهوية'),
                           onPressed: () =>
                               setState(() => _showBranding = !_showBranding),
                         ),
@@ -806,7 +807,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
                                   ? primary
                                   : null,
                             ),
-                            tooltip: 'اختيار الخط',
+                            tooltip: UiL10n.t(context, 'اختيار الخط'),
                             onPressed: _showFontGalleryModal,
                           ),
 
@@ -840,7 +841,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
                           label: Text(
                             _selectedTafsirBook != null
                                 ? _selectedTafsirBook!.name
-                                : "تفسير",
+                                : UiL10n.t(context, "تفسير"),
                             style: const TextStyle(
                               fontWeight: FontWeight.w700,
                               fontSize: 11,
@@ -910,7 +911,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
                         )
                       : const Icon(Icons.share_rounded),
                   label: Text(
-                    _isSharing ? "جاري التجهيز..." : "مشاركة",
+                    _isSharing ? UiL10n.t(context, "جاري التجهيز...") : UiL10n.t(context, "مشاركة"),
                     style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w800,
@@ -940,16 +941,16 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
           setState(() {
             _shareMode = mode;
             if (_shareMode == 0 && _selectedTafsirBook != null) {
-              final isSadi = _selectedTafsirBook!.name.contains("سعدي");
-              final isMuyassar = _selectedTafsirBook!.name.contains("ميسر");
+              final isSadi = _selectedTafsirBook!.name.contains(UiL10n.t(context, "سعدي"));
+              final isMuyassar = _selectedTafsirBook!.name.contains(UiL10n.t(context, "ميسر"));
               
               if (!isSadi && !isMuyassar) {
                 final books = _getUniqueTafsirBooks();
-                final valid = books.where((b) => b.name.contains("ميسر") || b.name.contains("سعدي")).toList();
+                final valid = books.where((b) => b.name.contains(UiL10n.t(context, "ميسر")) || b.name.contains(UiL10n.t(context, "سعدي"))).toList();
                 _selectedTafsirBook = valid.isNotEmpty ? valid.first : null;
               } else if (isSadi && _fromVerse != _toVerse) {
                 final books = _getUniqueTafsirBooks();
-                final valid = books.where((b) => b.name.contains("ميسر")).toList();
+                final valid = books.where((b) => b.name.contains(UiL10n.t(context, "ميسر"))).toList();
                 _selectedTafsirBook = valid.isNotEmpty ? valid.first : null;
               }
             }
@@ -1015,7 +1016,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
         ? (_resolvedTafsirText!.length > 80
               ? '${_resolvedTafsirText!.substring(0, 80)}...'
               : _resolvedTafsirText!)
-        : 'معاينة نص التفسير';
+        : UiL10n.t(context, 'معاينة نص التفسير');
 
     // Auto-select Tafsir tab if tafsir is active
     final int initialTab = _resolvedTafsirText != null ? 1 : 0;
@@ -1038,7 +1039,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
               length: 2,
               initialIndex: initialTab,
               child: Directionality(
-                textDirection: TextDirection.rtl,
+                textDirection: UiL10n.rtl(context),
                 child: Column(
                   children: [
                     const SizedBox(height: 12),
@@ -1059,8 +1060,8 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
                         children: [
                           Icon(Icons.font_download_rounded, color: primary),
                           const SizedBox(width: 8),
-                          const Text(
-                            "اختر نوع الخط",
+                          Text(
+                            UiL10n.t(context, "اختر نوع الخط"),
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.w900,
@@ -1074,12 +1075,12 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
                       unselectedLabelColor: Colors.grey,
                       indicatorColor: primary,
                       tabs: [
-                        const Tab(
-                          text: "خط الآية",
+                        Tab(
+                          text: UiL10n.t(context, "خط الآية"),
                           icon: Icon(Icons.menu_book_rounded, size: 18),
                         ),
                         Tab(
-                          text: "خط التفسير",
+                          text: UiL10n.t(context, "خط التفسير"),
                           icon: Icon(
                             Icons.auto_stories_rounded,
                             size: 18,
@@ -1102,7 +1103,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
                             previewText: shortAyah,
                             selectedFont: _shareFontFamily,
                             isSelectedGoogle: _isShareFontGoogle,
-                            defaultLabel: 'خط المصحف (QCF)',
+                            defaultLabel: UiL10n.t(context, 'خط المصحف (QCF)'),
                             onSelect: (fontId, isGoogle) {
                               setState(() {
                                 _shareFontFamily = fontId;
@@ -1128,7 +1129,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
                                   previewText: tafsirPreview,
                                   selectedFont: _tafsirFontFamily,
                                   isSelectedGoogle: _isTafsirFontGoogle,
-                                  defaultLabel: 'الخط الافتراضي',
+                                  defaultLabel: UiL10n.t(context, 'الخط الافتراضي'),
                                   onSelect: (fontId, isGoogle) {
                                     setState(() {
                                       _tafsirFontFamily = fontId;
@@ -1205,7 +1206,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
               onPressed: onReset,
               icon: Icon(Icons.restart_alt_rounded, color: primary, size: 18),
               label: Text(
-                "إعادة التعيين إلى الافتراضي",
+                UiL10n.t(context, "إعادة التعيين إلى الافتراضي"),
                 style: TextStyle(color: primary),
               ),
             ),
@@ -1277,7 +1278,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             textAlign: TextAlign.center,
-                            textDirection: TextDirection.rtl,
+                            textDirection: UiL10n.rtl(context),
                             style: isDefault
                                 ? TextStyle(
                                     fontSize: 16,
@@ -1332,15 +1333,15 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
     if (!mounted) return;
 
     if (_shareMode == 0) {
-      books = books.where((b) => b.name.contains("ميسر") || b.name.contains("سعدي")).toList();
+      books = books.where((b) => b.name.contains(UiL10n.t(context, "ميسر")) || b.name.contains(UiL10n.t(context, "سعدي"))).toList();
     }
 
     if (books.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            "لا توجد تفاسير محملة.",
-            textDirection: TextDirection.rtl,
+            UiL10n.t(context, "لا توجد تفاسير محملة."),
+            textDirection: UiL10n.rtl(context),
           ),
         ),
       );
@@ -1356,20 +1357,20 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
       ),
       builder: (ctx) {
         return Directionality(
-          textDirection: TextDirection.rtl,
+          textDirection: UiL10n.rtl(context),
           child: SafeArea(
             child: ListView(
               shrinkWrap: true,
               children: [
-                const Padding(
+                Padding(
                   padding: EdgeInsets.all(16),
                   child: Text(
-                    "اختر التفسير",
+                    UiL10n.t(context, "اختر التفسير"),
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
                   ),
                 ),
                 ListTile(
-                  title: const Text("بدون تفسير"),
+                  title: Text(UiL10n.t(context, "بدون تفسير")),
                   trailing: _selectedTafsirBook == null
                       ? const Icon(Icons.check_circle, color: Colors.green)
                       : null,
@@ -1383,7 +1384,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
                 ),
                 ...books.map(
                   (b) {
-                    final bool disabledSadi = _shareMode == 0 && _fromVerse != _toVerse && b.name.contains("سعدي");
+                    final bool disabledSadi = _shareMode == 0 && _fromVerse != _toVerse && b.name.contains(UiL10n.t(context, "سعدي"));
                     return ListTile(
                       title: Text(
                         b.name,
@@ -1429,7 +1430,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
         border: Border.all(color: primary.withValues(alpha: 0.2), width: 1.5),
       ),
       child: Directionality(
-        textDirection: TextDirection.rtl,
+        textDirection: UiL10n.rtl(context),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -1488,7 +1489,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
               const Divider(),
               const SizedBox(height: 12),
               Text(
-                "التفسير:",
+                UiL10n.t(context, "التفسير:"),
                 style: TextStyle(color: primary, fontWeight: FontWeight.w800),
               ),
               const SizedBox(height: 8),
@@ -1515,7 +1516,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            "تطبيق الفرقان",
+                            UiL10n.t(context, "تطبيق الفرقان"),
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w900,
@@ -1729,7 +1730,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
             locale: const Locale("ar"),
             textScaler: const TextScaler.linear(1),
             textAlign: TextAlign.center,
-            textDirection: TextDirection.rtl,
+            textDirection: UiL10n.rtl(context),
             textHeightBehavior: const TextHeightBehavior(
               applyHeightToFirstAscent: false,
               applyHeightToLastDescent: false,
@@ -1745,14 +1746,14 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
     }
 
     // Tafsir title styling (matches AyahImageGenerator)
-    final String tafsirTitle = _selectedTafsirBook?.name ?? "التفسير";
+    final String tafsirTitle = _selectedTafsirBook?.name ?? UiL10n.t(context, "التفسير");
     final double titleFontSize = (44 - (tafsirTitle.length * 0.35)).clamp(
       36,
       44,
     );
 
     final Widget contentColumn = Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: UiL10n.rtl(context),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -1785,7 +1786,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
                       color: const Color(0xFFC09B5A),
                     ),
                     textAlign: TextAlign.right,
-                    textDirection: TextDirection.rtl,
+                    textDirection: UiL10n.rtl(context),
                   ),
                   const SizedBox(height: 20),
                   _buildRichTafsirText(
@@ -1818,7 +1819,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "تطبيق الفرقان",
+                        UiL10n.t(context, "تطبيق الفرقان"),
                         style: TextStyle(
                           fontSize: 32,
                           fontWeight: FontWeight.w900,
@@ -1877,13 +1878,13 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
           context: context,
           builder: (context) => StatefulBuilder(
             builder: (context, setDialogState) => AlertDialog(
-              title: const Text("حجم الخط", textAlign: TextAlign.right),
+              title: Text(UiL10n.t(context, "حجم الخط"), textAlign: TextAlign.right),
               content: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   const Gap(16),
-                  const Text(
-                    "حجم اسم السورة",
+                  Text(
+                    UiL10n.t(context, "حجم اسم السورة"),
                     textAlign: TextAlign.right,
                   ),
                   Slider(
@@ -1898,7 +1899,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
                     },
                   ),
                   const Gap(16),
-                  const Text("حجم البانر", textAlign: TextAlign.right),
+                  Text(UiL10n.t(context, "حجم البانر"), textAlign: TextAlign.right),
                   Slider(
                     value: _bannerScale,
                     min: 0.5,
@@ -1912,8 +1913,8 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
                   ),
                   if (_selectedTafsirBook != null) ...[
                     const Gap(16),
-                    const Text(
-                      "حجم التفسير",
+                    Text(
+                      UiL10n.t(context, "حجم التفسير"),
                       textAlign: TextAlign.right,
                     ),
                     Slider(
@@ -1979,7 +1980,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
       return Text(
         text,
         textAlign: TextAlign.right,
-        textDirection: TextDirection.rtl,
+        textDirection: UiL10n.rtl(context),
         style: baseStyle,
       );
     }
@@ -2033,7 +2034,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
     return Text.rich(
       TextSpan(children: spans),
       textAlign: TextAlign.right,
-      textDirection: TextDirection.rtl,
+      textDirection: UiL10n.rtl(context),
     );
   }
 }

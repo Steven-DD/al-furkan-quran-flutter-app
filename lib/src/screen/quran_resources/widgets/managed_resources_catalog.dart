@@ -7,6 +7,7 @@ import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_screenutil/flutter_screenutil.dart";
 import "package:flutter_animate/flutter_animate.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 enum ResourceActivationBehavior { multi, single, none }
 
@@ -108,12 +109,22 @@ class _ManagedResourcesCatalogState extends State<ManagedResourcesCatalog> {
     for (final item in _sortedItems) {
       grouped.putIfAbsent(item.group, () => <ManagedResourceItem>[]).add(item);
     }
+    // Groups surface by usefulness for the current user: the group holding
+    // the active book first, then groups with downloaded content, then the
+    // rest alphabetically. (The old hard-coded Arabic/English pinning buried
+    // the bundled Chinese resources.)
+    int groupRank(String g) {
+      final list = grouped[g]!;
+      if (list.any((i) => i.isActive)) return 0;
+      if (list.any((i) => i.isDownloaded)) return 1;
+      return 2;
+    }
+
     final keys = grouped.keys.toList()
       ..sort((a, b) {
-        if (a == "Arabic") return -1;
-        if (b == "Arabic") return 1;
-        if (a == "English") return -1;
-        if (b == "English") return 1;
+        final ra = groupRank(a);
+        final rb = groupRank(b);
+        if (ra != rb) return ra.compareTo(rb);
         return a.compareTo(b);
       });
     return {for (final key in keys) key: grouped[key]!};
@@ -373,7 +384,7 @@ class _ManagedResourcesCatalogState extends State<ManagedResourcesCatalog> {
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
-                            "مفعّل",
+                            UiL10n.t(context, "مفعّل"),
                             style: TextStyle(
                               fontSize: 9.sp,
                               fontWeight: FontWeight.w700,
@@ -383,7 +394,7 @@ class _ManagedResourcesCatalogState extends State<ManagedResourcesCatalog> {
                         ),
                       Text(
                         _loadingSizeIds.contains(item.id)
-                            ? "جاري جلب الحجم..."
+                            ? UiL10n.t(context, "جاري جلب الحجم...")
                             : _formatBytes(_resolvedSizeBytes(item)),
                         style: TextStyle(
                           fontSize: 10.sp,
@@ -402,7 +413,7 @@ class _ManagedResourcesCatalogState extends State<ManagedResourcesCatalog> {
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: Text(
-                      "مفعّل",
+                      UiL10n.t(context, "مفعّل"),
                       style: TextStyle(
                         fontSize: 9.sp,
                         fontWeight: FontWeight.w700,

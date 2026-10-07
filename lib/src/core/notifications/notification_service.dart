@@ -1,5 +1,6 @@
 import 'package:awesome_notifications/awesome_notifications.dart';
 import 'package:flutter/material.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class NotificationService {
   static final NotificationService _instance = NotificationService._internal();
@@ -10,8 +11,8 @@ class NotificationService {
 
   NotificationService._internal();
 
-  static const String khatmaChannelKey = 'smart_khatma_channel';
-  static const String werdChannelKey = 'daily_werd_channel';
+  static String khatmaChannelKey = 'smart_khatma_channel';
+  static String werdChannelKey = 'daily_werd_channel';
 
   Future<void> initialize() async {
     await AwesomeNotifications().initialize(
@@ -21,8 +22,8 @@ class NotificationService {
         NotificationChannel(
           channelGroupKey: 'khatma_group',
           channelKey: khatmaChannelKey,
-          channelName: 'إشعارات الختمة الذكية',
-          channelDescription: 'تنبيهات لمتابعة الختمة الذكية',
+          channelName: UiL10n.tStatic('إشعارات الختمة الذكية'),
+          channelDescription: UiL10n.tStatic('تنبيهات لمتابعة الختمة الذكية'),
           defaultColor: const Color(0xFF0F8C69), // App default green
           ledColor: Colors.white,
           importance: NotificationImportance.High,
@@ -32,8 +33,8 @@ class NotificationService {
         NotificationChannel(
           channelGroupKey: 'werd_group',
           channelKey: werdChannelKey,
-          channelName: 'إشعارات الورد اليومي',
-          channelDescription: 'تذكير بقراءة الورد اليومي من القرآن',
+          channelName: UiL10n.tStatic('إشعارات الورد اليومي'),
+          channelDescription: UiL10n.tStatic('تذكير بقراءة الورد اليومي من القرآن'),
           defaultColor: const Color(0xFF0F8C69),
           ledColor: Colors.white,
           importance: NotificationImportance.Default,
@@ -41,9 +42,9 @@ class NotificationService {
       ],
       channelGroups: [
         NotificationChannelGroup(
-            channelGroupKey: 'khatma_group', channelGroupName: 'الختمة الذكية'),
+            channelGroupKey: 'khatma_group', channelGroupName: UiL10n.tStatic('الختمة الذكية')),
         NotificationChannelGroup(
-            channelGroupKey: 'werd_group', channelGroupName: 'الورد اليومي')
+            channelGroupKey: 'werd_group', channelGroupName: UiL10n.tStatic('الورد اليومي'))
       ],
       debug: false,
     );
@@ -59,15 +60,15 @@ class NotificationService {
 
   Future<void> scheduleDailyWerdReminder({
     required TimeOfDay time,
-    String title = 'حان وقت الورد اليومي',
-    String body = 'لا تنسَ نصيبك من القرآن اليوم، نور قلبك بآياته.',
+    String? title,
+    String? body,
   }) async {
     await AwesomeNotifications().createNotification(
       content: NotificationContent(
         id: 100, // Fixed ID for daily werd
         channelKey: werdChannelKey,
-        title: title,
-        body: body,
+        title: UiL10n.tStatic(title ?? 'حان وقت الورد اليومي'),
+        body: UiL10n.tStatic(body ?? 'لا تنسَ نصيبك من القرآن اليوم، نور قلبك بآياته.'),
         category: NotificationCategory.Reminder,
         wakeUpScreen: true,
       ),
@@ -84,15 +85,15 @@ class NotificationService {
   Future<void> scheduleKhatmaReminder({
     required int id,
     required DateTime scheduleTime,
-    String title = 'تذكير الختمة الذكية',
-    String body = 'موعد قراءة الجزء المخصص لختمتك',
+    String? title,
+    String? body,
   }) async {
     await AwesomeNotifications().createNotification(
       content: NotificationContent(
         id: id,
         channelKey: khatmaChannelKey,
-        title: title,
-        body: body,
+        title: UiL10n.tStatic(title ?? 'تذكير الختمة الذكية'),
+        body: UiL10n.tStatic(body ?? 'موعد قراءة الجزء المخصص لختمتك'),
         category: NotificationCategory.Alarm,
         wakeUpScreen: true,
       ),

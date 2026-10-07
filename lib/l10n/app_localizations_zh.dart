@@ -1030,6 +1030,20 @@ class AppLocalizationsZh extends AppLocalizations {
   String get scrollWithRecitationDesc => '启用时，古兰经经节将与音频朗诵同步自动滚动。';
 
   @override
+  String get paragraphMode => '段落阅读';
+
+  @override
+  String get paragraphModeOff => '逐节对照（不合并）';
+
+  @override
+  String paragraphModeAyahs(int n) {
+    return '每 $n 节合并成段';
+  }
+
+  @override
+  String get paragraphModePage => '按整页合并成段';
+
+  @override
   String get configuration => '配置';
 
   @override

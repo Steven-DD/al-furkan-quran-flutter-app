@@ -45,7 +45,9 @@ class _SkeletonBoxState extends State<SkeletonBox>
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final baseColor = isDark ? AppColors.darkSurface : AppColors.lightSurface;
-    final highlightColor = isDark ? AppColors.darkSurfaceSecondary : AppColors.lightSurfaceSecondary;
+    final highlightColor = isDark
+        ? AppColors.darkSurfaceSecondary
+        : AppColors.lightSurfaceSecondary;
 
     return AnimatedBuilder(
       animation: _controller,
@@ -54,7 +56,9 @@ class _SkeletonBoxState extends State<SkeletonBox>
           width: widget.width,
           height: widget.height,
           decoration: BoxDecoration(
-            borderRadius: widget.borderRadius ?? BorderRadius.circular(AppSizes.radiusXS.r),
+            borderRadius:
+                widget.borderRadius ??
+                BorderRadius.circular(AppSizes.radiusXS.r),
             gradient: LinearGradient(
               begin: Alignment(-1 + 2 * _controller.value, 0),
               end: Alignment(1 + 2 * _controller.value, 0),
@@ -85,10 +89,7 @@ class SkeletonLine extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.only(top: topMargin.h),
-      child: SkeletonBox(
-        width: width ?? double.infinity,
-        height: height.h,
-      ),
+      child: SkeletonBox(width: width ?? double.infinity, height: height.h),
     );
   }
 }
@@ -123,11 +124,7 @@ class SkeletonList extends StatelessWidget {
   final int itemCount;
   final EdgeInsets? padding;
 
-  const SkeletonList({
-    this.itemCount = 5,
-    this.padding,
-    super.key,
-  });
+  const SkeletonList({this.itemCount = 5, this.padding, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -135,7 +132,7 @@ class SkeletonList extends StatelessWidget {
       padding: padding ?? EdgeInsets.all(AppSizes.paddingM.w),
       physics: const NeverScrollableScrollPhysics(),
       itemCount: itemCount,
-      itemBuilder: (_, __) => const SkeletonCard(),
+      itemBuilder: (_, _) => const SkeletonCard(),
     );
   }
 }

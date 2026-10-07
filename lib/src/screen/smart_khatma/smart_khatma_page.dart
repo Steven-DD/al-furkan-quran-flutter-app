@@ -13,7 +13,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:gap/gap.dart";
 import "package:hive_ce_flutter/hive_flutter.dart";
 import "package:percent_indicator/percent_indicator.dart";
-import "package:qcf_quran/qcf_quran.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class SmartKhatmaPage extends StatefulWidget {
   const SmartKhatmaPage({super.key});
@@ -22,21 +22,9 @@ class SmartKhatmaPage extends StatefulWidget {
   State<SmartKhatmaPage> createState() => _SmartKhatmaPageState();
 }
 
-enum SmartKhatmaPlanPreset {
-  ramadan30,
-  days20,
-  days10,
-  custom,
-}
+enum SmartKhatmaPlanPreset { ramadan30, days20, days10, custom }
 
-enum _WahyKhatmaStep {
-  empty,
-  newKhatma,
-  program,
-  startFrom,
-  active,
-  allWirds,
-}
+enum _WahyKhatmaStep { empty, newKhatma, program, startFrom, active, allWirds }
 
 class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
@@ -87,7 +75,8 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
       _planDays = (box.get(_kPlanDaysKey, defaultValue: 30) as int?) ?? 30;
       _dayIndex = (box.get(_kCurrentDayIndexKey, defaultValue: 0) as int?) ?? 0;
 
-      _reminderEnabled = box.get(_kReminderEnabledKey, defaultValue: false) == true;
+      _reminderEnabled =
+          box.get(_kReminderEnabledKey, defaultValue: false) == true;
       final rawTime = box.get(_kReminderTimeKey);
       final parsed = _parseTimeOfDay(rawTime);
       if (parsed != null) _reminderTime = parsed;
@@ -121,20 +110,25 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
   String _formatTimeForUi(TimeOfDay t) {
     final h12 = (t.hourOfPeriod == 0 ? 12 : t.hourOfPeriod);
     final mm = t.minute.toString().padLeft(2, "0");
-    final suffix = t.period == DayPeriod.am ? "Ã˜Âµ" : "Ã™â€¦";
+    final suffix = t.period == DayPeriod.am
+        ? UiL10n.t(context, "ص")
+        : UiL10n.t(context, "م");
     return "${localizedNumber(context, h12)}:$mm $suffix";
   }
 
   Future<void> _setReminderEnabled(bool value) async {
     final box = Hive.box(_boxName);
     if (value) {
-      final granted = await KhatmaNotificationService.instance.requestPermissionIfNeeded();
+      final granted = await KhatmaNotificationService.instance
+          .requestPermissionIfNeeded();
       if (!granted) {
         setState(() => _reminderEnabled = false);
         await box.put(_kReminderEnabledKey, false);
         return;
       }
-      await KhatmaNotificationService.instance.scheduleDailyReminder(time: _reminderTime);
+      await KhatmaNotificationService.instance.scheduleDailyReminder(
+        time: _reminderTime,
+      );
       await box.put(_kReminderEnabledKey, true);
       await box.put(_kReminderTimeKey, _formatTimeOfDay(_reminderTime));
       setState(() => _reminderEnabled = true);
@@ -152,7 +146,7 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
       initialTime: _reminderTime,
       builder: (ctx, child) {
         return Directionality(
-          textDirection: TextDirection.rtl,
+          textDirection: UiL10n.rtl(context),
           child: child ?? const SizedBox.shrink(),
         );
       },
@@ -164,7 +158,9 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
     await box.put(_kReminderTimeKey, _formatTimeOfDay(picked));
 
     if (_reminderEnabled) {
-      await KhatmaNotificationService.instance.scheduleDailyReminder(time: picked);
+      await KhatmaNotificationService.instance.scheduleDailyReminder(
+        time: picked,
+      );
     }
   }
 
@@ -214,19 +210,33 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
     final bool? confirm = await showDialog<bool>(
       context: context,
       builder: (ctx) => Directionality(
-        textDirection: TextDirection.rtl,
+        textDirection: UiL10n.rtl(context),
         child: AlertDialog(
           backgroundColor: Theme.of(context).colorScheme.surface,
-          title: const Text("Ã˜Â­Ã˜Â°Ã™Â Ã˜Â§Ã™â€žÃ˜Â®Ã˜ÂªÃ™â€¦Ã˜Â©", style: TextStyle(fontWeight: FontWeight.bold)),
-          content: const Text("Ã™â€¡Ã™â€ž Ã˜Â£Ã™â€ Ã˜Âª Ã™â€¦Ã˜ÂªÃ˜Â£Ã™Æ’Ã˜Â¯ Ã™â€¦Ã™â€  Ã˜Â­Ã˜Â°Ã™Â Ã˜Â§Ã™â€žÃ˜Â®Ã˜ÂªÃ™â€¦Ã˜Â© Ã˜Â§Ã™â€žÃ˜Â­Ã˜Â§Ã™â€žÃ™Å Ã˜Â© Ã™Ë†Ã™â€¦Ã˜Â³Ã˜Â­ Ã˜Â¬Ã™â€¦Ã™Å Ã˜Â¹ Ã˜Â¨Ã™Å Ã˜Â§Ã™â€ Ã˜Â§Ã˜Âª Ã˜ÂªÃ™â€šÃ˜Â¯Ã™â€¦Ã™Æ’Ã˜Å¸"),
+          title: Text(
+            UiL10n.t(context, "حذف الختمة"),
+            style: TextStyle(fontWeight: FontWeight.bold),
+          ),
+          content: const Text(
+            "هل أنت متأكد من حذف الختمة الحالية ومسح جميع بيانات تقدمك؟",
+          ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text("Ã˜Â¥Ã™â€žÃ˜ÂºÃ˜Â§Ã˜Â¡", style: TextStyle(color: Colors.grey)),
+              child: Text(
+                UiL10n.t(context, "إلغاء"),
+                style: TextStyle(color: Colors.grey),
+              ),
             ),
             TextButton(
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text("Ã˜Â­Ã˜Â°Ã™Â", style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold)),
+              child: Text(
+                UiL10n.t(context, "حذف"),
+                style: TextStyle(
+                  color: Colors.red,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
             ),
           ],
         ),
@@ -249,7 +259,7 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
     final es = int.tryParse(ep.first) ?? 1;
     final ev = int.tryParse(ep.last) ?? 1;
 
-    return "Ã™â€¦Ã™â€  ${getSurahNameArabic(ss)}: ${localizedNumber(context, sv)}\nÃ˜Â¥Ã™â€žÃ™â€° ${getSurahNameArabic(es)}: ${localizedNumber(context, ev)}";
+    return "من \${getSurahNameArabic(ss)}: \${localizedNumber(context, sv)}\\nإلى \${getSurahNameArabic(es)}: \${localizedNumber(context, ev)}";
   }
 
   Widget _topTitle(String title, {VoidCallback? onBack}) {
@@ -269,20 +279,14 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
           else
             IconButton(
               onPressed: () => _scaffoldKey.currentState?.openDrawer(),
-              icon: Icon(
-                Icons.menu_rounded,
-                color: themeState.primary,
-              ),
-              tooltip: "Ã˜Â§Ã™â€žÃ™â€šÃ˜Â§Ã˜Â¦Ã™â€¦Ã˜Â© Ã˜Â§Ã™â€žÃ˜Â±Ã˜Â¦Ã™Å Ã˜Â³Ã™Å Ã˜Â©",
+              icon: Icon(Icons.menu_rounded, color: themeState.primary),
+              tooltip: UiL10n.t(context, "القائمة الرئيسية"),
             ),
           Expanded(
             child: Text(
               title,
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 26,
-                fontWeight: FontWeight.w900,
-              ),
+              style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w900),
             ),
           ),
           const SizedBox(width: 44),
@@ -314,12 +318,11 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
     Widget empty() {
       return Column(
         children: [
-
           const Spacer(),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 26),
             child: Text(
-              "Ã˜Â­Ã˜Â¯Ã˜Â¯ Ã™Ë†Ã˜Â±Ã˜Â¯Ã™Æ’ Ã˜Â§Ã™â€žÃ™Å Ã™Ë†Ã™â€¦Ã™Å  Ã˜Â£Ã™Ë† Ã˜Â§Ã™â€žÃ™â€¦Ã˜Â¯Ã˜Â© Ã˜Â§Ã™â€žÃ˜ÂªÃ™Å  Ã˜ÂªÃ˜Â±Ã™Å Ã˜Â¯ Ã˜Â®Ã˜ÂªÃ™â€¦ Ã˜Â§Ã™â€žÃ™â€šÃ˜Â±Ã˜Â¢Ã™â€  Ã™ÂÃ™Å Ã™â€¡Ã˜Â§Ã˜Å’ Ã™Ë†Ã˜ÂªÃ˜Â§Ã˜Â¨Ã˜Â¹ Ã˜Â®Ã˜ÂªÃ™â€¦Ã˜ÂªÃ™Æ’ Ã™ÂÃ™Å  Ã˜Â´Ã™â€¡Ã˜Â± Ã˜Â±Ã™â€¦Ã˜Â¶Ã˜Â§Ã™â€  Ã™Ë†Ã˜Â·Ã™Ë†Ã˜Â§Ã™â€ž Ã˜Â§Ã™â€žÃ˜Â¹Ã˜Â§Ã™â€¦.",
+              "حدد وردك اليومي أو المدة التي تريد ختم القرآن فيها، وتابع ختمتك في شهر رمضان وطوال العام.",
               textAlign: TextAlign.center,
               style: TextStyle(
                 height: 1.7,
@@ -343,9 +346,10 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
                     borderRadius: BorderRadius.circular(18),
                   ),
                 ),
-                onPressed: () => setState(() => _step = _WahyKhatmaStep.newKhatma),
-                child: const Text(
-                  "Ã˜Â¨Ã˜Â¯Ã˜Â¡ Ã˜Â®Ã˜ÂªÃ™â€¦Ã˜Â© Ã˜Â¬Ã˜Â¯Ã™Å Ã˜Â¯Ã˜Â©",
+                onPressed: () =>
+                    setState(() => _step = _WahyKhatmaStep.newKhatma),
+                child: Text(
+                  UiL10n.t(context, "بدء ختمة جديدة"),
                   style: TextStyle(fontWeight: FontWeight.w900),
                 ),
               ),
@@ -364,14 +368,14 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
         ),
         children: [
           _topTitle(
-            "Ã˜Â®Ã˜ÂªÃ™â€¦Ã˜Â© Ã˜Â¬Ã˜Â¯Ã™Å Ã˜Â¯Ã˜Â©",
+            UiL10n.t(context, "ختمة جديدة"),
             onBack: () => setState(() => _step = _WahyKhatmaStep.empty),
           ),
           const Gap(6),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 18),
             child: Text(
-              "Ã˜Â®Ã˜ÂªÃ™â€¦Ã˜Â© Ã™â€¦Ã™â€šÃ˜ÂªÃ˜Â±Ã˜Â­Ã˜Â©",
+              UiL10n.t(context, "ختمة مقترحة"),
               style: TextStyle(
                 fontWeight: FontWeight.w900,
                 color: isDark ? Colors.white60 : Colors.black45,
@@ -380,13 +384,16 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
           ),
           _card(
             ListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-              title: const Text(
-                "Ã˜Â®Ã˜ÂªÃ™â€¦Ã˜Â© Ã˜Â´Ã™â€¡Ã˜Â± (29 Ã™Å Ã™Ë†Ã™â€¦Ã˜Â§Ã™â€¹)",
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 6,
+              ),
+              title: Text(
+                UiL10n.t(context, "ختمة شهر (29 يوماً)"),
                 style: TextStyle(fontWeight: FontWeight.w900),
               ),
               subtitle: Text(
-                "Ã˜Â§Ã™â€žÃ™Ë†Ã˜Â±Ã˜Â¯ Ã˜Â§Ã™â€žÃ™Å Ã™Ë†Ã™â€¦Ã™Å : ${localizedNumber(context, 21)} Ã˜ÂµÃ™ÂÃ˜Â­Ã˜Â© Ã˜ÂªÃ™â€šÃ˜Â±Ã™Å Ã˜Â¨Ã˜Â§Ã™â€¹",
+                "الورد اليومي: \${localizedNumber(context, 21)} صفحة تقريباً",
                 style: TextStyle(
                   fontWeight: FontWeight.w700,
                   color: isDark ? Colors.white60 : Colors.black45,
@@ -402,7 +409,7 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 18),
             child: Text(
-              "Ã˜Â£Ã˜Â®Ã˜Â±Ã™â€°",
+              "أخرى",
               style: TextStyle(
                 fontWeight: FontWeight.w900,
                 color: isDark ? Colors.white60 : Colors.black45,
@@ -413,8 +420,8 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
             Column(
               children: [
                 ListTile(
-                  title: const Text(
-                    "Ã˜Â®Ã˜ÂªÃ™â€¦Ã˜Â© Ã™â€¦Ã™â€šÃ˜Â³Ã™â€¦Ã˜Â© Ã˜Â¨Ã˜Â§Ã™â€žÃ™â€¦Ã˜Â¹Ã™â€ Ã™â€°",
+                  title: Text(
+                    UiL10n.t(context, "ختمة مقسمة بالمعنى"),
                     style: TextStyle(fontWeight: FontWeight.w900),
                   ),
                   onTap: () {
@@ -424,8 +431,8 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  title: const Text(
-                    "Ã˜Â®Ã˜ÂªÃ™â€¦Ã˜Â© Ã™â€¦Ã™â€šÃ˜Â³Ã™â€¦Ã˜Â© Ã˜Â¨Ã˜Â§Ã™â€žÃ˜Â£Ã˜Â¬Ã˜Â²Ã˜Â§Ã˜Â¡ Ã™Ë†Ã˜Â§Ã™â€žÃ˜Â£Ã˜Â±Ã˜Â¨Ã˜Â§Ã˜Â¹",
+                  title: Text(
+                    UiL10n.t(context, "ختمة مقسمة بالأجزاء والأرباع"),
                     style: TextStyle(fontWeight: FontWeight.w900),
                   ),
                   onTap: () {
@@ -448,19 +455,19 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
         ),
         children: [
           _topTitle(
-            "Ã˜Â¨Ã˜Â±Ã™â€ Ã˜Â§Ã™â€¦Ã˜Â¬ Ã˜Â§Ã™â€žÃ˜Â®Ã˜ÂªÃ™â€¦Ã˜Â©",
+            UiL10n.t(context, "برنامج الختمة"),
             onBack: () => setState(() => _step = _WahyKhatmaStep.newKhatma),
           ),
           _card(
             Column(
               children: [
                 ListTile(
-                  title: const Text(
-                    "Ã˜Â®Ã˜ÂªÃ™â€¦Ã˜Â© Ã˜Â´Ã™â€¡Ã˜Â±Ã™Å Ã™â€  (60 Ã™Å Ã™Ë†Ã™â€¦Ã˜Â§Ã™â€¹)",
+                  title: Text(
+                    UiL10n.t(context, "ختمة شهرين (60 يوماً)"),
                     style: TextStyle(fontWeight: FontWeight.w900),
                   ),
                   subtitle: Text(
-                    "Ã˜Â§Ã™â€žÃ™Ë†Ã˜Â±Ã˜Â¯ Ã˜Â§Ã™â€žÃ™Å Ã™Ë†Ã™â€¦Ã™Å : ${localizedNumber(context, 10)} Ã˜ÂµÃ™ÂÃ˜Â­Ã˜Â§Ã˜Âª Ã˜ÂªÃ™â€šÃ˜Â±Ã™Å Ã˜Â¨Ã˜Â§Ã™â€¹",
+                    "الورد اليومي: \${localizedNumber(context, 10)} صفحات تقريباً",
                     style: TextStyle(
                       fontWeight: FontWeight.w700,
                       color: isDark ? Colors.white60 : Colors.black45,
@@ -473,12 +480,12 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  title: const Text(
-                    "Ã˜Â®Ã˜ÂªÃ™â€¦Ã˜Â© Ã˜Â´Ã™â€¡Ã˜Â± (29 Ã™Å Ã™Ë†Ã™â€¦Ã˜Â§Ã™â€¹)",
+                  title: Text(
+                    UiL10n.t(context, "ختمة شهر (29 يوماً)"),
                     style: TextStyle(fontWeight: FontWeight.w900),
                   ),
                   subtitle: Text(
-                    "Ã˜Â§Ã™â€žÃ™Ë†Ã˜Â±Ã˜Â¯ Ã˜Â§Ã™â€žÃ™Å Ã™Ë†Ã™â€¦Ã™Å : ${localizedNumber(context, 21)} Ã˜ÂµÃ™ÂÃ˜Â­Ã˜Â© Ã˜ÂªÃ™â€šÃ˜Â±Ã™Å Ã˜Â¨Ã˜Â§Ã™â€¹",
+                    "الورد اليومي: \${localizedNumber(context, 21)} صفحة تقريباً",
                     style: TextStyle(
                       fontWeight: FontWeight.w700,
                       color: isDark ? Colors.white60 : Colors.black45,
@@ -491,12 +498,12 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  title: const Text(
-                    "Ã˜Â®Ã˜ÂªÃ™â€¦Ã˜Â© Ã˜Â£Ã˜Â³Ã˜Â¨Ã™Ë†Ã˜Â¹ (7 Ã˜Â£Ã™Å Ã˜Â§Ã™â€¦)",
+                  title: Text(
+                    UiL10n.t(context, "ختمة أسبوع (7 أيام)"),
                     style: TextStyle(fontWeight: FontWeight.w900),
                   ),
                   subtitle: Text(
-                    "Ã˜Â§Ã™â€žÃ™Ë†Ã˜Â±Ã˜Â¯ Ã˜Â§Ã™â€žÃ™Å Ã™Ë†Ã™â€¦Ã™Å : ${localizedNumber(context, 5)} Ã˜Â£Ã˜Â¬Ã˜Â²Ã˜Â§Ã˜Â¡ Ã˜ÂªÃ™â€šÃ˜Â±Ã™Å Ã˜Â¨Ã˜Â§Ã™â€¹",
+                    "الورد اليومي: \${localizedNumber(context, 5)} أجزاء تقريباً",
                     style: TextStyle(
                       fontWeight: FontWeight.w700,
                       color: isDark ? Colors.white60 : Colors.black45,
@@ -523,7 +530,7 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
         ),
         children: [
           _topTitle(
-            "Ã˜Â¨Ã˜Â¯Ã˜Â¡ Ã˜Â§Ã™â€žÃ˜Â®Ã˜ÂªÃ™â€¦Ã˜Â© Ã™â€¦Ã™â€ ",
+            UiL10n.t(context, "بدء الختمة من"),
             onBack: () => setState(() => _step = _WahyKhatmaStep.program),
           ),
           _card(
@@ -531,7 +538,7 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
               children: [
                 ListTile(
                   title: const Text(
-                    "Ã˜Â¨Ã˜Â¯Ã˜Â§Ã™Å Ã˜Â© Ã˜Â§Ã™â€žÃ™â€¦Ã˜ÂµÃ˜Â­Ã™Â",
+                    "بداية المصحف",
                     style: TextStyle(fontWeight: FontWeight.w900),
                   ),
                   onTap: () async {
@@ -541,8 +548,8 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  title: const Text(
-                    "Ã™Ë†Ã˜Â±Ã˜Â¯ Ã™â€¦Ã˜Â­Ã˜Â¯Ã˜Â¯",
+                  title: Text(
+                    UiL10n.t(context, "ورد محدد"),
                     style: TextStyle(fontWeight: FontWeight.w900),
                   ),
                   onTap: () => setState(() => _step = _WahyKhatmaStep.allWirds),
@@ -556,27 +563,32 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
 
     Widget active() {
       final todayLabel = _rangeLabelForDay(_dayIndex, _planDays);
-      final yesterdayLabel = _rangeLabelForDay(max(0, _dayIndex - 1), _planDays);
-      
+      final yesterdayLabel = _rangeLabelForDay(
+        max(0, _dayIndex - 1),
+        _planDays,
+      );
+
       final totalPagesRead = _dayIndex * _pagesPerDay(_planDays);
       final pagesRemaining = max(0, _totalPages - totalPagesRead);
       final percentTotal = (_dayIndex / _planDays).clamp(0.0, 1.0);
       final daysRemaining = max(0, _planDays - _dayIndex);
-      
-      // Calculate daily progress 
+
+      // Calculate daily progress
       // Assuming today is done if we hit _markTodayDone, we'll give 100% for today if _dayIndex increased.
       // Since this is a simple tracker, we mimic daily completion by checking if today's index > actual days passed.
       // For visual flair, we will assume daily ring is full if they are on track, otherwise 0%.
-      final DateTime? startTime = Hive.box(_boxName).get(_kStartedAtKey) != null 
-          ? DateTime.tryParse(Hive.box(_boxName).get(_kStartedAtKey)) 
+      final DateTime? startTime = Hive.box(_boxName).get(_kStartedAtKey) != null
+          ? DateTime.tryParse(Hive.box(_boxName).get(_kStartedAtKey))
           : null;
-      
+
       double percentDaily = 0.0;
       double percentPacing = 0.0;
-      
+
       if (startTime != null) {
-        final int actualDaysPassed = DateTime.now().difference(startTime).inDays;
-        
+        final int actualDaysPassed = DateTime.now()
+            .difference(startTime)
+            .inDays;
+
         // Daily Progress Ring (Orange)
         if (_dayIndex > actualDaysPassed) {
           percentDaily = 1.0; // Ahead or Finished today
@@ -585,12 +597,12 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
         } else {
           percentDaily = 0.0; // Behind on daily
         }
-        
+
         // Pacing / Commitment Ring (Blue)
         if (actualDaysPassed == 0) {
-           percentPacing = 1.0; 
+          percentPacing = 1.0;
         } else {
-           percentPacing = (_dayIndex / actualDaysPassed).clamp(0.0, 1.0);
+          percentPacing = (_dayIndex / actualDaysPassed).clamp(0.0, 1.0);
         }
       } else {
         percentDaily = 0.1;
@@ -603,7 +615,7 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
           bottom: 18 + MediaQuery.of(context).padding.bottom,
         ),
         children: [
-          _topTitle("Ã˜Â¥Ã˜Â­Ã˜ÂµÃ˜Â§Ã˜Â¦Ã™Å Ã˜Â§Ã˜Âª Ã˜Â§Ã™â€žÃ˜Â®Ã˜ÂªÃ™â€¦Ã˜Â©"),
+          _topTitle(UiL10n.t(context, "إحصائيات الختمة")),
           _card(
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 28),
@@ -620,7 +632,9 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
                     percent: percentTotal,
                     circularStrokeCap: CircularStrokeCap.round,
                     backgroundColor: isDark ? Colors.white10 : Colors.black12,
-                    linearGradient: const LinearGradient(colors: [Colors.greenAccent, Colors.green]),
+                    linearGradient: const LinearGradient(
+                      colors: [Colors.greenAccent, Colors.green],
+                    ),
                     center: CircularPercentIndicator(
                       radius: 75.0,
                       lineWidth: 16.0,
@@ -631,7 +645,9 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
                       percent: percentDaily,
                       circularStrokeCap: CircularStrokeCap.round,
                       backgroundColor: isDark ? Colors.white10 : Colors.black12,
-                      linearGradient: const LinearGradient(colors: [Colors.orangeAccent, Colors.deepOrange]),
+                      linearGradient: const LinearGradient(
+                        colors: [Colors.orangeAccent, Colors.deepOrange],
+                      ),
                       center: CircularPercentIndicator(
                         radius: 56.0,
                         lineWidth: 14.0,
@@ -641,8 +657,12 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
                         curve: Curves.easeOutCubic,
                         percent: percentPacing,
                         circularStrokeCap: CircularStrokeCap.round,
-                        backgroundColor: isDark ? Colors.white10 : Colors.black12,
-                        linearGradient: const LinearGradient(colors: [Colors.cyanAccent, Colors.blue]),
+                        backgroundColor: isDark
+                            ? Colors.white10
+                            : Colors.black12,
+                        linearGradient: const LinearGradient(
+                          colors: [Colors.cyanAccent, Colors.blue],
+                        ),
                         center: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -665,20 +685,57 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
                     spacing: 16,
                     runSpacing: 10,
                     children: [
-                       _LegendItem(color: Colors.green, label: "Ã˜Â§Ã™â€žÃ˜Â®Ã˜ÂªÃ™â€¦Ã˜Â©", value: "${(percentTotal * 100).toInt()}%", isDark: isDark),
-                       _LegendItem(color: Colors.deepOrange, label: "Ã˜Â§Ã™â€žÃ™Å Ã™Ë†Ã™â€¦", value: percentDaily >= 1.0 ? "Ã™â€¦Ã™Æ’Ã˜ÂªÃ™â€¦Ã™â€ž" : "Ã˜Â¬Ã˜Â§Ã˜Â±Ã™Å ", isDark: isDark),
-                       _LegendItem(color: Colors.blue, label: "Ã˜Â§Ã™â€žÃ˜Â§Ã™â€žÃ˜ÂªÃ˜Â²Ã˜Â§Ã™â€¦", value: "${(percentPacing * 100).toInt()}%", isDark: isDark),
+                      _LegendItem(
+                        color: Colors.green,
+                        label: UiL10n.t(context, "الختمة"),
+                        value: "${(percentTotal * 100).toInt()}%",
+                        isDark: isDark,
+                      ),
+                      _LegendItem(
+                        color: Colors.deepOrange,
+                        label: UiL10n.t(context, "اليوم"),
+                        value: percentDaily >= 1.0 ? "مكتمل" : "جاري",
+                        isDark: isDark,
+                      ),
+                      _LegendItem(
+                        color: Colors.blue,
+                        label: "الالتزام",
+                        value: "${(percentPacing * 100).toInt()}%",
+                        isDark: isDark,
+                      ),
                     ],
                   ),
                   const Gap(30),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
-                      _StatItem(title: "Ã˜Â£Ã™Å Ã˜Â§Ã™â€¦ Ã˜Â¨Ã˜Â§Ã™â€šÃ™Å Ã˜Â©", value: "$daysRemaining", isDark: isDark),
-                      Container(width: 1, height: 40, color: isDark ? Colors.white10 : Colors.black12),
-                      _StatItem(title: "Ã˜ÂµÃ™ÂÃ˜Â­Ã˜Â§Ã˜Âª Ã™â€šÃ˜Â±Ã˜Â£Ã˜Âª", value: "$totalPagesRead", isDark: isDark),
-                      Container(width: 1, height: 40, color: isDark ? Colors.white10 : Colors.black12),
-                      _StatItem(title: "Ã˜Â¨Ã˜Â§Ã™â€šÃ™Å  (Ã˜Âµ)", value: "$pagesRemaining", isDark: isDark, isPrimary: true, themeState: themeState),
+                      _StatItem(
+                        title: "أيام باقية",
+                        value: "$daysRemaining",
+                        isDark: isDark,
+                      ),
+                      Container(
+                        width: 1,
+                        height: 40,
+                        color: isDark ? Colors.white10 : Colors.black12,
+                      ),
+                      _StatItem(
+                        title: "صفحات قرأت",
+                        value: "$totalPagesRead",
+                        isDark: isDark,
+                      ),
+                      Container(
+                        width: 1,
+                        height: 40,
+                        color: isDark ? Colors.white10 : Colors.black12,
+                      ),
+                      _StatItem(
+                        title: "باقي (ص)",
+                        value: "$pagesRemaining",
+                        isDark: isDark,
+                        isPrimary: true,
+                        themeState: themeState,
+                      ),
                     ],
                   ),
                 ],
@@ -690,17 +747,14 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
             padding: const EdgeInsets.symmetric(horizontal: 18),
             child: Row(
               children: [
-                const Expanded(
+                Expanded(
                   child: Text(
-                    "Ã™Ë†Ã˜Â±Ã˜Â¯ Ã˜Â§Ã™â€žÃ™Å Ã™Ë†Ã™â€¦",
-                    style: TextStyle(
-                      fontWeight: FontWeight.w900,
-                      fontSize: 16,
-                    ),
+                    UiL10n.t(context, "ورد اليوم"),
+                    style: TextStyle(fontWeight: FontWeight.w900, fontSize: 16),
                   ),
                 ),
                 Text(
-                  "Ã˜Â£Ã™â€¦Ã˜Â³",
+                  "أمس",
                   style: TextStyle(
                     fontWeight: FontWeight.w900,
                     fontSize: 16,
@@ -748,8 +802,8 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
                       ),
                       onPressed: _markTodayDone,
                       icon: const Icon(Icons.check_circle_rounded),
-                      label: const Text(
-                        "Ã˜Â£Ã™Æ’Ã™â€¦Ã™â€žÃ˜Âª Ã™â€¡Ã˜Â°Ã˜Â§ Ã˜Â§Ã™â€žÃ™Ë†Ã˜Â±Ã˜Â¯",
+                      label: Text(
+                        UiL10n.t(context, "أكملت هذا الورد"),
                         style: TextStyle(fontWeight: FontWeight.w900),
                       ),
                     ),
@@ -762,7 +816,7 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 18),
             child: Text(
-              "Ã˜ÂªÃ˜Â°Ã™Æ’Ã™Å Ã˜Â±",
+              "تذكير",
               style: TextStyle(
                 fontWeight: FontWeight.w900,
                 color: isDark ? Colors.white60 : Colors.black45,
@@ -804,7 +858,7 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
                   ),
                   const Gap(10),
                   Text(
-                    "Ã˜Â§Ã™â€žÃ™Ë†Ã˜Â±Ã˜Â¯ Ã˜Â§Ã™â€žÃ™Å Ã™Ë†Ã™â€¦Ã™Å ",
+                    UiL10n.t(context, "الورد اليومي"),
                     style: TextStyle(
                       fontWeight: FontWeight.w800,
                       color: isDark ? Colors.white70 : Colors.black54,
@@ -813,10 +867,15 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
                   if (_reminderEnabled)
                     IconButton(
                       onPressed: () {
-                        KhatmaNotificationService.instance.sendTestNotification();
+                        KhatmaNotificationService.instance
+                            .sendTestNotification();
                       },
-                      icon: const Icon(Icons.notifications_active_outlined, size: 20, color: Colors.blue),
-                      tooltip: "Ã˜ÂªÃ˜Â¬Ã˜Â±Ã™Å Ã˜Â© Ã˜Â§Ã™â€žÃ˜Â¥Ã˜Â´Ã˜Â¹Ã˜Â§Ã˜Â± Ã˜Â§Ã™â€žÃ˜Â¢Ã™â€ ",
+                      icon: const Icon(
+                        Icons.notifications_active_outlined,
+                        size: 20,
+                        color: Colors.blue,
+                      ),
+                      tooltip: "تجرية الإشعار الآن",
                     ),
                 ],
               ),
@@ -828,15 +887,15 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
               children: [
                 ListTile(
                   title: const Text(
-                    "Ã˜Â¬Ã™â€¦Ã™Å Ã˜Â¹ Ã˜Â§Ã™â€žÃ˜Â£Ã™Ë†Ã˜Â±Ã˜Â§Ã˜Â¯",
+                    "جميع الأوراد",
                     style: TextStyle(fontWeight: FontWeight.w900),
                   ),
                   onTap: () => setState(() => _step = _WahyKhatmaStep.allWirds),
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  title: const Text(
-                    "Ã˜Â­Ã˜Â°Ã™Â Ã˜Â§Ã™â€žÃ˜Â®Ã˜ÂªÃ™â€¦Ã˜Â©",
+                  title: Text(
+                    UiL10n.t(context, "حذف الختمة"),
                     style: TextStyle(
                       fontWeight: FontWeight.w900,
                       color: Colors.red,
@@ -862,18 +921,23 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
         itemBuilder: (c, i) {
           if (i == 0) {
             return _topTitle(
-              "Ã˜Â¨Ã˜Â¯Ã˜Â¡ Ã˜Â§Ã™â€žÃ˜Â®Ã˜ÂªÃ™â€¦Ã˜Â© Ã™â€¦Ã™â€ ",
+              UiL10n.t(context, "بدء الختمة من"),
               onBack: () => setState(
-                () => _step = _enabled ? _WahyKhatmaStep.active : _WahyKhatmaStep.startFrom,
+                () => _step = _enabled
+                    ? _WahyKhatmaStep.active
+                    : _WahyKhatmaStep.startFrom,
               ),
             );
           }
           final dayIdx = i - 1;
           return _card(
             ListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 6,
+              ),
               title: Text(
-                "Ã™Ë†Ã˜Â±Ã˜Â¯ Ã˜Â§Ã™â€žÃ™Å Ã™Ë†Ã™â€¦ ${localizedNumber(context, dayIdx + 1)}",
+                "ورد اليوم \${localizedNumber(context, dayIdx + 1)}",
                 style: const TextStyle(fontWeight: FontWeight.w900),
               ),
               subtitle: Text(
@@ -918,7 +982,9 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
 
     return Scaffold(
       key: _scaffoldKey,
-      backgroundColor: isDark ? const Color(0xFF0F0F0F) : AppColors.lightSurface,
+      backgroundColor: isDark
+          ? const Color(0xFF0F0F0F)
+          : AppColors.lightSurface,
       drawer: WahySideDrawer(
         primary: themeState.primary,
         onOpenIndex: () {},
@@ -965,7 +1031,9 @@ class _StatItem extends StatelessWidget {
           style: TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.w900,
-            color: isPrimary && themeState != null ? themeState!.primary : (isDark ? Colors.white : Colors.black87),
+            color: isPrimary && themeState != null
+                ? themeState!.primary
+                : (isDark ? Colors.white : Colors.black87),
           ),
         ),
         const Gap(4),
@@ -1027,6 +1095,3 @@ class _LegendItem extends StatelessWidget {
     );
   }
 }
-
-
-

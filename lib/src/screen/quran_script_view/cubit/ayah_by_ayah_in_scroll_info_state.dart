@@ -7,12 +7,17 @@ class AyahByAyahInScrollInfoState {
   bool isAyahByAyahHorizontal;
   dynamic dropdownAyahKey;
 
+  /// 1 = one ayah per card (default); 5/10/20 = merged paragraph blocks;
+  /// -1 = merge whole mushaf pages into paragraph blocks.
+  int paragraphMergeCount;
+
   AyahByAyahInScrollInfoState({
     this.surahInfoModel,
     this.expandedForWordByWord,
     required this.isAyahByAyah,
     this.isAyahByAyahHorizontal = false,
     this.dropdownAyahKey,
+    this.paragraphMergeCount = 1,
   });
 
   AyahByAyahInScrollInfoState copyWith({
@@ -22,6 +27,7 @@ class AyahByAyahInScrollInfoState {
     bool? isAyahByAyahHorizontal,
     dynamic dropdownAyahKey,
     bool? isScrollingToDown,
+    int? paragraphMergeCount,
   }) {
     return AyahByAyahInScrollInfoState(
       surahInfoModel: surahInfoModel ?? this.surahInfoModel,
@@ -31,6 +37,7 @@ class AyahByAyahInScrollInfoState {
       isAyahByAyahHorizontal:
           isAyahByAyahHorizontal ?? this.isAyahByAyahHorizontal,
       dropdownAyahKey: dropdownAyahKey ?? this.dropdownAyahKey,
+      paragraphMergeCount: paragraphMergeCount ?? this.paragraphMergeCount,
     );
   }
 
@@ -43,6 +50,8 @@ class AyahByAyahInScrollInfoState {
       "isAyahByAyahHorizontal":
           ayahByAyahInScrollInfoState.isAyahByAyahHorizontal,
       "dropdownAyahKey": ayahByAyahInScrollInfoState.dropdownAyahKey,
+      "paragraphMergeCount":
+          ayahByAyahInScrollInfoState.paragraphMergeCount,
     };
   }
 
@@ -65,7 +74,8 @@ class AyahByAyahInScrollInfoState {
         _listEquals(other.expandedForWordByWord, expandedForWordByWord) &&
         other.isAyahByAyah == isAyahByAyah &&
         other.isAyahByAyahHorizontal == isAyahByAyahHorizontal &&
-        other.dropdownAyahKey == dropdownAyahKey;
+        other.dropdownAyahKey == dropdownAyahKey &&
+        other.paragraphMergeCount == paragraphMergeCount;
   }
 
   @override
@@ -75,5 +85,6 @@ class AyahByAyahInScrollInfoState {
     isAyahByAyah,
     isAyahByAyahHorizontal,
     dropdownAyahKey,
+    paragraphMergeCount,
   );
 }

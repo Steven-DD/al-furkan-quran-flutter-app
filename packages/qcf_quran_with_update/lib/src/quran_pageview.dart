@@ -29,6 +29,9 @@ class PageviewQuran extends StatefulWidget {
   /// Optional override font size passed to each `QcfVerse`.
   final double? fontSize;
 
+  /// 内容超出页面高度时的处理策略，透传给 [QcfPage]。
+  final QcfPageOverflow overflowMode;
+
   /// Optional theme configuration for customizing all visual aspects.
   /// If null, uses default theme values.
   final QcfThemeData? theme;
@@ -97,6 +100,7 @@ class PageviewQuran extends StatefulWidget {
     this.controller,
     this.onPageChanged,
     this.fontSize,
+    this.overflowMode = QcfPageOverflow.shrink,
     this.sp = 1,
     this.h = 1,
     this.theme,
@@ -236,6 +240,7 @@ class PageviewQuranState extends State<PageviewQuran> {
             return QcfPage(
               pageNumber: pageNumber,
               fontSize: widget.fontSize,
+              overflowMode: widget.overflowMode,
               // textColor: widget.textColor // Deprecated and unused in modern renderer
               verseBackgroundColor: widget.verseBackgroundColor,
               onLongPress: widget.onLongPress,

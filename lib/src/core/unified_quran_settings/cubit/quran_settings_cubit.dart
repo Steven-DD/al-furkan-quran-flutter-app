@@ -1,3 +1,4 @@
+import 'package:al_furkan/src/utils/ui_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
@@ -31,7 +32,10 @@ class QuranSettingsCubit extends Cubit<QuranSettingsState> {
   Future<void> _init() async {
     _box = await Hive.openBox(_boxName);
 
-    final fontSize = _box.get(_kFontSize, defaultValue: 23.0) as double;
+    // 用 num 兜底转换，避免历史版本写入 int 导致 cast 异常、
+    // _init 中断后 isInitialized 恒为 false（所有设置改动都会被静默丢弃）。
+    final fontSize = (_box.get(_kFontSize, defaultValue: 23.0) as num)
+        .toDouble();
     final themeString =
         _box.get(_kTheme, defaultValue: QuranTheme.oled.name) as String;
     final customBg =

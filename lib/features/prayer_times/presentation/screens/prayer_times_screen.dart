@@ -15,9 +15,10 @@ import '../widgets/quick_actions_section.dart';
 import '../../core/theme/prayer_theme_colors.dart';
 import '../../core/theme/prayer_text_styles.dart';
 import '../../core/theme/prayer_dimensions.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 /// 🕌 شاشة مواقيت الصلاة الكاملة - Premium Redesign
-/// 
+///
 /// ═══════════════════════════════════════════
 /// المميزات الأساسية:
 /// ═══════════════════════════════════════════
@@ -32,7 +33,7 @@ import '../../core/theme/prayer_dimensions.dart';
 /// ✅ Dark/Light mode support كامل
 /// ✅ RTL support
 /// ✅ Accessibility support
-/// 
+///
 /// ═══════════════════════════════════════════
 /// المميزات الجديدة المضافة:
 /// ═══════════════════════════════════════════
@@ -58,24 +59,24 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
   // ═══════════════════════════════════════════
   // STATE VARIABLES
   // ═══════════════════════════════════════════
-  
+
   late Timer _timer;
   late AnimationController _pulseController;
   late ScrollController _scrollController;
-  
+
   // Prayer times data
   PrayerTimes? _prayerTimes;
   Prayer? _currentPrayer;
   Prayer? _nextPrayer;
   Duration _timeUntilNext = Duration.zero;
-  
+
   // Location data
-  String _locationName = 'القاهرة، مصر';
+  String _locationName = UiL10n.tStatic('القاهرة، مصر');
   bool _isLoadingLocation = false;
-  
+
   // Scroll state
   bool _isScrolled = false;
-  
+
   // Calculation method
   final CalculationParameters _calculationMethod = CalculationParameters(
     fajrAngle: 19.5,
@@ -111,7 +112,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
   void _initializeAnimations() {
     _pulseController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1500),
+      duration: Duration(milliseconds: 1500),
     )..repeat(reverse: true);
   }
 
@@ -130,7 +131,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
       // Cairo coordinates (replace with actual location)
       final coordinates = Coordinates(30.0444, 31.2357);
       final now = DateTime.now();
-      
+
       setState(() {
         _prayerTimes = PrayerTimes(
           coordinates: coordinates,
@@ -149,11 +150,11 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
 
   void _updateCurrentAndNextPrayer() {
     if (_prayerTimes == null) return;
-    
+
     final now = DateTime.now();
     _currentPrayer = _prayerTimes!.currentPrayer(date: now);
     _nextPrayer = _prayerTimes!.nextPrayer(date: now);
-    
+
     if (_nextPrayer != null) {
       final nextPrayerTime = _prayerTimes!.timeForPrayer(_nextPrayer!);
       _timeUntilNext = nextPrayerTime.difference(now);
@@ -161,7 +162,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
   }
 
   void _startTimer() {
-    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+    _timer = Timer.periodic(Duration(seconds: 1), (timer) {
       if (mounted) {
         setState(() {
           _updateCurrentAndNextPrayer();
@@ -177,7 +178,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    
+
     return Scaffold(
       backgroundColor: PrayerThemeColors.getBgColor(isDark),
       extendBodyBehindAppBar: true,
@@ -185,12 +186,12 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
         children: [
           // Background decorative pattern
           _buildBackgroundPattern(isDark),
-          
+
           // Main content
           SafeArea(
             child: CustomScrollView(
               controller: _scrollController,
-              physics: const BouncingScrollPhysics(),
+              physics: BouncingScrollPhysics(),
               slivers: [
                 // Custom App Bar
                 SliverToBoxAdapter(
@@ -202,7 +203,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
                     onRefresh: _onRefresh,
                   ),
                 ),
-                
+
                 // Content with padding
                 SliverPadding(
                   padding: EdgeInsets.symmetric(
@@ -211,15 +212,17 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
                   sliver: SliverList(
                     delegate: SliverChildListDelegate([
                       SizedBox(height: PrayerDimensions.space16),
-                      
+
                       // Hero Card - Next Prayer
                       if (_nextPrayer != null && _prayerTimes != null)
                         NextPrayerHeroCard(
-                          nextPrayer: _nextPrayer!,
-                          prayerTime: _prayerTimes!.timeForPrayer(_nextPrayer!),
-                          timeUntilNext: _timeUntilNext,
-                          pulseAnimation: _pulseController,
-                        )
+                              nextPrayer: _nextPrayer!,
+                              prayerTime: _prayerTimes!.timeForPrayer(
+                                _nextPrayer!,
+                              ),
+                              timeUntilNext: _timeUntilNext,
+                              pulseAnimation: _pulseController,
+                            )
                             .animate()
                             .fadeIn(
                               duration: Duration(
@@ -232,18 +235,18 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
                               end: 0,
                               curve: Curves.easeOutCubic,
                             ),
-                      
+
                       SizedBox(height: PrayerDimensions.sectionSpacing),
-                      
+
                       // Section Header - Prayer Times
                       _buildSectionHeader(
-                        'مواقيت الصلاة',
+                        UiL10n.t(context, 'مواقيت الصلاة'),
                         Icons.access_time_rounded,
                         isDark,
                       ),
-                      
+
                       SizedBox(height: PrayerDimensions.space16),
-                      
+
                       // Prayer Times List
                       if (_prayerTimes != null)
                         _buildPrayerTimesList()
@@ -257,18 +260,18 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
                               ),
                             )
                             .slideY(begin: 0.04, end: 0),
-                      
+
                       SizedBox(height: PrayerDimensions.sectionSpacing),
-                      
+
                       // Forbidden Times Section
                       _buildSectionHeader(
-                        'أوقات النهي عن الصلاة',
+                        UiL10n.t(context, 'أوقات النهي عن الصلاة'),
                         Icons.block_rounded,
                         isDark,
                       ),
-                      
+
                       SizedBox(height: PrayerDimensions.space16),
-                      
+
                       if (_prayerTimes != null)
                         ForbiddenTimesSection(prayerTimes: _prayerTimes!)
                             .animate()
@@ -281,9 +284,9 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
                               ),
                             )
                             .slideY(begin: 0.04, end: 0),
-                      
+
                       SizedBox(height: PrayerDimensions.sectionSpacing),
-                      
+
                       // Hijri Date Card
                       HijriDateCard(onTap: _onCalendarTap)
                           .animate()
@@ -296,24 +299,24 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
                             ),
                           )
                           .slideY(begin: 0.04, end: 0),
-                      
+
                       SizedBox(height: PrayerDimensions.sectionSpacing),
-                      
+
                       // Quick Actions
                       _buildSectionHeader(
-                        'إجراءات سريعة',
+                        UiL10n.t(context, 'إجراءات سريعة'),
                         Icons.flash_on_rounded,
                         isDark,
                       ),
-                      
+
                       SizedBox(height: PrayerDimensions.space16),
-                      
+
                       QuickActionsSection(
-                        onQiblaTap: _onQiblaTap,
-                        onAdhanTap: _onAdhanTap,
-                        onSettingsTap: _onSettingsTap,
-                        onCalendarTap: _onCalendarTap,
-                      )
+                            onQiblaTap: _onQiblaTap,
+                            onAdhanTap: _onAdhanTap,
+                            onSettingsTap: _onSettingsTap,
+                            onCalendarTap: _onCalendarTap,
+                          )
                           .animate()
                           .fadeIn(
                             duration: Duration(
@@ -324,12 +327,12 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
                             ),
                           )
                           .slideY(begin: 0.04, end: 0),
-                      
+
                       SizedBox(height: PrayerDimensions.sectionSpacing),
-                      
+
                       // Footer info
                       _buildFooterInfo(isDark),
-                      
+
                       SizedBox(height: PrayerDimensions.space24),
                     ]),
                   ),
@@ -355,7 +358,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
           repeat: ImageRepeat.repeat,
           color: PrayerThemeColors.getTextColor('primary', isDark),
           errorBuilder: (context, error, stackTrace) {
-            return const SizedBox.shrink();
+            return SizedBox.shrink();
           },
         ),
       ),
@@ -400,37 +403,38 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
       Prayer.maghrib,
       Prayer.isha,
     ];
-    
+
     return Column(
       children: prayers.asMap().entries.map((entry) {
         final index = entry.key;
         final prayer = entry.value;
         final prayerTime = _prayerTimes!.timeForPrayer(prayer);
-        
+
         final isPassed = DateTime.now().isAfter(prayerTime);
         final isCurrent = _currentPrayer == prayer;
         final isNext = _nextPrayer == prayer;
-        
+
         return Padding(
-          padding: EdgeInsets.only(bottom: PrayerDimensions.listItemSpacing),
-          child: PrayerTimeListItem(
-            prayer: prayer,
-            prayerTime: prayerTime,
-            isPassed: isPassed,
-            isCurrent: isCurrent,
-            isNext: isNext,
-            onTap: () => _onPrayerTap(prayer),
-          ),
-        ).animate().fadeIn(
-          duration: Duration(milliseconds: PrayerDimensions.durationNormal),
-          delay: Duration(
-            milliseconds: PrayerDimensions.durationStagger * index,
-          ),
-        ).slideX(
-          begin: 0.05,
-          end: 0,
-          curve: Curves.easeOutCubic,
-        );
+              padding: EdgeInsets.only(
+                bottom: PrayerDimensions.listItemSpacing,
+              ),
+              child: PrayerTimeListItem(
+                prayer: prayer,
+                prayerTime: prayerTime,
+                isPassed: isPassed,
+                isCurrent: isCurrent,
+                isNext: isNext,
+                onTap: () => _onPrayerTap(prayer),
+              ),
+            )
+            .animate()
+            .fadeIn(
+              duration: Duration(milliseconds: PrayerDimensions.durationNormal),
+              delay: Duration(
+                milliseconds: PrayerDimensions.durationStagger * index,
+              ),
+            )
+            .slideX(begin: 0.05, end: 0, curve: Curves.easeOutCubic);
       }).toList(),
     );
   }
@@ -458,7 +462,10 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
               SizedBox(width: PrayerDimensions.space8),
               Expanded(
                 child: Text(
-                  'طريقة الحساب: الهيئة المصرية العامة للمساحة',
+                  UiL10n.t(
+                    context,
+                    'طريقة الحساب: الهيئة المصرية العامة للمساحة',
+                  ),
                   style: PrayerTextStyles.arabicCaption(
                     color: PrayerThemeColors.getTextColor('secondary', isDark),
                   ),
@@ -477,7 +484,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
               SizedBox(width: PrayerDimensions.space8),
               Expanded(
                 child: Text(
-                  'يتم حساب المواقيت بناءً على موقعك الحالي',
+                  UiL10n.t(context, 'يتم حساب المواقيت بناءً على موقعك الحالي'),
                   style: PrayerTextStyles.arabicCaption(
                     color: PrayerThemeColors.getTextColor('secondary', isDark),
                   ),
@@ -512,7 +519,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
   void _onQiblaTap() {
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (_) => const QiblaDirection()),
+      MaterialPageRoute(builder: (_) => QiblaDirection()),
     );
   }
 
@@ -544,7 +551,9 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
             maxHeight: MediaQuery.of(ctx).size.height * 0.7,
           ),
           decoration: BoxDecoration(
-            color: isDark ? PrayerThemeColors.bgDark : PrayerThemeColors.surface,
+            color: isDark
+                ? PrayerThemeColors.bgDark
+                : PrayerThemeColors.surface,
             borderRadius: BorderRadius.vertical(
               top: Radius.circular(PrayerDimensions.radiusXLarge),
             ),
@@ -558,7 +567,9 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
                 height: PrayerDimensions.dragHandleHeight,
                 decoration: BoxDecoration(
                   color: PrayerThemeColors.textMuted,
-                  borderRadius: BorderRadius.circular(PrayerDimensions.radiusPill),
+                  borderRadius: BorderRadius.circular(
+                    PrayerDimensions.radiusPill,
+                  ),
                 ),
               ),
               SizedBox(height: PrayerDimensions.space20),
@@ -576,9 +587,12 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
                     ),
                     SizedBox(width: PrayerDimensions.space12),
                     Text(
-                      'اختر الموقع',
+                      UiL10n.t(context, 'اختر الموقع'),
                       style: PrayerTextStyles.arabicHeadline(
-                        color: PrayerThemeColors.getTextColor('primary', isDark),
+                        color: PrayerThemeColors.getTextColor(
+                          'primary',
+                          isDark,
+                        ),
                       ),
                     ),
                   ],
@@ -592,7 +606,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
                 ),
                 child: TextField(
                   decoration: InputDecoration(
-                    hintText: 'ابحث عن مدينة...',
+                    hintText: UiL10n.t(context, 'ابحث عن مدينة...'),
                     hintStyle: PrayerTextStyles.arabicBody(
                       color: PrayerThemeColors.textMuted,
                     ),
@@ -626,7 +640,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
                 child: Align(
                   alignment: Alignment.centerRight,
                   child: Text(
-                    'مدن مشهورة',
+                    UiL10n.t(context, 'مدن مشهورة'),
                     style: PrayerTextStyles.arabicLabel(
                       color: PrayerThemeColors.textSecondary,
                     ),
@@ -651,27 +665,27 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
 
   List<Widget> _buildCityList(bool isDark) {
     // Popular Islamic cities with coordinates
-    const cities = [
-      ('القاهرة، مصر', 30.0444, 31.2357),
-      ('مكة المكرمة', 21.4225, 39.8262),
-      ('المدينة المنورة', 24.4672, 39.6024),
-      ('الإسكندرية، مصر', 31.2001, 29.9187),
-      ('جدة، السعودية', 21.5433, 39.1728),
-      ('الرياض، السعودية', 24.7136, 46.6753),
-      ('الدوحة، قطر', 25.2854, 51.5310),
-      ('دبي، الإمارات', 25.2048, 55.2708),
-      ('الكويت، الكويت', 29.3759, 47.9774),
-      ('المنامة، البحرين', 26.2285, 50.5860),
-      ('مسقط، عمان', 23.5880, 58.3829),
-      ('الرباط، المغرب', 34.0209, -6.8416),
-      ('تونس، تونس', 36.8065, 10.1815),
-      ('الجزائر، الجزائر', 36.7538, 3.0588),
-      ('إسطنبول، تركيا', 41.0082, 28.9784),
-      ('جاكرتا، إندونيسيا', -6.2088, 106.8456),
-      ('كوالالمبور، ماليزيا', 3.1390, 101.6869),
-      ('لندن، بريطانيا', 51.5074, -0.1278),
-      ('باريس، فرنسا', 48.8566, 2.3522),
-      ('نيويورك، أمريكا', 40.7128, -74.0060),
+    final cities = [
+      (UiL10n.t(context, 'القاهرة، مصر'), 30.0444, 31.2357),
+      (UiL10n.t(context, 'مكة المكرمة'), 21.4225, 39.8262),
+      (UiL10n.t(context, 'المدينة المنورة'), 24.4672, 39.6024),
+      (UiL10n.t(context, 'الإسكندرية، مصر'), 31.2001, 29.9187),
+      (UiL10n.t(context, 'جدة، السعودية'), 21.5433, 39.1728),
+      (UiL10n.t(context, 'الرياض، السعودية'), 24.7136, 46.6753),
+      (UiL10n.t(context, 'الدوحة، قطر'), 25.2854, 51.5310),
+      (UiL10n.t(context, 'دبي، الإمارات'), 25.2048, 55.2708),
+      (UiL10n.t(context, 'الكويت، الكويت'), 29.3759, 47.9774),
+      (UiL10n.t(context, 'المنامة، البحرين'), 26.2285, 50.5860),
+      (UiL10n.t(context, 'مسقط، عمان'), 23.5880, 58.3829),
+      (UiL10n.t(context, 'الرباط، المغرب'), 34.0209, -6.8416),
+      (UiL10n.t(context, 'تونس، تونس'), 36.8065, 10.1815),
+      (UiL10n.t(context, 'الجزائر، الجزائر'), 36.7538, 3.0588),
+      (UiL10n.t(context, 'إسطنبول، تركيا'), 41.0082, 28.9784),
+      (UiL10n.t(context, 'جاكرتا، إندونيسيا'), -6.2088, 106.8456),
+      (UiL10n.t(context, 'كوالالمبور، ماليزيا'), 3.1390, 101.6869),
+      (UiL10n.t(context, 'لندن، بريطانيا'), 51.5074, -0.1278),
+      (UiL10n.t(context, 'باريس، فرنسا'), 48.8566, 2.3522),
+      (UiL10n.t(context, 'نيويورك، أمريكا'), 40.7128, -74.0060),
     ];
 
     return cities.map((city) {
@@ -726,7 +740,9 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
             maxHeight: MediaQuery.of(ctx).size.height * 0.65,
           ),
           decoration: BoxDecoration(
-            color: isDark ? PrayerThemeColors.bgDark : PrayerThemeColors.surface,
+            color: isDark
+                ? PrayerThemeColors.bgDark
+                : PrayerThemeColors.surface,
             borderRadius: BorderRadius.vertical(
               top: Radius.circular(PrayerDimensions.radiusXLarge),
             ),
@@ -739,7 +755,9 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
                 height: PrayerDimensions.dragHandleHeight,
                 decoration: BoxDecoration(
                   color: PrayerThemeColors.textMuted,
-                  borderRadius: BorderRadius.circular(PrayerDimensions.radiusPill),
+                  borderRadius: BorderRadius.circular(
+                    PrayerDimensions.radiusPill,
+                  ),
                 ),
               ),
               SizedBox(height: PrayerDimensions.space24),
@@ -798,22 +816,24 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
                   child: Column(
                     children: [
                       _buildDetailRow(
-                        'الوصف',
+                        UiL10n.t(context, 'الوصف'),
                         PrayerNames.getArabicDescription(prayer),
                         Icons.info_outline_rounded,
                         isDark,
                       ),
                       SizedBox(height: PrayerDimensions.space12),
                       _buildDetailRow(
-                        'النوع',
-                        isObligatory ? 'فرض - صلاة واجبة' : 'وقت شروق',
+                        UiL10n.t(context, 'النوع'),
+                        isObligatory
+                            ? UiL10n.t(context, 'فرض - صلاة واجبة')
+                            : UiL10n.t(context, 'وقت شروق'),
                         Icons.mosque_rounded,
                         isDark,
                       ),
                       SizedBox(height: PrayerDimensions.space12),
                       _buildDetailRow(
-                        'الترتيب',
-                        '${PrayerNames.getPrayerOrder(prayer)} من 6',
+                        UiL10n.t(context, 'الترتيب'),
+                        '',
                         Icons.format_list_numbered_rounded,
                         isDark,
                       ),
@@ -821,7 +841,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
                   ),
                 ),
               ),
-              const Spacer(),
+              Spacer(),
               // Close button
               Padding(
                 padding: EdgeInsets.all(PrayerDimensions.pagePadding),
@@ -839,7 +859,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
                       ),
                     ),
                     child: Text(
-                      'إغلاق',
+                      UiL10n.t(context, 'إغلاق'),
                       style: PrayerTextStyles.arabicLabel(
                         color: PrayerThemeColors.green,
                       ),
@@ -914,7 +934,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
 
   void _showAdhanSettings() {
     bool adhanEnabled = true;
-    String selectedAdhan = 'أذان مكة';
+    String selectedAdhan = UiL10n.t(context, 'أذان مكة');
     bool fajrOnly = false;
 
     showModalBottomSheet(
@@ -964,7 +984,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
                         ),
                         SizedBox(width: PrayerDimensions.space12),
                         Text(
-                          'إعدادات الأذان',
+                          UiL10n.t(context, 'إعدادات الأذان'),
                           style: PrayerTextStyles.arabicHeadline(
                             color: PrayerThemeColors.getTextColor(
                               'primary',
@@ -985,7 +1005,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
                       value: adhanEnabled,
                       onChanged: (v) => setSheetState(() => adhanEnabled = v),
                       title: Text(
-                        'تفعيل أذان التنبيه',
+                        UiL10n.t(context, 'تفعيل أذان التنبيه'),
                         style: PrayerTextStyles.arabicBody(
                           color: PrayerThemeColors.getTextColor(
                             'primary',
@@ -1012,7 +1032,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
                       value: fajrOnly,
                       onChanged: (v) => setSheetState(() => fajrOnly = v),
                       title: Text(
-                        'أذان الفجر فقط',
+                        UiL10n.t(context, 'أذان الفجر فقط'),
                         style: PrayerTextStyles.arabicBody(
                           color: PrayerThemeColors.getTextColor(
                             'primary',
@@ -1039,7 +1059,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
                     child: Align(
                       alignment: Alignment.centerRight,
                       child: Text(
-                        'صوت الأذان',
+                        UiL10n.t(context, 'صوت الأذان'),
                         style: PrayerTextStyles.arabicLabel(
                           color: PrayerThemeColors.textSecondary,
                         ),
@@ -1054,33 +1074,44 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
                       ),
                       children: [
                         _AdhanOption(
-                          title: 'أذان مكة',
-                          isSelected: selectedAdhan == 'أذان مكة',
-                          isDark: isDark,
-                          onTap: () =>
-                              setSheetState(() => selectedAdhan = 'أذان مكة'),
-                        ),
-                        _AdhanOption(
-                          title: 'أذان المدينة',
-                          isSelected: selectedAdhan == 'أذان المدينة',
+                          title: UiL10n.t(context, 'أذان مكة'),
+                          isSelected:
+                              selectedAdhan == UiL10n.t(context, 'أذان مكة'),
                           isDark: isDark,
                           onTap: () => setSheetState(
-                            () => selectedAdhan = 'أذان المدينة',
+                            () => selectedAdhan = UiL10n.t(context, 'أذان مكة'),
                           ),
                         ),
                         _AdhanOption(
-                          title: 'أذان مصر',
-                          isSelected: selectedAdhan == 'أذان مصر',
-                          isDark: isDark,
-                          onTap: () =>
-                              setSheetState(() => selectedAdhan = 'أذان مصر'),
-                        ),
-                        _AdhanOption(
-                          title: 'تنبيه صامت',
-                          isSelected: selectedAdhan == 'تنبيه صامت',
+                          title: UiL10n.t(context, 'أذان المدينة'),
+                          isSelected:
+                              selectedAdhan ==
+                              UiL10n.t(context, 'أذان المدينة'),
                           isDark: isDark,
                           onTap: () => setSheetState(
-                            () => selectedAdhan = 'تنبيه صامت',
+                            () => selectedAdhan = UiL10n.t(
+                              context,
+                              'أذان المدينة',
+                            ),
+                          ),
+                        ),
+                        _AdhanOption(
+                          title: UiL10n.t(context, 'أذان مصر'),
+                          isSelected:
+                              selectedAdhan == UiL10n.t(context, 'أذان مصر'),
+                          isDark: isDark,
+                          onTap: () => setSheetState(
+                            () => selectedAdhan = UiL10n.t(context, 'أذان مصر'),
+                          ),
+                        ),
+                        _AdhanOption(
+                          title: UiL10n.t(context, 'تنبيه صامت'),
+                          isSelected:
+                              selectedAdhan == UiL10n.t(context, 'تنبيه صامت'),
+                          isDark: isDark,
+                          onTap: () => setSheetState(
+                            () =>
+                                selectedAdhan = UiL10n.t(context, 'تنبيه صامت'),
                           ),
                         ),
                       ],
@@ -1103,7 +1134,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
                           ),
                         ),
                         child: Text(
-                          'حفظ الإعدادات',
+                          UiL10n.t(context, 'حفظ الإعدادات'),
                           style: PrayerTextStyles.arabicLabel(
                             color: Colors.white,
                           ),
@@ -1126,11 +1157,20 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
     final double ishaAngle = 17.5;
 
     final calculationMethods = [
-      ('الهيئة المصرية', CalculationMethod.egyptian),
-      ('أمريكا الشمالية (ISNA)', CalculationMethod.northAmerica),
-      ('الجامعة الإسلامية أم القرى', CalculationMethod.ummAlQura),
-      ('رابطة العالم الإسلامي', CalculationMethod.muslimWorldLeague),
-      ('معهد جاكرتا', CalculationMethod.karachi),
+      (UiL10n.t(context, 'الهيئة المصرية'), CalculationMethod.egyptian),
+      (
+        UiL10n.t(context, 'أمريكا الشمالية (ISNA)'),
+        CalculationMethod.northAmerica,
+      ),
+      (
+        UiL10n.t(context, 'الجامعة الإسلامية أم القرى'),
+        CalculationMethod.ummAlQura,
+      ),
+      (
+        UiL10n.t(context, 'رابطة العالم الإسلامي'),
+        CalculationMethod.muslimWorldLeague,
+      ),
+      (UiL10n.t(context, 'معهد جاكرتا'), CalculationMethod.karachi),
     ];
 
     showModalBottomSheet(
@@ -1180,7 +1220,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
                         ),
                         SizedBox(width: PrayerDimensions.space12),
                         Text(
-                          'إعدادات المواقيت',
+                          UiL10n.t(context, 'إعدادات المواقيت'),
                           style: PrayerTextStyles.arabicHeadline(
                             color: PrayerThemeColors.getTextColor(
                               'primary',
@@ -1200,7 +1240,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
                     child: Align(
                       alignment: Alignment.centerRight,
                       child: Text(
-                        'طريقة الحساب',
+                        UiL10n.t(context, 'طريقة الحساب'),
                         style: PrayerTextStyles.arabicLabel(
                           color: PrayerThemeColors.textSecondary,
                         ),
@@ -1237,7 +1277,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'زاوية الفجر',
+                                UiL10n.t(context, 'زاوية الفجر'),
                                 style: PrayerTextStyles.arabicCaption(
                                   color: PrayerThemeColors.textSecondary,
                                 ),
@@ -1257,7 +1297,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'زاوية العشاء',
+                                UiL10n.t(context, 'زاوية العشاء'),
                                 style: PrayerTextStyles.arabicCaption(
                                   color: PrayerThemeColors.textSecondary,
                                 ),
@@ -1297,7 +1337,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
                           ),
                         ),
                         child: Text(
-                          'تطبيق',
+                          UiL10n.t(context, 'تطبيق'),
                           style: PrayerTextStyles.arabicLabel(
                             color: Colors.white,
                           ),
@@ -1328,7 +1368,9 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
             maxHeight: MediaQuery.of(ctx).size.height * 0.75,
           ),
           decoration: BoxDecoration(
-            color: isDark ? PrayerThemeColors.bgDark : PrayerThemeColors.surface,
+            color: isDark
+                ? PrayerThemeColors.bgDark
+                : PrayerThemeColors.surface,
             borderRadius: BorderRadius.vertical(
               top: Radius.circular(PrayerDimensions.radiusXLarge),
             ),
@@ -1360,9 +1402,12 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
                     ),
                     SizedBox(width: PrayerDimensions.space12),
                     Text(
-                      'التقويم الإسلامي',
+                      UiL10n.t(context, 'التقويم الإسلامي'),
                       style: PrayerTextStyles.arabicHeadline(
-                        color: PrayerThemeColors.getTextColor('primary', isDark),
+                        color: PrayerThemeColors.getTextColor(
+                          'primary',
+                          isDark,
+                        ),
                       ),
                     ),
                   ],
@@ -1390,7 +1435,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
                   child: Column(
                     children: [
                       Text(
-                        'اليوم',
+                        UiL10n.t(context, 'اليوم'),
                         style: PrayerTextStyles.arabicCaption(
                           color: PrayerThemeColors.green,
                         ),
@@ -1423,7 +1468,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
                 child: Align(
                   alignment: Alignment.centerRight,
                   child: Text(
-                    'الأشهر الهجرية',
+                    UiL10n.t(context, 'الأشهر الهجرية'),
                     style: PrayerTextStyles.arabicLabel(
                       color: PrayerThemeColors.textSecondary,
                     ),
@@ -1436,99 +1481,100 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
                   padding: EdgeInsets.symmetric(
                     horizontal: PrayerDimensions.pagePadding,
                   ),
-                  children: const [
-                    'محرم',
-                    'صفر',
-                    'ربيع الأول',
-                    'ربيع الثاني',
-                    'جمادى الأولى',
-                    'جمادى الآخرة',
-                    'رجب',
-                    'شعبان',
-                    'رمضان',
-                    'شوال',
-                    'ذو القعدة',
-                    'ذو الحجة',
-                  ].asMap().entries.map((e) {
-                    return Padding(
-                      padding: EdgeInsets.only(
-                        bottom: PrayerDimensions.space8,
-                      ),
-                      child: Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: PrayerDimensions.cardPadding,
-                          vertical: PrayerDimensions.space12,
-                        ),
-                        decoration: BoxDecoration(
-                          color: isDark
-                              ? PrayerThemeColors.surfaceDark
-                              : PrayerThemeColors.surfaceVariant,
-                          borderRadius: BorderRadius.circular(
-                            PrayerDimensions.radiusSmall,
+                  children:
+                      [
+                        UiL10n.t(context, 'محرم'),
+                        UiL10n.t(context, 'صفر'),
+                        UiL10n.t(context, 'ربيع الأول'),
+                        UiL10n.t(context, 'ربيع الثاني'),
+                        UiL10n.t(context, 'جمادى الأولى'),
+                        UiL10n.t(context, 'جمادى الآخرة'),
+                        UiL10n.t(context, 'رجب'),
+                        'شعبان',
+                        UiL10n.t(context, 'رمضان'),
+                        UiL10n.t(context, 'شوال'),
+                        UiL10n.t(context, 'ذو القعدة'),
+                        UiL10n.t(context, 'ذو الحجة'),
+                      ].asMap().entries.map((e) {
+                        return Padding(
+                          padding: EdgeInsets.only(
+                            bottom: PrayerDimensions.space8,
                           ),
-                          border: Border.all(
-                            color: PrayerThemeColors.getBorderColor(isDark),
-                            width: PrayerDimensions.borderThin,
-                          ),
-                        ),
-                        child: Row(
-                          children: [
-                            Container(
-                              width: 32.w,
-                              height: 32.h,
-                              decoration: BoxDecoration(
-                                color: e.key == 8
-                                    ? PrayerThemeColors.goldLight
-                                    : PrayerThemeColors.greenLight,
-                                borderRadius: BorderRadius.circular(
-                                  PrayerDimensions.radiusSmall,
-                                ),
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: PrayerDimensions.cardPadding,
+                              vertical: PrayerDimensions.space12,
+                            ),
+                            decoration: BoxDecoration(
+                              color: isDark
+                                  ? PrayerThemeColors.surfaceDark
+                                  : PrayerThemeColors.surfaceVariant,
+                              borderRadius: BorderRadius.circular(
+                                PrayerDimensions.radiusSmall,
                               ),
-                              alignment: Alignment.center,
-                              child: Text(
-                                '${e.key + 1}',
-                                style: PrayerTextStyles.arabicCaption(
-                                  color: e.key == 8
-                                      ? PrayerThemeColors.goldDark
-                                      : PrayerThemeColors.green,
-                                ),
+                              border: Border.all(
+                                color: PrayerThemeColors.getBorderColor(isDark),
+                                width: PrayerDimensions.borderThin,
                               ),
                             ),
-                            SizedBox(width: PrayerDimensions.space12),
-                            Text(
-                              e.value,
-                              style: PrayerTextStyles.arabicBody(
-                                color: PrayerThemeColors.getTextColor(
-                                  'primary',
-                                  isDark,
+                            child: Row(
+                              children: [
+                                Container(
+                                  width: 32.w,
+                                  height: 32.h,
+                                  decoration: BoxDecoration(
+                                    color: e.key == 8
+                                        ? PrayerThemeColors.goldLight
+                                        : PrayerThemeColors.greenLight,
+                                    borderRadius: BorderRadius.circular(
+                                      PrayerDimensions.radiusSmall,
+                                    ),
+                                  ),
+                                  alignment: Alignment.center,
+                                  child: Text(
+                                    '${e.key + 1}',
+                                    style: PrayerTextStyles.arabicCaption(
+                                      color: e.key == 8
+                                          ? PrayerThemeColors.goldDark
+                                          : PrayerThemeColors.green,
+                                    ),
+                                  ),
                                 ),
-                              ),
+                                SizedBox(width: PrayerDimensions.space12),
+                                Text(
+                                  e.value,
+                                  style: PrayerTextStyles.arabicBody(
+                                    color: PrayerThemeColors.getTextColor(
+                                      'primary',
+                                      isDark,
+                                    ),
+                                  ),
+                                ),
+                                const Spacer(),
+                                if (e.key == 8)
+                                  Container(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: PrayerDimensions.space8,
+                                      vertical: PrayerDimensions.space4,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: PrayerThemeColors.goldLight,
+                                      borderRadius: BorderRadius.circular(
+                                        PrayerDimensions.radiusPill,
+                                      ),
+                                    ),
+                                    child: Text(
+                                      UiL10n.t(context, 'رمضان'),
+                                      style: PrayerTextStyles.arabicCaption(
+                                        color: PrayerThemeColors.goldDark,
+                                      ),
+                                    ),
+                                  ),
+                              ],
                             ),
-                            const Spacer(),
-                            if (e.key == 8)
-                              Container(
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: PrayerDimensions.space8,
-                                  vertical: PrayerDimensions.space4,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: PrayerThemeColors.goldLight,
-                                  borderRadius: BorderRadius.circular(
-                                    PrayerDimensions.radiusPill,
-                                  ),
-                                ),
-                                child: Text(
-                                  'رمضان',
-                                  style: PrayerTextStyles.arabicCaption(
-                                    color: PrayerThemeColors.goldDark,
-                                  ),
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                    );
-                  }).toList(),
+                          ),
+                        );
+                      }).toList(),
                 ),
               ),
               // Close button
@@ -1548,7 +1594,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
                       ),
                     ),
                     child: Text(
-                      'إغلاق',
+                      UiL10n.t(context, 'إغلاق'),
                       style: PrayerTextStyles.arabicLabel(
                         color: PrayerThemeColors.info,
                       ),
@@ -1656,8 +1702,8 @@ class _AdhanOption extends StatelessWidget {
           color: isSelected
               ? PrayerThemeColors.greenLight
               : isDark
-                  ? PrayerThemeColors.surfaceDark
-                  : PrayerThemeColors.surfaceVariant,
+              ? PrayerThemeColors.surfaceDark
+              : PrayerThemeColors.surfaceVariant,
           borderRadius: BorderRadius.circular(PrayerDimensions.radiusSmall),
           border: Border.all(
             color: isSelected
@@ -1725,8 +1771,8 @@ class _CalculationMethodOption extends StatelessWidget {
           color: isSelected
               ? PrayerThemeColors.greenLight
               : isDark
-                  ? PrayerThemeColors.surfaceDark
-                  : PrayerThemeColors.surfaceVariant,
+              ? PrayerThemeColors.surfaceDark
+              : PrayerThemeColors.surfaceVariant,
           borderRadius: BorderRadius.circular(PrayerDimensions.radiusSmall),
           border: Border.all(
             color: isSelected

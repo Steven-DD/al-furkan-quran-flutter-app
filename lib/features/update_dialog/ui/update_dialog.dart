@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:al_furkan/core/models/update_config.dart';
 import 'dialog_styles.dart';
 import 'countdown_dismiss_button.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 /// The main Update Dialog — supports 6 visual styles.
 ///
@@ -98,7 +99,7 @@ class UpdateDialog extends StatelessWidget {
                   config.title,
                   style: DialogStyleBuilder.titleStyle(style, config),
                   textAlign: TextAlign.center,
-                  textDirection: TextDirection.rtl,
+                  textDirection: UiL10n.rtl(context),
                 )
                     .animate()
                     .fadeIn(duration: 400.ms, delay: 100.ms),
@@ -109,7 +110,7 @@ class UpdateDialog extends StatelessWidget {
                     config.description,
                     style: DialogStyleBuilder.bodyStyle(style),
                     textAlign: TextAlign.center,
-                    textDirection: TextDirection.rtl,
+                    textDirection: UiL10n.rtl(context),
                   )
                       .animate()
                       .fadeIn(duration: 400.ms, delay: 150.ms),
@@ -235,7 +236,7 @@ class UpdateDialog extends StatelessWidget {
           border: Border.all(color: const Color(0xFFC9A84C).withValues(alpha: 0.3)),
         ),
         child: Text(
-          'الإصدار ${config.currentVersion}',
+          '',
           style: const TextStyle(fontSize: 12, color: Color(0xFFE8D48B), fontWeight: FontWeight.w600),
         ),
       );
@@ -248,7 +249,7 @@ class UpdateDialog extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
-        'الإصدار ${config.currentVersion}',
+        '',
         style: TextStyle(fontSize: 12, color: textColor, fontWeight: FontWeight.w600),
       ),
     );
@@ -281,7 +282,7 @@ class UpdateDialog extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 3),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
-              textDirection: TextDirection.rtl,
+              textDirection: UiL10n.rtlStatic(),
               children: [
                 Padding(
                   padding: const EdgeInsets.only(top: 4),
@@ -289,7 +290,7 @@ class UpdateDialog extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: Text(item, style: textStyle, textDirection: TextDirection.rtl),
+                  child: Text(item, style: textStyle, textDirection: UiL10n.rtlStatic()),
                 ),
               ],
             ),
@@ -310,8 +311,8 @@ class UpdateDialog extends StatelessWidget {
           child: ElevatedButton(
             onPressed: _openStore,
             style: DialogStyleBuilder.primaryButton(style, config),
-            child: const Text(
-              'تحديث الآن',
+            child: Text(
+              UiL10n.tStatic('تحديث الآن'),
               style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
             ),
           ),
@@ -336,7 +337,7 @@ class UpdateDialog extends StatelessWidget {
         if (isForced) ...[
           const SizedBox(height: 12),
           Text(
-            'هذا التحديث إجباري لاستمرار استخدام التطبيق',
+            UiL10n.tStatic('هذا التحديث إجباري لاستمرار استخدام التطبيق'),
             style: TextStyle(
               fontSize: 11,
               color: style == DialogStyle.islamicGold
@@ -344,7 +345,7 @@ class UpdateDialog extends StatelessWidget {
                   : Colors.red.shade300.withValues(alpha: 0.7),
             ),
             textAlign: TextAlign.center,
-            textDirection: TextDirection.rtl,
+            textDirection: UiL10n.rtlStatic(),
           ),
         ],
       ],

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:developer';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -16,19 +17,49 @@ class FirebaseService {
     log('Handling a background message: ${message.messageId}', name: 'FirebaseService');
   }
 
-  /// Initialize Firebase + FCM + timeago locale.
+  /// Initialize Firebase + timeago locale.
+  ///
+  /// FCM setup (permission dialog, topic subscription) is fire-and-forget on
+  /// purpose: topic subscription performs a network request that would hang
+  /// the whole startup path when the device is offline. First frame must not
+  /// depend on it.
   Future<void> init() async {
     if (_initialized) return;
 
     try {
       await Firebase.initializeApp();
 
-      // Setup FCM.
+      // Setup Arabic timeago locale.
+      timeago.setLocaleMessages('ar', timeago.ArMessages());
+      timeago.setDefaultLocale('ar');
+
+      _initialized = true;
+      log('✅ FirebaseService initialized', name: 'FirebaseService');
+    } catch (e, st) {
+      log('❌ FirebaseService init error: $e',
+          name: 'FirebaseService', stackTrace: st);
+    }
+
+    // Never block startup on FCM (needs network + user interaction).
+    unawaited(_setupFcm());
+  }
+
+  Future<void> _setupFcm() async {
+    try {
       final messaging = FirebaseMessaging.instance;
+
+      // Local permission dialog — driven by the user, no timeout needed, but
+      // never let it delay first frame (already unawaited by the caller).
       await messaging.requestPermission();
 
-      // Subscribe to "all" topic for broadcast notifications.
-      await messaging.subscribeToTopic('all');
+      // Network-bound: guard with a timeout so offline devices fail fast.
+      try {
+        await messaging
+            .subscribeToTopic('all')
+            .timeout(const Duration(seconds: 10));
+      } catch (e) {
+        log('ℹ️ FCM topic subscription skipped: $e', name: 'FirebaseService');
+      }
 
       // Set foreground notification presentation options.
       await messaging.setForegroundNotificationPresentationOptions(
@@ -41,28 +72,21 @@ class FirebaseService {
 
       FirebaseMessaging.onMessage.listen((RemoteMessage message) {
         log('Got a message whilst in the foreground!', name: 'FirebaseService');
-        log('Message data: ${message.data}', name: 'FirebaseService');
         if (message.notification != null) {
           log('Message also contained a notification: ${message.notification}', name: 'FirebaseService');
         }
       });
-
-      // Setup Arabic timeago locale.
-      timeago.setLocaleMessages('ar', timeago.ArMessages());
-      timeago.setDefaultLocale('ar');
-
-      _initialized = true;
-      log('✅ FirebaseService initialized', name: 'FirebaseService');
     } catch (e, st) {
-      log('❌ FirebaseService init error: $e',
-          name: 'FirebaseService', stackTrace: st);
+      log('ℹ️ FCM setup unavailable: $e', name: 'FirebaseService', stackTrace: st);
     }
   }
 
   /// Gets the current FCM token for this device.
   Future<String?> getToken() async {
     try {
-      return await FirebaseMessaging.instance.getToken();
+      return await FirebaseMessaging.instance
+          .getToken()
+          .timeout(const Duration(seconds: 10));
     } catch (_) {
       return null;
     }

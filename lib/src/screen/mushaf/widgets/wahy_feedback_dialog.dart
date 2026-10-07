@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:al_furkan/src/theme/app_colors.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter/foundation.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 class WahyFeedbackDialog extends StatefulWidget {
   final Color primary;
   const WahyFeedbackDialog({super.key, required this.primary});
@@ -99,7 +100,7 @@ class WahyFeedbackDialogState extends State<WahyFeedbackDialog> {
             padding: const EdgeInsets.all(28),
             child: SingleChildScrollView(
               child: Directionality(
-                textDirection: TextDirection.rtl,
+                textDirection: UiL10n.rtl(context),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -116,8 +117,8 @@ class WahyFeedbackDialogState extends State<WahyFeedbackDialog> {
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text(
-                              "إرسال ملاحظة",
+                            Text(
+                              UiL10n.t(context, "إرسال ملاحظة"),
                               style: TextStyle(
                                 fontSize: 20,
                                 fontWeight: FontWeight.w900,
@@ -125,7 +126,7 @@ class WahyFeedbackDialogState extends State<WahyFeedbackDialog> {
                               ),
                             ),
                             Text(
-                              "شارك في تطوير التطبيق تؤجر بإذن الله",
+                              UiL10n.t(context, "شارك في تطوير التطبيق تؤجر بإذن الله"),
                               style: TextStyle(
                                 fontSize: 13,
                                 color: isDark ? Colors.white54 : Colors.black45,
@@ -140,8 +141,8 @@ class WahyFeedbackDialogState extends State<WahyFeedbackDialog> {
                     // Fields
                     _buildField(
                       controller: _name,
-                      label: "الاسم",
-                      hint: "اسمك الكريم",
+                      label: UiL10n.t(context, "الاسم"),
+                      hint: UiL10n.t(context, "اسمك الكريم"),
                       icon: Icons.person_outline_rounded,
                       bg: inputBg,
                       border: borderColor,
@@ -149,8 +150,8 @@ class WahyFeedbackDialogState extends State<WahyFeedbackDialog> {
                     const SizedBox(height: 18),
                     _buildField(
                       controller: _contact,
-                      label: "التواصل",
-                      hint: "رقم أو إيميل (اختياري)",
+                      label: UiL10n.t(context, "التواصل"),
+                      hint: UiL10n.t(context, "رقم أو إيميل (اختياري)"),
                       icon: Icons.alternate_email_rounded,
                       bg: inputBg,
                       border: borderColor,
@@ -158,8 +159,8 @@ class WahyFeedbackDialogState extends State<WahyFeedbackDialog> {
                     const SizedBox(height: 18),
                     _buildField(
                       controller: _message,
-                      label: "الرسالة",
-                      hint: "اكتب ملاحظتك أو اقتراحك هنا...",
+                      label: UiL10n.t(context, "الرسالة"),
+                      hint: UiL10n.t(context, "اكتب ملاحظتك أو اقتراحك هنا..."),
                       icon: Icons.edit_note_rounded,
                       minLines: 4,
                       maxLines: 6,
@@ -182,7 +183,7 @@ class WahyFeedbackDialogState extends State<WahyFeedbackDialog> {
                                 ? null
                                 : () => Navigator.pop(context),
                             child: Text(
-                              "إلغاء",
+                              UiL10n.t(context, "إلغاء"),
                               style: TextStyle(
                                 fontWeight: FontWeight.w800,
                                 color: isDark
@@ -215,8 +216,8 @@ class WahyFeedbackDialogState extends State<WahyFeedbackDialog> {
                                       color: Colors.white,
                                     ),
                                   )
-                                : const Text(
-                                    "إرسال",
+                                : Text(
+                                    UiL10n.t(context, "إرسال"),
                                     style: TextStyle(
                                       fontSize: 15,
                                       fontWeight: FontWeight.w900,
@@ -317,7 +318,7 @@ class WahyFeedbackDialogState extends State<WahyFeedbackDialog> {
       if (!canSend) {
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text("إرسال تيليجرام غير مُفعّل حالياً")),
+            SnackBar(content: Text(UiL10n.t(context, "إرسال تيليجرام غير مُفعّل حالياً"))),
           );
         }
         return;
@@ -329,9 +330,9 @@ class WahyFeedbackDialogState extends State<WahyFeedbackDialog> {
         Navigator.pop(context);
         // ignore: use_build_context_synchronously
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
+          SnackBar(
             backgroundColor: Colors.green,
-            content: Text("تم إرسال رسالتك بنجاح، شكراً لك! 💎"),
+            content: Text(UiL10n.t(context, "تم إرسال رسالتك بنجاح، شكراً لك! 💎")),
           ),
         );
         return;
@@ -340,9 +341,9 @@ class WahyFeedbackDialogState extends State<WahyFeedbackDialog> {
       if (context.mounted) {
         // ignore: use_build_context_synchronously
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
+          SnackBar(
             backgroundColor: Colors.red,
-            content: Text("فشل إرسال الرسالة، يرجى المحاولة لاحقاً"),
+            content: Text(UiL10n.t(context, "فشل إرسال الرسالة، يرجى المحاولة لاحقاً")),
           ),
         );
       }

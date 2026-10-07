@@ -4,6 +4,7 @@ import 'package:gap/gap.dart';
 import '../../core/theme/sunnah_theme.dart';
 import '../../models/image_customization_model.dart';
 import '../widgets/customization_widgets.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 /// Extension للـ tabs
 extension ImageCustomizationTabs on State {
@@ -16,7 +17,7 @@ extension ImageCustomizationTabs on State {
     return ListView(
       padding: const EdgeInsets.all(SunnahTheme.space24),
       children: [
-        buildSectionTitle('نوع الخط', Icons.font_download_rounded, isDark),
+        buildSectionTitle(UiL10n.t(context, 'نوع الخط'), Icons.font_download_rounded, isDark),
         const Gap(16),
         FontFamilySelector(
           selected: settings.fontFamily,
@@ -25,10 +26,10 @@ extension ImageCustomizationTabs on State {
         ),
         
         const Gap(24),
-        buildSectionTitle('أحجام النصوص', Icons.format_size_rounded, isDark),
+        buildSectionTitle(UiL10n.t(context, 'أحجام النصوص'), Icons.format_size_rounded, isDark),
         const Gap(16),
         buildSlider(
-          'حجم العنوان',
+          UiL10n.t(context, 'حجم العنوان'),
           settings.titleFontSize,
           20.0,
           60.0,
@@ -46,7 +47,7 @@ extension ImageCustomizationTabs on State {
         ),
         const Gap(16),
         buildSlider(
-          'حجم الدليل',
+          UiL10n.t(context, 'حجم الدليل'),
           settings.evidenceFontSize,
           12.0,
           24.0,
@@ -55,31 +56,31 @@ extension ImageCustomizationTabs on State {
         ),
         
         const Gap(24),
-        buildSectionTitle('ألوان النصوص', Icons.palette_rounded, isDark),
+        buildSectionTitle(UiL10n.t(context, 'ألوان النصوص'), Icons.palette_rounded, isDark),
         const Gap(16),
         ColorPickerTile(
-          label: 'لون العنوان',
+          label: UiL10n.t(context, 'لون العنوان'),
           color: settings.titleColor,
           onChanged: (color) => onUpdate(settings.copyWith(titleColor: color)),
           isDark: isDark,
         ),
         const Gap(16),
         ColorPickerTile(
-          label: 'لون الوصف',
+          label: UiL10n.t(context, 'لون الوصف'),
           color: settings.descriptionColor,
           onChanged: (color) => onUpdate(settings.copyWith(descriptionColor: color)),
           isDark: isDark,
         ),
         const Gap(16),
         ColorPickerTile(
-          label: 'لون الدليل',
+          label: UiL10n.t(context, 'لون الدليل'),
           color: settings.evidenceColor,
           onChanged: (color) => onUpdate(settings.copyWith(evidenceColor: color)),
           isDark: isDark,
         ),
         
         const Gap(24),
-        buildSectionTitle('محاذاة النص', Icons.format_align_right_rounded, isDark),
+        buildSectionTitle(UiL10n.t(context, 'محاذاة النص'), Icons.format_align_right_rounded, isDark),
         const Gap(16),
         buildTextAlignSelector(
           settings.textAlign,
@@ -88,10 +89,10 @@ extension ImageCustomizationTabs on State {
         ),
         
         const Gap(24),
-        buildSectionTitle('تباعد الأسطر', Icons.format_line_spacing_rounded, isDark),
+        buildSectionTitle(UiL10n.t(context, 'تباعد الأسطر'), Icons.format_line_spacing_rounded, isDark),
         const Gap(16),
         buildSlider(
-          'المسافة بين الأسطر',
+          UiL10n.t(context, 'المسافة بين الأسطر'),
           settings.lineHeight,
           1.0,
           2.5,
@@ -111,10 +112,10 @@ extension ImageCustomizationTabs on State {
     return ListView(
       padding: const EdgeInsets.all(SunnahTheme.space24),
       children: [
-        buildSectionTitle('الرأسية (Header)', Icons.title_rounded, isDark),
+        buildSectionTitle(UiL10n.t(context, 'الرأسية (Header)'), Icons.title_rounded, isDark),
         const Gap(16),
         buildSwitch(
-          'إظهار الرأسية',
+          UiL10n.t(context, 'إظهار الرأسية'),
           settings.showHeader,
           (value) => onUpdate(settings.copyWith(showHeader: value)),
           isDark,
@@ -128,7 +129,7 @@ extension ImageCustomizationTabs on State {
           ),
           const Gap(16),
           ColorPickerTile(
-            label: 'لون الرأسية',
+            label: UiL10n.t(context, 'لون الرأسية'),
             color: settings.headerColor,
             onChanged: (color) => onUpdate(settings.copyWith(headerColor: color)),
             isDark: isDark,
@@ -136,10 +137,10 @@ extension ImageCustomizationTabs on State {
         ],
         
         const Gap(24),
-        buildSectionTitle('الأيقونة', Icons.emoji_emotions_rounded, isDark),
+        buildSectionTitle(UiL10n.t(context, 'الأيقونة'), Icons.emoji_emotions_rounded, isDark),
         const Gap(16),
         buildSwitch(
-          'إظهار الأيقونة',
+          UiL10n.t(context, 'إظهار الأيقونة'),
           settings.showIcon,
           (value) => onUpdate(settings.copyWith(showIcon: value)),
           isDark,
@@ -154,10 +155,10 @@ extension ImageCustomizationTabs on State {
         ],
         
         const Gap(24),
-        buildSectionTitle('الشارة (Badge)', Icons.label_rounded, isDark),
+        buildSectionTitle(UiL10n.t(context, 'الشارة (Badge)'), Icons.label_rounded, isDark),
         const Gap(16),
         buildSwitch(
-          'إظهار الشارة',
+          UiL10n.t(context, 'إظهار الشارة'),
           settings.showBadge,
           (value) => onUpdate(settings.copyWith(showBadge: value)),
           isDark,
@@ -171,7 +172,7 @@ extension ImageCustomizationTabs on State {
           ),
           const Gap(16),
           ColorPickerTile(
-            label: 'لون الشارة',
+            label: UiL10n.t(context, 'لون الشارة'),
             color: settings.badgeColor,
             onChanged: (color) => onUpdate(settings.copyWith(badgeColor: color)),
             isDark: isDark,
@@ -179,10 +180,10 @@ extension ImageCustomizationTabs on State {
         ],
         
         const Gap(24),
-        buildSectionTitle('التذييل (Footer)', Icons.text_fields_rounded, isDark),
+        buildSectionTitle(UiL10n.t(context, 'التذييل (Footer)'), Icons.text_fields_rounded, isDark),
         const Gap(16),
         buildSwitch(
-          'إظهار التذييل',
+          UiL10n.t(context, 'إظهار التذييل'),
           settings.showFooter,
           (value) => onUpdate(settings.copyWith(showFooter: value)),
           isDark,
@@ -190,8 +191,8 @@ extension ImageCustomizationTabs on State {
         if (settings.showFooter) ...[
           const Gap(16),
           buildTextField(
-            'نص التذييل',
-            settings.footerText,
+            UiL10n.t(context, 'نص التذييل'),
+            UiL10n.t(context, settings.footerText),
             (text) => onUpdate(settings.copyWith(footerText: text)),
             isDark,
           ),
@@ -204,7 +205,7 @@ extension ImageCustomizationTabs on State {
           ),
           const Gap(16),
           buildSlider(
-            'حجم خط التذييل',
+            UiL10n.t(context, 'حجم خط التذييل'),
             settings.footerFontSize,
             10.0,
             20.0,
@@ -225,20 +226,20 @@ extension ImageCustomizationTabs on State {
     return ListView(
       padding: const EdgeInsets.all(SunnahTheme.space24),
       children: [
-        buildSectionTitle('الزخرفة العلوية', Icons.auto_awesome_rounded, isDark),
+        buildSectionTitle(UiL10n.t(context, 'الزخرفة العلوية'), Icons.auto_awesome_rounded, isDark),
         const Gap(16),
         buildSwitch(
-          'إظهار الزخرفة العلوية',
+          UiL10n.t(context, 'إظهار الزخرفة العلوية'),
           settings.showTopDecoration,
           (value) => onUpdate(settings.copyWith(showTopDecoration: value)),
           isDark,
         ),
         
         const Gap(24),
-        buildSectionTitle('الزخرفة السفلية', Icons.auto_awesome_rounded, isDark),
+        buildSectionTitle(UiL10n.t(context, 'الزخرفة السفلية'), Icons.auto_awesome_rounded, isDark),
         const Gap(16),
         buildSwitch(
-          'إظهار الزخرفة السفلية',
+          UiL10n.t(context, 'إظهار الزخرفة السفلية'),
           settings.showBottomDecoration,
           (value) => onUpdate(settings.copyWith(showBottomDecoration: value)),
           isDark,
@@ -246,7 +247,7 @@ extension ImageCustomizationTabs on State {
         
         if (settings.showTopDecoration || settings.showBottomDecoration) ...[
           const Gap(24),
-          buildSectionTitle('نوع الزخرفة', Icons.category_rounded, isDark),
+          buildSectionTitle(UiL10n.t(context, 'نوع الزخرفة'), Icons.category_rounded, isDark),
           const Gap(16),
           buildDecorationTypeSelector(
             settings.decorationType,
@@ -255,7 +256,7 @@ extension ImageCustomizationTabs on State {
           ),
           const Gap(16),
           ColorPickerTile(
-            label: 'لون الزخرفة',
+            label: UiL10n.t(context, 'لون الزخرفة'),
             color: settings.decorationColor,
             onChanged: (color) => onUpdate(settings.copyWith(decorationColor: color)),
             isDark: isDark,
@@ -281,7 +282,7 @@ extension ImageCustomizationTabs on State {
               ),
               const Gap(12),
               Text(
-                'الزخارف تضيف لمسة جمالية إسلامية للصورة',
+                UiL10n.t(context, 'الزخارف تضيف لمسة جمالية إسلامية للصورة'),
                 style: GoogleFonts.cairo(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
@@ -306,7 +307,7 @@ extension ImageCustomizationTabs on State {
     return ListView(
       padding: const EdgeInsets.all(SunnahTheme.space24),
       children: [
-        buildSectionTitle('حجم الصورة', Icons.photo_size_select_large_rounded, isDark),
+        buildSectionTitle(UiL10n.t(context, 'حجم الصورة'), Icons.photo_size_select_large_rounded, isDark),
         const Gap(16),
         ImageSizeSelector(
           selected: settings.imageSize,
@@ -315,7 +316,7 @@ extension ImageCustomizationTabs on State {
         ),
         
         const Gap(24),
-        buildSectionTitle('جودة الصورة', Icons.high_quality_rounded, isDark),
+        buildSectionTitle(UiL10n.t(context, 'جودة الصورة'), Icons.high_quality_rounded, isDark),
         const Gap(16),
         buildQualitySelector(
           settings.imageQuality,
@@ -347,7 +348,7 @@ extension ImageCustomizationTabs on State {
               ),
               const Gap(12),
               Text(
-                'نصيحة',
+                UiL10n.t(context, 'نصيحة'),
                 style: GoogleFonts.cairo(
                   fontSize: 16,
                   fontWeight: FontWeight.w900,
@@ -806,67 +807,67 @@ extension ImageCustomizationTabs on State {
   String _getHeaderStyleLabel(HeaderStyle style) {
     switch (style) {
       case HeaderStyle.simple:
-        return 'بسيط';
+        return UiL10n.t(context, 'بسيط');
       case HeaderStyle.gradient:
-        return 'متدرج';
+        return UiL10n.t(context, 'متدرج');
       case HeaderStyle.outlined:
-        return 'محدد';
+        return UiL10n.t(context, 'محدد');
       case HeaderStyle.filled:
-        return 'ممتلئ';
+        return UiL10n.t(context, 'ممتلئ');
     }
   }
 
   String _getIconStyleLabel(IconStyle style) {
     switch (style) {
       case IconStyle.filled:
-        return 'ممتلئ';
+        return UiL10n.t(context, 'ممتلئ');
       case IconStyle.outlined:
-        return 'محدد';
+        return UiL10n.t(context, 'محدد');
       case IconStyle.gradient:
-        return 'متدرج';
+        return UiL10n.t(context, 'متدرج');
       case IconStyle.none:
-        return 'بدون';
+        return UiL10n.t(context, 'بدون');
     }
   }
 
   String _getBadgeStyleLabel(BadgeStyle style) {
     switch (style) {
       case BadgeStyle.rounded:
-        return 'دائري';
+        return UiL10n.t(context, 'دائري');
       case BadgeStyle.square:
-        return 'مربع';
+        return UiL10n.t(context, 'مربع');
       case BadgeStyle.pill:
-        return 'حبة';
+        return UiL10n.t(context, 'حبة');
       case BadgeStyle.minimal:
-        return 'بسيط';
+        return UiL10n.t(context, 'بسيط');
     }
   }
 
   String _getDecorationTypeLabel(DecorationType type) {
     switch (type) {
       case DecorationType.none:
-        return 'بدون';
+        return UiL10n.t(context, 'بدون');
       case DecorationType.islamic:
-        return 'إسلامي';
+        return UiL10n.t(context, 'إسلامي');
       case DecorationType.floral:
-        return 'زهري';
+        return UiL10n.t(context, 'زهري');
       case DecorationType.geometric:
-        return 'هندسي';
+        return UiL10n.t(context, 'هندسي');
       case DecorationType.simple:
-        return 'بسيط';
+        return UiL10n.t(context, 'بسيط');
     }
   }
 
   String _getQualityLabel(ImageQuality quality) {
     switch (quality) {
       case ImageQuality.low:
-        return 'منخفضة (سريعة)';
+        return UiL10n.t(context, 'منخفضة (سريعة)');
       case ImageQuality.medium:
-        return 'متوسطة';
+        return UiL10n.t(context, 'متوسطة');
       case ImageQuality.high:
-        return 'عالية (موصى بها)';
+        return UiL10n.t(context, 'عالية (موصى بها)');
       case ImageQuality.ultra:
-        return 'فائقة الجودة';
+        return UiL10n.t(context, 'فائقة الجودة');
     }
   }
 }

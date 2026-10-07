@@ -1,4 +1,5 @@
 import "package:flutter/material.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class PrayerWidgetDesign extends StatelessWidget {
   static const Size canvasSize = Size(960, 300);
@@ -50,7 +51,7 @@ class PrayerWidgetDesign extends StatelessWidget {
 
       return Row(
         mainAxisSize: MainAxisSize.min,
-        textDirection: TextDirection.rtl,
+        textDirection: UiL10n.rtlStatic(),
         children: [
           Icon(Icons.access_time_rounded, color: accentColor, size: 60),
           const SizedBox(width: 24),
@@ -79,10 +80,10 @@ class PrayerWidgetDesign extends StatelessWidget {
         ],
       );
     } else if (prayerDisplayMode == "all" && prayerTimes != null) {
-      final orderedPrayers = ["الفجر", "الشروق", "الظهر", "العصر", "المغرب", "العشاء"];
+      final orderedPrayers = [UiL10n.tStatic("الفجر"), UiL10n.tStatic("الشروق"), UiL10n.tStatic("الظهر"), UiL10n.tStatic("العصر"), UiL10n.tStatic("المغرب"), UiL10n.tStatic("العشاء")];
       return Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        textDirection: TextDirection.rtl,
+        textDirection: UiL10n.rtlStatic(),
         children: orderedPrayers.map((prayer) {
           final isNext = nextPrayerName == prayer;
           final time = prayerTimes![prayer] ?? "-";

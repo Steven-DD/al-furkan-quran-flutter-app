@@ -1,4 +1,5 @@
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 // ═══════════════════════════════════════════════════════════════════
 //  IDRISIUM Ayah Repeat Cubit — تكرار الآية أو النطاق
@@ -60,17 +61,17 @@ class AyahRepeatState {
   bool get isInfinite => repeatCount == 0;
 
   String get label {
-    if (!isActive) return "إيقاف";
+    if (!isActive) return UiL10n.tStatic("إيقاف");
     switch (mode) {
       case AyahRepeatMode.off:
-        return "إيقاف";
+        return UiL10n.tStatic("إيقاف");
       case AyahRepeatMode.singleAyah:
         return isInfinite
-            ? "تكرار الآية ∞"
+            ? UiL10n.tStatic("تكرار الآية ∞")
             : "تكرار الآية $currentRepetition/$repeatCount";
       case AyahRepeatMode.range:
         return isInfinite
-            ? "تكرار النطاق ∞"
+            ? UiL10n.tStatic("تكرار النطاق ∞")
             : "تكرار النطاق $currentRepetition/$repeatCount";
     }
   }

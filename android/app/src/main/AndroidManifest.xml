@@ -34,14 +34,14 @@
     <application
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
-        android:label="الفُرقان"
+        android:label="古兰经诵读"
         android:enableOnBackInvokedCallback="true"
         android:usesCleartextTraffic="false"
         android:allowBackup="false"
         android:fullBackupContent="false"
         tools:replace="android:allowBackup,android:fullBackupContent">
         <activity
-            android:name="com.idrisium.alfurkan.MainActivity"
+            android:name="com.readapp.quran.MainActivity"
             android:exported="true"
             android:launchMode="singleTop"
             android:theme="@style/LaunchTheme"
@@ -84,7 +84,7 @@
             android:name="flutterEmbedding"
             android:value="2"/>
         <receiver
-            android:name="com.idrisium.alfurkan.AyahWidgetProvider"
+            android:name="com.readapp.quran.AyahWidgetProvider"
             android:exported="false">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -96,7 +96,7 @@
         </receiver>
         <!-- Lock Screen / Mini Word Widget -->
         <receiver
-            android:name="com.idrisium.alfurkan.WordWidgetProvider"
+            android:name="com.readapp.quran.WordWidgetProvider"
             android:exported="false">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -109,7 +109,7 @@
 
         <!-- Prayer Widget -->
         <receiver
-            android:name="com.idrisium.alfurkan.PrayerWidgetProvider"
+            android:name="com.readapp.quran.PrayerWidgetProvider"
             android:exported="false">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />

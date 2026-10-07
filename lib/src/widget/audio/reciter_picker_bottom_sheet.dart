@@ -14,6 +14,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:gap/gap.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 // ═══════════════════════════════════════════════════════════════════
 //  IDRISIUM Reciter Picker — Quiet Luxury / Organic Minimalism
@@ -50,7 +51,9 @@ class _ReciterPickerBottomSheetState extends State<ReciterPickerBottomSheet>
   int _categoryIdx = 0;
   late AnimationController _animCtrl;
 
-  static const _categories = ['الكل', 'مرتل', 'مجود', 'ورش', 'معلم'];
+  // Getter (not a cached field): re-evaluates on rebuild so category labels
+  // follow language switches.
+  static List<String> get _categories => [UiL10n.tStatic('الكل'), UiL10n.tStatic('مرتل'), UiL10n.tStatic('مجود'), UiL10n.tStatic('ورش'), UiL10n.tStatic('معلم')];
   static const _categoryKeys = ['', 'murattal', 'mujawwad', 'warsh', 'muallim'];
 
   // ─── Design Tokens (Unified Beige Palette) ───
@@ -197,7 +200,7 @@ class _ReciterPickerBottomSheetState extends State<ReciterPickerBottomSheet>
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            "اختيار القارئ",
+                            UiL10n.t(context, "اختيار القارئ"),
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.w800,
@@ -233,10 +236,10 @@ class _ReciterPickerBottomSheetState extends State<ReciterPickerBottomSheet>
                   ),
                   child: TextField(
                     controller: _searchCtrl,
-                    textDirection: TextDirection.rtl,
+                    textDirection: UiL10n.rtl(context),
                     style: TextStyle(color: _text(isDark), fontSize: 14, fontWeight: FontWeight.w500),
                     decoration: InputDecoration(
-                      hintText: "ابحث عن قارئ...",
+                      hintText: UiL10n.t(context, "ابحث عن قارئ..."),
                       hintStyle: TextStyle(color: _sub(isDark), fontSize: 14),
                       prefixIcon: Icon(Icons.search_rounded, color: _sub(isDark), size: 20),
                       suffixIcon: _searchCtrl.text.isNotEmpty
@@ -261,7 +264,7 @@ class _ReciterPickerBottomSheetState extends State<ReciterPickerBottomSheet>
               SizedBox(
                 height: 38,
                 child: Directionality(
-                  textDirection: TextDirection.rtl,
+                  textDirection: UiL10n.rtl(context),
                   child: ListView.separated(
                     padding: const EdgeInsets.symmetric(horizontal: 22),
                     scrollDirection: Axis.horizontal,
@@ -318,7 +321,7 @@ class _ReciterPickerBottomSheetState extends State<ReciterPickerBottomSheet>
               // ─── List ───
               Expanded(
                 child: Directionality(
-                  textDirection: TextDirection.rtl,
+                  textDirection: UiL10n.rtl(context),
                   child: _filtered.isEmpty
                       ? Center(
                           child: Column(
@@ -327,7 +330,7 @@ class _ReciterPickerBottomSheetState extends State<ReciterPickerBottomSheet>
                               Icon(Icons.search_off_rounded,
                                   size: 40, color: _sub(isDark).withValues(alpha: 0.4)),
                               const Gap(8),
-                              Text("لا يوجد نتائج",
+                              Text(UiL10n.t(context, "لا يوجد نتائج"),
                                   style: TextStyle(color: _sub(isDark), fontSize: 14)),
                             ],
                           ),

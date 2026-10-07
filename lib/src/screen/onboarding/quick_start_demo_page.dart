@@ -4,6 +4,7 @@ import "package:al_furkan/src/theme/controller/theme_state.dart";
 import "package:fluentui_system_icons/fluentui_system_icons.dart";
 import "package:flutter/material.dart";
 import "package:gap/gap.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 enum QuickStartDemoUsageMode {
   simple,
@@ -43,9 +44,9 @@ class _QuickStartDemoPageState extends State<QuickStartDemoPage> {
       backgroundColor:
           isDark ? Theme.of(context).scaffoldBackgroundColor : const Color(0xFFF3EDE2),
       appBar: AppBar(
-        title: const Text(
-          "جرّب قبل ما تختار",
-          textDirection: TextDirection.rtl,
+        title: Text(
+          UiL10n.t(context, "جرّب قبل ما تختار"),
+          textDirection: UiL10n.rtl(context),
           style: TextStyle(fontWeight: FontWeight.w900),
         ),
         centerTitle: true,
@@ -97,9 +98,9 @@ class _QuickStartDemoPageState extends State<QuickStartDemoPage> {
                     Navigator.pop(context);
                   },
                   icon: const Icon(FluentIcons.checkmark_24_filled, size: 18),
-                  label: const Text(
-                    "اختار ده",
-                    textDirection: TextDirection.rtl,
+                  label: Text(
+                    UiL10n.t(context, "اختار ده"),
+                    textDirection: UiL10n.rtl(context),
                     style: TextStyle(fontWeight: FontWeight.w900),
                   ),
                   style: ElevatedButton.styleFrom(
@@ -165,7 +166,7 @@ class _ModeSegmented extends StatelessWidget {
                 const Gap(8),
                 Text(
                   label,
-                  textDirection: TextDirection.rtl,
+                  textDirection: UiL10n.rtl(context),
                   style: TextStyle(
                     fontWeight: FontWeight.w900,
                     fontSize: 12,
@@ -185,13 +186,13 @@ class _ModeSegmented extends StatelessWidget {
       children: [
         item(
           mode: QuickStartDemoUsageMode.detailed,
-          label: "مُفصل",
+          label: UiL10n.t(context, "مُفصل"),
           icon: FluentIcons.document_one_page_24_regular,
         ),
         const Gap(10),
         item(
           mode: QuickStartDemoUsageMode.simple,
-          label: "بسيط",
+          label: UiL10n.t(context, "بسيط"),
           icon: FluentIcons.book_open_24_regular,
         ),
       ],
@@ -220,7 +221,7 @@ class _DetailedDemo extends StatelessWidget {
           Expanded(
             child: Text(
               text,
-              textDirection: TextDirection.rtl,
+              textDirection: UiL10n.rtl(context),
               style: TextStyle(
                 fontWeight: FontWeight.w700,
                 height: 1.5,
@@ -237,15 +238,15 @@ class _DetailedDemo extends StatelessWidget {
       key: const ValueKey("detailed"),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text(
-          "الوضع المُفصل (آية بآية)",
-          textDirection: TextDirection.rtl,
+        Text(
+          UiL10n.t(context, "الوضع المُفصل (آية بآية)"),
+          textDirection: UiL10n.rtl(context),
           style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
         ),
         const Gap(6),
         Text(
           "ده مناسب لو بتحب تدور وتقرأ تفسير وترجمة وتستخدم أدوات الآية كتير.",
-          textDirection: TextDirection.rtl,
+          textDirection: UiL10n.rtl(context),
           style: TextStyle(
             fontWeight: FontWeight.w700,
             height: 1.5,
@@ -256,7 +257,7 @@ class _DetailedDemo extends StatelessWidget {
         const Gap(14),
         _BigPreview(
           themeState: themeState,
-          title: "آية 255",
+          title: UiL10n.t(context, "آية 255"),
           body: "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ...",
           footerLeft: const Icon(FluentIcons.search_24_regular, size: 18),
           footerCenter: const Icon(FluentIcons.book_24_regular, size: 18),
@@ -267,7 +268,7 @@ class _DetailedDemo extends StatelessWidget {
         const Gap(8),
         line("التفسير والترجمة والبحث بيكونوا أقرب وأسهل"),
         const Gap(8),
-        line("مناسب للدراسة، الاستدلال، وتجهيز مشاركة آية"),
+        line(UiL10n.t(context, "مناسب للدراسة، الاستدلال، وتجهيز مشاركة آية")),
       ],
     );
   }
@@ -294,7 +295,7 @@ class _SimpleDemo extends StatelessWidget {
           Expanded(
             child: Text(
               text,
-              textDirection: TextDirection.rtl,
+              textDirection: UiL10n.rtl(context),
               style: TextStyle(
                 fontWeight: FontWeight.w700,
                 height: 1.5,
@@ -311,15 +312,15 @@ class _SimpleDemo extends StatelessWidget {
       key: const ValueKey("simple"),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text(
+        Text(
           "الوضع البسيط (قراءة)",
-          textDirection: TextDirection.rtl,
+          textDirection: UiL10n.rtl(context),
           style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
         ),
         const Gap(6),
         Text(
           "ده مناسب لو هدفك قراءة هادية وورد يومي بدون تشتيت.",
-          textDirection: TextDirection.rtl,
+          textDirection: UiL10n.rtl(context),
           style: TextStyle(
             fontWeight: FontWeight.w700,
             height: 1.5,
@@ -330,7 +331,7 @@ class _SimpleDemo extends StatelessWidget {
         const Gap(14),
         _BigPreview(
           themeState: themeState,
-          title: "المصحف",
+          title: UiL10n.t(context, "المصحف"),
           body: "...\n...\n...",
           footerLeft: const SizedBox.shrink(),
           footerCenter: const Icon(FluentIcons.book_open_24_regular, size: 18),
@@ -339,9 +340,9 @@ class _SimpleDemo extends StatelessWidget {
         const Gap(14),
         line("الافتراضي: المصحف — وتقدر تقلب لآية بآية من الهيدر فوق"),
         const Gap(8),
-        line("واجهة أهدى وأقل أدوات أثناء القراءة"),
+        line(UiL10n.t(context, "واجهة أهدى وأقل أدوات أثناء القراءة")),
         const Gap(8),
-        line("مناسب للورد اليومي والتركيز"),
+        line(UiL10n.t(context, "مناسب للورد اليومي والتركيز")),
       ],
     );
   }
@@ -389,7 +390,7 @@ class _BigPreview extends StatelessWidget {
         children: [
           Text(
             title,
-            textDirection: TextDirection.rtl,
+            textDirection: UiL10n.rtl(context),
             style: TextStyle(
               fontWeight: FontWeight.w900,
               fontSize: 13,
@@ -405,7 +406,7 @@ class _BigPreview extends StatelessWidget {
             ),
             child: Text(
               body,
-              textDirection: TextDirection.rtl,
+              textDirection: UiL10n.rtl(context),
               maxLines: 4,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(

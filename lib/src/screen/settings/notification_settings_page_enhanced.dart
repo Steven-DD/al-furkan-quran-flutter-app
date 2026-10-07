@@ -6,6 +6,7 @@ import "package:google_fonts/google_fonts.dart";
 
 import "../../core/notifications/wahy_notification_service.dart";
 import "../../theme/controller/theme_cubit.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 /// Ultimate Enhanced notification settings page with TONS of features
 class NotificationSettingsPageEnhanced extends StatefulWidget {
@@ -64,7 +65,7 @@ class _NotificationSettingsPageEnhancedState extends State<NotificationSettingsP
                   ),
                 ),
           child: Directionality(
-            textDirection: TextDirection.rtl,
+            textDirection: UiL10n.rtl(context),
             child: child!,
           ),
         );
@@ -76,7 +77,7 @@ class _NotificationSettingsPageEnhancedState extends State<NotificationSettingsP
   String _formatTime(TimeOfDay t) {
     final h = t.hourOfPeriod == 0 ? 12 : t.hourOfPeriod;
     final m = t.minute.toString().padLeft(2, "0");
-    final period = t.period == DayPeriod.am ? "ص" : "م";
+    final period = t.period == DayPeriod.am ? UiL10n.t(context, "ص") : UiL10n.t(context, "م");
     return "$h:$m $period";
   }
 
@@ -91,13 +92,13 @@ class _NotificationSettingsPageEnhancedState extends State<NotificationSettingsP
     final borderColor = isDark ? Colors.white.withValues(alpha: 0.1) : Colors.black.withValues(alpha: 0.06);
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: UiL10n.rtl(context),
       child: Scaffold(
         backgroundColor: bg,
         extendBodyBehindAppBar: true,
         appBar: AppBar(
           title: Text(
-            "الإشعارات",
+            UiL10n.t(context, "الإشعارات"),
             style: GoogleFonts.cairo(fontWeight: FontWeight.w900, color: textColor),
           ),
           backgroundColor: Colors.transparent,
@@ -116,13 +117,13 @@ class _NotificationSettingsPageEnhancedState extends State<NotificationSettingsP
             physics: const BouncingScrollPhysics(),
             children: [
               // Basic Notifications
-              _buildSectionHeader("الإشعارات الأساسية", Icons.notifications_rounded, primary, textColor),
+              _buildSectionHeader(UiL10n.t(context, "الإشعارات الأساسية"), Icons.notifications_rounded, primary, textColor),
               const SizedBox(height: 12),
               _buildNotifCard(
                 icon: Icons.menu_book_rounded,
                 iconColor: const Color(0xFF1B8A6B),
-                title: "تذكير الختمة",
-                subtitle: "تذكير يومي بورد القراءة",
+                title: UiL10n.t(context, "تذكير الختمة"),
+                subtitle: UiL10n.t(context, "تذكير يومي بورد القراءة"),
                 enabled: _khatmaEnabled,
                 time: _khatmaTime,
                 cardBg: cardBg,
@@ -152,8 +153,8 @@ class _NotificationSettingsPageEnhancedState extends State<NotificationSettingsP
               _buildNotifCard(
                 icon: Icons.auto_awesome_rounded,
                 iconColor: const Color(0xFFC18D3E),
-                title: "آية اليوم",
-                subtitle: "آية عشوائية يومياً مع تفسيرها",
+                title: UiL10n.t(context, "آية اليوم"),
+                subtitle: UiL10n.t(context, "آية عشوائية يومياً مع تفسيرها"),
                 enabled: _dailyVerseEnabled,
                 time: _dailyVerseTime,
                 cardBg: cardBg,
@@ -183,8 +184,8 @@ class _NotificationSettingsPageEnhancedState extends State<NotificationSettingsP
               _buildNotifCard(
                 icon: Icons.wb_sunny_rounded,
                 iconColor: const Color(0xFFFF9800),
-                title: "أذكار الصباح",
-                subtitle: "تذكير بأذكار الصباح يومياً",
+                title: UiL10n.t(context, "أذكار الصباح"),
+                subtitle: UiL10n.t(context, "تذكير بأذكار الصباح يومياً"),
                 enabled: _morningAzkarEnabled,
                 time: _morningAzkarTime,
                 cardBg: cardBg,
@@ -214,8 +215,8 @@ class _NotificationSettingsPageEnhancedState extends State<NotificationSettingsP
               _buildNotifCard(
                 icon: Icons.nights_stay_rounded,
                 iconColor: const Color(0xFF5C6BC0),
-                title: "أذكار المساء",
-                subtitle: "تذكير بأذكار المساء يومياً",
+                title: UiL10n.t(context, "أذكار المساء"),
+                subtitle: UiL10n.t(context, "تذكير بأذكار المساء يومياً"),
                 enabled: _eveningAzkarEnabled,
                 time: _eveningAzkarTime,
                 cardBg: cardBg,
@@ -252,8 +253,8 @@ class _NotificationSettingsPageEnhancedState extends State<NotificationSettingsP
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(
-                  "تم إرسال إشعار تجريبي ✅",
-                  textDirection: TextDirection.rtl,
+                  UiL10n.t(context, "تم إرسال إشعار تجريبي ✅"),
+                  textDirection: UiL10n.rtl(context),
                   style: GoogleFonts.cairo(fontWeight: FontWeight.w800),
                 ),
                 backgroundColor: primary,
@@ -265,7 +266,7 @@ class _NotificationSettingsPageEnhancedState extends State<NotificationSettingsP
           backgroundColor: primary,
           icon: const Icon(Icons.notifications_active_rounded, color: Colors.white),
           label: Text(
-            "جرب الإشعار",
+            UiL10n.t(context, "جرب الإشعار"),
             style: GoogleFonts.cairo(fontWeight: FontWeight.w900, color: Colors.white),
           ),
         ),

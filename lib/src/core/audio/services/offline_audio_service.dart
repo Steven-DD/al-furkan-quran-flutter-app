@@ -452,6 +452,12 @@ class OfflineAudioService {
         r.style ?? "default",
       );
 
+  /// Public view of the per-surah directory for the bundle seeder.
+  static String surahDirFor(ReciterInfoModel r, int surahNumber) => p.join(
+        _reciterDir(r),
+        surahNumber.toString().padLeft(3, '0'),
+      );
+
   static String _surahDir(ReciterInfoModel r, int surahNumber) => p.join(
         _reciterDir(r),
         surahNumber.toString().padLeft(3, '0'),

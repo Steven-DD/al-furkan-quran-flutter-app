@@ -2024,6 +2024,30 @@ abstract class AppLocalizations {
   /// **'When enabled, the Quran ayah will automatically scroll in sync with the audio recitation.'**
   String get scrollWithRecitationDesc;
 
+  /// No description provided for @paragraphMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Paragraph reading'**
+  String get paragraphMode;
+
+  /// No description provided for @paragraphModeOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah by ayah (no merging)'**
+  String get paragraphModeOff;
+
+  /// No description provided for @paragraphModeAyahs.
+  ///
+  /// In en, this message translates to:
+  /// **'Merged every {n} ayahs'**
+  String paragraphModeAyahs(int n);
+
+  /// No description provided for @paragraphModePage.
+  ///
+  /// In en, this message translates to:
+  /// **'Merged per mushaf page'**
+  String get paragraphModePage;
+
   /// No description provided for @configuration.
   ///
   /// In en, this message translates to:

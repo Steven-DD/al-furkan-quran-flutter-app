@@ -1,8 +1,9 @@
+import "package:al_furkan/src/utils/ui_l10n.dart";
 Map<String, List<Map<String, dynamic>>> tafsirInformationWithScore = {
   "arabic": [
     {
       "language": "Arabic",
-      "name": "تفسير البغوي",
+      "name": UiL10n.tStatic("تفسير البغوي"),
       "totalAyahs": 6236,
       "hasTafsir": 6236,
       "score": 100,
@@ -11,7 +12,7 @@ Map<String, List<Map<String, dynamic>>> tafsirInformationWithScore = {
     },
     {
       "language": "Arabic",
-      "name": "تفسير السعدي",
+      "name": UiL10n.tStatic("تفسير السعدي"),
       "totalAyahs": 6236,
       "hasTafsir": 6236,
       "score": 100,
@@ -20,7 +21,7 @@ Map<String, List<Map<String, dynamic>>> tafsirInformationWithScore = {
     },
     {
       "language": "Arabic",
-      "name": "التفسير الميسر",
+      "name": UiL10n.tStatic("التفسير الميسر"),
       "totalAyahs": 6236,
       "hasTafsir": 6236,
       "score": 100,
@@ -29,7 +30,7 @@ Map<String, List<Map<String, dynamic>>> tafsirInformationWithScore = {
     },
     {
       "language": "Arabic",
-      "name": "تفسير الطبري",
+      "name": UiL10n.tStatic("تفسير الطبري"),
       "totalAyahs": 6236,
       "hasTafsir": 6236,
       "score": 100,
@@ -38,7 +39,7 @@ Map<String, List<Map<String, dynamic>>> tafsirInformationWithScore = {
     },
     {
       "language": "Arabic",
-      "name": "المختصر في تفسير القرآن الكريم",
+      "name": UiL10n.tStatic("المختصر في تفسير القرآن الكريم"),
       "totalAyahs": 6236,
       "hasTafsir": 6236,
       "score": 100,
@@ -47,7 +48,7 @@ Map<String, List<Map<String, dynamic>>> tafsirInformationWithScore = {
     },
     {
       "language": "Arabic",
-      "name": "السراج في بيان غريب القرآن",
+      "name": UiL10n.tStatic("السراج في بيان غريب القرآن"),
       "totalAyahs": 6236,
       "hasTafsir": 6236,
       "score": 100,
@@ -56,7 +57,7 @@ Map<String, List<Map<String, dynamic>>> tafsirInformationWithScore = {
     },
     {
       "language": "Arabic",
-      "name": "تفسير القرطبي",
+      "name": UiL10n.tStatic("تفسير القرطبي"),
       "totalAyahs": 6236,
       "hasTafsir": 6236,
       "score": 100,
@@ -65,7 +66,7 @@ Map<String, List<Map<String, dynamic>>> tafsirInformationWithScore = {
     },
     {
       "language": "Arabic",
-      "name": "تفسير ابن كثير",
+      "name": UiL10n.tStatic("تفسير ابن كثير"),
       "totalAyahs": 6236,
       "hasTafsir": 6236,
       "score": 100,
@@ -76,7 +77,7 @@ Map<String, List<Map<String, dynamic>>> tafsirInformationWithScore = {
   "persian": [
     {
       "language": "Persian",
-      "name": "المختصر فی تفسیر قرآن کریم",
+      "name": UiL10n.tStatic("المختصر فی تفسیر قرآن کریم"),
       "totalAyahs": 6236,
       "hasTafsir": 6236,
       "score": 100,
@@ -85,7 +86,7 @@ Map<String, List<Map<String, dynamic>>> tafsirInformationWithScore = {
     },
     {
       "language": "Persian",
-      "name": "تفسیر ابن کثیر - فارسی",
+      "name": UiL10n.tStatic("تفسیر ابن کثیر - فارسی"),
       "totalAyahs": 6236,
       "hasTafsir": 6236,
       "score": 100,
@@ -252,7 +253,7 @@ Map<String, List<Map<String, dynamic>>> tafsirInformationWithScore = {
   "kurdish": [
     {
       "language": "Kurdish",
-      "name": "تەفسیری کوردی ڕێبەر",
+      "name": UiL10n.tStatic("تەفسیری کوردی ڕێبەر"),
       "totalAyahs": 6236,
       "hasTafsir": 6236,
       "score": 100,
@@ -296,7 +297,7 @@ Map<String, List<Map<String, dynamic>>> tafsirInformationWithScore = {
   "urdu": [
     {
       "language": "Urdu",
-      "name": "تفسیر بیان القرآن",
+      "name": UiL10n.tStatic("تفسیر بیان القرآن"),
       "totalAyahs": 6236,
       "hasTafsir": 6236,
       "score": 100,
@@ -305,7 +306,7 @@ Map<String, List<Map<String, dynamic>>> tafsirInformationWithScore = {
     },
     {
       "language": "Urdu",
-      "name": "تفسیر السعدی - اردو",
+      "name": UiL10n.tStatic("تفسیر السعدی - اردو"),
       "totalAyahs": 6236,
       "hasTafsir": 6236,
       "score": 100,
@@ -314,7 +315,7 @@ Map<String, List<Map<String, dynamic>>> tafsirInformationWithScore = {
     },
     {
       "language": "Urdu",
-      "name": "تذکیر القرآن (مولانا وحید الدین خان)",
+      "name": UiL10n.tStatic("تذکیر القرآن (مولانا وحید الدین خان)"),
       "totalAyahs": 6236,
       "hasTafsir": 6236,
       "score": 100,
@@ -323,7 +324,7 @@ Map<String, List<Map<String, dynamic>>> tafsirInformationWithScore = {
     },
     {
       "language": "Urdu",
-      "name": "تفسیر ابن کثیر - اردو",
+      "name": UiL10n.tStatic("تفسیر ابن کثیر - اردو"),
       "totalAyahs": 6236,
       "hasTafsir": 6236,
       "score": 100,
@@ -332,7 +333,7 @@ Map<String, List<Map<String, dynamic>>> tafsirInformationWithScore = {
     },
     {
       "language": "Urdu",
-      "name": "تفسیر القرطبی - اردو",
+      "name": UiL10n.tStatic("تفسیر القرطبی - اردو"),
       "totalAyahs": 6236,
       "hasTafsir": 6236,
       "score": 100,
@@ -341,7 +342,7 @@ Map<String, List<Map<String, dynamic>>> tafsirInformationWithScore = {
     },
     {
       "language": "Urdu",
-      "name": "معارف القرآن - اردو",
+      "name": UiL10n.tStatic("معارف القرآن - اردو"),
       "totalAyahs": 6236,
       "hasTafsir": 6236,
       "score": 100,
@@ -551,7 +552,7 @@ Map<String, List<Map<String, dynamic>>> tafsirInformationWithScore = {
   "pashto": [
     {
       "language": "Pashto",
-      "name": "تفسير ابن کثير - پښتو",
+      "name": UiL10n.tStatic("تفسير ابن کثير - پښتو"),
       "totalAyahs": 6236,
       "hasTafsir": 6236,
       "score": 100,

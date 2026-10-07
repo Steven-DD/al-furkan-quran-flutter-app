@@ -58,7 +58,7 @@ dependencies:
   screenshot: ^3.0.0
   device_info_plus: ^12.1.0
   package_info_plus: ^9.0.0
-  simple_icons: ^14.6.1
+  simple_icons: ^16.23.0
   uuid: ^4.5.1
   flex_color_picker: ^3.7.1
   awesome_notifications: ^0.11.0
@@ -100,7 +100,6 @@ dependencies:
 
   timeago: ^3.7.1
   googleapis_auth: ^1.6.0
-  google_sign_in: ^7.2.0
 
 
 dev_dependencies:
@@ -121,6 +120,10 @@ dev_dependencies:
 dependency_overrides:
   flutter_compass_v2:
     path: packages/flutter_compass_v2_patch
+  # flutter_html 3.0.0 imports the internal query_selector of package:html,
+  # whose `matches` API was removed in html 0.15.6+. Pin the last compatible
+  # version until the app moves off flutter_html.
+  html: 0.15.5
 
 msix_config:
   display_name: "Quran's Tafsir, Audio and Prayer"
@@ -154,9 +157,12 @@ flutter:
     - assets/dev/dev image.jpg
     - assets/wahy/json/azkar.json
     - assets/wahy/json/Tafseer_Al_Saddi.json
+    - assets/wahy/preinstalled/
+    - assets/audio_bundled/
     - assets/quran_script/
     - assets/meta_data/
     - assets/fonts/google_fonts/
+    - assets/preinstalled_translations/
 
   fonts:
     - family: QPC_Hafs

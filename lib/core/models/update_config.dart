@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 // ─────────────────────────────────────────────────────────────
 // DIALOG STYLE ENUM
@@ -35,7 +36,7 @@ enum DialogStyle {
 /// Fully customizable update dialog configuration that the admin
 /// can modify in real-time through the Update Manager screen.
 class UpdateConfig {
-  const UpdateConfig({
+  UpdateConfig({
     this.isEnabled = false,
     this.isForce = false,
     this.currentVersion = '1.0.0',
@@ -92,7 +93,7 @@ class UpdateConfig {
       isForce: data['isForce'] as bool? ?? false,
       currentVersion: data['currentVersion'] as String? ?? '1.0.0',
       minRequiredVersion: data['minRequiredVersion'] as String? ?? '1.0.0',
-      title: data['title'] as String? ?? 'تحديث جديد متاح',
+      title: data['title'] as String? ?? UiL10n.tStatic('تحديث جديد متاح'),
       description: data['description'] as String? ?? '',
       changelogItems: _parseStringList(data['changelogItems']),
       storeUrl: data['storeUrl'] as String? ?? '',
