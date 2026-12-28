@@ -236,12 +236,6 @@ Future<Widget> buildConfiguredApp() async {
         );
       }),
     );
-    // Home-widget refresh (automatically skipped on Android emulators inside
-    // AyahOfTheDayService.updateWidget to avoid software-rasterizer SIGSEGV).
-    unawaited(
-      AyahOfTheDayService.updateWidget(forceRefresh: true).catchError((_) {}),
-    );
-
     return MyApp(
       initialLocale: bootstrapSnapshot.initialLocale,
       locationQiblaPrayerDataState: bootstrapSnapshot.locationState,
@@ -411,6 +405,10 @@ class _UsageTimeTrackerState extends State<_UsageTimeTracker>
       _checkPendingSunnahPage();
       _setupHomeWidgetDeepLinks();
       _connectSleepTimerAndRepeat();
+      // Delay offscreen home-widget rendering until the engine/surface is ready.
+      Future.delayed(const Duration(seconds: 2), () {
+        AyahOfTheDayService.updateWidget(forceRefresh: true).catchError((_) {});
+      });
     });
   }
 

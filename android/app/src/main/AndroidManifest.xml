@@ -89,7 +89,8 @@
             android:value="2"/>
         <receiver
             android:name="com.readapp.quran.AyahWidgetProvider"
-            android:exported="false">
+            android:label="@string/widget_ayah_label"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="es.antonborri.home_widget.action.WIDGET_UPDATE" />
@@ -101,7 +102,8 @@
         <!-- Lock Screen / Mini Word Widget -->
         <receiver
             android:name="com.readapp.quran.WordWidgetProvider"
-            android:exported="false">
+            android:label="@string/widget_word_label"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="es.antonborri.home_widget.action.WIDGET_UPDATE" />
@@ -114,7 +116,8 @@
         <!-- Prayer Widget -->
         <receiver
             android:name="com.readapp.quran.PrayerWidgetProvider"
-            android:exported="false">
+            android:label="@string/widget_prayer_label"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="es.antonborri.home_widget.action.WIDGET_UPDATE" />

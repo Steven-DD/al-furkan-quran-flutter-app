@@ -205,7 +205,7 @@ class PremiumWidgetDesign extends StatelessWidget {
                 child: AutoSizeText(
                   ayahText,
                   textAlign: TextAlign.center,
-                  textDirection: UiL10n.rtl(context),
+                  textDirection: TextDirection.rtl,
                   minFontSize: 28,
                   maxFontSize: (70 * fontSizeMultiplier).roundToDouble(),
                   maxLines: 3,

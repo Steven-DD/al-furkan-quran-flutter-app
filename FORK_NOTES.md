@@ -51,6 +51,20 @@
 - **默认经注仍是萨阿德**：老设备上 `selected_tafsir_list` 已存在（早期自动写入萨阿德），"key 不存在才自动选择"的逻辑不会覆盖。新增迁移 v2（flag `preinstalled_zh_tafsir_default_v2`）：中文界面且选中列表含萨阿德默认、不含中文注解时，将《古兰经简明注解》插到首位（萨阿德保留可选）。
 - **经注丢失/标点错乱**：QUL 中文经注值结构为 `{"text": ...}`，而 mushaf 内嵌经注面板读 `["t"]`（全屏阅读器读 `["text"]`）→ 内嵌面板为空。清洗工具 `tools/clean_zh_tafsir.dart`：转双键格式 `{"t":..., "text":...}`；去除每节开头的分句残留顿号；孤立引号清理；半角标点邻接中文时转全角（数字间的半角逗号保留）。6236 节全覆盖，可疑标记清零。
 
+## 0h. Android 桌面小组件导出修复与中文化预览
+
+- **根因定位**：`AndroidManifest.xml` 中 3 个 `AppWidgetProvider` `<receiver>`（`AyahWidgetProvider`、`WordWidgetProvider`、`PrayerWidgetProvider`）均误设 `android:exported="false"`，导致系统 `AppWidgetService` 与桌面选择器完全无法发现小组件。
+- **Android 端修复**：
+  - `AndroidManifest.xml`：全部 3 个小组件 `<receiver>` 改为 `android:exported="true"`，并补充中文 `android:label`。
+  - `res/values/strings.xml`：更新 `app_name` 为「古兰经诵读」，补齐「每日经文」「每日赞词（精简）」「礼拜时间」及对应描述文案。
+  - 新增 `res/drawable/widget_preview_bg.xml` 与 3 套 RemoteViews 预览布局（`ayah_widget_preview.xml`、`word_widget_preview.xml`、`prayer_widget_preview.xml`），更新 `res/xml/*_widget_provider.xml` 与 `res/layout/*_widget.xml`（`scaleType="fitCenter"` 防圆角/边缘裁切，收紧赞词与礼拜时间预览字号与边距，防止系统大字号下换行截断）。
+  - 更新 3 个 Kotlin `*WidgetProvider.kt`：增加 `inSampleSize` 安全降采样（上限 1200px，避免 `RemoteViews` Binder 超限）、无渲染图时回退到对应中文预览卡片、`WordWidgetProvider` 补齐 `word_url` 深链跳转。
+- **Flutter 端修复**：
+  - `ayah_of_the_day_service.dart`：移除模拟器跳过渲染守卫；在 `updateWidget()` 开头从 `SharedPreferences` 同步 `UiL10n.zhEnabled` 并调用 `loadMetaSurah()`（修复 WorkManager 后台 isolate 默认阿语且章名表为空导致显示 `سورة سورة 84` 的问题）；修复 `_getRandomZekr()` 阿语分类匹配 bug；中文拜功时间改为 24h `HH:mm`；`isDarkTheme` 改取 `themeById().isDark`；安全下调离屏渲染 `pixelRatio`（1.0/1.0/1.5）并传 `qualifiedAndroidName`。
+  - `main.dart`：将启动刷新移入首帧后延迟 2s 执行，确保引擎与表面已就绪。
+  - `premium_widget_design.dart` / `zekr_mini_widget_design.dart`：经文与赞词阿语原文锁定 `TextDirection.rtl`（清理未用导入）；`prayer_widget_design.dart` 在未定位时展示中文提示而非空白卡片。
+- **验证结果**：`flutter analyze --no-pub` **0 error**（16 条既有 warning）；`flutter test --no-pub` **62 通过 / 0 失败**；Android 17（`test37`）`dumpsys appwidget` 成功注册 3 个 provider；桌面微件选择器可见「古兰经诵读 · 3 个微件」且 3 张预览卡片完整清晰；添加「每日经文」到桌面后实测显示中文标题（如 `火焰 · 第 1 节`）与阿语经文，logcat 无崩溃或异常。
+
 ## 0g. 全可见区域精细化中文本地化与风格统一
 
 对全部一级/二级页面、弹窗、系统通知栏、音频媒体栏与桌面小组件进行全面扫尾排查与风格统一：

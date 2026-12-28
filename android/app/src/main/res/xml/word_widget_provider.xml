@@ -10,7 +10,7 @@
     android:maxResizeHeight="140dp"
     android:updatePeriodMillis="0"
     android:initialLayout="@layout/word_widget"
-    android:previewLayout="@layout/word_widget"
+    android:previewLayout="@layout/word_widget_preview"
     android:resizeMode="horizontal|vertical"
     android:widgetCategory="home_screen|keyguard"
-    android:description="@string/app_name" />
+    android:description="@string/widget_word_desc" />

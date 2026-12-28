@@ -123,6 +123,18 @@ class PrayerWidgetDesign extends StatelessWidget {
         }).toList(),
       );
     }
-    return const SizedBox.shrink();
+    if (prayerDisplayMode == "none") {
+      return const SizedBox.shrink();
+    }
+    return Text(
+      UiL10n.zhEnabled ? "请先在应用内设置礼拜定位" : "يرجى تحديد الموقع لمواقيت الصلاة",
+      textAlign: TextAlign.center,
+      style: TextStyle(
+        fontFamily: "NotoSans",
+        fontSize: 28,
+        fontWeight: FontWeight.w500,
+        color: surahColor,
+      ),
+    );
   }
 }

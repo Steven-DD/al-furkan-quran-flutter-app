@@ -1,8 +1,6 @@
 import "package:al_furkan/src/resources/quran_resources/meaning_of_surah.dart";
-import 'dart:io';
 import 'dart:math';
 import 'dart:convert';
-import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/services.dart';
 import 'package:home_widget/home_widget.dart';
 import 'package:qcf_quran/qcf_quran.dart' hide getSurahName, getSurahNameArabic;
@@ -41,20 +39,6 @@ class AyahOfTheDayService {
   static const String androidWidgetName = 'AyahWidgetProvider';
   static const String periodicTaskName = "updateAyahWidgetTask";
 
-  static bool? _cachedIsAndroidEmulator;
-
-  static Future<bool> _isAndroidEmulator() async {
-    if (!Platform.isAndroid) return false;
-    if (_cachedIsAndroidEmulator != null) return _cachedIsAndroidEmulator!;
-    try {
-      final info = await DeviceInfoPlugin().androidInfo;
-      _cachedIsAndroidEmulator = !info.isPhysicalDevice;
-    } catch (_) {
-      _cachedIsAndroidEmulator = false;
-    }
-    return _cachedIsAndroidEmulator!;
-  }
-
   static const Map<String, List<String>> _categoryAyahs = {
     "sabr": ["2:153", "2:155", "3:200", "8:46", "39:10", "11:115", "16:127", "40:55", "76:24", "20:130"],
     "rahmah": ["39:53", "7:156", "2:163", "6:12", "6:54", "40:7", "17:24", "23:109", "12:87", "21:107"],
@@ -86,12 +70,12 @@ class AyahOfTheDayService {
       
       List<dynamic> filteredAzkar = azkarList;
       if (category != null && category != 'random') {
-        final categoryMap = {
-          'morning': UiL10n.tStatic('أذكار الصباح'),
-          'evening': UiL10n.tStatic('أذكار المساء'),
-          'sleep': UiL10n.tStatic('أذكار النوم'),
-          'wakeup': UiL10n.tStatic('أذكار الاستيقاظ من النوم'),
-          'prayer': UiL10n.tStatic('أذكار الصلاة'),
+        const categoryMap = {
+          'morning': 'أذكار الصباح',
+          'evening': 'أذكار المساء',
+          'sleep': 'أذكار النوم',
+          'wakeup': 'أذكار الاستيقاظ من النوم',
+          'prayer': 'أذكار الصلاة',
         };
         final categoryName = categoryMap[category] ?? category;
         filteredAzkar = azkarList.where((z) => z['category'] == categoryName).toList();
@@ -99,10 +83,15 @@ class AyahOfTheDayService {
       
       if (filteredAzkar.isEmpty) return null;
       final randomZekr = filteredAzkar[Random().nextInt(filteredAzkar.length)];
+      final rawCategory = (randomZekr['category'] as String? ?? '').trim();
+      final localizedCategory = UiL10n.tStatic(rawCategory);
+      final description = (randomZekr['description'] as String? ?? '').trim();
       
       return {
         'text': randomZekr['zekr'] as String,
-        'reference': '${randomZekr['category']} - ${randomZekr['description'] ?? ''}',
+        'reference': description.isEmpty
+            ? localizedCategory
+            : '$localizedCategory - $description',
         'count': randomZekr['count'] as String? ?? '1',
       };
     } catch (e) {
@@ -161,12 +150,15 @@ class AyahOfTheDayService {
       
       String formatTime(DateTime? time) {
         if (time == null) return UiL10n.zhEnabled ? "00:00" : "٠٠:٠٠";
+        if (UiL10n.zhEnabled) {
+          return DateFormat('HH:mm', 'en').format(time);
+        }
         final f = DateFormat('hh:mm a', 'en'); // en layout so we can format AM/PM manually 
         String raw = f.format(time);
         raw = raw
             .replaceAll("AM", UiL10n.tStatic("ص"))
             .replaceAll("PM", UiL10n.tStatic("م"));
-        return UiL10n.zhEnabled ? raw : _toArabicDigits(raw);
+        return _toArabicDigits(raw);
       }
 
       final prayerNames = {
@@ -215,10 +207,10 @@ class AyahOfTheDayService {
   }
 
   static Future<void> updateWidget({bool forceRefresh = false}) async {
-    if (await _isAndroidEmulator()) {
-      debugPrint("Skipping home widget render on Android emulator.");
-      return;
-    }
+    final prefs = await SharedPreferences.getInstance();
+    final savedLang = prefs.getString("selectedLanguageCode");
+    UiL10n.zhEnabled = savedLang == null ? true : savedLang == "zh";
+    await loadMetaSurah();
     await HomeWidget.setAppGroupId(appGroupId);
     final box = Hive.box("user");
     
@@ -323,7 +315,7 @@ class AyahOfTheDayService {
     }
 
     final String selectedContentType = box.get("widget_content_type", defaultValue: "quran");
-    final bool isDarkTheme = widgetTheme.contains("dark") || widgetTheme == "midnight_ocean" || widgetTheme == "graphite_glass";
+    final bool isDarkTheme = PremiumWidgetDesign.themeById(widgetTheme).isDark;
     final double fontSizeMultiplier = box.get("widget_font_size", defaultValue: 1.0) as double;
 
     debugPrint("Background Fetch: Rendering widget images and executing...");
@@ -342,7 +334,7 @@ class AyahOfTheDayService {
       await HomeWidget.renderFlutterWidget(
         widgetPreview,
         logicalSize: PremiumWidgetDesign.canvasSize,
-        pixelRatio: 2.2,
+        pixelRatio: 1.0,
         key: 'ayah_image',
       );
     } catch (e) {
@@ -362,7 +354,7 @@ class AyahOfTheDayService {
       await HomeWidget.renderFlutterWidget(
         prayerPreview,
         logicalSize: PrayerWidgetDesign.canvasSize,
-        pixelRatio: 2.2,
+        pixelRatio: 1.0,
         key: 'prayer_image',
       );
     } catch (e) {
@@ -383,7 +375,7 @@ class AyahOfTheDayService {
       await HomeWidget.renderFlutterWidget(
         miniPreview,
         logicalSize: ZekrMiniWidgetDesign.canvasSize,
-        pixelRatio: 2.2,
+        pixelRatio: 1.5,
         key: 'word_image',
       );
     } catch (e) {
@@ -393,16 +385,19 @@ class AyahOfTheDayService {
     await HomeWidget.updateWidget(
       name: androidWidgetName,
       androidName: androidWidgetName,
+      qualifiedAndroidName: 'com.readapp.quran.AyahWidgetProvider',
     );
     
     await HomeWidget.updateWidget(
       name: 'WordWidgetProvider',
       androidName: 'WordWidgetProvider',
+      qualifiedAndroidName: 'com.readapp.quran.WordWidgetProvider',
     );
 
     await HomeWidget.updateWidget(
       name: 'PrayerWidgetProvider',
       androidName: 'PrayerWidgetProvider',
+      qualifiedAndroidName: 'com.readapp.quran.PrayerWidgetProvider',
     );
   }
 
