@@ -71,6 +71,9 @@
   - 11 个活跃文件中的 **183 处 `GoogleFonts.cairo(...)`** 全部替换为 `TextStyle(fontFamily: 'NotoSans', ...)` 并清理未用 `google_fonts` 导入（保留拜功/朝向页数字等宽字体 `dmMono`）。
   - 4 个桌面小组件文件与圣训分享默认字体由 `'Cairo*'` 统一为 `'NotoSans'`（保留全部古兰经阿语字体与可选分享卡片字体列表）。
 - **验证结果**：`flutter analyze --no-pub` **0 error**；`flutter test --no-pub` **62 通过 / 0 失败**；Android 17（`test37`）release APK 构建成功（`v1.4.0`），首屏/抽屉/索引/逐节经注/圣训双 Tab/设置/关于截图验收通过，logcat 无崩溃或异常。
+- **收尾精修**：
+  - 「关于」页（`about_the_app.dart`）：按要求移除「应用特色」及以下全部内容（致谢/开发者卡片/页脚），仅保留应用图标、居中标题「古兰经诵读」、版本号、「应用寄语」与「开源代码」入口，并清理未使用的 `l10n` 引用。
+  - 114 章中文名统一为简体（`surah_name_localization.json` 与 `surah_meaning_localization.json`）：修正「开端章→开端」「百震→地震」「竞赛富遮→竞赛富庶」3 处笔误，并将繁体主标题全部替换为简体；`surah_list_view.dart` 在副标题与主标题相同时隐藏重复副标题。
 
 ## 0e. 乱码修复 + 界面方向 LTR（真机反馈）
 

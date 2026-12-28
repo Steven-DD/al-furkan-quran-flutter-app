@@ -107,6 +107,9 @@ class _SurahListViewState extends State<SurahListView> {
                 );
               }
               final surahIndex = index - 1;
+              final surahId = filteredSurah[surahIndex].id;
+              final surahName = getSurahName(context, surahId);
+              final surahMeaning = getSurahMeaning(context, surahId);
 
               return Padding(
                 padding: const EdgeInsets.only(top: 5, right: 5, left: 5),
@@ -124,8 +127,8 @@ class _SurahListViewState extends State<SurahListView> {
                     final onOpen = widget.onOpenLocation;
                     if (onOpen != null) {
                       onOpen(
-                        qcf.getPageNumber(filteredSurah[surahIndex].id, 1),
-                        "${filteredSurah[surahIndex].id}:1",
+                        qcf.getPageNumber(surahId, 1),
+                        "$surahId:1",
                       );
                       return;
                     }
@@ -133,9 +136,9 @@ class _SurahListViewState extends State<SurahListView> {
                       context,
                       WahyPageRoute(
                         page: QuranScriptView(
-                              startKey: "${filteredSurah[surahIndex].id}:1",
+                              startKey: "$surahId:1",
                               endKey:
-                                  "${filteredSurah[surahIndex].id}:${filteredSurah[surahIndex].versesCount}",
+                                  "$surahId:${filteredSurah[surahIndex].versesCount}",
                             ),
                       ),
                     );
@@ -152,7 +155,7 @@ class _SurahListViewState extends State<SurahListView> {
                       children: [
                         getIndexNumberWidget(
                           context,
-                          filteredSurah[surahIndex].id,
+                          surahId,
                           textColor: textColor,
                           height: 40,
                           width: 40,
@@ -176,10 +179,7 @@ class _SurahListViewState extends State<SurahListView> {
                                 ),
                                 const Gap(3),
                                 Text(
-                                  getSurahName(
-                                    context,
-                                    filteredSurah[surahIndex].id,
-                                  ),
+                                  surahName,
                                   style: TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w500,
@@ -188,16 +188,19 @@ class _SurahListViewState extends State<SurahListView> {
                                 ),
                               ],
                             ),
-                            const Gap(5),
-                            Text(
-                              getSurahMeaning(context, filteredSurah[surahIndex].id),
-                              style: TextStyle(
-                                color:
-                                    brightness == Brightness.light
-                                        ? Colors.grey.shade600
-                                        : Colors.grey.shade400,
+                            if (surahMeaning.isNotEmpty &&
+                                surahMeaning != surahName) ...[
+                              const Gap(5),
+                              Text(
+                                surahMeaning,
+                                style: TextStyle(
+                                  color:
+                                      brightness == Brightness.light
+                                          ? Colors.grey.shade600
+                                          : Colors.grey.shade400,
+                                ),
                               ),
-                            ),
+                            ],
                           ],
                         ),
                         const Spacer(),
