@@ -402,7 +402,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                         Text(
                           UiL10n.t(
                             context,
-                            "البوصلة الإلكترونية قد تحتوي على أخطاء",
+                            UiL10n.t(context, "البوصلة الإلكترونية قد تحتوي على أخطاء"),
                           ),
                           style: GoogleFonts.cairo(
                             fontSize: 13,
@@ -426,7 +426,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
-                      "• لا تعتمد عليها بشكل كامل في تحديد اتجاه القبلة",
+                      UiL10n.t(context, "• لا تعتمد عليها بشكل كامل في تحديد اتجاه القبلة"),
                       style: GoogleFonts.cairo(
                         fontSize: 12,
                         height: 1.7,
@@ -438,7 +438,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                     Text(
                       UiL10n.t(
                         context,
-                        "• استخدم وسائل أخرى للتأكد من الاتجاه الصحيح",
+                        UiL10n.t(context, "• استخدم وسائل أخرى للتأكد من الاتجاه الصحيح"),
                       ),
                       style: GoogleFonts.cairo(
                         fontSize: 12,
@@ -449,7 +449,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                     ),
                     const Gap(6),
                     Text(
-                      "• سيتم تحسين الدقة في التحديثات القادمة إن شاء الله، إن كان لإدريس عُمر في الدنيا",
+                      UiL10n.t(context, "• سيتم تحسين الدقة في التحديثات القادمة إن شاء الله، إن كان لإدريس عُمر في الدنيا"),
                       style: GoogleFonts.cairo(
                         fontSize: 12,
                         height: 1.7,
@@ -966,7 +966,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
               const Gap(12),
               Expanded(
                 child: Text(
-                  "تم تحسين البوصلة بخوارزميات متقدمة لأفضل دقة وسرعة استجابة",
+                  UiL10n.t(context, "تم تحسين البوصلة بخوارزميات متقدمة لأفضل دقة وسرعة استجابة"),
                   style: GoogleFonts.cairo(
                     fontSize: 12,
                     height: 1.6,

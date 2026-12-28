@@ -31,7 +31,7 @@
   },
   {
     "file": "lib/src/core/unified_quran_settings/quran_settings_bottom_sheet.dart",
-    "line": 1136,
+    "line": 1204,
     "literal": "مخصصة ${i + 1}"
   },
   {
@@ -55,28 +55,23 @@
     "literal": "تم الانتهاء من ${widget.categoryName}"
   },
   {
-    "file": "lib/src/screen/azkar/azkar_share_screen.dart",
-    "line": 628,
-    "literal": "حصل خطأ: $e"
-  },
-  {
     "file": "lib/src/screen/collections/collection_content_view.dart",
-    "line": 175,
+    "line": 176,
     "literal": "$surahName: الآية $verseNum"
   },
   {
     "file": "lib/src/screen/mushaf/index/aya_index_page.dart",
-    "line": 215,
+    "line": 249,
     "literal": "$surahName: الآية $verseText"
   },
   {
     "file": "lib/src/screen/mushaf/index/aya_index_page.dart",
-    "line": 332,
+    "line": 377,
     "literal": "$surahName: الآية $verseNumber"
   },
   {
     "file": "lib/src/screen/mushaf/mushaf_screen.dart",
-    "line": 1385,
+    "line": 1515,
     "literal": "الحزب ${localizedNumber(context, hizbNumber)}"
   },
   {
@@ -151,37 +146,37 @@
   },
   {
     "file": "lib/src/screen/qibla/qibla_direction.dart",
-    "line": 760,
+    "line": 786,
     "literal": "${_distanceToKaaba.toStringAsFixed(0)} كم"
   },
   {
     "file": "lib/src/screen/qibla/qibla_direction.dart",
-    "line": 1076,
+    "line": 1113,
     "literal": "منذ ${diff.inSeconds} ثانية"
   },
   {
     "file": "lib/src/screen/qibla/qibla_direction.dart",
-    "line": 1078,
+    "line": 1115,
     "literal": "منذ ${diff.inMinutes} دقيقة"
   },
   {
     "file": "lib/src/screen/qibla/qibla_direction.dart",
-    "line": 1080,
+    "line": 1117,
     "literal": "منذ ${diff.inHours} ساعة"
   },
   {
     "file": "lib/src/screen/qibla/qibla_direction.dart",
-    "line": 1204,
+    "line": 1236,
     "literal": "موقعك: $latitude, $longitude"
   },
   {
     "file": "lib/src/screen/quran_reader/widgets/surah_index_sheet.dart",
-    "line": 332,
+    "line": 333,
     "literal": "الجزء ${localizedNumber(context, juzNumber)}"
   },
   {
     "file": "lib/src/screen/quran_reader/widgets/surah_index_sheet.dart",
-    "line": 392,
+    "line": 393,
     "literal": "الحزب ${localizedNumber(context, hizbNumber)}"
   },
   {

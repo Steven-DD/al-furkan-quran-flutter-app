@@ -2,7 +2,6 @@
 // For 'text1 $x text2 ${y} text3' -> '${UiL10n.t(context, 'text1 ')}$x${UiL10n.t(context, ' text2 ')}$y...'
 // Also emits needed segment keys that are missing from the table.
 // Usage: dart run tools/ui_l10n_apply2.dart
-import "dart:convert";
 import "dart:io";
 
 final RegExp arabicRe = RegExp(r"[\u0600-\u06FF]");

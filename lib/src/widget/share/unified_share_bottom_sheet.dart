@@ -243,7 +243,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              "النص طويل جداً لإضافة تفسير — الصورة هتكون أكبر من المسموح",
+              UiL10n.t(context, "النص طويل جداً لإضافة تفسير — الصورة هتكون أكبر من المسموح"),
               textDirection: UiL10n.rtl(context),
             ),
             behavior: SnackBarBehavior.floating,
@@ -1393,8 +1393,8 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
                         ),
                       ),
                       subtitle: disabledSadi
-                          ? const Text(
-                              "مسموح لآية واحدة فقط (للمزيد، يرجى اختيار التفسير الميسر أو المشاركة كنص)",
+                          ? Text(
+                              UiL10n.t(context, "مسموح لآية واحدة فقط (للمزيد، يرجى اختيار التفسير الميسر أو المشاركة كنص)"),
                               style: TextStyle(color: Colors.redAccent, fontSize: 11),
                             )
                           : null,

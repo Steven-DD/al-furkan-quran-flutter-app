@@ -102,7 +102,7 @@ class QuranSettingsBottomSheet extends StatelessWidget {
                                       Text(
                                         UiL10n.t(
                                           context,
-                                          "تحكم في القراءة والمظهر",
+                                          UiL10n.t(context, "تحكم في القراءة والمظهر"),
                                         ),
                                         style: TextStyle(
                                           fontSize: 12.5,
@@ -163,7 +163,7 @@ class QuranSettingsBottomSheet extends StatelessWidget {
                                 title: UiL10n.t(context, "القراءة"),
                                 subtitle: UiL10n.t(
                                   context,
-                                  "تكبير الخط يوسّع الإحساس البصري للصفحة.",
+                                  UiL10n.t(context, "تكبير الخط يوسّع الإحساس البصري للصفحة."),
                                 ),
                                 icon: FluentIcons.text_font_size_24_regular,
                                 child: _SliderSettingCard(
@@ -186,7 +186,7 @@ class QuranSettingsBottomSheet extends StatelessWidget {
                                 title: UiL10n.t(context, "طريقة العرض"),
                                 subtitle: UiL10n.t(
                                   context,
-                                  "اختر كيف تظهر صفحات المصحف أثناء القراءة.",
+                                  UiL10n.t(context, "اختر كيف تظهر صفحات المصحف أثناء القراءة."),
                                 ),
                                 icon: FluentIcons.document_landscape_24_regular,
                                 child: _LayoutModeSection(
@@ -200,7 +200,7 @@ class QuranSettingsBottomSheet extends StatelessWidget {
                                 title: UiL10n.t(context, "خط القرآن"),
                                 subtitle: UiL10n.t(
                                   context,
-                                  "اختر خط عرض النص القرآني في وضع الآيات.",
+                                  UiL10n.t(context, "اختر خط عرض النص القرآني في وضع الآيات."),
                                 ),
                                 icon: FluentIcons.text_font_24_regular,
                                 child: _FontFamilySection(
@@ -214,7 +214,7 @@ class QuranSettingsBottomSheet extends StatelessWidget {
                                 title: UiL10n.t(context, "أدوات القراءة"),
                                 subtitle: UiL10n.t(
                                   context,
-                                  "كل مفتاح هنا ينعكس مباشرة داخل المصحف.",
+                                  UiL10n.t(context, "كل مفتاح هنا ينعكس مباشرة داخل المصحف."),
                                 ),
                                 icon: FluentIcons.book_open_24_regular,
                                 child: Column(
@@ -225,7 +225,7 @@ class QuranSettingsBottomSheet extends StatelessWidget {
                                       title: UiL10n.t(context, "أرقام الآيات"),
                                       subtitle: UiL10n.t(
                                         context,
-                                        "إظهار رموز أرقام الآيات وعلاماتها.",
+                                        UiL10n.t(context, "إظهار رموز أرقام الآيات وعلاماتها."),
                                       ),
                                       value: state.showVerseNumbers,
                                       onChanged: (value) => context
@@ -241,7 +241,7 @@ class QuranSettingsBottomSheet extends StatelessWidget {
                                       title: UiL10n.t(context, "زخرفة السورة"),
                                       subtitle: UiL10n.t(
                                         context,
-                                        "إظهار عنوان السورة في بداية الصفحة.",
+                                        UiL10n.t(context, "إظهار عنوان السورة في بداية الصفحة."),
                                       ),
                                       value: state.showSurahHeader,
                                       onChanged: (value) => context
@@ -256,11 +256,11 @@ class QuranSettingsBottomSheet extends StatelessWidget {
                                           .text_bullet_list_ltr_24_regular,
                                       title: UiL10n.t(
                                         context,
-                                        "معلومات الصفحة",
+                                        UiL10n.t(context, "معلومات الصفحة"),
                                       ),
                                       subtitle: UiL10n.t(
                                         context,
-                                        "اسم السورة والجزء والصفحة والحزب.",
+                                        UiL10n.t(context, "اسم السورة والجزء والصفحة والحزب."),
                                       ),
                                       value: state.showPageInfo,
                                       onChanged: (value) => context
@@ -275,7 +275,7 @@ class QuranSettingsBottomSheet extends StatelessWidget {
                                       title: UiL10n.t(context, "البسملة"),
                                       subtitle: UiL10n.t(
                                         context,
-                                        "إظهار البسملة في مواضعها المعتادة.",
+                                        UiL10n.t(context, "إظهار البسملة في مواضعها المعتادة."),
                                       ),
                                       value: state.showBasmala,
                                       onChanged: (value) => context

@@ -22,7 +22,7 @@ class DoublePageMushaf extends StatefulWidget {
   final void Function(int surah, int verse, TapDownDetails details)? onTapDown;
   final void Function(int surah, int verse)? onTap;
   final void Function(int surah, int verse, LongPressStartDetails details)?
-      onLongPressDown;
+  onLongPressDown;
   final void Function(int surah, int verse)? onLongPress;
   final void Function(int surah, int verse)? onLongPressUp;
   final void Function(int surah, int verse)? onLongPressCancel;
@@ -30,7 +30,8 @@ class DoublePageMushaf extends StatefulWidget {
   final ValueChanged<int>? onPageChanged;
   final bool pageBgIsDark;
 
-  const DoublePageMushaf({super.key, 
+  const DoublePageMushaf({
+    super.key,
     required this.controller,
     required this.initialPageNumber,
     required this.sp,
@@ -182,7 +183,7 @@ class ContinuousScrollMushaf extends StatefulWidget {
   final void Function(int surah, int verse, TapDownDetails details)? onTapDown;
   final void Function(int surah, int verse)? onTap;
   final void Function(int surah, int verse, LongPressStartDetails details)?
-      onLongPressDown;
+  onLongPressDown;
   final void Function(int surah, int verse)? onLongPress;
   final void Function(int surah, int verse)? onLongPressUp;
   final void Function(int surah, int verse)? onLongPressCancel;
@@ -190,7 +191,8 @@ class ContinuousScrollMushaf extends StatefulWidget {
   final ValueChanged<int>? onPageChanged;
   final bool pageBgIsDark;
 
-  const ContinuousScrollMushaf({super.key, 
+  const ContinuousScrollMushaf({
+    super.key,
     required this.controller,
     required this.initialPageNumber,
     required this.sp,
@@ -212,8 +214,7 @@ class ContinuousScrollMushaf extends StatefulWidget {
   });
 
   @override
-  State<ContinuousScrollMushaf> createState() =>
-      _ContinuousScrollMushafState();
+  State<ContinuousScrollMushaf> createState() => _ContinuousScrollMushafState();
 }
 
 class _ContinuousScrollMushafState extends State<ContinuousScrollMushaf> {
@@ -271,9 +272,10 @@ class _ContinuousScrollMushafState extends State<ContinuousScrollMushaf> {
     const separatorHeight = 24.0;
 
     return ListView.builder(
+      scrollCacheExtent: ScrollCacheExtent.pixels(pageH * 2),
       controller: _scrollController,
-      physics: const ClampingScrollPhysics(),
-      cacheExtent: pageH * 2, // Pre-render 2 pages ahead for smoother scrolling
+      physics:
+          const ClampingScrollPhysics(), // Pre-render 2 pages ahead for smoother scrolling
       itemCount: 604,
       itemBuilder: (context, index) {
         final pageNumber = index + 1;

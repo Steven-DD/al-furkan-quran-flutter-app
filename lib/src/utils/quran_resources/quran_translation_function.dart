@@ -15,6 +15,7 @@ import "../../resources/quran_resources/available_surah_info_lang.dart";
 import "../../resources/quran_resources/models/translation_book_model.dart";
 import "../../screen/setup/cubit/resources_progress_cubit_cubit.dart";
 import "../encode_decode.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class QuranTranslationFunction {
   static const String selectedTranslationListKey = "selected_translation_list";
@@ -408,7 +409,7 @@ class QuranTranslationFunction {
           name: "downloadResources",
         );
         cubit.failure(
-          "المورد غير متاح حالياً على السيرفر — جرب لاحقاً",
+          UiL10n.t(context, "المورد غير متاح حالياً على السيرفر — جرب لاحقاً"),
           activeResourceId: translationBook.fullPath,
         );
         if (newTranslationBox.isOpen) await newTranslationBox.close();

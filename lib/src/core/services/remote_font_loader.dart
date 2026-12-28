@@ -281,7 +281,7 @@ class RemoteFontLoader {
           .firstMatch(cssResponse.body);
       
       if (fontUrlMatch == null) {
-        debugPrint('❌ لم يتم العثور على رابط الخط في CSS');
+        debugPrint(UiL10n.tStatic('❌ لم يتم العثور على رابط الخط في CSS'));
         return false;
       }
 
@@ -329,13 +329,13 @@ class RemoteFontLoader {
       );
 
       if (result == null || result.files.isEmpty) {
-        debugPrint('❌ لم يتم اختيار ملف');
+        debugPrint(UiL10n.tStatic('❌ لم يتم اختيار ملف'));
         return false;
       }
 
       final file = result.files.first;
       if (file.path == null) {
-        debugPrint('❌ مسار الملف غير صالح');
+        debugPrint(UiL10n.tStatic('❌ مسار الملف غير صالح'));
         return false;
       }
 
@@ -384,24 +384,24 @@ class RemoteFontLoader {
 
   /// تحميل كل خطوط القرآن
   Future<void> downloadAllQuranFonts() async {
-    debugPrint('📥 بدء تحميل خطوط القرآن...');
+    debugPrint(UiL10n.tStatic('📥 بدء تحميل خطوط القرآن...'));
     
     for (final entry in quranFonts.entries) {
       await downloadFont(entry.key, entry.value.url);
     }
     
-    debugPrint('✅ انتهى تحميل خطوط القرآن');
+    debugPrint(UiL10n.tStatic('✅ انتهى تحميل خطوط القرآن'));
   }
 
   /// تحميل كل خطوط التطبيق
   Future<void> downloadAllAppFonts() async {
-    debugPrint('📥 بدء تحميل خطوط التطبيق...');
+    debugPrint(UiL10n.tStatic('📥 بدء تحميل خطوط التطبيق...'));
     
     for (final entry in appFonts.entries) {
       await downloadFont(entry.key, entry.value.url);
     }
     
-    debugPrint('✅ انتهى تحميل خطوط التطبيق');
+    debugPrint(UiL10n.tStatic('✅ انتهى تحميل خطوط التطبيق'));
   }
 
   /// تحميل خط واحد محدد
@@ -476,7 +476,7 @@ class RemoteFontLoader {
       await _fontCacheBox?.clear();
       _downloadedFonts.clear();
       
-      debugPrint('🗑️ تم حذف كل الخطوط');
+      debugPrint(UiL10n.tStatic('🗑️ تم حذف كل الخطوط'));
     } catch (e) {
       debugPrint('');
     }

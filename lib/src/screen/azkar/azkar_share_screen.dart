@@ -31,11 +31,35 @@ class _TabItem {
 // QUICK PRESETS
 
 enum SharePreset {
-  elegant('أنيق', 'dark_royal', 'royal', 28, true, false, true),
-  minimal('مُبسّط', 'glass_light', 'minimalist', 24, false, false, false),
-  viral('ستوري', 'sunset', 'insta_quote', 32, true, true, true),
-  classic('كلاسيكي', 'glass_dark', 'classic', 26, true, true, true),
-  nature('هادئ', 'emerald_gradient', 'zen', 24, true, false, true);
+  elegant('أنيق', 'dark_royal', 'royal', 28, true, false, true), // ui_l10n:skip
+  minimal(
+    'مُبسّط',
+    'glass_light',
+    'minimalist',
+    24,
+    false,
+    false,
+    false,
+  ), // ui_l10n:skip
+  viral('ستوري', 'sunset', 'insta_quote', 32, true, true, true), // ui_l10n:skip
+  classic(
+    'كلاسيكي',
+    'glass_dark',
+    'classic',
+    26,
+    true,
+    true,
+    true,
+  ), // ui_l10n:skip
+  nature(
+    'هادئ',
+    'emerald_gradient',
+    'zen',
+    24,
+    true,
+    false,
+    true,
+  ); // ui_l10n:skip
 
   final String label;
   final String themeId;
@@ -1008,8 +1032,9 @@ class _AzkarShareScreenState extends State<AzkarShareScreen>
                 final XFile? image = await picker.pickImage(
                   source: ImageSource.gallery,
                 );
-                if (image != null)
+                if (image != null) {
                   setState(() => _backgroundImagePath = image.path);
+                }
               },
             ),
             if (_backgroundImagePath != null) ...[

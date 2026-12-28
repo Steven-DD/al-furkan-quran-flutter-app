@@ -57,6 +57,13 @@ void main() {
       if (!hasArabic(line)) continue;
       if (line.trimLeft().startsWith("import ")) continue;
       if (line.contains("UiL10n.") || line.contains("UiL10n.t(")) continue;
+      // Manual opt-out marker: add // ui_l10n:skip to protect a line.
+      if (line.contains("ui_l10n:skip")) continue;
+      // Positions where wrapping is illegal or has already proven to break
+      // the build: enum value declarations and constructor default values
+      // must stay compile-time constants.
+      if (RegExp(r"^\s*[a-z]\w*\(UiL10n\.").hasMatch(line)) continue;
+      if (RegExp(r"this\.\w+\s*=\s*UiL10n").hasMatch(line)) continue;
 
       bool lineChanged = false;
 

@@ -1450,8 +1450,9 @@ class _MushafViewState extends State<MushafView> {
                             int surahNumber,
                             int startVerse,
                           ) {
-                            if (!qSettings.showPageInfo)
+                            if (!qSettings.showPageInfo) {
                               return const SizedBox.shrink();
+                            }
                             final juzNumber = getJuzNumber(
                               surahNumber,
                               startVerse,
@@ -1501,8 +1502,9 @@ class _MushafViewState extends State<MushafView> {
                             int surahNumber,
                             int startVerse,
                           ) {
-                            if (!qSettings.showPageInfo)
+                            if (!qSettings.showPageInfo) {
                               return const SizedBox.shrink();
+                            }
                             final pageLabel = localizedNumber(
                               context,
                               pageNumber,

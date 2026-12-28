@@ -30,7 +30,7 @@ final Map<String, ResourceMetadata> tafsirMetadata = {
   UiL10n.tStatic("تفسير ابن كثير"): ResourceMetadata(
     author: UiL10n.tStatic("إسماعيل بن عمر بن كثير (المتوفى 774هـ)"),
     source: UiL10n.tStatic("تفسير القرآن العظيم"),
-    description: "من أشهر التفاسير بالمأثور، يعتمد على الأحاديث والآثار",
+    description: UiL10n.tStatic("من أشهر التفاسير بالمأثور، يعتمد على الأحاديث والآثار"),
   ),
   UiL10n.tStatic("تفسير الطبري"): ResourceMetadata(
     author: UiL10n.tStatic("محمد بن جرير الطبري (المتوفى 310هـ)"),
@@ -40,7 +40,7 @@ final Map<String, ResourceMetadata> tafsirMetadata = {
   UiL10n.tStatic("تفسير القرطبي"): ResourceMetadata(
     author: UiL10n.tStatic("محمد بن أحمد القرطبي (المتوفى 671هـ)"),
     source: UiL10n.tStatic("الجامع لأحكام القرآن"),
-    description: "تفسير يركز على الأحكام الفقهية المستنبطة من الآيات",
+    description: UiL10n.tStatic("تفسير يركز على الأحكام الفقهية المستنبطة من الآيات"),
   ),
   UiL10n.tStatic("تفسير البغوي"): ResourceMetadata(
     author: UiL10n.tStatic("الحسين بن مسعود البغوي (المتوفى 516هـ)"),
@@ -94,7 +94,7 @@ final Map<String, ResourceMetadata> tafsirMetadata = {
   UiL10n.tStatic("فی ظلال القرآن"): ResourceMetadata(
     author: UiL10n.tStatic("سید قطب شہید (متوفی 1966ء)"),
     source: UiL10n.tStatic("فی ظلال القرآن"),
-    description: "تفسیر عصری جو قرآن کی روحانی اور عملی تعلیمات پر زور دیتی ہے",
+    description: UiL10n.tStatic("تفسیر عصری جو قرآن کی روحانی اور عملی تعلیمات پر زور دیتی ہے"),
   ),
   UiL10n.tStatic("تفسیر بیان القرآن"): ResourceMetadata(
     author: UiL10n.tStatic("اشرف علی تھانوی (متوفی 1943ء)"),
@@ -109,14 +109,14 @@ final Map<String, ResourceMetadata> tafsirMetadata = {
   UiL10n.tStatic("تذکیر القرآن (مولانا وحید الدین خان)"): ResourceMetadata(
     author: UiL10n.tStatic("مولانا وحید الدین خان"),
     source: UiL10n.tStatic("گڈورڈ بکس"),
-    description: "عصری تفسیر جو روحانی اور عملی رہنمائی پر زور دیتی ہے",
+    description: UiL10n.tStatic("عصری تفسیر جو روحانی اور عملی رہنمائی پر زور دیتی ہے"),
   ),
 
   // التفاسير الفارسية
   UiL10n.tStatic("المختصر فی تفسیر قرآن کریم"): ResourceMetadata(
     author: UiL10n.tStatic("مرکز تفسیر برای مطالعات قرآنی"),
     source: UiL10n.tStatic("ریاض، عربستان سعودی"),
-    description: "تفسیر مختصر معاصر که تفاسیر کلاسیک را خلاصه می‌کند",
+    description: UiL10n.tStatic("تفسیر مختصر معاصر که تفاسیر کلاسیک را خلاصه می‌کند"),
   ),
 
   // التفاسير البنغالية

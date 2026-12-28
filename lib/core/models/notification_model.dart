@@ -144,11 +144,11 @@ class NotificationStats {
 // ─────────────────────────────────────────────────────────────
 
 enum NotificationAudience {
-  all('الكل'),
-  topic('موضوع'),
-  individual('فرد'),
-  newUsers('مستخدمون جدد'),
-  activeUsers('مستخدمون نشطون');
+  all('الكل'), // ui_l10n:skip
+  topic('موضوع'), // ui_l10n:skip
+  individual('فرد'), // ui_l10n:skip
+  newUsers('مستخدمون جدد'), // ui_l10n:skip
+  activeUsers('مستخدمون نشطون'); // ui_l10n:skip
 
   const NotificationAudience(this.arabicLabel);
   final String arabicLabel;

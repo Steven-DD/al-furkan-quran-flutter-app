@@ -73,8 +73,9 @@ void main(List<String> args) {
       suspicious.add(m.group(0)!);
     }
     // Mixed width punctuation
-    if (text.contains(",") || text.contains(";"))
+    if (text.contains(",") || text.contains(";")) {
       suspicious.add("half-width ,/;");
+    }
   }
   stderr.writeln("scanned values: $scanned");
   stderr.writeln("suspicious marks: ${suspicious.take(10).toList()}");

@@ -107,7 +107,7 @@ class _QuranResourcesViewState extends State<QuranResourcesView>
                       Text(
                         UiL10n.t(
                           context,
-                          "اختَر الموارد اللي محتاجها وحمّلها على جهازك",
+                          UiL10n.t(context, "اختَر الموارد اللي محتاجها وحمّلها على جهازك"),
                         ),
                         style: TextStyle(
                           fontSize: 12.sp,

@@ -822,7 +822,7 @@ class _PremiumOnboardingScreenState extends State<PremiumOnboardingScreen> {
                           ),
                           const Gap(4),
                           Text(
-                            "تفسير مبسّط محمّل مع التطبيق — لا يحتاج إنترنت",
+                            UiL10n.t(context, "تفسير مبسّط محمّل مع التطبيق — لا يحتاج إنترنت"),
                             textDirection: UiL10n.rtl(context),
                             style: TextStyle(
                               fontSize: 12,

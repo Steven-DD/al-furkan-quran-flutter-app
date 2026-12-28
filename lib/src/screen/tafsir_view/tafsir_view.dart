@@ -750,10 +750,11 @@ class _TafsirViewState extends State<TafsirView>
     switch (tabIndex) {
       case 0: // التفسير
         final html = _removeBasmala(data.ayahTafsirHtml ?? "");
-        if (html.isEmpty)
+        if (html.isEmpty) {
           return _emptyResourceCard(
             UiL10n.t(context, "لا يوجد تفسير لهذه الآية."),
           );
+        }
         return _sectionCard(
           title: UiL10n.t(context, "التفسير"),
           html: html,

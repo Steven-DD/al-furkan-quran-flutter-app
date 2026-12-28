@@ -13,7 +13,7 @@ class ImageCustomizationSettings {
   GradientDirection gradientDirection;
   PatternType patternType;
   double patternOpacity;
-  
+
   // ═══════════════════════════════════════════
   // LAYOUT SETTINGS
   // ═══════════════════════════════════════════
@@ -25,7 +25,7 @@ class ImageCustomizationSettings {
   double borderWidth;
   bool showShadow;
   double shadowBlur;
-  
+
   // ═══════════════════════════════════════════
   // TEXT SETTINGS
   // ═══════════════════════════════════════════
@@ -38,7 +38,7 @@ class ImageCustomizationSettings {
   Color evidenceColor;
   TextAlign textAlign;
   double lineHeight;
-  
+
   // ═══════════════════════════════════════════
   // HEADER SETTINGS
   // ═══════════════════════════════════════════
@@ -47,14 +47,14 @@ class ImageCustomizationSettings {
   Color headerColor;
   bool showIcon;
   IconStyle iconStyle;
-  
+
   // ═══════════════════════════════════════════
   // BADGE SETTINGS
   // ═══════════════════════════════════════════
   bool showBadge;
   BadgeStyle badgeStyle;
   Color badgeColor;
-  
+
   // ═══════════════════════════════════════════
   // FOOTER SETTINGS
   // ═══════════════════════════════════════════
@@ -62,7 +62,7 @@ class ImageCustomizationSettings {
   String footerText;
   Color footerColor;
   double footerFontSize;
-  
+
   // ═══════════════════════════════════════════
   // DECORATIVE ELEMENTS
   // ═══════════════════════════════════════════
@@ -70,13 +70,13 @@ class ImageCustomizationSettings {
   bool showBottomDecoration;
   DecorationType decorationType;
   Color decorationColor;
-  
+
   // ═══════════════════════════════════════════
   // IMAGE SETTINGS
   // ═══════════════════════════════════════════
   ImageSize imageSize;
   ImageQuality imageQuality;
-  
+
   ImageCustomizationSettings({
     // Background defaults
     this.backgroundType = BackgroundType.solid,
@@ -86,7 +86,7 @@ class ImageCustomizationSettings {
     this.gradientDirection = GradientDirection.topToBottom,
     this.patternType = PatternType.geometric,
     this.patternOpacity = 0.05,
-    
+
     // Layout defaults
     this.layoutStyle = LayoutStyle.modern,
     this.cardPadding = 24.0,
@@ -96,7 +96,7 @@ class ImageCustomizationSettings {
     this.borderWidth = 2.0,
     this.showShadow = true,
     this.shadowBlur = 20.0,
-    
+
     // Text defaults
     this.fontFamily = 'Cairo',
     this.titleFontSize = 32.0,
@@ -107,36 +107,36 @@ class ImageCustomizationSettings {
     this.evidenceColor = const Color(0xFF4A7C59),
     this.textAlign = TextAlign.right,
     this.lineHeight = 1.8,
-    
+
     // Header defaults
     this.showHeader = true,
     this.headerStyle = HeaderStyle.gradient,
     this.headerColor = const Color(0xFF4A7C59),
     this.showIcon = true,
     this.iconStyle = IconStyle.filled,
-    
+
     // Badge defaults
     this.showBadge = true,
     this.badgeStyle = BadgeStyle.rounded,
     this.badgeColor = const Color(0xFFC9A84C),
-    
+
     // Footer defaults
     this.showFooter = true,
-    this.footerText = 'تطبيق الفرقان للقرآن الكريم',
+    this.footerText = 'تطبيق الفرقان للقرآن الكريم', // ui_l10n:skip
     this.footerColor = const Color(0xFF9B9B9B),
     this.footerFontSize = 14.0,
-    
+
     // Decorative defaults
     this.showTopDecoration = true,
     this.showBottomDecoration = true,
     this.decorationType = DecorationType.islamic,
     this.decorationColor = const Color(0xFF4A7C59),
-    
+
     // Image defaults - مربع بشكل افتراضي
     this.imageSize = ImageSize.square1080,
     this.imageQuality = ImageQuality.high,
   });
-  
+
   ImageCustomizationSettings copyWith({
     BackgroundType? backgroundType,
     Color? backgroundColor,
@@ -232,12 +232,7 @@ class ImageCustomizationSettings {
 // ENUMS
 // ═══════════════════════════════════════════
 
-enum BackgroundType {
-  solid,
-  gradient,
-  pattern,
-  image,
-}
+enum BackgroundType { solid, gradient, pattern, image }
 
 enum GradientDirection {
   topToBottom,
@@ -248,69 +243,29 @@ enum GradientDirection {
   radial,
 }
 
-enum PatternType {
-  none,
-  geometric,
-  islamic,
-  dots,
-  lines,
-  waves,
-}
+enum PatternType { none, geometric, islamic, dots, lines, waves }
 
-enum LayoutStyle {
-  modern,
-  classic,
-  minimal,
-  elegant,
-  bold,
-  card,
-}
+enum LayoutStyle { modern, classic, minimal, elegant, bold, card }
 
-enum HeaderStyle {
-  simple,
-  gradient,
-  outlined,
-  filled,
-}
+enum HeaderStyle { simple, gradient, outlined, filled }
 
-enum IconStyle {
-  filled,
-  outlined,
-  gradient,
-  none,
-}
+enum IconStyle { filled, outlined, gradient, none }
 
-enum BadgeStyle {
-  rounded,
-  square,
-  pill,
-  minimal,
-}
+enum BadgeStyle { rounded, square, pill, minimal }
 
-enum DecorationType {
-  none,
-  islamic,
-  floral,
-  geometric,
-  simple,
-}
+enum DecorationType { none, islamic, floral, geometric, simple }
 
 enum ImageSize {
-  square1080,      // 1080x1080 (Instagram Square)
-  instagram,       // 1080x1920 (Instagram Story)
-  facebook,        // 1200x630 (Facebook Post)
-  twitter,         // 1200x675 (Twitter Post)
-  square800,       // 800x800 (صغير)
-  square1200,      // 1200x1200 (كبير)
+  square1080, // 1080x1080 (Instagram Square)
+  instagram, // 1080x1920 (Instagram Story)
+  facebook, // 1200x630 (Facebook Post)
+  twitter, // 1200x675 (Twitter Post)
+  square800, // 800x800 (صغير)
+  square1200, // 1200x1200 (كبير)
   custom,
 }
 
-enum ImageQuality {
-  low,
-  medium,
-  high,
-  ultra,
-}
+enum ImageQuality { low, medium, high, ultra }
 
 // ═══════════════════════════════════════════
 // EXTENSIONS
@@ -322,10 +277,7 @@ extension ImageSizeExtension on ImageSize {
 
   /// Save custom dimensions entered by the user
   static void setCustomSize(double width, double height) {
-    _customSize = Size(
-      width.clamp(100, 4096),
-      height.clamp(100, 4096),
-    );
+    _customSize = Size(width.clamp(100, 4096), height.clamp(100, 4096));
   }
 
   /// Get the current custom size
@@ -349,7 +301,7 @@ extension ImageSizeExtension on ImageSize {
         return _customSize;
     }
   }
-  
+
   String get label {
     switch (this) {
       case ImageSize.square1080:
@@ -366,21 +318,21 @@ extension ImageSizeExtension on ImageSize {
         return UiL10n.tStatic('تويتر (1200×675)');
       case ImageSize.custom:
         final s = _customSize;
-        return '×)';
+        return 'x)';
     }
   }
-  
+
   /// حساب scale factor للنصوص بناءً على حجم الصورة
   double get scaleFactor {
     final width = dimensions.width;
     final height = dimensions.height;
-    
+
     // حساب scale بناءً على المساحة الكلية
     // 1080x1080 = 1,166,400 هو الحجم المرجعي
     final referenceArea = 1080.0 * 1080.0;
     final currentArea = width * height;
     final areaScale = currentArea / referenceArea;
-    
+
     // استخدام الجذر التربيعي للحصول على scale متوازن
     return areaScale.clamp(0.5, 2.0);
   }

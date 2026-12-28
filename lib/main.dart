@@ -26,7 +26,6 @@ import "package:al_furkan/src/core/settings/settings_repository.dart";
 import "package:al_furkan/src/core/storage/app_boxes.dart";
 import "package:al_furkan/src/core/unified_quran_settings/cubit/quran_settings_cubit.dart";
 import "package:al_furkan/src/core/error/release_error_handler.dart";
-import "package:al_furkan/src/core/services/ayah_of_the_day_service.dart";
 import "package:al_furkan/src/platform_services.dart" as platform_services;
 import "package:al_furkan/src/resources/translation/language_cubit.dart";
 import "package:al_furkan/src/resources/translation/languages.dart";
@@ -73,19 +72,24 @@ import "package:al_furkan/core/services/firebase_service.dart";
 // Analytics module was removed from this fork (network-dependent).
 import "package:al_furkan/src/utils/ui_l10n.dart";
 
-
 String? applicationDataPath;
 platform_services.PlatformOwn platformOwn = platform_services.getPlatform();
 
 /// Opens a Hive box with timeout and corruption recovery.
 /// If the box fails to open (corruption, lock, etc.), it deletes and recreates it.
 /// Throws as a last resort so the caller can handle the unrecoverable case.
-Future<void> _safeOpenBox(String name, {Duration timeout = const Duration(seconds: 8)}) async {
+Future<void> _safeOpenBox(
+  String name, {
+  Duration timeout = const Duration(seconds: 8),
+}) async {
   try {
     if (Hive.isBoxOpen(name)) return;
     await Hive.openBox(name).timeout(timeout);
   } catch (e) {
-    log("⚠️ Failed to open box '$name': $e — attempting recovery", name: "HiveSafeOpen");
+    log(
+      "⚠️ Failed to open box '$name': $e — attempting recovery",
+      name: "HiveSafeOpen",
+    );
     try {
       // Close any stale reference first
       if (Hive.isBoxOpen(name)) {
@@ -96,14 +100,20 @@ Future<void> _safeOpenBox(String name, {Duration timeout = const Duration(second
       await Hive.openBox(name).timeout(timeout);
       log("✅ Box '$name' recovered successfully", name: "HiveSafeOpen");
     } catch (e2) {
-      log("❌ CRITICAL: Box '$name' recovery also failed: $e2 — nuclear reset", name: "HiveSafeOpen");
+      log(
+        "❌ CRITICAL: Box '$name' recovery also failed: $e2 — nuclear reset",
+        name: "HiveSafeOpen",
+      );
       // Nuclear: delete ALL boxes from disk and retry
       try {
         await Hive.deleteBoxFromDisk(name).timeout(const Duration(seconds: 5));
         await Hive.openBox(name).timeout(timeout);
         log("✅ Box '$name' opened after nuclear reset", name: "HiveSafeOpen");
       } catch (e3) {
-        log("💥 UNRECOVERABLE: Box '$name' cannot be opened: $e3", name: "HiveSafeOpen");
+        log(
+          "💥 UNRECOVERABLE: Box '$name' cannot be opened: $e3",
+          name: "HiveSafeOpen",
+        );
         // Don't silently swallow — let the caller know
         rethrow;
       }
@@ -176,7 +186,10 @@ Future<Widget> buildConfiguredApp() async {
         JustAudioMediaKit.bufferSize = 8 * 1024 * 1024;
         JustAudioMediaKit.title = "Al Quran Audio";
       } catch (e) {
-        log("Unable To Config JustAudioMediaKit with error: $e", name: "JustAudio");
+        log(
+          "Unable To Config JustAudioMediaKit with error: $e",
+          name: "JustAudio",
+        );
       }
     }
 
@@ -223,16 +236,21 @@ Future<Widget> buildConfiguredApp() async {
         );
       }),
     );
-    unawaited(
-      AyahOfTheDayService.updateWidget(forceRefresh: true).catchError((_) {}),
-    );
+    // NOTE: disabled — the home-widget capture crashes the Flutter raster
+    // thread on emulators with software rendering (SIGSEGV in libflutter).
+    // unawaited(
+    //   AyahOfTheDayService.updateWidget(forceRefresh: true).catchError((_) {}),
+    // );
 
     return MyApp(
       initialLocale: bootstrapSnapshot.initialLocale,
       locationQiblaPrayerDataState: bootstrapSnapshot.locationState,
     );
   } catch (e, stackTrace) {
-    log("Fatal error during app initialization: $e\n$stackTrace", name: "AppInit");
+    log(
+      "Fatal error during app initialization: $e\n$stackTrace",
+      name: "AppInit",
+    );
     try {
       FlutterNativeSplash.remove();
     } catch (_) {}
@@ -340,19 +358,14 @@ class MyApp extends StatelessWidget {
                       ],
                       supportedLocales: AppLocalizations.supportedLocales,
                       onGenerateTitle: (_) => UiL10n.t(context, "الفُرقان"),
-                      theme: AppTheme.lightTheme()
-                          .copyWith(
-                            pageTransitionsTheme: pageTransitionsTheme,
-                            textTheme: getTextTheme(
-                              languageState.locale,
-                              false,
-                            ),
-                          ),
-                      darkTheme: AppTheme.darkTheme()
-                          .copyWith(
-                            pageTransitionsTheme: pageTransitionsTheme,
-                            textTheme: getTextTheme(languageState.locale, true),
-                          ),
+                      theme: AppTheme.lightTheme().copyWith(
+                        pageTransitionsTheme: pageTransitionsTheme,
+                        textTheme: getTextTheme(languageState.locale, false),
+                      ),
+                      darkTheme: AppTheme.darkTheme().copyWith(
+                        pageTransitionsTheme: pageTransitionsTheme,
+                        textTheme: getTextTheme(languageState.locale, true),
+                      ),
                       themeMode: themeState.themeMode,
                       builder: (context, child) {
                         return _FullscreenEnforcer(
@@ -438,7 +451,7 @@ class _UsageTimeTrackerState extends State<_UsageTimeTracker>
         if (surah != null && verse != null) {
           final context = navigatorKey.currentContext!;
           Navigator.of(context).popUntil((route) => route.isFirst);
-          
+
           Navigator.push(
             context,
             MaterialPageRoute(
@@ -449,12 +462,14 @@ class _UsageTimeTrackerState extends State<_UsageTimeTracker>
               ),
             ),
           );
-          
-          final isAudioPlaying = context.read<AudioAyahHighlightCubit>().state.activeAyahKey != null;
+
+          final isAudioPlaying =
+              context.read<AudioAyahHighlightCubit>().state.activeAyahKey !=
+              null;
           if (!isAudioPlaying) {
             context.read<AyahToHighlight>().changeAyah("$surah:$verse");
           }
-          
+
           Future.delayed(const Duration(seconds: 5), () {
             if (context.mounted && !isAudioPlaying) {
               context.read<AyahToHighlight>().changeAyah(null);
@@ -463,13 +478,17 @@ class _UsageTimeTrackerState extends State<_UsageTimeTracker>
         }
       }
     } else if (action == 'open_azkar') {
-      Navigator.of(navigatorKey.currentContext!).popUntil((route) => route.isFirst);
+      Navigator.of(
+        navigatorKey.currentContext!,
+      ).popUntil((route) => route.isFirst);
       Navigator.push(
         navigatorKey.currentContext!,
         MaterialPageRoute(builder: (_) => const AzkarCategoriesScreen()),
       );
     } else if (action == 'open_prayer') {
-      Navigator.of(navigatorKey.currentContext!).popUntil((route) => route.isFirst);
+      Navigator.of(
+        navigatorKey.currentContext!,
+      ).popUntil((route) => route.isFirst);
       Navigator.push(
         navigatorKey.currentContext!,
         MaterialPageRoute(builder: (_) => const PrayerTimePage()),
@@ -780,7 +799,9 @@ class _FatalErrorScreenState extends State<_FatalErrorScreen> {
                             )
                           : const Icon(Icons.delete_forever_rounded),
                       label: Text(
-                        _isResetting ? UiL10n.t(context, 'جاري المسح...') : UiL10n.t(context, 'مسح البيانات وإعادة التشغيل'),
+                        _isResetting
+                            ? UiL10n.t(context, 'جاري المسح...')
+                            : UiL10n.t(context, 'مسح البيانات وإعادة التشغيل'),
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
@@ -818,7 +839,10 @@ class _FatalErrorScreenState extends State<_FatalErrorScreen> {
                   ),
                   const SizedBox(height: 24),
                   Text(
-                    'مسح البيانات هيحل المشكلة لكن هيشيل التفاسير والترجمات المحملة',
+                    UiL10n.t(
+                      context,
+                      'مسح البيانات هيحل المشكلة لكن هيشيل التفاسير والترجمات المحملة',
+                    ),
                     style: TextStyle(
                       fontSize: 11,
                       color: Colors.white.withValues(alpha: 0.35),

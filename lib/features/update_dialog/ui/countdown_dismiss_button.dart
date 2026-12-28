@@ -8,7 +8,7 @@ class CountdownDismissButton extends StatefulWidget {
     super.key,
     required this.seconds,
     required this.onDismiss,
-    this.label = 'لاحقاً',
+    this.label = 'لاحقاً', // ui_l10n:skip
     this.showCountdown = true,
     this.color,
   });

@@ -772,7 +772,7 @@ class _OfflinePlayerScreenState extends State<OfflinePlayerScreen>
         ),
         content: Directionality(
           textDirection: UiL10n.rtl(context),
-          child: Text("عايز تروح للسورة وتشغلها من أولها، ولا تشغلها من مكانك الحالي؟", style: TextStyle(color: _sub(isDark))),
+          child: Text(UiL10n.t(context, "عايز تروح للسورة وتشغلها من أولها، ولا تشغلها من مكانك الحالي؟"), style: TextStyle(color: _sub(isDark))),
         ),
         actions: [
           TextButton(

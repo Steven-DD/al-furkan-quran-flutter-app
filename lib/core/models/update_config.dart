@@ -8,12 +8,12 @@ import "package:al_furkan/src/utils/ui_l10n.dart";
 
 /// Visual styles for the update dialog.
 enum DialogStyle {
-  liquidGlass('بلور سائل'),
-  frostedGlass('زجاج مصنفر'),
+  liquidGlass('بلور سائل'), // ui_l10n:skip
+  frostedGlass('زجاج مصنفر'), // ui_l10n:skip
   material3('Material 3'),
   amoled('AMOLED'),
-  minimal('بسيط'),
-  islamicGold('ذهبي إسلامي');
+  minimal('بسيط'), // ui_l10n:skip
+  islamicGold('ذهبي إسلامي'); // ui_l10n:skip
 
   const DialogStyle(this.arabicLabel);
   final String arabicLabel;
@@ -41,7 +41,7 @@ class UpdateConfig {
     this.isForce = false,
     this.currentVersion = '1.0.0',
     this.minRequiredVersion = '1.0.0',
-    this.title = 'تحديث جديد متاح',
+    this.title = 'تحديث جديد متاح', // ui_l10n:skip
     this.description = '',
     this.changelogItems = const [],
     this.storeUrl = '',

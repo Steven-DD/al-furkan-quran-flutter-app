@@ -464,7 +464,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
                 child: Text(
                   UiL10n.t(
                     context,
-                    'طريقة الحساب: الهيئة المصرية العامة للمساحة',
+                    UiL10n.t(context, 'طريقة الحساب: الهيئة المصرية العامة للمساحة'),
                   ),
                   style: PrayerTextStyles.arabicCaption(
                     color: PrayerThemeColors.getTextColor('secondary', isDark),
@@ -1091,7 +1091,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
                           onTap: () => setSheetState(
                             () => selectedAdhan = UiL10n.t(
                               context,
-                              'أذان المدينة',
+                              UiL10n.t(context, 'أذان المدينة'),
                             ),
                           ),
                         ),

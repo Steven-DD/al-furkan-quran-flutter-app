@@ -17,7 +17,7 @@ extension _MushafPronunciationExtension on _MushafViewState {
           .replaceAll(RegExp(r"<[^>]+>"), "")
           .replaceAll("﴿", "")
           .replaceAll("﴾", "")
-          .replaceAll(RegExp(r"[0-9٠-٩]+"), "")
+          .replaceAll(RegExp(r"[0-9٠-٩]+"), "") // ui_l10n:skip
           .trim();
     }
 
