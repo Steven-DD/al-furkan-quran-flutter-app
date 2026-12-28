@@ -111,6 +111,23 @@
 - `lib/src/features/prayer`（Aladhan 在线 API 版祈祷数据源，死代码；对应 test 一并删除）
 - pubspec 依赖：`google_sign_in`（零引用）
 
+### 3b. 第二轮死代码瘦身（全库可达性图清理）
+
+基于 `lib/main.dart` 做支持条件导入（conditional import/export/part）的 BFS 可达性分析后，批量移除完全不可达的遗留代码与未用依赖：
+
+- **代码文件**：`lib/` 下 Dart 文件 **408 → 255**（删除 **153 个不可达文件 / 36,514 行**，清理 **83 个空目录**），全部 3 个 `@pragma('vm:entry-point')` 入口文件与 `src/platform_services_io.dart` 均确认可达并保留。
+- **主要移除模块**：
+  - 未接线的 Clean-Arch 重写：`src/features/{quran,audio,azkar,hifz,tafsir,qibla}`（68 个文件）
+  - 未接线功能目录：`features/prayer_times`（11）、`features/update_dialog`（4）、`features/notifications`（1）、`features/sunnah` 内 1 个遗留页
+  - 遗留页面/组件：`src/screen/{mushaf,surah_list_view,settings,onboarding,quran_reader,setup,collections,prayer_time}`（27）、`src/widget/{quran_script,jump_to_ayah,preview_quran_script,bug_report,canvas,components}`（14）、`src/shared`（5）
+  - 遗留核心/元数据：`src/resources`（3 个大文件）、`core/{models,constants,repositories}`（7）、`src/core/{error,network,audio,notifications,services}`（8）、`src/constants`（2）、`src/utils`（1）
+- **测试文件**：删除 `test/src/features/` 下 5 个仅引用死代码的 bloc 测试（**15 → 10** 个测试文件）。
+- **依赖精简（`pubspec.yaml`）**：共移除 **17 个直接依赖**（`pub get` 净减 **46 个**直接/传递包）：
+  - `dependencies`（13 个）：`injectable`、`retrofit`、`json_annotation`、`freezed_annotation`、`dartz`、`go_router`、`connectivity_plus`、`rxdart`、`wakelock_plus`、`shimmer`、`sensors_plus`、`cloud_firestore`、`googleapis_auth`
+  - `dev_dependencies`（4 个）：`build_runner`、`freezed`、`json_serializable`、`mockito`
+  - 保留 `cupertino_icons`、`html`（含 `dependency_overrides: html: 0.15.5` 适配 `flutter_html` 3.0.0）、`firebase_core`、`firebase_messaging`、`firebase_auth`。
+- **验证结果**：`flutter pub get` 退出码 0；全库 `flutter analyze --no-pub` **0 error**（20 条既有 warning）；`flutter test --no-pub` **60 通过 / 2 个既有失败**（`settings_repository_test` 仍断言默认语言 `'ar'`，实际已改为 `'zh'`；`app_colors_test` 断言浅/深色 `primary` 不同）。
+
 保留（离线可用）：azkar（内置 JSON）、祈祷时间（adhan_dart 本地计算）、朝向罗盘（传感器）、
 sunnah（内置内容）、通知/桌面小组件、经注/译文/音频下载、Firebase（auth/firestore/messaging）、
 背诵模式、书签笔记等。
