@@ -54,7 +54,7 @@ void main() {
   test("applyFirstRunDefaults seeds stable app defaults once", () async {
     await repository.applyFirstRunDefaults();
 
-    expect(preferences.getString("selectedLanguageCode"), "ar");
+    expect(preferences.getString("selectedLanguageCode"), "zh");
     expect(preferences.getString("app_theme_mode"), ThemeMode.light.toString());
     expect(preferences.getBool("idrisium_first_run_defaults_applied"), isTrue);
   });

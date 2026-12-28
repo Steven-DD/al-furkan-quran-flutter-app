@@ -126,7 +126,7 @@
   - `dependencies`（13 个）：`injectable`、`retrofit`、`json_annotation`、`freezed_annotation`、`dartz`、`go_router`、`connectivity_plus`、`rxdart`、`wakelock_plus`、`shimmer`、`sensors_plus`、`cloud_firestore`、`googleapis_auth`
   - `dev_dependencies`（4 个）：`build_runner`、`freezed`、`json_serializable`、`mockito`
   - 保留 `cupertino_icons`、`html`（含 `dependency_overrides: html: 0.15.5` 适配 `flutter_html` 3.0.0）、`firebase_core`、`firebase_messaging`、`firebase_auth`。
-- **验证结果**：`flutter pub get` 退出码 0；全库 `flutter analyze --no-pub` **0 error**（20 条既有 warning）；`flutter test --no-pub` **60 通过 / 2 个既有失败**（`settings_repository_test` 仍断言默认语言 `'ar'`，实际已改为 `'zh'`；`app_colors_test` 断言浅/深色 `primary` 不同）。
+- **验证结果**：`flutter pub get` 退出码 0；全库 `flutter analyze --no-pub` **0 error**（20 条既有 warning）；对齐 2 处既有过时测试断言（默认语言 `'ar'→'zh'` 与 `AppColors` 浅/深色 `primary` 容器断言）后 `flutter test --no-pub` **62 通过 / 0 失败**。
 
 保留（离线可用）：azkar（内置 JSON）、祈祷时间（adhan_dart 本地计算）、朝向罗盘（传感器）、
 sunnah（内置内容）、通知/桌面小组件、经注/译文/音频下载、Firebase（auth/firestore/messaging）、

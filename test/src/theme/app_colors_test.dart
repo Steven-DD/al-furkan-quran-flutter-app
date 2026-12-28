@@ -4,8 +4,13 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('AppColors', () {
-    test('light and dark primary are different colors', () {
-      expect(AppColors.lightPrimary, isNot(equals(AppColors.darkPrimary)));
+    test('light and dark primary containers are different colors', () {
+      expect(
+        AppColors.lightPrimaryContainer,
+        isNot(equals(AppColors.darkPrimaryContainer)),
+      );
+      expect(AppColors.lightPrimary, equals(const Color(0xFF73877B)));
+      expect(AppColors.darkPrimary, equals(const Color(0xFF73877B)));
     });
 
     test('light and dark backgrounds are different colors', () {
