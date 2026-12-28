@@ -106,14 +106,14 @@ class _TransliterationResourcesViewState
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         backgroundColor: Theme.of(context).brightness == Brightness.dark ? const Color(0xFF1E1E1E) : Colors.white,
-        title: Text(UiL10n.t(context, "حذف المورد"), textAlign: TextAlign.right),
+        title: Text(UiL10n.t(context, "حذف المورد"), textAlign: TextAlign.start),
         content: Text(
           UiL10n.fmt(
             ctx,
             "سيتم حذف {name} من الجهاز.",
             {"name": book.name},
           ),
-          textAlign: TextAlign.right,
+          textAlign: TextAlign.start,
         ),
         actions: [
           TextButton(

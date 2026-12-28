@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../../core/theme/sunnah_theme.dart';
 import "package:al_furkan/src/utils/ui_l10n.dart";
 
@@ -68,8 +67,7 @@ class SunnahIntroCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     title,
-                    style: GoogleFonts.cairo(
-                      fontSize: 20.sp,
+                    style: TextStyle(fontFamily: 'NotoSans', fontSize: 20.sp,
                       fontWeight: FontWeight.w900,
                       color: SunnahTheme.getTextPrimaryColor(isDark),
                     ),
@@ -80,8 +78,7 @@ class SunnahIntroCard extends StatelessWidget {
             SizedBox(height: SunnahTheme.space16),
             Text(
               description,
-              style: GoogleFonts.cairo(
-                fontSize: 14.sp,
+              style: TextStyle(fontFamily: 'NotoSans', fontSize: 14.sp,
                 fontWeight: FontWeight.w600,
                 color: SunnahTheme.getTextSecondaryColor(isDark),
                 height: 1.8,
@@ -141,8 +138,7 @@ class SunnahImportanceCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     UiL10n.t(context, 'فضل الصلاة'),
-                    style: GoogleFonts.cairo(
-                      fontSize: 18.sp,
+                    style: TextStyle(fontFamily: 'NotoSans', fontSize: 18.sp,
                       fontWeight: FontWeight.w900,
                       color: SunnahTheme.getTextPrimaryColor(isDark),
                     ),
@@ -152,7 +148,7 @@ class SunnahImportanceCard extends StatelessWidget {
             ),
             SizedBox(height: SunnahTheme.space16),
             _buildHadithBox(
-              'عن أبي هريرة رضي الله عنه قال: سمعت رسول الله ﷺ يقول: "أرأيتم لو أن نهراً بباب أحدكم يغتسل منه كل يوم خمس مرات، هل يبقى من درنه شيء؟" قالوا: لا يبقى من درنه شيء. قال: "فذلك مثل الصلوات الخمس، يمحو الله بهن الخطايا"',
+              UiL10n.t(context, 'عن أبي هريرة رضي الله عنه قال: سمعت رسول الله ﷺ يقول: "أرأيتم لو أن نهراً بباب أحدكم يغتسل منه كل يوم خمس مرات، هل يبقى من درنه شيء؟" قالوا: لا يبقى من درنه شيء. قال: "فذلك مثل الصلوات الخمس، يمحو الله بهن الخطايا"'),
               UiL10n.t(context, 'متفق عليه'),
               isDark,
             ),
@@ -186,8 +182,7 @@ class SunnahImportanceCard extends StatelessWidget {
               SizedBox(width: SunnahTheme.space8),
               Text(
                 UiL10n.tStatic("حديث شريف"),
-                style: GoogleFonts.cairo(
-                  fontSize: 13.sp,
+                style: TextStyle(fontFamily: 'NotoSans', fontSize: 13.sp,
                   fontWeight: FontWeight.w800,
                   color: SunnahTheme.gold,
                 ),
@@ -197,8 +192,7 @@ class SunnahImportanceCard extends StatelessWidget {
           SizedBox(height: SunnahTheme.space12),
           Text(
             hadith,
-            style: GoogleFonts.cairo(
-              fontSize: 14.sp,
+            style: TextStyle(fontFamily: 'NotoSans', fontSize: 14.sp,
               fontWeight: FontWeight.w600,
               color: SunnahTheme.getTextPrimaryColor(isDark),
               height: 1.9,
@@ -216,8 +210,7 @@ class SunnahImportanceCard extends StatelessWidget {
             ),
             child: Text(
               source,
-              style: GoogleFonts.cairo(
-                fontSize: 12.sp,
+              style: TextStyle(fontFamily: 'NotoSans', fontSize: 12.sp,
                 fontWeight: FontWeight.w700,
                 color: SunnahTheme.gold,
               ),
@@ -270,8 +263,7 @@ class SunnahSectionHeader extends StatelessWidget {
           Expanded(
             child: Text(
               title,
-              style: GoogleFonts.cairo(
-                fontSize: 20.sp,
+              style: TextStyle(fontFamily: 'NotoSans', fontSize: 20.sp,
                 fontWeight: FontWeight.w900,
                 color: SunnahTheme.getTextPrimaryColor(isDark),
               ),
@@ -351,8 +343,7 @@ class SunnahStepCard extends StatelessWidget {
                   child: Center(
                     child: Text(
                       '$number',
-                      style: GoogleFonts.cairo(
-                        fontSize: 18.sp,
+                      style: TextStyle(fontFamily: 'NotoSans', fontSize: 18.sp,
                         fontWeight: FontWeight.w900,
                         color: Colors.white,
                       ),
@@ -365,8 +356,7 @@ class SunnahStepCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     title,
-                    style: GoogleFonts.cairo(
-                      fontSize: 16.sp,
+                    style: TextStyle(fontFamily: 'NotoSans', fontSize: 16.sp,
                       fontWeight: FontWeight.w900,
                       color: SunnahTheme.getTextPrimaryColor(isDark),
                     ),
@@ -386,8 +376,7 @@ class SunnahStepCard extends StatelessWidget {
                     ),
                     child: Text(
                       badgeText!,
-                      style: GoogleFonts.cairo(
-                        fontSize: 11.sp,
+                      style: TextStyle(fontFamily: 'NotoSans', fontSize: 11.sp,
                         fontWeight: FontWeight.w800,
                         color: badgeColor ?? SunnahTheme.gold,
                       ),
@@ -419,8 +408,7 @@ class SunnahStepCard extends StatelessWidget {
             // Description
             Text(
               description,
-              style: GoogleFonts.cairo(
-                fontSize: 14.sp,
+              style: TextStyle(fontFamily: 'NotoSans', fontSize: 14.sp,
                 fontWeight: FontWeight.w600,
                 color: SunnahTheme.getTextSecondaryColor(isDark),
                 height: 1.8,
@@ -461,8 +449,7 @@ class SunnahStepCard extends StatelessWidget {
           Expanded(
             child: Text(
               evidence,
-              style: GoogleFonts.cairo(
-                fontSize: 12.sp,
+              style: TextStyle(fontFamily: 'NotoSans', fontSize: 12.sp,
                 fontWeight: FontWeight.w600,
                 color: SunnahTheme.green,
                 height: 1.7,
@@ -531,8 +518,7 @@ class SunnahScholarCard extends StatelessWidget {
                     children: [
                       Text(
                         scholarName,
-                        style: GoogleFonts.cairo(
-                          fontSize: 15.sp,
+                        style: TextStyle(fontFamily: 'NotoSans', fontSize: 15.sp,
                           fontWeight: FontWeight.w900,
                           color: SunnahTheme.getTextPrimaryColor(isDark),
                         ),
@@ -541,8 +527,7 @@ class SunnahScholarCard extends StatelessWidget {
                         SizedBox(height: 2.h),
                         Text(
                           scholarTitle!,
-                          style: GoogleFonts.cairo(
-                            fontSize: 11.sp,
+                          style: TextStyle(fontFamily: 'NotoSans', fontSize: 11.sp,
                             fontWeight: FontWeight.w600,
                             color: SunnahTheme.getTextSecondaryColor(isDark),
                           ),
@@ -556,8 +541,7 @@ class SunnahScholarCard extends StatelessWidget {
             SizedBox(height: SunnahTheme.space12),
             Text(
               statement,
-              style: GoogleFonts.cairo(
-                fontSize: 14.sp,
+              style: TextStyle(fontFamily: 'NotoSans', fontSize: 14.sp,
                 fontWeight: FontWeight.w600,
                 color: SunnahTheme.getTextSecondaryColor(isDark),
                 height: 1.8,
@@ -617,8 +601,7 @@ class SunnahBenefitCard extends StatelessWidget {
             Expanded(
               child: Text(
                 benefit,
-                style: GoogleFonts.cairo(
-                  fontSize: 14.sp,
+                style: TextStyle(fontFamily: 'NotoSans', fontSize: 14.sp,
                   fontWeight: FontWeight.w600,
                   color: SunnahTheme.getTextSecondaryColor(isDark),
                   height: 1.7,

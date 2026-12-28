@@ -2,7 +2,6 @@ import "dart:ui" as ui;
 
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:google_fonts/google_fonts.dart";
 
 import "../../core/notifications/wahy_notification_service.dart";
 import "../../theme/controller/theme_cubit.dart";
@@ -99,7 +98,7 @@ class _NotificationSettingsPageEnhancedState extends State<NotificationSettingsP
         appBar: AppBar(
           title: Text(
             UiL10n.t(context, "الإشعارات"),
-            style: GoogleFonts.cairo(fontWeight: FontWeight.w900, color: textColor),
+            style: TextStyle(fontFamily: 'NotoSans', fontWeight: FontWeight.w900, color: textColor),
           ),
           backgroundColor: Colors.transparent,
           elevation: 0,
@@ -255,7 +254,7 @@ class _NotificationSettingsPageEnhancedState extends State<NotificationSettingsP
                 content: Text(
                   UiL10n.t(context, "تم إرسال إشعار تجريبي ✅"),
                   textDirection: UiL10n.rtl(context),
-                  style: GoogleFonts.cairo(fontWeight: FontWeight.w800),
+                  style: TextStyle(fontFamily: 'NotoSans', fontWeight: FontWeight.w800),
                 ),
                 backgroundColor: primary,
                 behavior: SnackBarBehavior.floating,
@@ -267,7 +266,7 @@ class _NotificationSettingsPageEnhancedState extends State<NotificationSettingsP
           icon: const Icon(Icons.notifications_active_rounded, color: Colors.white),
           label: Text(
             UiL10n.t(context, "جرب الإشعار"),
-            style: GoogleFonts.cairo(fontWeight: FontWeight.w900, color: Colors.white),
+            style: TextStyle(fontFamily: 'NotoSans', fontWeight: FontWeight.w900, color: Colors.white),
           ),
         ),
       ),
@@ -291,8 +290,7 @@ class _NotificationSettingsPageEnhancedState extends State<NotificationSettingsP
         const SizedBox(width: 12),
         Text(
           title,
-          style: GoogleFonts.cairo(
-            fontSize: 18,
+          style: TextStyle(fontFamily: 'NotoSans', fontSize: 18,
             fontWeight: FontWeight.w900,
             color: textColor,
           ),
@@ -351,16 +349,14 @@ class _NotificationSettingsPageEnhancedState extends State<NotificationSettingsP
                     children: [
                       Text(
                         title,
-                        style: GoogleFonts.cairo(
-                          fontSize: 15,
+                        style: TextStyle(fontFamily: 'NotoSans', fontSize: 15,
                           fontWeight: FontWeight.w900,
                           color: textColor,
                         ),
                       ),
                       Text(
                         subtitle,
-                        style: GoogleFonts.cairo(
-                          fontSize: 12,
+                        style: TextStyle(fontFamily: 'NotoSans', fontSize: 12,
                           fontWeight: FontWeight.w600,
                           color: subtitleColor,
                         ),
@@ -400,8 +396,7 @@ class _NotificationSettingsPageEnhancedState extends State<NotificationSettingsP
                                   "الوقت: {time}",
                                   {"time": _formatTime(time)},
                                 ),
-                                style: GoogleFonts.cairo(
-                                  fontSize: 14,
+                                style: TextStyle(fontFamily: 'NotoSans', fontSize: 14,
                                   fontWeight: FontWeight.w800,
                                   color: primary,
                                 ),

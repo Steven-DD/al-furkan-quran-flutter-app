@@ -27,8 +27,7 @@ import "package:permission_handler/permission_handler.dart";
 import "package:url_launcher/url_launcher.dart";
 
 import "package:hive_ce_flutter/hive_flutter.dart";
-import "sunnah_wudu_page.dart";
-import "sunnah_prayer_page.dart";
+import "package:al_furkan/features/sunnah/presentation/screens/sunnah_prayer_screen_v2.dart";
 import "package:al_furkan/src/utils/ui_l10n.dart";
 
 // Design System Colors
@@ -475,8 +474,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                       locationName?.isNotEmpty == true
                           ? locationName!
                           : UiL10n.t(context, "جاري تحديد اسم الموقع..."),
-                      style: GoogleFonts.cairo(
-                        fontSize: 16,
+                      style: TextStyle(fontFamily: 'NotoSans', fontSize: 16,
                         fontWeight: FontWeight.w900,
                         color: isDark ? _textLight : _textDark,
                       ),
@@ -484,8 +482,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                     const Gap(4),
                     Text(
                       hijriDate(context),
-                      style: GoogleFonts.cairo(
-                        fontSize: 12,
+                      style: TextStyle(fontFamily: 'NotoSans', fontSize: 12,
                         fontWeight: FontWeight.w600,
                         color: isDark ? _mutedLight : _mutedDark,
                       ),
@@ -585,8 +582,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
             const Gap(8),
             Text(
               label,
-              style: GoogleFonts.cairo(
-                fontSize: 13,
+              style: TextStyle(fontFamily: 'NotoSans', fontSize: 13,
                 fontWeight: FontWeight.w800,
                 color: color,
               ),
@@ -658,8 +654,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                   children: [
                     Text(
                       UiL10n.t(context, "الصلاة القادمة"),
-                      style: GoogleFonts.cairo(
-                        fontSize: 13,
+                      style: TextStyle(fontFamily: 'NotoSans', fontSize: 13,
                         fontWeight: FontWeight.w600,
                         color: Colors.white.withValues(alpha: 0.9),
                       ),
@@ -667,8 +662,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                     const Gap(2),
                     Text(
                       PrayerTimeHelper.localizedPrayerName(context, next) ?? "-",
-                      style: GoogleFonts.cairo(
-                        fontSize: 28,
+                      style: TextStyle(fontFamily: 'NotoSans', fontSize: 28,
                         fontWeight: FontWeight.w900,
                         color: Colors.white,
                         height: 1.2,
@@ -762,8 +756,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
         const Gap(4),
         Text(
           label,
-          style: GoogleFonts.cairo(
-            fontSize: 11,
+          style: TextStyle(fontFamily: 'NotoSans', fontSize: 11,
             fontWeight: FontWeight.w600,
             color: Colors.white.withValues(alpha: 0.8),
           ),
@@ -789,8 +782,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
       children: [
         Text(
           title,
-          style: GoogleFonts.cairo(
-            fontSize: 12,
+          style: TextStyle(fontFamily: 'NotoSans', fontSize: 12,
             fontWeight: FontWeight.w700,
             color: Colors.white.withValues(alpha: 0.9),
           ),
@@ -848,8 +840,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
               const Gap(12),
               Text(
                 UiL10n.t(context, "إعدادات الحساب"),
-                style: GoogleFonts.cairo(
-                  fontSize: 16,
+                style: TextStyle(fontFamily: 'NotoSans', fontSize: 16,
                   fontWeight: FontWeight.w900,
                   color: isDark ? _textLight : _textDark,
                 ),
@@ -894,8 +885,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                       children: [
                         Text(
                           UiL10n.t(context, "المذهب الفقهي"),
-                          style: GoogleFonts.cairo(
-                            fontSize: 13,
+                          style: TextStyle(fontFamily: 'NotoSans', fontSize: 13,
                             fontWeight: FontWeight.w700,
                             color: isDark ? _mutedLight : _mutedDark,
                           ),
@@ -903,8 +893,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                         const Gap(2),
                         Text(
                           state.madhab == Madhab.shafi ? "شافعي" : "حنفي",
-                          style: GoogleFonts.cairo(
-                            fontSize: 16,
+                          style: TextStyle(fontFamily: 'NotoSans', fontSize: 16,
                             fontWeight: FontWeight.w900,
                             color: isDark ? _textLight : _textDark,
                           ),
@@ -960,8 +949,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                       children: [
                         Text(
                           UiL10n.t(context, "طريقة الحساب"),
-                          style: GoogleFonts.cairo(
-                            fontSize: 13,
+                          style: TextStyle(fontFamily: 'NotoSans', fontSize: 13,
                             fontWeight: FontWeight.w700,
                             color: isDark ? _mutedLight : _mutedDark,
                           ),
@@ -971,8 +959,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                           fromLibraryEnum(
                             state.calculationMethod?.method ?? CalculationMethod.egyptian,
                           ).fullName,
-                          style: GoogleFonts.cairo(
-                            fontSize: 14,
+                          style: TextStyle(fontFamily: 'NotoSans', fontSize: 14,
                             fontWeight: FontWeight.w900,
                             color: isDark ? _textLight : _textDark,
                           ),
@@ -1021,8 +1008,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
             const Gap(20),
             Text(
               UiL10n.t(context, "اختر المذهب الفقهي"),
-              style: GoogleFonts.cairo(
-                fontSize: 20,
+              style: TextStyle(fontFamily: 'NotoSans', fontSize: 20,
                 fontWeight: FontWeight.w900,
                 color: isDark ? _textLight : _textDark,
               ),
@@ -1030,8 +1016,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
             const Gap(8),
             Text(
               UiL10n.t(context, "يؤثر على حساب وقت صلاة العصر"),
-              style: GoogleFonts.cairo(
-                fontSize: 13,
+              style: TextStyle(fontFamily: 'NotoSans', fontSize: 13,
                 fontWeight: FontWeight.w600,
                 color: isDark ? _mutedLight : _mutedDark,
               ),
@@ -1109,8 +1094,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                 children: [
                   Text(
                     title,
-                    style: GoogleFonts.cairo(
-                      fontSize: 16,
+                    style: TextStyle(fontFamily: 'NotoSans', fontSize: 16,
                       fontWeight: FontWeight.w900,
                       color: selected ? _primaryGreen : (isDark ? _textLight : _textDark),
                     ),
@@ -1118,8 +1102,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                   const Gap(4),
                   Text(
                     subtitle,
-                    style: GoogleFonts.cairo(
-                      fontSize: 12,
+                    style: TextStyle(fontFamily: 'NotoSans', fontSize: 12,
                       fontWeight: FontWeight.w600,
                       color: isDark ? _mutedLight : _mutedDark,
                     ),
@@ -1158,8 +1141,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
             const Gap(20),
             Text(
               UiL10n.t(context, "اختر طريقة الحساب"),
-              style: GoogleFonts.cairo(
-                fontSize: 20,
+              style: TextStyle(fontFamily: 'NotoSans', fontSize: 20,
                 fontWeight: FontWeight.w900,
                 color: isDark ? _textLight : _textDark,
               ),
@@ -1167,8 +1149,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
             const Gap(8),
             Text(
               UiL10n.t(context, "تختلف طرق حساب أوقات الصلاة حسب المنطقة"),
-              style: GoogleFonts.cairo(
-                fontSize: 13,
+              style: TextStyle(fontFamily: 'NotoSans', fontSize: 13,
                 fontWeight: FontWeight.w600,
                 color: isDark ? _mutedLight : _mutedDark,
               ),
@@ -1239,8 +1220,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
             Expanded(
               child: Text(
                 method.fullName,
-                style: GoogleFonts.cairo(
-                  fontSize: 14,
+                style: TextStyle(fontFamily: 'NotoSans', fontSize: 14,
                   fontWeight: FontWeight.w800,
                   color: selected ? _primaryGreen : (isDark ? _textLight : _textDark),
                 ),
@@ -1255,8 +1235,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                 ),
                 child: Text(
                   UiL10n.t(context, "محدد"),
-                  style: GoogleFonts.cairo(
-                    fontSize: 11,
+                  style: TextStyle(fontFamily: 'NotoSans', fontSize: 11,
                     fontWeight: FontWeight.w800,
                     color: Colors.white,
                   ),
@@ -1320,8 +1299,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                   children: [
                     Text(
                       UiL10n.t(context, "تنبيهات الصلوات"),
-                      style: GoogleFonts.cairo(
-                        fontSize: 16,
+                      style: TextStyle(fontFamily: 'NotoSans', fontSize: 16,
                         fontWeight: FontWeight.w900,
                         color: isDark ? _textLight : _textDark,
                       ),
@@ -1333,8 +1311,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                           : _notifEnabled
                           ? UiL10n.t(context, "مفعلة")
                           : UiL10n.t(context, "معطلة"),
-                      style: GoogleFonts.cairo(
-                        fontSize: 12,
+                      style: TextStyle(fontFamily: 'NotoSans', fontSize: 12,
                         fontWeight: FontWeight.w600,
                         color: _syncing
                             ? const Color(0xFFF59E0B)
@@ -1392,8 +1369,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                       const Gap(8),
                       Text(
                         UiL10n.t(context, "توقيت التنبيه"),
-                        style: GoogleFonts.cairo(
-                          fontSize: 14,
+                        style: TextStyle(fontFamily: 'NotoSans', fontSize: 14,
                           fontWeight: FontWeight.w800,
                           color: isDark ? _textLight : _textDark,
                         ),
@@ -1455,8 +1431,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                       const Gap(8),
                       Text(
                         UiL10n.t(context, "الصلوات المفعلة"),
-                        style: GoogleFonts.cairo(
-                          fontSize: 14,
+                        style: TextStyle(fontFamily: 'NotoSans', fontSize: 14,
                           fontWeight: FontWeight.w800,
                           color: isDark ? _textLight : _textDark,
                         ),
@@ -1464,8 +1439,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                       const Spacer(),
                       Text(
                         "${_selectedAlerts.length} من ${_prayers.length}",
-                        style: GoogleFonts.cairo(
-                          fontSize: 12,
+                        style: TextStyle(fontFamily: 'NotoSans', fontSize: 12,
                           fontWeight: FontWeight.w700,
                           color: _primaryGreen,
                         ),
@@ -1535,8 +1509,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                   Expanded(
                     child: Text(
                       "سيتم إرسال التنبيهات للصلوات المحددة حسب التوقيت المختار",
-                      style: GoogleFonts.cairo(
-                        fontSize: 11,
+                      style: TextStyle(fontFamily: 'NotoSans', fontSize: 11,
                         fontWeight: FontWeight.w600,
                         color: _primaryGreen,
                       ),
@@ -1596,8 +1569,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
               Expanded(
                 child: Text(
                   UiL10n.t(context, "المساجد القريبة"),
-                  style: GoogleFonts.cairo(
-                    fontSize: 16,
+                  style: TextStyle(fontFamily: 'NotoSans', fontSize: 16,
                     fontWeight: FontWeight.w900,
                     color: isDark ? _textLight : _textDark,
                   ),
@@ -1655,8 +1627,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                       children: [
                         Text(
                           UiL10n.t(context, "إضافة مسجد جديد"),
-                          style: GoogleFonts.cairo(
-                            fontSize: 15,
+                          style: TextStyle(fontFamily: 'NotoSans', fontSize: 15,
                             fontWeight: FontWeight.w900,
                             color: isDark ? _textLight : _textDark,
                           ),
@@ -1664,8 +1635,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                         const Gap(4),
                         Text(
                           UiL10n.t(context, "احفظ موقع المسجد وأوقات الإقامة"),
-                          style: GoogleFonts.cairo(
-                            fontSize: 12,
+                          style: TextStyle(fontFamily: 'NotoSans', fontSize: 12,
                             fontWeight: FontWeight.w600,
                             color: isDark ? _mutedLight : _mutedDark,
                           ),
@@ -1721,8 +1691,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                       children: [
                         Text(
                           UiL10n.t(context, "مساجدي المحفوظة"),
-                          style: GoogleFonts.cairo(
-                            fontSize: 15,
+                          style: TextStyle(fontFamily: 'NotoSans', fontSize: 15,
                             fontWeight: FontWeight.w900,
                             color: isDark ? _textLight : _textDark,
                           ),
@@ -1730,8 +1699,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                         const Gap(4),
                         Text(
                           UiL10n.t(context, "عرض وإدارة المساجد المحفوظة"),
-                          style: GoogleFonts.cairo(
-                            fontSize: 12,
+                          style: TextStyle(fontFamily: 'NotoSans', fontSize: 12,
                             fontWeight: FontWeight.w600,
                             color: isDark ? _mutedLight : _mutedDark,
                           ),
@@ -1787,8 +1755,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                       children: [
                         Text(
                           UiL10n.t(context, "عرض الخريطة"),
-                          style: GoogleFonts.cairo(
-                            fontSize: 15,
+                          style: TextStyle(fontFamily: 'NotoSans', fontSize: 15,
                             fontWeight: FontWeight.w900,
                             color: isDark ? _textLight : _textDark,
                           ),
@@ -1796,8 +1763,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                         const Gap(4),
                         Text(
                           UiL10n.t(context, "شاهد المساجد على الخريطة"),
-                          style: GoogleFonts.cairo(
-                            fontSize: 12,
+                          style: TextStyle(fontFamily: 'NotoSans', fontSize: 12,
                             fontWeight: FontWeight.w600,
                             color: isDark ? _mutedLight : _mutedDark,
                           ),
@@ -1868,8 +1834,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                 Expanded(
                   child: Text(
                     UiL10n.t(context, "إضافة مسجد جديد"),
-                    style: GoogleFonts.cairo(
-                      fontSize: 20,
+                    style: TextStyle(fontFamily: 'NotoSans', fontSize: 20,
                       fontWeight: FontWeight.w900,
                       color: isDark ? _textLight : _textDark,
                     ),
@@ -1893,7 +1858,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
       children: [
         TextField(
           controller: nameController,
-          textAlign: TextAlign.right,
+          textAlign: TextAlign.start,
           decoration: InputDecoration(
             labelText: UiL10n.t(context, "اسم المسجد"),
             hintText: UiL10n.t(context, "مثال: مسجد النور"),
@@ -1911,7 +1876,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
         const Gap(16),
         TextField(
           controller: addressController,
-          textAlign: TextAlign.right,
+          textAlign: TextAlign.start,
           maxLines: 2,
           decoration: InputDecoration(
             labelText: UiL10n.t(context, "العنوان"),
@@ -1938,7 +1903,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                     SnackBar(
                       content: Text(
                         UiL10n.t(context, "سيتم فتح الخريطة لتحديد الموقع"),
-                        style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
+                        style: TextStyle(fontFamily: 'NotoSans', fontWeight: FontWeight.w700),
                       ),
                       behavior: SnackBarBehavior.floating,
                       backgroundColor: const Color(0xFF10B981),
@@ -1948,7 +1913,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                 icon: const Icon(Icons.map_rounded),
                 label: Text(
                   UiL10n.t(context, "تحديد على الخريطة"),
-                  style: GoogleFonts.cairo(fontWeight: FontWeight.w800),
+                  style: TextStyle(fontFamily: 'NotoSans', fontWeight: FontWeight.w800),
                 ),
                 style: OutlinedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 14),
@@ -1972,7 +1937,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                       SnackBar(
                         content: Text(
                           '',
-                          style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
+                          style: TextStyle(fontFamily: 'NotoSans', fontWeight: FontWeight.w700),
                         ),
                         behavior: SnackBarBehavior.floating,
                         backgroundColor: _primaryGreen,
@@ -1983,7 +1948,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                 icon: const Icon(Icons.check_rounded),
                 label: Text(
                   UiL10n.t(context, "حفظ المسجد"),
-                  style: GoogleFonts.cairo(fontWeight: FontWeight.w900),
+                  style: TextStyle(fontFamily: 'NotoSans', fontWeight: FontWeight.w900),
                 ),
                 style: FilledButton.styleFrom(
                   backgroundColor: _primaryGreen,
@@ -2047,8 +2012,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                       Expanded(
                         child: Text(
                           UiL10n.t(context, "مساجدي المحفوظة"),
-                          style: GoogleFonts.cairo(
-                            fontSize: 20,
+                          style: TextStyle(fontFamily: 'NotoSans', fontSize: 20,
                             fontWeight: FontWeight.w900,
                             color: isDark ? _textLight : _textDark,
                           ),
@@ -2131,8 +2095,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                   children: [
                     Text(
                       name,
-                      style: GoogleFonts.cairo(
-                        fontSize: 16,
+                      style: TextStyle(fontFamily: 'NotoSans', fontSize: 16,
                         fontWeight: FontWeight.w900,
                         color: isDark ? _textLight : _textDark,
                       ),
@@ -2148,8 +2111,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                         const Gap(4),
                         Text(
                           address,
-                          style: GoogleFonts.cairo(
-                            fontSize: 12,
+                          style: TextStyle(fontFamily: 'NotoSans', fontSize: 12,
                             fontWeight: FontWeight.w600,
                             color: isDark ? _mutedLight : _mutedDark,
                           ),
@@ -2181,8 +2143,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                     const Gap(4),
                     Text(
                       rating.toString(),
-                      style: GoogleFonts.cairo(
-                        fontSize: 12,
+                      style: TextStyle(fontFamily: 'NotoSans', fontSize: 12,
                         fontWeight: FontWeight.w800,
                         color: _accentGold,
                       ),
@@ -2208,8 +2169,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                     const Gap(4),
                     Text(
                       distance,
-                      style: GoogleFonts.cairo(
-                        fontSize: 12,
+                      style: TextStyle(fontFamily: 'NotoSans', fontSize: 12,
                         fontWeight: FontWeight.w800,
                         color: const Color(0xFF10B981),
                       ),
@@ -2261,8 +2221,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
               Text(
                 UiL10n.fmt(context, "تقييم {name}", {"name": mosqueName}),
                 textAlign: TextAlign.center,
-                style: GoogleFonts.cairo(
-                  fontWeight: FontWeight.w900,
+                style: TextStyle(fontFamily: 'NotoSans', fontWeight: FontWeight.w900,
                   color: isDark ? _textLight : _textDark,
                 ),
               ),
@@ -2288,8 +2247,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
               const Gap(12),
               Text(
                 rating == 5.0 ? UiL10n.t(context, "ممتاز!") : rating >= 4.0 ? UiL10n.t(context, "جيد جداً") : rating >= 3.0 ? UiL10n.t(context, "جيد") : UiL10n.t(context, "مقبول"),
-                style: GoogleFonts.cairo(
-                  fontSize: 18,
+                style: TextStyle(fontFamily: 'NotoSans', fontSize: 18,
                   fontWeight: FontWeight.w900,
                   color: _accentGold,
                 ),
@@ -2301,7 +2259,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
               onPressed: () => Navigator.pop(ctx),
               child: Text(
                 UiL10n.t(context, "إلغاء"),
-                style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
+                style: TextStyle(fontFamily: 'NotoSans', fontWeight: FontWeight.w700),
               ),
             ),
             FilledButton(
@@ -2311,7 +2269,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                   SnackBar(
                     content: Text(
                       '',
-                      style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
+                      style: TextStyle(fontFamily: 'NotoSans', fontWeight: FontWeight.w700),
                     ),
                     behavior: SnackBarBehavior.floating,
                     backgroundColor: _accentGold,
@@ -2326,7 +2284,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
               ),
               child: Text(
                 UiL10n.t(context, "تقييم"),
-                style: GoogleFonts.cairo(fontWeight: FontWeight.w800),
+                style: TextStyle(fontFamily: 'NotoSans', fontWeight: FontWeight.w800),
               ),
             ),
           ],
@@ -2382,8 +2340,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                       Expanded(
                         child: Text(
                           UiL10n.t(context, "خريطة المساجد"),
-                          style: GoogleFonts.cairo(
-                            fontSize: 20,
+                          style: TextStyle(fontFamily: 'NotoSans', fontSize: 20,
                             fontWeight: FontWeight.w900,
                             color: isDark ? _textLight : _textDark,
                           ),
@@ -2416,8 +2373,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                       const Gap(16),
                       Text(
                         UiL10n.t(context, "سيتم عرض الخريطة هنا"),
-                        style: GoogleFonts.cairo(
-                          fontSize: 16,
+                        style: TextStyle(fontFamily: 'NotoSans', fontSize: 16,
                           fontWeight: FontWeight.w800,
                           color: isDark ? _mutedLight : _mutedDark,
                         ),
@@ -2425,8 +2381,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                       const Gap(8),
                       Text(
                         UiL10n.t(context, "يمكنك تحديد موقع المساجد على الخريطة"),
-                        style: GoogleFonts.cairo(
-                          fontSize: 13,
+                        style: TextStyle(fontFamily: 'NotoSans', fontSize: 13,
                           fontWeight: FontWeight.w600,
                           color: isDark ? _mutedLight : _mutedDark,
                         ),
@@ -2469,8 +2424,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
               const Gap(10),
               Text(
                 UiL10n.t(context, "جدول الصلوات اليومية"),
-                style: GoogleFonts.cairo(
-                  fontSize: 18,
+                style: TextStyle(fontFamily: 'NotoSans', fontSize: 18,
                   fontWeight: FontWeight.w900,
                   color: isDark ? _textLight : _textDark,
                 ),
@@ -2623,8 +2577,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                               children: [
                                 Text(
                                   PrayerTimeHelper.localizedPrayerName(context, prayer) ?? "-",
-                                  style: GoogleFonts.cairo(
-                                    fontSize: 18,
+                                  style: TextStyle(fontFamily: 'NotoSans', fontSize: 18,
                                     fontWeight: FontWeight.w900,
                                     color: isDark ? _textLight : _textDark,
                                   ),
@@ -2639,8 +2592,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                                     ),
                                     child: Text(
                                       UiL10n.t(context, "الآن"),
-                                      style: GoogleFonts.cairo(
-                                        fontSize: 11,
+                                      style: TextStyle(fontFamily: 'NotoSans', fontSize: 11,
                                         fontWeight: FontWeight.w800,
                                         color: Colors.white,
                                       ),
@@ -2655,8 +2607,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                                     ),
                                     child: Text(
                                       UiL10n.t(context, "القادمة"),
-                                      style: GoogleFonts.cairo(
-                                        fontSize: 11,
+                                      style: TextStyle(fontFamily: 'NotoSans', fontSize: 11,
                                         fontWeight: FontWeight.w800,
                                         color: Colors.white,
                                       ),
@@ -2676,8 +2627,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                                 if (hasNotification) const Gap(6),
                                 Text(
                                   hasNotification ? UiL10n.t(context, "التنبيه مفعّل") : UiL10n.t(context, "بدون تنبيه"),
-                                  style: GoogleFonts.cairo(
-                                    fontSize: 12,
+                                  style: TextStyle(fontFamily: 'NotoSans', fontSize: 12,
                                     fontWeight: FontWeight.w600,
                                     color: isDark ? _mutedLight : _mutedDark,
                                   ),
@@ -2815,8 +2765,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
             const Gap(6),
             Text(
               label,
-              style: GoogleFonts.cairo(
-                fontSize: 12,
+              style: TextStyle(fontFamily: 'NotoSans', fontSize: 12,
                 fontWeight: FontWeight.w800,
                 color: color,
               ),
@@ -2848,8 +2797,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
           const Gap(20),
           Text(
             UiL10n.t(context, "السنن والآداب"),
-            style: GoogleFonts.cairo(
-              fontSize: 20,
+            style: TextStyle(fontFamily: 'NotoSans', fontSize: 20,
               fontWeight: FontWeight.w900,
               color: isDark ? _textLight : _textDark,
             ),
@@ -2865,7 +2813,9 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
               Navigator.pop(context);
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (_) => const SunnahWuduPage()),
+                MaterialPageRoute(
+                  builder: (_) => const SunnahPrayerScreenV2(initialTab: 1),
+                ),
               );
             },
           ),
@@ -2880,7 +2830,9 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
               Navigator.pop(context);
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (_) => const SunnahPrayerPage()),
+                MaterialPageRoute(
+                  builder: (_) => const SunnahPrayerScreenV2(initialTab: 0),
+                ),
               );
             },
           ),
@@ -2928,8 +2880,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                 children: [
                   Text(
                     title,
-                    style: GoogleFonts.cairo(
-                      fontSize: 16,
+                    style: TextStyle(fontFamily: 'NotoSans', fontSize: 16,
                       fontWeight: FontWeight.w800,
                       color: isDark ? _textLight : _textDark,
                     ),
@@ -2937,8 +2888,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                   const Gap(2),
                   Text(
                     subtitle,
-                    style: GoogleFonts.cairo(
-                      fontSize: 12,
+                    style: TextStyle(fontFamily: 'NotoSans', fontSize: 12,
                       fontWeight: FontWeight.w600,
                       color: isDark ? _mutedLight : _mutedDark,
                     ),
@@ -2967,11 +2917,11 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
           builder: (context, setDialogState) {
             return AlertDialog(
               backgroundColor: isDark ? const Color(0xFF1E1E1E) : Colors.white,
-              title: Text(UiL10n.t(context, "تعديل وقت الأذان"), textAlign: TextAlign.right, style: _titleStyle(isDark)),
+              title: Text(UiL10n.t(context, "تعديل وقت الأذان"), textAlign: TextAlign.start, style: _titleStyle(isDark)),
               content: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text("يمكنك تقديم أو تأخير الأذان بالدقائق ليتوافق مع المسجد.", textAlign: TextAlign.right, style: _mutedStyle(isDark)),
+                  Text(UiL10n.t(context, "يمكنك تقديم أو تأخير الأذان بالدقائق ليتوافق مع المسجد."), textAlign: TextAlign.start, style: _mutedStyle(isDark)),
                   const Gap(20),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -3020,11 +2970,11 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
           builder: (context, setDialogState) {
             return AlertDialog(
               backgroundColor: isDark ? const Color(0xFF1E1E1E) : Colors.white,
-              title: Text(UiL10n.t(context, "وقت الإقامة"), textAlign: TextAlign.right, style: _titleStyle(isDark)),
+              title: Text(UiL10n.t(context, "وقت الإقامة"), textAlign: TextAlign.start, style: _titleStyle(isDark)),
               content: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(UiL10n.t(context, "كم دقيقة بين الأذان والإقامة؟"), textAlign: TextAlign.right, style: _mutedStyle(isDark)),
+                  Text(UiL10n.t(context, "كم دقيقة بين الأذان والإقامة؟"), textAlign: TextAlign.start, style: _mutedStyle(isDark)),
                   const Gap(20),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -3227,7 +3177,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
           Expanded(
             child: Text(
               title,
-              textAlign: TextAlign.right,
+              textAlign: TextAlign.start,
               style: _titleStyle(isDark),
             ),
           ),
@@ -3254,7 +3204,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
         children: [
           Text(
             title,
-            textAlign: TextAlign.right,
+            textAlign: TextAlign.start,
             style: TextStyle(
               color: color,
               fontWeight: FontWeight.w800,
@@ -3264,7 +3214,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
           const Gap(10),
           Text(
             formatTimeOfDay(context, TimeOfDay.fromDateTime(time)),
-            textAlign: TextAlign.right,
+            textAlign: TextAlign.start,
             style: TextStyle(
               color: isDark ? Colors.white : Colors.black87,
               fontWeight: FontWeight.w900,

@@ -159,7 +159,7 @@ class PremiumWidgetDesign extends StatelessWidget {
 
     final isQuran = contentType == "quran";
     final resolvedFontFamily = fontFamily.isEmpty
-        ? (isQuran ? "KFGQPC-Uthmanic-HAFS-Regular" : "Cairo-Bold")
+        ? (isQuran ? "KFGQPC-Uthmanic-HAFS-Regular" : "NotoSans")
         : fontFamily;
 
     final textFallback = const [
@@ -192,7 +192,7 @@ class PremiumWidgetDesign extends StatelessWidget {
                 color: preset.surahColor,
                 fontSize: (28 * fontSizeMultiplier).roundToDouble(),
                 fontWeight: FontWeight.w600,
-                fontFamily: "Cairo-SemiBold",
+                fontFamily: "NotoSans",
                 letterSpacing: 0.3,
               ),
             ),

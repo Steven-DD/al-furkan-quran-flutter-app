@@ -14,6 +14,8 @@ import "package:al_furkan/src/screen/quran_resources/quran_resources_view.dart";
 import "package:al_furkan/src/screen/settings/widgets/home_widget_studio_screen.dart";
 import "package:al_furkan/features/sunnah/presentation/screens/sunnah_prayer_screen_v2.dart";
 import "package:al_furkan/src/screen/offline_player/offline_player_screen.dart";
+import "package:al_furkan/src/core/unified_quran_settings/quran_settings_bottom_sheet.dart";
+import "package:al_furkan/src/screen/mushaf/index/aya_index_page.dart";
 import "package:al_furkan/src/screen/mushaf/widgets/wahy_feedback_dialog.dart";
 import "package:al_furkan/src/utils/ui_l10n.dart";
 
@@ -24,6 +26,7 @@ class WahySideDrawer extends StatefulWidget {
   final VoidCallback onOpenStarred;
   final VoidCallback onOpenNotes;
   final void Function(int) onJumpToAyah;
+  final VoidCallback? onOpenQuranSettings;
 
   const WahySideDrawer({
     super.key,
@@ -33,6 +36,7 @@ class WahySideDrawer extends StatefulWidget {
     required this.onOpenStarred,
     required this.onOpenNotes,
     required this.onJumpToAyah,
+    this.onOpenQuranSettings,
   });
 
   @override
@@ -59,6 +63,7 @@ class _WahySideDrawerState extends State<WahySideDrawer>
   }
 
   Widget _buildAnimItem(int index, Widget child) {
+    final isRtl = UiL10n.rtl(context) == TextDirection.rtl;
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, c) {
@@ -67,17 +72,12 @@ class _WahySideDrawerState extends State<WahySideDrawer>
           ((_controller.value - delay) / (1 - delay)).clamp(0.0, 1.0),
         );
         return Transform.translate(
-          offset: Offset(-20 * (1 - curveValue), 0),
+          offset: Offset((isRtl ? 20 : -20) * (1 - curveValue), 0),
           child: Opacity(opacity: curveValue, child: c),
         );
       },
       child: child,
     );
-  }
-
-  void _closeThen(BuildContext context, VoidCallback action) {
-    Navigator.pop(context);
-    action();
   }
 
   Future<void> _closeThenPush(BuildContext context, Widget page) async {
@@ -135,10 +135,10 @@ class _WahySideDrawerState extends State<WahySideDrawer>
                                     ),
                                     const SizedBox(height: 2),
                                     Text(
-                                      "IDRISIUM STANDARD",
+                                      UiL10n.t(context, "تلاوة وتدبر"),
                                       style: TextStyle(
-                                        fontSize: 9,
-                                        letterSpacing: 2.5,
+                                        fontSize: 10,
+                                        letterSpacing: 1.5,
                                         fontWeight: FontWeight.w700,
                                         color: widget.primary,
                                       ),
@@ -182,7 +182,24 @@ class _WahySideDrawerState extends State<WahySideDrawer>
                                   subtitle: UiL10n.t(context, "تلاوة وتفسير"),
                                   icon: Icons.menu_book_rounded,
                                   primary: widget.primary,
-                                  onTap: () => Navigator.pop(context),
+                                  onTap: () {
+                                    Navigator.pop(context);
+                                    Navigator.of(context).popUntil((r) => r.isFirst);
+                                  },
+                                ),
+                                _AyahDrawerItemData(
+                                  title: UiL10n.t(context, "إعدادات المصحف"),
+                                  subtitle: UiL10n.t(context, "الخط والترجمة والعرض"),
+                                  icon: Icons.tune_rounded,
+                                  primary: widget.primary,
+                                  onTap: () {
+                                    Navigator.pop(context);
+                                    if (widget.onOpenQuranSettings != null) {
+                                      widget.onOpenQuranSettings!();
+                                    } else {
+                                      QuranSettingsBottomSheet.show(context);
+                                    }
+                                  },
                                 ),
                               ],
                             ),
@@ -268,7 +285,19 @@ class _WahySideDrawerState extends State<WahySideDrawer>
                                   subtitle: UiL10n.t(context, "سورة / آية / صفحة"),
                                   icon: Icons.format_list_bulleted_rounded,
                                   primary: widget.primary,
-                                  onTap: () => _closeThen(context, widget.onOpenIndex),
+                                  onTap: () {
+                                    Navigator.pop(context);
+                                    if (Navigator.of(context).canPop()) {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (_) => const AyaIndexPage(),
+                                        ),
+                                      );
+                                    } else {
+                                      widget.onOpenIndex();
+                                    }
+                                  },
                                 ),
                                 _AyahDrawerItemData(
                                   title: UiL10n.t(context, "مساحة الختمة"),
@@ -378,7 +407,7 @@ class _WahySideDrawerState extends State<WahySideDrawer>
 
   Widget _sectionLabel(String text, Color color) {
     return Padding(
-      padding: const EdgeInsets.only(right: 4),
+      padding: const EdgeInsetsDirectional.only(start: 4),
       child: Text(
         text,
         style: TextStyle(
@@ -526,7 +555,13 @@ class _AyahDrawerItem extends StatelessWidget {
                   ],
                 ),
               ),
-              Icon(Icons.chevron_left_rounded, color: chevronColor, size: 20),
+              Icon(
+                UiL10n.rtl(context) == TextDirection.rtl
+                    ? Icons.chevron_left_rounded
+                    : Icons.chevron_right_rounded,
+                color: chevronColor,
+                size: 20,
+              ),
             ],
           ),
         ),
@@ -607,7 +642,13 @@ class WahyDrawerItem extends StatelessWidget {
                   ],
                 ),
               ),
-              Icon(Icons.chevron_left_rounded, color: chevronColor, size: 20),
+              Icon(
+                UiL10n.rtl(context) == TextDirection.rtl
+                    ? Icons.chevron_left_rounded
+                    : Icons.chevron_right_rounded,
+                color: chevronColor,
+                size: 20,
+              ),
             ],
           ),
         ),

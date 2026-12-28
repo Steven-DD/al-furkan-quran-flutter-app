@@ -430,7 +430,7 @@ class _SectionCard extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      textAlign: TextAlign.right,
+                      textAlign: TextAlign.start,
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w800,
@@ -440,7 +440,7 @@ class _SectionCard extends StatelessWidget {
                     const Gap(2),
                     Text(
                       subtitle,
-                      textAlign: TextAlign.right,
+                      textAlign: TextAlign.start,
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
@@ -604,7 +604,7 @@ class _SwitchTile extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  textAlign: TextAlign.right,
+                  textAlign: TextAlign.start,
                   style: TextStyle(
                     fontSize: 13.5,
                     fontWeight: FontWeight.w800,
@@ -614,7 +614,7 @@ class _SwitchTile extends StatelessWidget {
                 const Gap(2),
                 Text(
                   subtitle,
-                  textAlign: TextAlign.right,
+                  textAlign: TextAlign.start,
                   style: TextStyle(
                     fontSize: 11.5,
                     height: 1.4,

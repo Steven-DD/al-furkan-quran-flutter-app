@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:gap/gap.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../../../features/sunnah/services/sunnah_share_service.dart';
@@ -18,26 +17,14 @@ const _mutedLight = Color(0xFFB8BCC2);
 const _mutedDark = Color(0xFF6B6B6B);     // من وحي
 
 class SunnahWuduPage extends StatelessWidget {
-  const SunnahWuduPage({super.key});
+  final bool embedded;
+
+  const SunnahWuduPage({super.key, this.embedded = false});
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    
-    return Scaffold(
-      backgroundColor: isDark ? _darkBg : const Color(0xFFF8F9FA),
-      appBar: AppBar(
-        title: Text(
-          UiL10n.t(context, 'سنن الوضوء وآدابه'),
-          style: GoogleFonts.cairo(
-            fontWeight: FontWeight.w900,
-          ),
-        ),
-        centerTitle: true,
-        backgroundColor: isDark ? _cardDark : _cardLight,
-        elevation: 0,
-      ),
-      body: ListView(
+    final listBody = ListView(
         padding: const EdgeInsets.all(16),
         children: [
           // Introduction Card
@@ -89,7 +76,23 @@ class SunnahWuduPage extends StatelessWidget {
           
           const Gap(80),
         ],
+      );
+
+    if (embedded) return listBody;
+
+    return Scaffold(
+      backgroundColor: isDark ? _darkBg : const Color(0xFFF8F9FA),
+      appBar: AppBar(
+        title: Text(
+          UiL10n.t(context, 'سنن الوضوء وآدابه'),
+          style: TextStyle(fontFamily: 'NotoSans', fontWeight: FontWeight.w900,
+          ),
+        ),
+        centerTitle: true,
+        backgroundColor: isDark ? _cardDark : _cardLight,
+        elevation: 0,
       ),
+      body: listBody,
     );
   }
 
@@ -131,8 +134,7 @@ class SunnahWuduPage extends StatelessWidget {
               Expanded(
                 child: Text(
                   UiL10n.tStatic("الوضوء طهارة وعبادة"),
-                  style: GoogleFonts.cairo(
-                    fontSize: 20,
+                  style: TextStyle(fontFamily: 'NotoSans', fontSize: 20,
                     fontWeight: FontWeight.w900,
                     color: isDark ? _textLight : _textDark,
                   ),
@@ -142,9 +144,8 @@ class SunnahWuduPage extends StatelessWidget {
           ),
           const Gap(16),
           Text(
-            "الوضوء شرط من شروط صحة الصلاة، وهو طهارة مخصوصة بأعضاء مخصوصة. وقد حث النبي ﷺ على إسباغ الوضوء وإتقانه، وجعل الله تعالى له فضلاً عظيماً.",
-            style: GoogleFonts.cairo(
-              fontSize: 14,
+            UiL10n.tStatic("الوضوء شرط من شروط صحة الصلاة، وهو طهارة مخصوصة بأعضاء مخصوصة. وقد حث النبي ﷺ على إسباغ الوضوء وإتقانه، وجعل الله تعالى له فضلاً عظيماً."),
+            style: TextStyle(fontFamily: 'NotoSans', fontSize: 14,
               fontWeight: FontWeight.w600,
               color: isDark ? _mutedLight : _mutedDark,
               height: 1.8,
@@ -169,9 +170,8 @@ class SunnahWuduPage extends StatelessWidget {
                 const Gap(10),
                 Expanded(
                   child: Text(
-                    'قال الله تعالى: "يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا قُمْتُمْ إِلَى الصَّلَاةِ فَاغْسِلُوا وُجُوهَكُمْ وَأَيْدِيَكُمْ إِلَى الْمَرَافِقِ..." [المائدة: 6]',
-                    style: GoogleFonts.cairo(
-                      fontSize: 13,
+                    UiL10n.tStatic('قال الله تعالى: "يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا قُمْتُمْ إِلَى الصَّلَاةِ فَاغْسِلُوا وُجُوهَكُمْ وَأَيْدِيَكُمْ إِلَى الْمَرَافِقِ..." [المائدة: 6]'),
+                    style: TextStyle(fontFamily: 'NotoSans', fontSize: 13,
                       fontWeight: FontWeight.w700,
                       color: _primaryGreen,
                       height: 1.8,
@@ -217,8 +217,7 @@ class SunnahWuduPage extends StatelessWidget {
               Expanded(
                 child: Text(
                   UiL10n.tStatic("فضل الوضوء"),
-                  style: GoogleFonts.cairo(
-                    fontSize: 18,
+                  style: TextStyle(fontFamily: 'NotoSans', fontSize: 18,
                     fontWeight: FontWeight.w900,
                     color: isDark ? _textLight : _textDark,
                   ),
@@ -228,7 +227,7 @@ class SunnahWuduPage extends StatelessWidget {
           ),
           const Gap(16),
           _buildHadithBox(
-            'عن أبي هريرة رضي الله عنه أن رسول الله ﷺ قال: "إذا توضأ العبد المسلم أو المؤمن فغسل وجهه خرج من وجهه كل خطيئة نظر إليها بعينيه مع الماء أو مع آخر قطر الماء، فإذا غسل يديه خرج من يديه كل خطيئة كان بطشتها يداه مع الماء أو مع آخر قطر الماء، فإذا غسل رجليه خرجت كل خطيئة مشتها رجلاه مع الماء أو مع آخر قطر الماء حتى يخرج نقياً من الذنوب"',
+            UiL10n.tStatic('عن أبي هريرة رضي الله عنه أن رسول الله ﷺ قال: "إذا توضأ العبد المسلم أو المؤمن فغسل وجهه خرج من وجهه كل خطيئة نظر إليها بعينيه مع الماء أو مع آخر قطر الماء، فإذا غسل يديه خرج من يديه كل خطيئة كان بطشتها يداه مع الماء أو مع آخر قطر الماء، فإذا غسل رجليه خرجت كل خطيئة مشتها رجلاه مع الماء أو مع آخر قطر الماء حتى يخرج نقياً من الذنوب"'),
             UiL10n.tStatic('رواه مسلم'),
             isDark,
           ),
@@ -257,8 +256,7 @@ class SunnahWuduPage extends StatelessWidget {
         const Gap(8),
         Text(
           title,
-          style: GoogleFonts.cairo(
-            fontSize: 20,
+          style: TextStyle(fontFamily: 'NotoSans', fontSize: 20,
             fontWeight: FontWeight.w900,
             color: isDark ? _textLight : _textDark,
           ),
@@ -306,8 +304,7 @@ class SunnahWuduPage extends StatelessWidget {
                 child: Center(
                   child: Text(
                     '$number',
-                    style: GoogleFonts.cairo(
-                      fontSize: 18,
+                    style: TextStyle(fontFamily: 'NotoSans', fontSize: 18,
                       fontWeight: FontWeight.w900,
                       color: Colors.white,
                     ),
@@ -318,8 +315,7 @@ class SunnahWuduPage extends StatelessWidget {
               Expanded(
                 child: Text(
                   step.title,
-                  style: GoogleFonts.cairo(
-                    fontSize: 16,
+                  style: TextStyle(fontFamily: 'NotoSans', fontSize: 16,
                     fontWeight: FontWeight.w900,
                     color: isDark ? _textLight : _textDark,
                   ),
@@ -334,8 +330,7 @@ class SunnahWuduPage extends StatelessWidget {
                   ),
                   child: Text(
                     UiL10n.t(context, "سنة"),
-                    style: GoogleFonts.cairo(
-                      fontSize: 11,
+                    style: TextStyle(fontFamily: 'NotoSans', fontSize: 11,
                       fontWeight: FontWeight.w800,
                       color: _accentGold,
                     ),
@@ -360,8 +355,7 @@ class SunnahWuduPage extends StatelessWidget {
           const Gap(12),
           Text(
             step.description,
-            style: GoogleFonts.cairo(
-              fontSize: 14,
+            style: TextStyle(fontFamily: 'NotoSans', fontSize: 14,
               fontWeight: FontWeight.w600,
               color: isDark ? _mutedLight : _mutedDark,
               height: 1.8,
@@ -451,8 +445,7 @@ class SunnahWuduPage extends StatelessWidget {
                   Expanded(
                     child: Text(
                       UiL10n.t(context, "مشاركة السنة"),
-                      style: GoogleFonts.cairo(
-                        fontSize: 20,
+                      style: TextStyle(fontFamily: 'NotoSans', fontSize: 20,
                         fontWeight: FontWeight.w900,
                         color: isDark ? _textLight : _textDark,
                       ),
@@ -488,7 +481,7 @@ class SunnahWuduPage extends StatelessWidget {
                               Expanded(
                                 child: Text(
                                   UiL10n.t(context, "تم نسخ النص ومشاركته بنجاح"),
-                                  style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
+                                  style: TextStyle(fontFamily: 'NotoSans', fontWeight: FontWeight.w700),
                                 ),
                               ),
                             ],
@@ -506,7 +499,7 @@ class SunnahWuduPage extends StatelessWidget {
                         SnackBar(
                           content: Text(
                             UiL10n.t(context, "حدث خطأ أثناء المشاركة"),
-                            style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
+                            style: TextStyle(fontFamily: 'NotoSans', fontWeight: FontWeight.w700),
                           ),
                           behavior: SnackBarBehavior.floating,
                           backgroundColor: const Color(0xFFEF4444),
@@ -601,8 +594,7 @@ class SunnahWuduPage extends StatelessWidget {
                     children: [
                       Text(
                         label,
-                        style: GoogleFonts.cairo(
-                          fontSize: 16,
+                        style: TextStyle(fontFamily: 'NotoSans', fontSize: 16,
                           fontWeight: FontWeight.w900,
                           color: isDark ? _textLight : _textDark,
                         ),
@@ -610,8 +602,7 @@ class SunnahWuduPage extends StatelessWidget {
                       const Gap(2),
                       Text(
                         subtitle,
-                        style: GoogleFonts.cairo(
-                          fontSize: 12,
+                        style: TextStyle(fontFamily: 'NotoSans', fontSize: 12,
                           fontWeight: FontWeight.w600,
                           color: isDark ? _mutedLight : _mutedDark,
                         ),
@@ -654,8 +645,7 @@ class SunnahWuduPage extends StatelessWidget {
           Expanded(
             child: Text(
               evidence,
-              style: GoogleFonts.cairo(
-                fontSize: 12,
+              style: TextStyle(fontFamily: 'NotoSans', fontSize: 12,
                 fontWeight: FontWeight.w600,
                 color: _primaryGreen,
                 height: 1.7,
@@ -692,8 +682,7 @@ class SunnahWuduPage extends StatelessWidget {
               const Gap(8),
               Text(
                 UiL10n.tStatic("حديث شريف"),
-                style: GoogleFonts.cairo(
-                  fontSize: 13,
+                style: TextStyle(fontFamily: 'NotoSans', fontSize: 13,
                   fontWeight: FontWeight.w800,
                   color: _accentGold,
                 ),
@@ -703,8 +692,7 @@ class SunnahWuduPage extends StatelessWidget {
           const Gap(12),
           Text(
             hadith,
-            style: GoogleFonts.cairo(
-              fontSize: 14,
+            style: TextStyle(fontFamily: 'NotoSans', fontSize: 14,
               fontWeight: FontWeight.w600,
               color: isDark ? _textLight : _textDark,
               height: 1.9,
@@ -719,8 +707,7 @@ class SunnahWuduPage extends StatelessWidget {
             ),
             child: Text(
               source,
-              style: GoogleFonts.cairo(
-                fontSize: 12,
+              style: TextStyle(fontFamily: 'NotoSans', fontSize: 12,
                 fontWeight: FontWeight.w700,
                 color: _accentGold,
               ),
@@ -765,8 +752,7 @@ class SunnahWuduPage extends StatelessWidget {
                   children: [
                     Text(
                       statement.scholar,
-                      style: GoogleFonts.cairo(
-                        fontSize: 15,
+                      style: TextStyle(fontFamily: 'NotoSans', fontSize: 15,
                         fontWeight: FontWeight.w900,
                         color: isDark ? _textLight : _textDark,
                       ),
@@ -775,8 +761,7 @@ class SunnahWuduPage extends StatelessWidget {
                       const Gap(2),
                       Text(
                         statement.title!,
-                        style: GoogleFonts.cairo(
-                          fontSize: 11,
+                        style: TextStyle(fontFamily: 'NotoSans', fontSize: 11,
                           fontWeight: FontWeight.w600,
                           color: isDark ? _mutedLight : _mutedDark,
                         ),
@@ -790,8 +775,7 @@ class SunnahWuduPage extends StatelessWidget {
           const Gap(12),
           Text(
             statement.statement,
-            style: GoogleFonts.cairo(
-              fontSize: 14,
+            style: TextStyle(fontFamily: 'NotoSans', fontSize: 14,
               fontWeight: FontWeight.w600,
               color: isDark ? _mutedLight : _mutedDark,
               height: 1.8,
@@ -831,8 +815,7 @@ class SunnahWuduPage extends StatelessWidget {
           Expanded(
             child: Text(
               benefit,
-              style: GoogleFonts.cairo(
-                fontSize: 14,
+              style: TextStyle(fontFamily: 'NotoSans', fontSize: 14,
                 fontWeight: FontWeight.w600,
                 color: isDark ? _mutedLight : _mutedDark,
                 height: 1.7,
@@ -905,7 +888,7 @@ final List<WuduStep> _wuduSteps = [
   ),
   WuduStep(
     title: UiL10n.tStatic('تخليل اللحية'),
-    description: 'يخلل اللحية الكثيفة بالماء ليصل إلى أصول الشعر.',
+    description: UiL10n.tStatic('يخلل اللحية الكثيفة بالماء ليصل إلى أصول الشعر.'),
     evidence: UiL10n.tStatic('كان النبي ﷺ يخلل لحيته في الوضوء - رواه الترمذي وصححه الألباني'),
     isSunnah: true,
   ),
@@ -924,7 +907,7 @@ final List<WuduStep> _wuduSteps = [
   WuduStep(
     title: UiL10n.tStatic('مسح الرأس'),
     description: UiL10n.tStatic('يمسح رأسه مرة واحدة، يبدأ من مقدم رأسه إلى قفاه ثم يرد يديه إلى المقدم.'),
-    evidence: 'قال الله تعالى: "وَامْسَحُوا بِرُءُوسِكُمْ" [المائدة: 6]',
+    evidence: UiL10n.tStatic('قال الله تعالى: "وَامْسَحُوا بِرُءُوسِكُمْ" [المائدة: 6]'),
     isSunnah: false,
   ),
   WuduStep(
@@ -957,30 +940,30 @@ final List<ScholarStatement> _scholarStatements = [
   ScholarStatement(
     scholar: UiL10n.tStatic('الإمام النووي'),
     title: UiL10n.tStatic('رحمه الله (المتوفى 676هـ)'),
-    statement: 'قال في المجموع: "إسباغ الوضوء من تمام الإيمان، وهو إكمال غسل الأعضاء وإيصال الماء إلى جميع ما يجب غسله، والمبالغة في ذلك من غير إسراف".',
+    statement: UiL10n.tStatic('قال في المجموع: "إسباغ الوضوء من تمام الإيمان، وهو إكمال غسل الأعضاء وإيصال الماء إلى جميع ما يجب غسله، والمبالغة في ذلك من غير إسراف".'),
   ),
   ScholarStatement(
     scholar: UiL10n.tStatic('ابن القيم'),
     title: UiL10n.tStatic('رحمه الله (المتوفى 751هـ)'),
-    statement: 'قال في زاد المعاد: "كان النبي ﷺ يتوضأ لكل صلاة في غالب أحيانه، وربما صلى الصلوات بوضوء واحد، وكان يتوضأ بالمد تارة وبثلثيه تارة وبأزيد منه تارة".',
+    statement: UiL10n.tStatic('قال في زاد المعاد: "كان النبي ﷺ يتوضأ لكل صلاة في غالب أحيانه، وربما صلى الصلوات بوضوء واحد، وكان يتوضأ بالمد تارة وبثلثيه تارة وبأزيد منه تارة".'),
   ),
   ScholarStatement(
     scholar: UiL10n.tStatic('الشيخ ابن عثيمين'),
     title: UiL10n.tStatic('رحمه الله (المتوفى 1421هـ)'),
-    statement: 'قال: "الوضوء عبادة عظيمة، وهو مفتاح الصلاة، فينبغي للمسلم أن يحرص على إتقانه وإحسانه، وأن يتعلم صفته الصحيحة كما جاءت عن النبي ﷺ".',
+    statement: UiL10n.tStatic('قال: "الوضوء عبادة عظيمة، وهو مفتاح الصلاة، فينبغي للمسلم أن يحرص على إتقانه وإحسانه، وأن يتعلم صفته الصحيحة كما جاءت عن النبي ﷺ".'),
   ),
   ScholarStatement(
     scholar: UiL10n.tStatic('الشيخ ابن باز'),
     title: UiL10n.tStatic('رحمه الله (المتوفى 1420هـ)'),
-    statement: 'قال: "من أهم ما ينبغي للمسلم العناية به: إسباغ الوضوء وإتقانه، فإن كثيراً من الناس يتساهلون في ذلك، وقد يخل بعضهم بواجب من واجباته فيبطل وضوؤه".',
+    statement: UiL10n.tStatic('قال: "من أهم ما ينبغي للمسلم العناية به: إسباغ الوضوء وإتقانه، فإن كثيراً من الناس يتساهلون في ذلك، وقد يخل بعضهم بواجب من واجباته فيبطل وضوؤه".'),
   ),
 ];
 
 final List<String> _additionalBenefits = [
-  'الوضوء نور للمؤمن يوم القيامة، قال النبي ﷺ: "إن أمتي يدعون يوم القيامة غراً محجلين من آثار الوضوء" - متفق عليه',
+  UiL10n.tStatic('الوضوء نور للمؤمن يوم القيامة، قال النبي ﷺ: "إن أمتي يدعون يوم القيامة غراً محجلين من آثار الوضوء" - متفق عليه'),
   UiL10n.tStatic('الوضوء يكفر الذنوب والخطايا كما جاء في الحديث الصحيح'),
   UiL10n.tStatic('المحافظة على الوضوء من علامات الإيمان وحسن الإسلام'),
-  'الوضوء سبب لمحبة الله تعالى، قال تعالى: "إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَيُحِبُّ الْمُتَطَهِّرِينَ" [البقرة: 222]',
+  UiL10n.tStatic('الوضوء سبب لمحبة الله تعالى، قال تعالى: "إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَيُحِبُّ الْمُتَطَهِّرِينَ" [البقرة: 222]'),
   UiL10n.tStatic('من نام على وضوء كان في حفظ الله ورعايته تلك الليلة'),
   UiL10n.tStatic('الوضوء يطفئ غضب الرب ويزيل الهم والحزن'),
   UiL10n.tStatic('استحباب تجديد الوضوء لكل صلاة وإن لم ينتقض'),

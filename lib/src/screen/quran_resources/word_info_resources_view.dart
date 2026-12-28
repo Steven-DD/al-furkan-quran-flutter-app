@@ -125,14 +125,14 @@ class _WordInfoResourcesViewState extends State<WordInfoResourcesView> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(UiL10n.t(context, "حذف المورد"), textAlign: TextAlign.right),
+        title: Text(UiL10n.t(context, "حذف المورد"), textAlign: TextAlign.start),
         content: Text(
           UiL10n.fmt(
             ctx,
             "سيتم حذف {name} من الجهاز.",
             {"name": _label(kind)},
           ),
-          textAlign: TextAlign.right,
+          textAlign: TextAlign.start,
         ),
         actions: [
           TextButton(

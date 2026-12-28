@@ -691,7 +691,8 @@ class _WahyLibrarySheetViewState extends State<WahyLibrarySheetView> {
         padding: EdgeInsets.symmetric(horizontal: 12.w),
         child: Row(
           mainAxisSize: MainAxisSize.min,
-          textDirection: UiL10n.rtl(context),
+          // Arabic word-by-word strip must always stay RTL to match Quran reading order.
+          textDirection: TextDirection.rtl,
           children: [
             for (int i = 0; i < words.length; i++)
               _buildWordItem(
@@ -796,7 +797,7 @@ class _WahyLibrarySheetViewState extends State<WahyLibrarySheetView> {
       padding: EdgeInsets.fromLTRB(20.w, 4.h, 20.w, 10.h),
       child: Text(
         "اضغط على أي كلمة من الآية لتظهر ترجمتها ومعلوماتها فقط، وستظهر التبويبات تلقائيًا.",
-        textAlign: TextAlign.right,
+        textAlign: TextAlign.start,
         style: TextStyle(
           fontSize: 12.sp,
           fontWeight: FontWeight.w600,
@@ -1156,7 +1157,7 @@ class _WahyLibrarySheetViewState extends State<WahyLibrarySheetView> {
                   children: [
                     Text(
                       card.title,
-                      textAlign: TextAlign.right,
+                      textAlign: TextAlign.start,
                       style: TextStyle(
                         fontSize: 11.5.sp,
                         fontWeight: FontWeight.w700,
@@ -1379,7 +1380,7 @@ class _WahyLibrarySheetViewState extends State<WahyLibrarySheetView> {
             if ((info?.word ?? "").trim().isNotEmpty) ...[
               Text(
                 UiL10n.fmt(context, "الكلمة: {word}", {"word": info!.word}),
-                textAlign: TextAlign.right,
+                textAlign: TextAlign.start,
                 style: TextStyle(
                   fontSize: 12.sp,
                   fontWeight: FontWeight.w700,
@@ -1428,7 +1429,7 @@ class _WahyLibrarySheetViewState extends State<WahyLibrarySheetView> {
               "جاري تجهيز {label}",
               {"label": _wordInfoLabel(kind)},
             ),
-            textAlign: TextAlign.right,
+            textAlign: TextAlign.start,
             style: TextStyle(
               fontSize: 12.sp,
               fontWeight: FontWeight.w700,
@@ -1659,7 +1660,7 @@ class _WahyLibrarySheetViewState extends State<WahyLibrarySheetView> {
                         const Spacer(),
                         Text(
                           tafsir.title,
-                          textAlign: TextAlign.right,
+                          textAlign: TextAlign.start,
                           style: TextStyle(
                             fontSize: 13.sp,
                             fontWeight: FontWeight.w800,
@@ -1761,11 +1762,17 @@ class _WahyLibrarySheetViewState extends State<WahyLibrarySheetView> {
     final regex = RegExp(r'\{[^\}]+\}|\([^\)]+\)|\[[^\]]+\]|«[^»]+»');
     final matches = regex.allMatches(text);
 
+    final isArabicText =
+        RegExp(r'[\u0600-\u06FF]').hasMatch(text) &&
+        !RegExp(r'[\u4E00-\u9FFF]').hasMatch(text);
+    final resolvedAlign = isArabicText ? TextAlign.start : TextAlign.start;
+    final resolvedDir = isArabicText ? TextDirection.rtl : UiL10n.rtl(context);
+
     if (matches.isEmpty) {
       return Text(
         text,
-        textAlign: TextAlign.right,
-        textDirection: UiL10n.rtl(context),
+        textAlign: resolvedAlign,
+        textDirection: resolvedDir,
         style: baseStyle,
       );
     }
@@ -1829,8 +1836,8 @@ class _WahyLibrarySheetViewState extends State<WahyLibrarySheetView> {
 
     return Text.rich(
       TextSpan(children: spans),
-      textAlign: TextAlign.right,
-      textDirection: UiL10n.rtl(context),
+      textAlign: resolvedAlign,
+      textDirection: resolvedDir,
       style: baseStyle,
     );
   }

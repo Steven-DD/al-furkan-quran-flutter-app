@@ -1785,7 +1785,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
                       fontWeight: FontWeight.w900,
                       color: const Color(0xFFC09B5A),
                     ),
-                    textAlign: TextAlign.right,
+                    textAlign: TextAlign.start,
                     textDirection: UiL10n.rtl(context),
                   ),
                   const SizedBox(height: 20),
@@ -1878,14 +1878,14 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
           context: context,
           builder: (context) => StatefulBuilder(
             builder: (context, setDialogState) => AlertDialog(
-              title: Text(UiL10n.t(context, "حجم الخط"), textAlign: TextAlign.right),
+              title: Text(UiL10n.t(context, "حجم الخط"), textAlign: TextAlign.start),
               content: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   const Gap(16),
                   Text(
                     UiL10n.t(context, "حجم اسم السورة"),
-                    textAlign: TextAlign.right,
+                    textAlign: TextAlign.start,
                   ),
                   Slider(
                     value: _surahNameScale,
@@ -1899,7 +1899,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
                     },
                   ),
                   const Gap(16),
-                  Text(UiL10n.t(context, "حجم البانر"), textAlign: TextAlign.right),
+                  Text(UiL10n.t(context, "حجم البانر"), textAlign: TextAlign.start),
                   Slider(
                     value: _bannerScale,
                     min: 0.5,
@@ -1915,7 +1915,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
                     const Gap(16),
                     Text(
                       UiL10n.t(context, "حجم التفسير"),
-                      textAlign: TextAlign.right,
+                      textAlign: TextAlign.start,
                     ),
                     Slider(
                       value: _tafsirFontSize,
@@ -1979,7 +1979,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
     if (allMatches.isEmpty) {
       return Text(
         text,
-        textAlign: TextAlign.right,
+        textAlign: TextAlign.start,
         textDirection: UiL10n.rtl(context),
         style: baseStyle,
       );
@@ -2033,7 +2033,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
 
     return Text.rich(
       TextSpan(children: spans),
-      textAlign: TextAlign.right,
+      textAlign: TextAlign.start,
       textDirection: UiL10n.rtl(context),
     );
   }

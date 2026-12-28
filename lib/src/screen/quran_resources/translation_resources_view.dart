@@ -98,14 +98,14 @@ class _TranslationResourcesViewState extends State<TranslationResourcesView> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(UiL10n.t(context, "حذف الترجمة"), textAlign: TextAlign.right),
+        title: Text(UiL10n.t(context, "حذف الترجمة"), textAlign: TextAlign.start),
         content: Text(
           UiL10n.fmt(
             ctx,
             "سيتم حذف ترجمة {name} من الجهاز.",
             {"name": book.name},
           ),
-          textAlign: TextAlign.right,
+          textAlign: TextAlign.start,
         ),
         actions: [
           TextButton(

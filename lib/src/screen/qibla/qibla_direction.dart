@@ -103,7 +103,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
             SnackBar(
               content: Text(
                 UiL10n.t(context, "تمت المعايرة بنجاح!"),
-                style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
+                style: TextStyle(fontFamily: 'NotoSans', fontWeight: FontWeight.w700),
               ),
               behavior: SnackBarBehavior.floating,
               backgroundColor: const Color(0xFF10B981),
@@ -392,8 +392,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                       children: [
                         Text(
                           UiL10n.t(context, "⚠️ تنبيه مهم"),
-                          style: GoogleFonts.cairo(
-                            fontSize: 16,
+                          style: TextStyle(fontFamily: 'NotoSans', fontSize: 16,
                             fontWeight: FontWeight.w900,
                             color: const Color(0xFF92400E),
                           ),
@@ -404,8 +403,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                             context,
                             UiL10n.t(context, "البوصلة الإلكترونية قد تحتوي على أخطاء"),
                           ),
-                          style: GoogleFonts.cairo(
-                            fontSize: 13,
+                          style: TextStyle(fontFamily: 'NotoSans', fontSize: 13,
                             fontWeight: FontWeight.w700,
                             color: const Color(0xFF92400E),
                           ),
@@ -427,8 +425,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                   children: [
                     Text(
                       UiL10n.t(context, "• لا تعتمد عليها بشكل كامل في تحديد اتجاه القبلة"),
-                      style: GoogleFonts.cairo(
-                        fontSize: 12,
+                      style: TextStyle(fontFamily: 'NotoSans', fontSize: 12,
                         height: 1.7,
                         fontWeight: FontWeight.w600,
                         color: const Color(0xFF92400E),
@@ -440,8 +437,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                         context,
                         UiL10n.t(context, "• استخدم وسائل أخرى للتأكد من الاتجاه الصحيح"),
                       ),
-                      style: GoogleFonts.cairo(
-                        fontSize: 12,
+                      style: TextStyle(fontFamily: 'NotoSans', fontSize: 12,
                         height: 1.7,
                         fontWeight: FontWeight.w600,
                         color: const Color(0xFF92400E),
@@ -450,8 +446,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                     const Gap(6),
                     Text(
                       UiL10n.t(context, "• سيتم تحسين الدقة في التحديثات القادمة إن شاء الله، إن كان لإدريس عُمر في الدنيا"),
-                      style: GoogleFonts.cairo(
-                        fontSize: 12,
+                      style: TextStyle(fontFamily: 'NotoSans', fontSize: 12,
                         height: 1.7,
                         fontWeight: FontWeight.w700,
                         color: const Color(0xFF059669),
@@ -570,8 +565,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                 child: Text(
                   _guidanceText(guidance),
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.cairo(
-                    fontSize: 18,
+                  style: TextStyle(fontFamily: 'NotoSans', fontSize: 18,
                     fontWeight: FontWeight.w900,
                     color: Colors.white,
                   ),
@@ -588,8 +582,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                     children: [
                       Text(
                         UiL10n.t(context, "الدقة"),
-                        style: GoogleFonts.cairo(
-                          fontSize: 13,
+                        style: TextStyle(fontFamily: 'NotoSans', fontSize: 13,
                           fontWeight: FontWeight.w700,
                           color: isDark ? Colors.white70 : Colors.black54,
                         ),
@@ -738,8 +731,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                     const Gap(10),
                     Text(
                       UiL10n.t(context, "إحصائيات متقدمة"),
-                      style: GoogleFonts.cairo(
-                        fontSize: 16,
+                      style: TextStyle(fontFamily: 'NotoSans', fontSize: 16,
                         fontWeight: FontWeight.w900,
                         color: isDark ? Colors.white : Colors.black87,
                       ),
@@ -844,8 +836,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                   const Gap(10),
                   Text(
                     UiL10n.t(context, "إعدادات البوصلة"),
-                    style: GoogleFonts.cairo(
-                      fontSize: 16,
+                    style: TextStyle(fontFamily: 'NotoSans', fontSize: 16,
                       fontWeight: FontWeight.w900,
                       color: isDark ? Colors.white : Colors.black87,
                     ),
@@ -910,8 +901,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                       icon: const Icon(Icons.share_rounded, size: 18),
                       label: Text(
                         UiL10n.t(context, "مشاركة"),
-                        style: GoogleFonts.cairo(
-                          fontSize: 13,
+                        style: TextStyle(fontFamily: 'NotoSans', fontSize: 13,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
@@ -932,8 +922,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                       icon: const Icon(Icons.refresh_rounded, size: 18),
                       label: Text(
                         UiL10n.t(context, "إعادة تعيين"),
-                        style: GoogleFonts.cairo(
-                          fontSize: 13,
+                        style: TextStyle(fontFamily: 'NotoSans', fontSize: 13,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
@@ -971,8 +960,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
               Expanded(
                 child: Text(
                   UiL10n.t(context, "تم تحسين البوصلة بخوارزميات متقدمة لأفضل دقة وسرعة استجابة"),
-                  style: GoogleFonts.cairo(
-                    fontSize: 12,
+                  style: TextStyle(fontFamily: 'NotoSans', fontSize: 12,
                     height: 1.6,
                     fontWeight: FontWeight.w600,
                     color: isDark ? Colors.white70 : Colors.black54,
@@ -1001,7 +989,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
           "زاوية القبلة: ${guidance.bearing.round()}°\n"
           "المسافة: ${_distanceToKaaba.toStringAsFixed(0)} كم\n"
           "الدقة: ${_compassAccuracy.toStringAsFixed(1)}%",
-          style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
+          style: TextStyle(fontFamily: 'NotoSans', fontWeight: FontWeight.w700),
         ),
         behavior: SnackBarBehavior.floating,
         duration: const Duration(seconds: 5),
@@ -1025,7 +1013,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
       SnackBar(
         content: Text(
           UiL10n.t(context, "تم إعادة تعيين الإحصائيات بنجاح"),
-          style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
+          style: TextStyle(fontFamily: 'NotoSans', fontWeight: FontWeight.w700),
         ),
         behavior: SnackBarBehavior.floating,
         backgroundColor: const Color(0xFF10B981),
@@ -1057,8 +1045,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
               Expanded(
                 child: Text(
                   title,
-                  style: GoogleFonts.cairo(
-                    fontSize: 11,
+                  style: TextStyle(fontFamily: 'NotoSans', fontSize: 11,
                     fontWeight: FontWeight.w700,
                     color: isDark ? Colors.white70 : Colors.black54,
                   ),
@@ -1095,8 +1082,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
         Expanded(
           child: Text(
             title,
-            style: GoogleFonts.cairo(
-              fontSize: 13,
+            style: TextStyle(fontFamily: 'NotoSans', fontSize: 13,
               fontWeight: FontWeight.w700,
               color: isDark ? Colors.white : Colors.black87,
             ),
@@ -1191,8 +1177,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                     const Gap(6),
                     Text(
                       _statusLabel(guidance),
-                      style: GoogleFonts.cairo(
-                        fontSize: 13,
+                      style: TextStyle(fontFamily: 'NotoSans', fontSize: 13,
                         fontWeight: FontWeight.w900,
                         color: Colors.white,
                       ),
@@ -1215,8 +1200,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
           const Gap(14),
           Text(
             _guidanceText(guidance),
-            style: GoogleFonts.cairo(
-              fontSize: 24,
+            style: TextStyle(fontFamily: 'NotoSans', fontSize: 24,
               fontWeight: FontWeight.w900,
               color: isDark ? Colors.white : Colors.black87,
               height: 1.3,
@@ -1296,8 +1280,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
               Expanded(
                 child: Text(
                   title,
-                  style: GoogleFonts.cairo(
-                    fontSize: 11,
+                  style: TextStyle(fontFamily: 'NotoSans', fontSize: 11,
                     fontWeight: FontWeight.w700,
                     color: isDark ? Colors.white70 : Colors.black54,
                   ),
@@ -1319,8 +1302,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
           Text(
             subtitle,
             textAlign: TextAlign.center,
-            style: GoogleFonts.cairo(
-              fontSize: 10,
+            style: TextStyle(fontFamily: 'NotoSans', fontSize: 10,
               fontWeight: FontWeight.w700,
               color: isDark ? Colors.white60 : Colors.black45,
             ),
@@ -1381,8 +1363,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                   children: [
                     Text(
                       title,
-                      style: GoogleFonts.cairo(
-                        fontSize: 14,
+                      style: TextStyle(fontFamily: 'NotoSans', fontSize: 14,
                         fontWeight: FontWeight.w900,
                         color: isDark ? Colors.white : Colors.black87,
                       ),
@@ -1390,8 +1371,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                     const Gap(4),
                     Text(
                       subtitle,
-                      style: GoogleFonts.cairo(
-                        fontSize: 11,
+                      style: TextStyle(fontFamily: 'NotoSans', fontSize: 11,
                         fontWeight: FontWeight.w600,
                         color: isDark ? Colors.white60 : Colors.black54,
                       ),

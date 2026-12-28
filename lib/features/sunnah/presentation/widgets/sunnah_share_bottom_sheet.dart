@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../../core/theme/sunnah_theme.dart';
 import '../../services/sunnah_share_service.dart';
 import "package:al_furkan/src/utils/ui_l10n.dart";
@@ -92,8 +91,7 @@ class SunnahShareBottomSheet extends StatelessWidget {
                 Expanded(
                   child: Text(
                     UiL10n.t(context, "مشاركة السنة"),
-                    style: GoogleFonts.cairo(
-                      fontSize: 20.sp,
+                    style: TextStyle(fontFamily: 'NotoSans', fontSize: 20.sp,
                       fontWeight: FontWeight.w700,
                       color: SunnahTheme.getTextPrimaryColor(isDark),
                     ),
@@ -165,7 +163,7 @@ class SunnahShareBottomSheet extends StatelessWidget {
           SnackBar(
             content: Text(
               UiL10n.t(context, "تم نسخ النص بنجاح ✓"),
-              style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
+              style: TextStyle(fontFamily: 'NotoSans', fontWeight: FontWeight.w700),
             ),
             behavior: SnackBarBehavior.floating,
             backgroundColor: SunnahTheme.success,
@@ -179,7 +177,7 @@ class SunnahShareBottomSheet extends StatelessWidget {
           SnackBar(
             content: Text(
               UiL10n.t(context, "حدث خطأ أثناء النسخ"),
-              style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
+              style: TextStyle(fontFamily: 'NotoSans', fontWeight: FontWeight.w700),
             ),
             behavior: SnackBarBehavior.floating,
             backgroundColor: SunnahTheme.error,
@@ -212,8 +210,7 @@ class SunnahShareBottomSheet extends StatelessWidget {
               SizedBox(height: SunnahTheme.space16),
               Text(
                 UiL10n.t(context, "جاري إنشاء الصورة..."),
-                style: GoogleFonts.cairo(
-                  fontSize: 16.sp,
+                style: TextStyle(fontFamily: 'NotoSans', fontSize: 16.sp,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -241,7 +238,7 @@ class SunnahShareBottomSheet extends StatelessWidget {
           SnackBar(
             content: Text(
               UiL10n.t(context, "تم إنشاء الصورة بنجاح ✓"),
-              style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
+              style: TextStyle(fontFamily: 'NotoSans', fontWeight: FontWeight.w700),
             ),
             behavior: SnackBarBehavior.floating,
             backgroundColor: SunnahTheme.success,
@@ -255,7 +252,7 @@ class SunnahShareBottomSheet extends StatelessWidget {
           SnackBar(
             content: Text(
               UiL10n.t(context, "حدث خطأ أثناء إنشاء الصورة"),
-              style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
+              style: TextStyle(fontFamily: 'NotoSans', fontWeight: FontWeight.w700),
             ),
             behavior: SnackBarBehavior.floating,
             backgroundColor: SunnahTheme.error,
@@ -283,7 +280,7 @@ class SunnahShareBottomSheet extends StatelessWidget {
           SnackBar(
             content: Text(
               UiL10n.t(context, "حدث خطأ أثناء المشاركة"),
-              style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
+              style: TextStyle(fontFamily: 'NotoSans', fontWeight: FontWeight.w700),
             ),
             behavior: SnackBarBehavior.floating,
             backgroundColor: SunnahTheme.error,
@@ -349,8 +346,7 @@ class _ShareOptionButton extends StatelessWidget {
               Expanded(
                 child: Text(
                   label,
-                  style: GoogleFonts.cairo(
-                    fontSize: 16.sp,
+                  style: TextStyle(fontFamily: 'NotoSans', fontSize: 16.sp,
                     fontWeight: FontWeight.w700,
                     color: SunnahTheme.getTextPrimaryColor(isDark),
                   ),

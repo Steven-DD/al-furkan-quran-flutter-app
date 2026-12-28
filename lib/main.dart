@@ -67,8 +67,7 @@ import "package:just_audio_background/just_audio_background.dart";
 import "package:just_audio_media_kit/just_audio_media_kit.dart";
 import "package:shared_preferences/shared_preferences.dart";
 
-import "package:al_furkan/src/screen/prayer_time/sunnah_prayer_page.dart";
-import "package:al_furkan/src/screen/prayer_time/sunnah_wudu_page.dart";
+import "package:al_furkan/features/sunnah/presentation/screens/sunnah_prayer_screen_v2.dart";
 import "package:al_furkan/core/services/firebase_service.dart";
 // Analytics module was removed from this fork (network-dependent).
 import "package:al_furkan/src/utils/ui_l10n.dart";
@@ -529,12 +528,16 @@ class _UsageTimeTrackerState extends State<_UsageTimeTracker>
           if (pending == "SUNNAH_WUDU") {
             Navigator.push(
               navigatorKey.currentContext!,
-              MaterialPageRoute(builder: (_) => const SunnahWuduPage()),
+              MaterialPageRoute(
+                builder: (_) => const SunnahPrayerScreenV2(initialTab: 1),
+              ),
             );
           } else if (pending == "SUNNAH_PRAYER") {
             Navigator.push(
               navigatorKey.currentContext!,
-              MaterialPageRoute(builder: (_) => const SunnahPrayerPage()),
+              MaterialPageRoute(
+                builder: (_) => const SunnahPrayerScreenV2(initialTab: 0),
+              ),
             );
           }
         }

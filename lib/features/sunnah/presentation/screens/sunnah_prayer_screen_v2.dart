@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:al_furkan/src/screen/mushaf/widgets/wahy_side_drawer.dart';
+import 'package:al_furkan/src/screen/prayer_time/sunnah_wudu_page.dart';
 import '../../core/theme/sunnah_theme.dart';
 import '../../services/sunnah_share_service.dart';
 import '../widgets/sunnah_intro_card.dart';
@@ -27,23 +27,37 @@ import "package:al_furkan/src/utils/ui_l10n.dart";
 /// ✅ Semantic labels للـ screen readers
 /// ✅ Touch targets أكبر (44dp)
 class SunnahPrayerScreenV2 extends StatefulWidget {
-  const SunnahPrayerScreenV2({super.key});
+  final int initialTab;
+
+  const SunnahPrayerScreenV2({super.key, this.initialTab = 0});
 
   @override
   State<SunnahPrayerScreenV2> createState() => _SunnahPrayerScreenV2State();
 }
 
 class _SunnahPrayerScreenV2State extends State<SunnahPrayerScreenV2>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   late ScrollController _scrollController;
   late AnimationController _fabController;
+  late TabController _tabController;
   bool _showFab = false;
 
   @override
   void initState() {
     super.initState();
     _scrollController = ScrollController();
+    _tabController = TabController(
+      length: 2,
+      vsync: this,
+      initialIndex: widget.initialTab.clamp(0, 1),
+    );
+    _tabController.addListener(() {
+      if (_tabController.index != 0 && _showFab) {
+        setState(() => _showFab = false);
+        _fabController.reverse();
+      }
+    });
     _fabController = AnimationController(
       vsync: this,
       duration: Duration(milliseconds: SunnahTheme.durationNormal),
@@ -54,6 +68,7 @@ class _SunnahPrayerScreenV2State extends State<SunnahPrayerScreenV2>
 
   @override
   void dispose() {
+    _tabController.dispose();
     _scrollController.dispose();
     _fabController.dispose();
     super.dispose();
@@ -95,7 +110,13 @@ class _SunnahPrayerScreenV2State extends State<SunnahPrayerScreenV2>
         onJumpToAyah: (_) {},
       ),
       appBar: _buildAppBar(isDark, cs),
-      body: _buildBody(isDark, isTablet),
+      body: TabBarView(
+        controller: _tabController,
+        children: [
+          _buildBody(isDark, isTablet),
+          const SunnahWuduPage(embedded: true),
+        ],
+      ),
       floatingActionButton: _buildFab(isDark),
     );
   }
@@ -104,8 +125,7 @@ class _SunnahPrayerScreenV2State extends State<SunnahPrayerScreenV2>
     return AppBar(
       title: Text(
         UiL10n.t(context, 'سنن الصلاة وآدابها'),
-        style: GoogleFonts.cairo(
-          fontWeight: FontWeight.w900,
+        style: TextStyle(fontFamily: 'NotoSans', fontWeight: FontWeight.w900,
           fontSize: 20.sp,
         ),
         semanticsLabel: UiL10n.t(context, 'سنن الصلاة وآدابها'),
@@ -118,6 +138,25 @@ class _SunnahPrayerScreenV2State extends State<SunnahPrayerScreenV2>
         onPressed: () => _scaffoldKey.currentState?.openDrawer(),
         tooltip: UiL10n.t(context, 'القائمة الرئيسية'),
         iconSize: SunnahTheme.iconLarge,
+      ),
+      bottom: TabBar(
+        controller: _tabController,
+        labelColor: SunnahTheme.green,
+        unselectedLabelColor: SunnahTheme.getTextSecondaryColor(isDark),
+        indicatorColor: SunnahTheme.green,
+        indicatorWeight: 3,
+        labelStyle: TextStyle(fontFamily: 'NotoSans', fontWeight: FontWeight.w800, fontSize: 14),
+        unselectedLabelStyle: TextStyle(fontFamily: 'NotoSans', fontWeight: FontWeight.w600, fontSize: 14),
+        tabs: [
+          Tab(
+            icon: const Icon(Icons.menu_book_rounded, size: 18),
+            text: UiL10n.t(context, 'سنن الصلاة'),
+          ),
+          Tab(
+            icon: const Icon(Icons.water_drop_rounded, size: 18),
+            text: UiL10n.t(context, 'سنن الوضوء'),
+          ),
+        ],
       ),
       actions: [
         IconButton(
@@ -147,7 +186,7 @@ class _SunnahPrayerScreenV2State extends State<SunnahPrayerScreenV2>
             SunnahIntroCard(
               icon: Icons.book_rounded,
               title: UiL10n.t(context, "الصلاة عماد الدين"),
-              description: "الصلاة هي الركن الثاني من أركان الإسلام، وهي أول ما يحاسب عليه العبد يوم القيامة. وقد أمر الله تعالى بإقامتها وحث النبي ﷺ على إتقانها وإحسانها.",
+              description: UiL10n.t(context, "الصلاة هي الركن الثاني من أركان الإسلام، وهي أول ما يحاسب عليه العبد يوم القيامة. وقد أمر الله تعالى بإقامتها وحث النبي ﷺ على إتقانها وإحسانها."),
               isDark: isDark,
             )
                 .animate()
@@ -452,24 +491,24 @@ final List<ScholarStatement> _scholarStatements = [
   ScholarStatement(
     scholar: UiL10n.tStatic('الإمام ابن القيم'),
     title: UiL10n.tStatic('رحمه الله (المتوفى 751هـ)'),
-    statement: 'قال في كتاب الصلاة: "الصلاة قرة عيون المحبين، وسرور أرواح الموحدين، ولذة نفوس العارفين، وبستان العابدين، ولذة نفوس الخاشعين، وهي محك أحوال الصادقين".',
+    statement: UiL10n.tStatic('قال في كتاب الصلاة: "الصلاة قرة عيون المحبين، وسرور أرواح الموحدين، ولذة نفوس العارفين، وبستان العابدين، ولذة نفوس الخاشعين، وهي محك أحوال الصادقين".'),
   ),
   ScholarStatement(
     scholar: UiL10n.tStatic('الإمام النووي'),
     title: UiL10n.tStatic('رحمه الله (المتوفى 676هـ)'),
-    statement: 'قال في المجموع: "ينبغي للمصلي أن يحضر قلبه في جميع أقوال الصلاة وأفعالها، ويتدبر ما يقوله ويفعله، فإن ذلك روح الصلاة ولبها".',
+    statement: UiL10n.tStatic('قال في المجموع: "ينبغي للمصلي أن يحضر قلبه في جميع أقوال الصلاة وأفعالها، ويتدبر ما يقوله ويفعله، فإن ذلك روح الصلاة ولبها".'),
   ),
   ScholarStatement(
     scholar: UiL10n.tStatic('الشيخ ابن عثيمين'),
     title: UiL10n.tStatic('رحمه الله (المتوفى 1421هـ)'),
-    statement: 'قال: "الصلاة عمود الإسلام، وهي الصلة بين العبد وربه، فينبغي للمسلم أن يعتني بها غاية العناية، وأن يؤديها على الوجه الذي شرعه الله تعالى".',
+    statement: UiL10n.tStatic('قال: "الصلاة عمود الإسلام، وهي الصلة بين العبد وربه، فينبغي للمسلم أن يعتني بها غاية العناية، وأن يؤديها على الوجه الذي شرعه الله تعالى".'),
   ),
 ];
 
 final List<String> _additionalBenefits = [
-  'الصلاة نور للمؤمن في الدنيا والآخرة، قال النبي ﷺ: "الصلاة نور" - رواه مسلم',
-  'الصلاة تنهى عن الفحشاء والمنكر، قال تعالى: "إِنَّ الصَّلَاةَ تَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنكَرِ" [العنكبوت: 45]',
-  'الصلاة كفارة للذنوب والخطايا، قال النبي ﷺ: "الصلوات الخمس، والجمعة إلى الجمعة، كفارات لما بينهن ما لم تغش الكبائر" - رواه مسلم',
-  'الصلاة سبب لدخول الجنة، قال النبي ﷺ: "من صلى البردين دخل الجنة" - متفق عليه',
+  UiL10n.tStatic('الصلاة نور للمؤمن في الدنيا والآخرة، قال النبي ﷺ: "الصلاة نور" - رواه مسلم'),
+  UiL10n.tStatic('الصلاة تنهى عن الفحشاء والمنكر، قال تعالى: "إِنَّ الصَّلَاةَ تَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنكَرِ" [العنكبوت: 45]'),
+  UiL10n.tStatic('الصلاة كفارة للذنوب والخطايا، قال النبي ﷺ: "الصلوات الخمس، والجمعة إلى الجمعة، كفارات لما بينهن ما لم تغش الكبائر" - رواه مسلم'),
+  UiL10n.tStatic('الصلاة سبب لدخول الجنة، قال النبي ﷺ: "من صلى البردين دخل الجنة" - متفق عليه'),
   UiL10n.tStatic('الصلاة في جماعة أفضل من صلاة الفذ بسبع وعشرين درجة - متفق عليه'),
 ];

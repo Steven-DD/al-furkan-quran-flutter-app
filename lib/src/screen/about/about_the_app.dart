@@ -162,13 +162,17 @@ class _AboutAppPageState extends State<AboutAppPage> {
                               )
                               .fadeIn(),
                           const Gap(16),
-                          Text(
-                            l10n.appFullName,
-                            style: TextStyle(
-                              fontSize: 26,
-                              fontWeight: FontWeight.w900,
-                              letterSpacing: 1.2,
-                              color: isDark ? Colors.white : Colors.black,
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 24),
+                            child: Text(
+                              UiL10n.t(context, "الفُرقان"),
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: 26,
+                                fontWeight: FontWeight.w900,
+                                letterSpacing: 1.2,
+                                color: isDark ? Colors.white : Colors.black,
+                              ),
                             ),
                           ).animate().fadeIn(delay: const Duration(milliseconds: 200)),
                           const Gap(6),

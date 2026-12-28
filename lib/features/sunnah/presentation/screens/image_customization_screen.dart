@@ -1,6 +1,5 @@
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:gap/gap.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../../core/theme/sunnah_theme.dart';
@@ -256,8 +255,7 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
             const Gap(16),
             Text(
               UiL10n.t(context, 'جاري إنشاء المعاينة...'),
-              style: GoogleFonts.cairo(
-                fontSize: 14,
+              style: TextStyle(fontFamily: 'NotoSans', fontSize: 14,
                 fontWeight: FontWeight.w600,
                 color: isDark ? Colors.white70 : Colors.black54,
               ),
@@ -280,8 +278,7 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
             const Gap(16),
             Text(
               UiL10n.t(context, 'لا توجد معاينة'),
-              style: GoogleFonts.cairo(
-                fontSize: 14,
+              style: TextStyle(fontFamily: 'NotoSans', fontSize: 14,
                 fontWeight: FontWeight.w600,
                 color: isDark ? Colors.white70 : Colors.black54,
               ),
@@ -374,8 +371,8 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
         dividerColor: Colors.transparent,
         labelColor: SunnahTheme.green,
         unselectedLabelColor: isDark ? Colors.white60 : Colors.black54,
-        labelStyle: GoogleFonts.cairo(fontSize: 13, fontWeight: FontWeight.w700),
-        unselectedLabelStyle: GoogleFonts.cairo(fontSize: 13, fontWeight: FontWeight.w600),
+        labelStyle: TextStyle(fontFamily: 'NotoSans', fontSize: 13, fontWeight: FontWeight.w700),
+        unselectedLabelStyle: TextStyle(fontFamily: 'NotoSans', fontSize: 13, fontWeight: FontWeight.w600),
         padding: EdgeInsets.all(6),
         tabs: [
           Tab(icon: Icon(Icons.palette_rounded, size: 20), text: UiL10n.t(context, 'الخلفية')),
@@ -797,7 +794,7 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
             : const Icon(Icons.share_rounded, size: 20),
         label: Text(
           _isGenerating ? UiL10n.t(context, 'جاري الإنشاء...') : UiL10n.t(context, 'إنشاء ومشاركة'),
-          style: GoogleFonts.cairo(fontSize: 15, fontWeight: FontWeight.w700),
+          style: TextStyle(fontFamily: 'NotoSans', fontSize: 15, fontWeight: FontWeight.w700),
         ),
         style: ElevatedButton.styleFrom(
           padding: const EdgeInsets.symmetric(vertical: 16),
@@ -849,8 +846,7 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
               const Gap(12),
               Text(
                 title,
-                style: GoogleFonts.cairo(
-                  fontSize: 15,
+                style: TextStyle(fontFamily: 'NotoSans', fontSize: 15,
                   fontWeight: FontWeight.w700,
                   color: isDark ? Colors.white : const Color(0xFF1A1F2E),
                 ),
@@ -882,8 +878,7 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
           children: [
             Text(
               label,
-              style: GoogleFonts.cairo(
-                fontSize: 13,
+              style: TextStyle(fontFamily: 'NotoSans', fontSize: 13,
                 fontWeight: FontWeight.w700,
                 color: isDark ? Colors.white70 : Colors.black87,
               ),
@@ -896,8 +891,7 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
               ),
               child: Text(
                 '${value.toInt()}$unit',
-                style: GoogleFonts.cairo(
-                  fontSize: 13,
+                style: TextStyle(fontFamily: 'NotoSans', fontSize: 13,
                   fontWeight: FontWeight.w700,
                   color: SunnahTheme.green,
                 ),
@@ -937,8 +931,7 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
         Expanded(
           child: Text(
             title,
-            style: GoogleFonts.cairo(
-              fontSize: 14,
+            style: TextStyle(fontFamily: 'NotoSans', fontSize: 14,
               fontWeight: FontWeight.w700,
               color: isDark ? Colors.white : const Color(0xFF1A1F2E),
             ),
@@ -966,7 +959,7 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
           children: [
             const Icon(Icons.refresh_rounded, color: Colors.white),
             const Gap(12),
-            Text(UiL10n.t(context, 'تم إعادة تعيين الإعدادات'), style: GoogleFonts.cairo(fontWeight: FontWeight.w700)),
+            Text(UiL10n.t(context, 'تم إعادة تعيين الإعدادات'), style: TextStyle(fontFamily: 'NotoSans', fontWeight: FontWeight.w700)),
           ],
         ),
         behavior: SnackBarBehavior.floating,
@@ -1002,7 +995,7 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
                 Expanded(
                   child: Text(
                     UiL10n.t(context, 'تم إنشاء الصورة ومشاركتها بنجاح'),
-                    style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
+                    style: TextStyle(fontFamily: 'NotoSans', fontWeight: FontWeight.w700),
                   ),
                 ),
               ],
@@ -1022,7 +1015,7 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
                 const Icon(Icons.error_rounded, color: Colors.white),
                 const Gap(12),
                 Expanded(
-                  child: Text('', style: GoogleFonts.cairo(fontWeight: FontWeight.w700)),
+                  child: Text('', style: TextStyle(fontFamily: 'NotoSans', fontWeight: FontWeight.w700)),
                 ),
               ],
             ),
@@ -1061,8 +1054,7 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
                   const Gap(12),
                   Text(
                     UiL10n.t(context, 'قوالب جاهزة'),
-                    style: GoogleFonts.cairo(
-                      fontSize: 20,
+                    style: TextStyle(fontFamily: 'NotoSans', fontSize: 20,
                       fontWeight: FontWeight.w700,
                       color: isDark ? Colors.white : const Color(0xFF1A1F2E),
                     ),
@@ -1167,8 +1159,7 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
                 children: [
                   Text(
                     title,
-                    style: GoogleFonts.cairo(
-                      fontSize: 16,
+                    style: TextStyle(fontFamily: 'NotoSans', fontSize: 16,
                       fontWeight: FontWeight.w700,
                       color: isDark ? Colors.white : const Color(0xFF1A1F2E),
                     ),
@@ -1176,8 +1167,7 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
                   const Gap(4),
                   Text(
                     description,
-                    style: GoogleFonts.cairo(
-                      fontSize: 12,
+                    style: TextStyle(fontFamily: 'NotoSans', fontSize: 12,
                       fontWeight: FontWeight.w600,
                       color: isDark ? Colors.white60 : Colors.black54,
                     ),
@@ -1205,7 +1195,7 @@ class _ImageCustomizationScreenState extends State<ImageCustomizationScreen>
           children: [
             const Icon(Icons.check_circle_rounded, color: Colors.white),
             const Gap(12),
-            Text(UiL10n.t(context, 'تم تطبيق القالب'), style: GoogleFonts.cairo(fontWeight: FontWeight.w700)),
+            Text(UiL10n.t(context, 'تم تطبيق القالب'), style: TextStyle(fontFamily: 'NotoSans', fontWeight: FontWeight.w700)),
           ],
         ),
         behavior: SnackBarBehavior.floating,

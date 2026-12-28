@@ -1,6 +1,7 @@
 import "dart:developer";
 
 import "package:al_furkan/l10n/app_localizations.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 import "package:al_furkan/src/resources/quran_resources/meta/meta_data_sajda.dart"
     show metaDataSajda;
 import "package:al_furkan/src/resources/quran_resources/meta/meta_data_surah.dart";
@@ -86,10 +87,10 @@ Future<void> _showWahyBookmarkColorSheet({
   final bg = isDark ? const Color(0xFF1A1A1A) : const Color(0xFFF7F1E6);
   final card = isDark ? const Color(0xFF252525) : const Color(0xFFFFF9F2);
   final colors = <String, ({String name, Color color})>{
-    "red": (name: "Ø§Ù„Ø£Ø­Ù…Ø±", color: const Color(0xFFB3261E)),
-    "yellow": (name: "Ø§Ù„Ø£ØµÙØ±", color: const Color(0xFFB68A00)),
-    "green": (name: "Ø§Ù„Ø£Ø®Ø¶Ø±", color: themeState.primary),
-    "blue": (name: "Ø§Ù„Ø£Ø²Ø±Ù‚", color: const Color(0xFF2962FF)),
+    "red": (name: UiL10n.t(context, "الأحمر"), color: const Color(0xFFB3261E)),
+    "yellow": (name: UiL10n.t(context, "الأصفر"), color: const Color(0xFFB68A00)),
+    "green": (name: UiL10n.t(context, "الأخضر"), color: themeState.primary),
+    "blue": (name: UiL10n.t(context, "الأزرق"), color: const Color(0xFF2962FF)),
   };
 
   await showModalBottomSheet(
@@ -98,7 +99,7 @@ Future<void> _showWahyBookmarkColorSheet({
     backgroundColor: Colors.transparent,
     builder: (sheet) {
       return Directionality(
-        textDirection: TextDirection.rtl,
+        textDirection: UiL10n.rtl(context),
         child: Container(
           decoration: BoxDecoration(
             color: bg,
@@ -212,10 +213,14 @@ Widget _buildTafsirRichText(String text, Color baseColor, ThemeState themeState,
   }
   allMatches.sort((a, b) => a.start.compareTo(b.start));
 
+  final isArabicText = _hasArabicWithoutCjk(text);
+  final textDir = isArabicText ? TextDirection.rtl : UiL10n.rtlStatic();
+  final textAlign = isArabicText ? TextAlign.right : TextAlign.start;
+
   if (allMatches.isEmpty) {
     return RichText(
-      textDirection: TextDirection.rtl,
-      textAlign: TextAlign.right,
+      textDirection: textDir,
+      textAlign: textAlign,
       text: TextSpan(text: text, style: baseTextStyle),
     );
   }
@@ -255,10 +260,16 @@ Widget _buildTafsirRichText(String text, Color baseColor, ThemeState themeState,
   }
 
   return RichText(
-    textDirection: TextDirection.rtl,
-    textAlign: TextAlign.right,
+    textDirection: textDir,
+    textAlign: textAlign,
     text: TextSpan(children: spans),
   );
+}
+
+bool _hasArabicWithoutCjk(String text) {
+  final hasArabic = RegExp(r'[\u0600-\u06FF]').hasMatch(text);
+  final hasCjk = RegExp(r'[\u4E00-\u9FFF]').hasMatch(text);
+  return hasArabic && !hasCjk;
 }
 
 enum _TafsirBracketKind { quran, curly, square }
@@ -300,14 +311,14 @@ Widget getAyahByAyahTafsirCard({
 
       TafsirBookModel? book;
       for (final b in selected) {
-        if (b.name.contains("Ø§Ù„Ø³Ø¹Ø¯ÙŠ")) {
+        if (b.name.contains("السعدي")) {
           book = b;
           break;
         }
       }
       for (final b in selected) {
         if (book != null) break;
-        if (b.name.contains("Ø§Ù„Ù…ÙŠØ³Ø±")) {
+        if (b.name.contains("الميسر")) {
           book = b;
           break;
         }
@@ -373,7 +384,7 @@ Widget getAyahByAyahTafsirCard({
                 borderRadius: BorderRadius.circular(18),
               ),
               child: Directionality(
-                textDirection: TextDirection.rtl,
+                textDirection: UiL10n.rtl(context),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -421,8 +432,8 @@ Widget getAyahByAyahTafsirCard({
                         children: [
                           Expanded(
                             child: Text(
-                              _defaultTafsirBookNameCache[ayahKey] ?? "Ø§Ù„ØªÙØ³ÙŠØ±",
-                              textAlign: TextAlign.right,
+                              _defaultTafsirBookNameCache[ayahKey] ?? UiL10n.t(context, "التفسير"),
+                              textAlign: TextAlign.start,
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w800,
@@ -438,7 +449,7 @@ Widget getAyahByAyahTafsirCard({
                                 Clipboard.setData(ClipboardData(text: text));
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
-                                    content: const Text("ØªÙ… Ù†Ø³Ø® Ø§Ù„ØªÙØ³ÙŠØ±"),
+                                    content: Text(UiL10n.t(context, "تم نسخ التفسير")),
                                     behavior: SnackBarBehavior.floating,
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(10),
@@ -506,7 +517,7 @@ Widget getAyahByAyahTafsirCard({
                             if (t == null || t.isEmpty) {
                               return Text(
                                 l10n.tafsirNotAvailable(ayahKey),
-                                textDirection: TextDirection.rtl,
+                                textDirection: UiL10n.rtl(context),
                                 textAlign: TextAlign.center,
                                 style: const TextStyle(height: 1.7),
                               );
@@ -928,7 +939,7 @@ Widget getAyahByAyahCard({
                             const Gap(5),
                           if (!showOnlyAyah && !quranViewState.hideTranslation)
                             Align(
-                              alignment: Alignment.centerRight,
+                              alignment: AlignmentDirectional.centerStart,
                               child: Container(
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: 10,
@@ -1238,7 +1249,7 @@ Widget getToolbarWidget(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               child: Text(
                 showFullKey == true
-                    ? "${getSurahName(context, surahInfoModel.id)}\nØ§Ù„Ø¢ÙŠØ© ${localizedNumber(context, ayahNumber)}"
+                    ? "${getSurahName(context, surahInfoModel.id)}\n${UiL10n.fmt(context, "الآية {num}", {"num": localizedNumber(context, ayahNumber)})}"
                     : localizedNumber(context, ayahNumber),
                 style: TextStyle(
                   color: Colors.black87,
@@ -1391,7 +1402,7 @@ Widget getToolbarWidget(
                       }
                       await box.put("wahy_starred", list);
                     },
-                    tooltip: isStarred ? "Ø¥Ø²Ø§Ù„Ø© Ù…Ù† Ø§Ù„Ù…ÙØ¶Ù„Ø©" : "Ø¥Ø¶Ø§ÙØ© Ù„Ù„Ù…ÙØ¶Ù„Ø©",
+                    tooltip: isStarred ? UiL10n.t(context, "إزالة من المفضلة") : UiL10n.t(context, "إضافة للمفضلة"),
                     icon: Icon(
                       isStarred
                           ? FluentIcons.star_24_filled

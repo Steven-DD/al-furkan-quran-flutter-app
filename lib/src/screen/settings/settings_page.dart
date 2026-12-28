@@ -11,7 +11,6 @@ import "package:flutter_screenutil/flutter_screenutil.dart";
 import "package:gap/gap.dart";
 import "package:al_furkan/src/core/hifz/hifz_cubit.dart";
 import "package:al_furkan/src/core/night_mode/night_reading_cubit.dart";
-import "package:google_fonts/google_fonts.dart";
 
 import "../../theme/controller/theme_cubit.dart";
 import "../../theme/controller/theme_state.dart";
@@ -52,15 +51,13 @@ class _SettingsPageState extends State<SettingsPage> with SingleTickerProviderSt
         final isDark = Theme.of(context).brightness == Brightness.dark;
         return BlocBuilder<LanguageCubit, MyAppLocalization>(
           builder: (context, languageState) {
-            final isArabic = languageState.locale.languageCode == 'ar';
-            
             return Scaffold(
               extendBodyBehindAppBar: true,
               backgroundColor: isDark ? Theme.of(context).colorScheme.surface : const Color(0xFFF7F1E7),
               appBar: AppBar(
                 title: Text(
                   l10n.settings,
-                  style: GoogleFonts.cairo(fontWeight: FontWeight.w900),
+                  style: TextStyle(fontFamily: 'NotoSans', fontWeight: FontWeight.w900),
                 ),
                 actions: [themeIconButton(context)],
                 backgroundColor: Colors.transparent,
@@ -80,16 +77,6 @@ class _SettingsPageState extends State<SettingsPage> with SingleTickerProviderSt
                     padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 32.h),
                     physics: const BouncingScrollPhysics(),
                     children: [
-                      // Language Suggestion Banner (if not Arabic)
-                      if (!isArabic)
-                        _buildLanguageSuggestionBanner(
-                          context,
-                          themeState,
-                          isDark,
-                          languageState,
-                        ),
-                      if (!isArabic) Gap(14.h),
-                      
                       // Theme & Appearance Section
                       _SettingsSectionCard(
                         title: UiL10n.t(context, "المظهر العام"),
@@ -125,7 +112,7 @@ class _SettingsPageState extends State<SettingsPage> with SingleTickerProviderSt
                             _SettingsShortcutTile(
                               icon: Icons.widgets_rounded,
                               title: UiL10n.t(context, "ويدجيت آية اليوم"),
-                              subtitle: "تصميم حي، ثيمات، تحديث تلقائي، وآية أو فئة مخصصة.",
+                              subtitle: UiL10n.t(context, "تصميم حي، ثيمات، تحديث تلقائي، وآية أو فئة مخصصة."),
                               themeState: themeState,
                               isDark: isDark,
                               onTap: () => Navigator.push(
@@ -139,7 +126,7 @@ class _SettingsPageState extends State<SettingsPage> with SingleTickerProviderSt
                             _SettingsShortcutTile(
                               icon: Icons.language_rounded,
                               title: UiL10n.t(context, "لغة التطبيق"),
-                              subtitle: "اختيار اللغة الأساسية للتجربة والمحتوى المدعوم.",
+                              subtitle: UiL10n.t(context, "اختيار اللغة الأساسية للتجربة والمحتوى المدعوم."),
                               themeState: themeState,
                               isDark: isDark,
                               trailing: _buildLanguageFlag(languageState),
@@ -184,7 +171,13 @@ class _SettingsPageState extends State<SettingsPage> with SingleTickerProviderSt
                                   icon: Icons.visibility_off_rounded,
                                   title: UiL10n.t(context, "وضع الحفظ"),
                                   subtitle: hifzState.isActive
-                                      ? "نشط — ${hifzState.hideLevel == HifzHideLevel.blurred ? UiL10n.t(context, 'ضبابي') : hifzState.hideLevel == HifzHideLevel.hidden ? UiL10n.t(context, 'مخفي') : UiL10n.t(context, 'مرئي')}"
+                                      ? UiL10n.fmt(context, "نشط — {mode}", {
+                                          "mode": hifzState.hideLevel == HifzHideLevel.blurred
+                                              ? UiL10n.t(context, 'ضبابي')
+                                              : hifzState.hideLevel == HifzHideLevel.hidden
+                                                  ? UiL10n.t(context, 'مخفي')
+                                                  : UiL10n.t(context, 'مرئي'),
+                                        })
                                       : UiL10n.t(context, "إخفاء تدريجي للآيات واختبار الحفظ"),
                                   themeState: themeState,
                                   isDark: isDark,
@@ -232,72 +225,6 @@ class _SettingsPageState extends State<SettingsPage> with SingleTickerProviderSt
     );
   }
 
-  Widget _buildLanguageSuggestionBanner(
-    BuildContext context,
-    ThemeState themeState,
-    bool isDark,
-    MyAppLocalization currentLang,
-  ) {
-    return Container(
-      padding: EdgeInsets.all(16.w),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            const Color(0xFF3B82F6).withValues(alpha: 0.15),
-            const Color(0xFF8B5CF6).withValues(alpha: 0.15),
-          ],
-        ),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: const Color(0xFF3B82F6).withValues(alpha: 0.3),
-          width: 2,
-        ),
-      ),
-      child: Row(
-        children: [
-          Container(
-            padding: EdgeInsets.all(12.w),
-            decoration: BoxDecoration(
-              color: const Color(0xFF3B82F6).withValues(alpha: 0.2),
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: const Icon(
-              Icons.translate_rounded,
-              color: Color(0xFF3B82F6),
-              size: 28,
-            ),
-          ),
-          Gap(14.w),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  UiL10n.t(context, "💡 اقتراح"),
-                  style: GoogleFonts.cairo(
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w900,
-                    color: const Color(0xFF3B82F6),
-                  ),
-                ),
-                Gap(4.h),
-                Text(
-                  "يبدو أنك تستخدم اللغة ${currentLang.native}. هل تريد تفعيل المكتبة الخاصة بهذه اللغة؟",
-                  style: GoogleFonts.cairo(
-                    fontSize: 12.sp,
-                    height: 1.6,
-                    color: isDark ? Colors.white70 : Colors.black87,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Icon(Icons.arrow_forward_ios_rounded, color: const Color(0xFF3B82F6), size: 18),
-        ],
-      ),
-    );
-  }
-
   Widget _buildLanguageFlag(MyAppLocalization lang) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
@@ -307,8 +234,7 @@ class _SettingsPageState extends State<SettingsPage> with SingleTickerProviderSt
       ),
       child: Text(
         lang.native,
-        style: GoogleFonts.cairo(
-          fontSize: 11.sp,
+        style: TextStyle(fontFamily: 'NotoSans', fontSize: 11.sp,
           fontWeight: FontWeight.w800,
           color: const Color(0xFF3B82F6),
         ),
@@ -399,8 +325,7 @@ class _SettingsPageState extends State<SettingsPage> with SingleTickerProviderSt
             Gap(4.h),
             Text(
               label,
-              style: GoogleFonts.cairo(
-                fontSize: 11.sp,
+              style: TextStyle(fontFamily: 'NotoSans', fontSize: 11.sp,
                 fontWeight: FontWeight.w800,
                 color: isSelected ? Colors.white : (isDark ? Colors.white60 : Colors.black54),
               ),
@@ -422,8 +347,7 @@ class _SettingsPageState extends State<SettingsPage> with SingleTickerProviderSt
                 children: [
                   Text(
                     UiL10n.t(context, "تفعيل التمرير التلقائي"),
-                    style: GoogleFonts.cairo(
-                      fontSize: 14.sp,
+                    style: TextStyle(fontFamily: 'NotoSans', fontSize: 14.sp,
                       fontWeight: FontWeight.w800,
                       color: isDark ? Colors.white : Colors.black87,
                     ),
@@ -431,8 +355,7 @@ class _SettingsPageState extends State<SettingsPage> with SingleTickerProviderSt
                   Gap(4.h),
                   Text(
                     UiL10n.t(context, "التمرير التلقائي أثناء القراءة دائماً مفعّل"),
-                    style: GoogleFonts.cairo(
-                      fontSize: 11.sp,
+                    style: TextStyle(fontFamily: 'NotoSans', fontSize: 11.sp,
                       color: isDark ? Colors.white54 : Colors.black54,
                     ),
                   ),
@@ -461,8 +384,7 @@ class _SettingsPageState extends State<SettingsPage> with SingleTickerProviderSt
                 Expanded(
                   child: Text(
                     UiL10n.t(context, "التمرير التلقائي مفعّل ويعمل بشكل سلس"),
-                    style: GoogleFonts.cairo(
-                      fontSize: 12.sp,
+                    style: TextStyle(fontFamily: 'NotoSans', fontSize: 12.sp,
                       fontWeight: FontWeight.w700,
                       color: themeState.primary,
                     ),
@@ -559,7 +481,7 @@ class _SettingsPageState extends State<SettingsPage> with SingleTickerProviderSt
                       onChanged: (v) => context.read<NightReadingCubit>().setWarmth(v),
                     ),
                     const Gap(8),
-                    Text("تقليل الإضاءة: ${(state.dimLevel * 100).round()}%", style: TextStyle(color: isDark ? const Color(0xFFADB5BD) : const Color(0xFF495057), fontWeight: FontWeight.w600)),
+                    Text(UiL10n.fmt(context, "تقليل الإضاءة: {pct}%", {"pct": (state.dimLevel * 100).round()}), style: TextStyle(color: isDark ? const Color(0xFFADB5BD) : const Color(0xFF495057), fontWeight: FontWeight.w600)),
                     Slider(
                       value: state.dimLevel,
                       activeColor: themeState.primary,
@@ -637,8 +559,7 @@ class _SettingsSectionCard extends StatelessWidget {
               Gap(12.w),
               Text(
                 title,
-                style: GoogleFonts.cairo(
-                  fontSize: 17.sp,
+                style: TextStyle(fontFamily: 'NotoSans', fontSize: 17.sp,
                   fontWeight: FontWeight.w900,
                   color: isDark ? Colors.white : Colors.black87,
                 ),
@@ -723,8 +644,7 @@ class _SettingsShortcutTile extends StatelessWidget {
                       Expanded(
                         child: Text(
                           title,
-                          style: GoogleFonts.cairo(
-                            fontSize: 15.sp,
+                          style: TextStyle(fontFamily: 'NotoSans', fontSize: 15.sp,
                             fontWeight: FontWeight.w900,
                             color: isDark ? Colors.white : Colors.black87,
                           ),
@@ -735,8 +655,7 @@ class _SettingsShortcutTile extends StatelessWidget {
                   Gap(6.h),
                   Text(
                     subtitle,
-                    style: GoogleFonts.cairo(
-                      fontSize: 12.sp,
+                    style: TextStyle(fontFamily: 'NotoSans', fontSize: 12.sp,
                       height: 1.6,
                       color: isDark ? Colors.white60 : Colors.black54,
                     ),

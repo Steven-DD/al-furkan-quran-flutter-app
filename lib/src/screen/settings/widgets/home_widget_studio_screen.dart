@@ -104,7 +104,7 @@ class _HomeWidgetStudioScreenState extends State<HomeWidgetStudioScreen> with Ti
         title: Text(
           UiL10n.t(context, "تخصيص الويدجيت"),
           style: TextStyle(
-            fontFamily: "Cairo-Bold",
+            fontFamily: "NotoSans",
             color: isDark ? Colors.white : Colors.black87,
             fontWeight: FontWeight.w800,
           ),
@@ -114,7 +114,7 @@ class _HomeWidgetStudioScreenState extends State<HomeWidgetStudioScreen> with Ti
           controller: _tabController,
           labelColor: const Color(0xFF33B18E),
           unselectedLabelColor: Colors.grey,
-          labelStyle: const TextStyle(fontFamily: "Cairo-Bold", fontSize: 16),
+          labelStyle: const TextStyle(fontFamily: "NotoSans", fontSize: 16),
           indicatorColor: Color(0xFF33B18E),
           indicatorWeight: 3,
           indicatorSize: TabBarIndicatorSize.tab,
@@ -254,7 +254,7 @@ class _HomeWidgetStudioScreenState extends State<HomeWidgetStudioScreen> with Ti
       child: Text(
         title,
         style: TextStyle(
-          fontFamily: "Cairo-Bold",
+          fontFamily: "NotoSans",
           fontSize: 18,
           color: isDark ? Colors.white : Colors.black87,
         ),
@@ -301,7 +301,7 @@ class _HomeWidgetStudioScreenState extends State<HomeWidgetStudioScreen> with Ti
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       child: Row(
         children: [
-          const Text("A-", style: TextStyle(fontFamily: "Cairo-Bold", fontSize: 16, color: Colors.grey)),
+          const Text("A-", style: TextStyle(fontFamily: "NotoSans", fontSize: 16, color: Colors.grey)),
           Expanded(
             child: Slider(
               value: _fontSizeMultiplier,
@@ -318,7 +318,7 @@ class _HomeWidgetStudioScreenState extends State<HomeWidgetStudioScreen> with Ti
               },
             ),
           ),
-          const Text("A+", style: TextStyle(fontFamily: "Cairo-Bold", fontSize: 20, color: Colors.grey)),
+          const Text("A+", style: TextStyle(fontFamily: "NotoSans", fontSize: 20, color: Colors.grey)),
         ],
       ),
     );
@@ -412,7 +412,7 @@ class _HomeWidgetStudioScreenState extends State<HomeWidgetStudioScreen> with Ti
                 const SizedBox(width: 8),
                 Text(
                   theme.name,
-                  style: TextStyle(fontFamily: "Cairo-Bold", fontSize: 13, color: theme.textColor),
+                  style: TextStyle(fontFamily: "NotoSans", fontSize: 13, color: theme.textColor),
                 ),
               ],
             ),
@@ -479,7 +479,8 @@ class _HomeWidgetStudioScreenState extends State<HomeWidgetStudioScreen> with Ti
                 child: AnimatedDefaultTextStyle(
                   duration: const Duration(milliseconds: 200),
                   style: TextStyle(
-                    fontFamily: isSelected ? "Cairo-Bold" : "Cairo-SemiBold",
+                    fontFamily: "NotoSans",
+                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
                     fontSize: 15,
                     color: isDark ? Colors.white : Colors.black87,
                   ),

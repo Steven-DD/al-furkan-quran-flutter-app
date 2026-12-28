@@ -37,8 +37,7 @@ class ColorPickerTile extends StatelessWidget {
           Expanded(
             child: Text(
               label,
-              style: GoogleFonts.cairo(
-                fontSize: 16,
+              style: TextStyle(fontFamily: 'NotoSans', fontSize: 16,
                 fontWeight: FontWeight.w700,
                 color: SunnahTheme.getTextPrimaryColor(isDark),
               ),
@@ -78,7 +77,7 @@ class ColorPickerTile extends StatelessWidget {
       builder: (context) => AlertDialog(
         title: Text(
           UiL10n.t(context, 'اختر اللون'),
-          style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
+          style: TextStyle(fontFamily: 'NotoSans', fontWeight: FontWeight.w700),
         ),
         content: SingleChildScrollView(
           child: Wrap(
@@ -179,8 +178,7 @@ class BackgroundTypeSelector extends StatelessWidget {
             ),
             child: Text(
               type.label,
-              style: GoogleFonts.cairo(
-                fontSize: 14,
+              style: TextStyle(fontFamily: 'NotoSans', fontSize: 14,
                 fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
                 color: isSelected
                     ? SunnahTheme.green
@@ -251,8 +249,7 @@ class LayoutStyleSelector extends StatelessWidget {
                 const Gap(8),
                 Text(
                   style.label,
-                  style: GoogleFonts.cairo(
-                    fontSize: 12,
+                  style: TextStyle(fontFamily: 'NotoSans', fontSize: 12,
                     fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
                     color: isSelected
                         ? SunnahTheme.green
@@ -324,8 +321,7 @@ class PatternSelector extends StatelessWidget {
             ),
             child: Text(
               _getPatternLabel(type),
-              style: GoogleFonts.cairo(
-                fontSize: 14,
+              style: TextStyle(fontFamily: 'NotoSans', fontSize: 14,
                 fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
                 color: isSelected
                     ? SunnahTheme.green
@@ -414,8 +410,7 @@ class ImageSizeSelector extends StatelessWidget {
                       children: [
                         Text(
                           size.label,
-                          style: GoogleFonts.cairo(
-                            fontSize: 16,
+                          style: TextStyle(fontFamily: 'NotoSans', fontSize: 16,
                             fontWeight: isSelected ? FontWeight.w700 : FontWeight.w700,
                             color: isSelected
                                 ? SunnahTheme.green
@@ -425,8 +420,7 @@ class ImageSizeSelector extends StatelessWidget {
                         const Gap(4),
                         Text(
                           '${size.dimensions.width.toInt()} × ${size.dimensions.height.toInt()}',
-                          style: GoogleFonts.cairo(
-                            fontSize: 12,
+                          style: TextStyle(fontFamily: 'NotoSans', fontSize: 12,
                             fontWeight: FontWeight.w600,
                             color: SunnahTheme.getTextSecondaryColor(isDark),
                           ),
@@ -459,7 +453,7 @@ class ImageSizeSelector extends StatelessWidget {
       builder: (context) => AlertDialog(
         title: Text(
           UiL10n.t(context, 'حجم مخصص'),
-          style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
+          style: TextStyle(fontFamily: 'NotoSans', fontWeight: FontWeight.w700),
         ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -469,7 +463,7 @@ class ImageSizeSelector extends StatelessWidget {
               keyboardType: TextInputType.number,
               decoration: InputDecoration(
                 labelText: UiL10n.t(context, 'العرض (px)'),
-                labelStyle: GoogleFonts.cairo(),
+                labelStyle: const TextStyle(fontFamily: 'NotoSans'),
                 border: const OutlineInputBorder(),
               ),
             ),
@@ -479,7 +473,7 @@ class ImageSizeSelector extends StatelessWidget {
               keyboardType: TextInputType.number,
               decoration: InputDecoration(
                 labelText: UiL10n.t(context, 'الارتفاع (px)'),
-                labelStyle: GoogleFonts.cairo(),
+                labelStyle: const TextStyle(fontFamily: 'NotoSans'),
                 border: const OutlineInputBorder(),
               ),
             ),
@@ -488,7 +482,7 @@ class ImageSizeSelector extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(UiL10n.t(context, 'إلغاء'), style: GoogleFonts.cairo()),
+            child: Text(UiL10n.t(context, 'إلغاء'), style: const TextStyle(fontFamily: 'NotoSans')),
           ),
           ElevatedButton(
             onPressed: () {
@@ -501,7 +495,7 @@ class ImageSizeSelector extends StatelessWidget {
             style: ElevatedButton.styleFrom(
               backgroundColor: SunnahTheme.green,
             ),
-            child: Text(UiL10n.t(context, 'تطبيق'), style: GoogleFonts.cairo()),
+            child: Text(UiL10n.t(context, 'تطبيق'), style: const TextStyle(fontFamily: 'NotoSans')),
           ),
         ],
       ),
@@ -540,7 +534,7 @@ class FontFamilySelector extends StatelessWidget {
   });
 
   static const List<String> fonts = [
-    'Cairo',
+    'NotoSans',
     'Amiri',
     'Aref Ruqaa',
     'Noto Sans Arabic',

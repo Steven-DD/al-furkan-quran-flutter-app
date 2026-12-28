@@ -1,7 +1,7 @@
 import "dart:async";
 import "dart:ui";
-import 'package:al_furkan/src/screen/mushaf/widgets/wahy_feedback_dialog.dart';
 import "package:al_furkan/src/screen/mushaf/widgets/wahy_mushaf_top_header.dart";
+import "package:al_furkan/src/screen/mushaf/widgets/wahy_side_drawer.dart";
 import 'package:al_furkan/src/screen/mushaf/widgets/mushaf_layout_widgets.dart';
 import "package:al_furkan/src/screen/mushaf/wahy_library_store.dart";
 import 'widgets/library_sheet.dart';
@@ -28,8 +28,6 @@ import "package:al_furkan/src/core/reading_stats/reading_stats_cubit.dart";
 import "package:al_furkan/src/core/hifz/hifz_cubit.dart";
 import "package:al_furkan/src/core/night_mode/night_reading_cubit.dart";
 import "package:al_furkan/src/screen/quran_reader/widgets/ayah_options_sheet.dart";
-import "package:al_furkan/src/screen/quran_resources/quran_resources_view.dart";
-import "package:al_furkan/src/screen/offline_player/offline_player_screen.dart";
 import "package:al_furkan/src/widget/audio/audio_controller_ui.dart";
 import "package:al_furkan/src/core/audio/services/idrisium_audio_tracker.dart";
 import "package:al_furkan/src/screen/quran_script_view/cubit/ayah_to_highlight.dart";
@@ -42,17 +40,12 @@ import "package:hive_ce_flutter/hive_flutter.dart";
 import "package:al_furkan/src/utils/number_localization.dart";
 import "package:al_furkan/src/widget/quran_script/model/script_info.dart";
 import "package:al_furkan/src/widget/quran_script_words/cubit/word_playing_state_cubit.dart";
-import "package:al_furkan/src/screen/settings/settings_page.dart";
 import "package:al_furkan/src/core/unified_quran_settings/quran_settings_bottom_sheet.dart";
 import "package:al_furkan/src/core/unified_quran_settings/cubit/quran_settings_cubit.dart";
-import "package:al_furkan/src/screen/prayer_time/prayer_time_page.dart";
-import "package:al_furkan/src/screen/qibla/qibla_direction.dart";
 import "package:al_furkan/src/screen/mushaf/index/aya_index_page.dart";
 // Removed audio_page.dart import
 import "package:al_furkan/src/widget/add_collection_popup/add_note_popup.dart";
-import "package:al_furkan/src/screen/about/about_the_app.dart";
 import "package:al_furkan/src/screen/mushaf/widgets/khatma_sheet.dart";
-import "package:al_furkan/src/screen/azkar/azkar_categories_screen.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:al_furkan/src/theme/controller/theme_cubit.dart";
 import "package:al_furkan/src/theme/controller/theme_state.dart";
@@ -82,6 +75,7 @@ class _MushafRoot extends StatefulWidget {
 }
 
 class _MushafRootState extends State<_MushafRoot> {
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   // ignore: prefer_final_fields
   bool _isMushafMode = true;
   bool _showHeader = true;
@@ -180,7 +174,8 @@ class _MushafRootState extends State<_MushafRoot> {
     }
   }
 
-  void _openIndexOverlay(Color backgroundColor) {
+  void _openIndexOverlay(Color backgroundColor, {int initialTabIndex = 4}) {
+    final isRtl = UiL10n.rtl(context) == TextDirection.rtl;
     showGeneralDialog(
       context: context,
       barrierDismissible: true,
@@ -188,7 +183,7 @@ class _MushafRootState extends State<_MushafRoot> {
       barrierColor: Colors.black.withValues(alpha: 0.4),
       transitionDuration: const Duration(milliseconds: 380),
       pageBuilder: (ctx, anim1, anim2) => Align(
-        alignment: Alignment.centerRight,
+        alignment: isRtl ? Alignment.centerRight : Alignment.centerLeft,
         child: SizedBox(
           width: 340,
           child: Container(
@@ -197,6 +192,7 @@ class _MushafRootState extends State<_MushafRoot> {
             ),
             padding: EdgeInsets.zero,
             child: AyaIndexPage(
+              initialTabIndex: initialTabIndex,
               isEmbedded: true,
               onOpenLocation: (page, ayahKey) {
                 Navigator.of(
@@ -223,7 +219,7 @@ class _MushafRootState extends State<_MushafRoot> {
       transitionBuilder: (ctx, anim1, anim2, child) {
         return SlideTransition(
           position: Tween<Offset>(
-            begin: const Offset(1, 0),
+            begin: isRtl ? const Offset(1, 0) : const Offset(-1, 0),
             end: Offset.zero,
           ).animate(CurvedAnimation(parent: anim1, curve: Curves.easeOutCubic)),
           child: child,
@@ -263,79 +259,6 @@ class _MushafRootState extends State<_MushafRoot> {
     }
   }
 
-  void _handleTopMenuSelection(WahyMushafMenuAction action) {
-    final primaryColor = context.read<ThemeCubit>().state.primary;
-    switch (action) {
-      case WahyMushafMenuAction.quranSettings:
-        QuranSettingsBottomSheet.show(context);
-        return;
-      case WahyMushafMenuAction.azkar:
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => const AzkarCategoriesScreen()),
-        );
-        return;
-      case WahyMushafMenuAction.prayerTimes:
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => const PrayerTimePage()),
-        );
-        return;
-      case WahyMushafMenuAction.qibla:
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => QiblaDirection()),
-        );
-        return;
-      case WahyMushafMenuAction.library:
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => QuranResourcesView()),
-        );
-        return;
-      case WahyMushafMenuAction.offlinePlayer:
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => const OfflinePlayerScreen()),
-        );
-        return;
-      case WahyMushafMenuAction.settings:
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => const SettingsPage()),
-        );
-        return;
-      case WahyMushafMenuAction.about:
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => const AboutAppPage()),
-        );
-        return;
-      case WahyMushafMenuAction.feedback:
-        showGeneralDialog(
-          context: context,
-          barrierDismissible: true,
-          barrierLabel: UiL10n.t(context, "إغلاق الملاحظة"),
-          transitionDuration: const Duration(milliseconds: 320),
-          pageBuilder: (ctx, anim1, anim2) =>
-              WahyFeedbackDialog(primary: primaryColor),
-          transitionBuilder: (ctx, anim1, anim2, child) {
-            return SlideTransition(
-              position:
-                  Tween<Offset>(
-                    begin: const Offset(0, 0.4),
-                    end: Offset.zero,
-                  ).animate(
-                    CurvedAnimation(parent: anim1, curve: Curves.easeOutCubic),
-                  ),
-              child: FadeTransition(opacity: anim1, child: child),
-            );
-          },
-        );
-        return;
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final themeState = context.read<ThemeCubit>().state;
@@ -357,8 +280,18 @@ class _MushafRootState extends State<_MushafRoot> {
     final mushafScale = (availableRatio + 0.12).clamp(0.84, 0.92);
 
     return Scaffold(
+      key: _scaffoldKey,
       backgroundColor: bgColor,
       extendBodyBehindAppBar: true,
+      drawer: WahySideDrawer(
+        primary: themeState.primary,
+        onOpenIndex: () => _openIndexOverlay(bgColor),
+        onOpenBookmarks: () => _openIndexOverlay(bgColor, initialTabIndex: 2),
+        onOpenStarred: () => _openIndexOverlay(bgColor, initialTabIndex: 1),
+        onOpenNotes: () => _openIndexOverlay(bgColor, initialTabIndex: 0),
+        onJumpToAyah: (page) => _navigateToMushafPage(page - 1),
+        onOpenQuranSettings: () => QuranSettingsBottomSheet.show(context),
+      ),
       body: Stack(
         children: [
           Positioned.fill(
@@ -435,7 +368,7 @@ class _MushafRootState extends State<_MushafRoot> {
                 onBg: _onBg(context),
               );
             },
-            onMenuSelected: _handleTopMenuSelection,
+            onOpenDrawer: () => _scaffoldKey.currentState?.openDrawer(),
           ),
 
           // Bottom mini audio controller (overlay)

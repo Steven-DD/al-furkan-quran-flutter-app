@@ -415,7 +415,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     Text(
                       "• فعّل \"بحث مطابق\" للبحث عن جملة بالضبط\n• اضغط مطولاً على نتيجة لنسخها أو مشاركتها\n• استخدم أيقونة الفلترة لتحديد سورة معينة",
                       style: TextStyle(color: Color(0xFF7E7B74), fontSize: 12, height: 1.8),
-                      textAlign: TextAlign.right,
+                      textAlign: TextAlign.start,
                     ),
                   ],
                 ),
@@ -963,7 +963,7 @@ class SearchHighlightedText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (searchQuery.trim().isEmpty) {
-      return Text(text, style: textStyle, textAlign: TextAlign.right);
+      return Text(text, style: textStyle, textAlign: TextAlign.right, textDirection: TextDirection.rtl);
     }
 
     final queryTokens = normalizeQuranSearchQuery(searchQuery)
@@ -972,7 +972,7 @@ class SearchHighlightedText extends StatelessWidget {
         .toList();
 
     if (queryTokens.isEmpty) {
-      return Text(text, style: textStyle, textAlign: TextAlign.right);
+      return Text(text, style: textStyle, textAlign: TextAlign.right, textDirection: TextDirection.rtl);
     }
 
     final originalWords = text.split(' ');
@@ -1027,6 +1027,7 @@ class SearchHighlightedText extends StatelessWidget {
     return Text.rich(
       TextSpan(children: spans),
       textAlign: TextAlign.right,
+      textDirection: TextDirection.rtl,
     );
   }
 }

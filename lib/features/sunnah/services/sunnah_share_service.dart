@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../models/image_customization_model.dart';
 import "package:al_furkan/src/utils/ui_l10n.dart";
 
@@ -205,15 +204,14 @@ class SunnahShareService {
     final titlePainter = TextPainter(
       text: TextSpan(
         text: title,
-        style: GoogleFonts.cairo(
-          fontSize: titleSize,
+        style: TextStyle(fontFamily: 'NotoSans', fontSize: titleSize,
           fontWeight: FontWeight.w700,
           color: titleColor,
           height: 1.3,
         ),
       ),
-      textDirection: TextDirection.rtl,
-      textAlign: TextAlign.right,
+      textDirection: UiL10n.rtlStatic(),
+      textAlign: UiL10n.rtlStatic() == TextDirection.rtl ? TextAlign.right : TextAlign.left,
     );
     titlePainter.layout(maxWidth: contentWidth);
     contentHeight += titlePainter.height;
@@ -223,15 +221,14 @@ class SunnahShareService {
     final descPainter = TextPainter(
       text: TextSpan(
         text: description,
-        style: GoogleFonts.cairo(
-          fontSize: descSize,
+        style: TextStyle(fontFamily: 'NotoSans', fontSize: descSize,
           fontWeight: FontWeight.w500,
           color: descColor,
           height: 1.7,
         ),
       ),
-      textDirection: TextDirection.rtl,
-      textAlign: TextAlign.right,
+      textDirection: UiL10n.rtlStatic(),
+      textAlign: UiL10n.rtlStatic() == TextDirection.rtl ? TextAlign.right : TextAlign.left,
     );
     descPainter.layout(maxWidth: contentWidth);
     contentHeight += descPainter.height;
@@ -243,15 +240,14 @@ class SunnahShareService {
       final evidencePainter = TextPainter(
         text: TextSpan(
           text: evidence,
-          style: GoogleFonts.cairo(
-            fontSize: evidenceSize,
+          style: TextStyle(fontFamily: 'NotoSans', fontSize: evidenceSize,
             fontWeight: FontWeight.w600,
             color: badgeColorFinal,
             height: 1.6,
           ),
         ),
-        textDirection: TextDirection.rtl,
-        textAlign: TextAlign.right,
+        textDirection: UiL10n.rtlStatic(),
+        textAlign: UiL10n.rtlStatic() == TextDirection.rtl ? TextAlign.right : TextAlign.left,
       );
       evidencePainter.layout(maxWidth: contentWidth - (70.0 * scale));
       contentHeight += evidencePainter.height + (40.0 * scale); // ارتفاع النص + padding الصندوق
@@ -295,13 +291,12 @@ class SunnahShareService {
     final badgeTextPainter = TextPainter(
       text: TextSpan(
         text: badgeText ?? UiL10n.tStatic('سنة'),
-        style: GoogleFonts.cairo(
-          fontSize: badgeTextSize,
+        style: TextStyle(fontFamily: 'NotoSans', fontSize: badgeTextSize,
           fontWeight: FontWeight.w700,
           color: Colors.white,
         ),
       ),
-      textDirection: TextDirection.rtl,
+      textDirection: UiL10n.rtlStatic(),
       textAlign: TextAlign.center,
     );
     badgeTextPainter.layout();
@@ -317,13 +312,12 @@ class SunnahShareService {
     final badgeLabelPainter = TextPainter(
       text: TextSpan(
         text: type,
-        style: GoogleFonts.cairo(
-          fontSize: badgeLabelSize,
+        style: TextStyle(fontFamily: 'NotoSans', fontSize: badgeLabelSize,
           fontWeight: FontWeight.w700,
           color: titleColor,
         ),
       ),
-      textDirection: TextDirection.rtl,
+      textDirection: UiL10n.rtlStatic(),
     );
     badgeLabelPainter.layout();
     badgeLabelPainter.paint(
@@ -348,15 +342,14 @@ class SunnahShareService {
       final evidencePainter = TextPainter(
         text: TextSpan(
           text: evidence,
-          style: GoogleFonts.cairo(
-            fontSize: evidenceSize,
+          style: TextStyle(fontFamily: 'NotoSans', fontSize: evidenceSize,
             fontWeight: FontWeight.w600,
             color: badgeColorFinal,
             height: 1.6,
           ),
         ),
-        textDirection: TextDirection.rtl,
-        textAlign: TextAlign.right,
+        textDirection: UiL10n.rtlStatic(),
+        textAlign: UiL10n.rtlStatic() == TextDirection.rtl ? TextAlign.right : TextAlign.left,
       );
       evidencePainter.layout(maxWidth: contentWidth - (70.0 * scale));
       

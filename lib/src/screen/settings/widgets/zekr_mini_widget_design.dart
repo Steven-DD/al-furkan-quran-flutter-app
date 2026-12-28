@@ -31,7 +31,7 @@ class ZekrMiniWidgetDesign extends StatelessWidget {
     final Color borderColor = isDark ? const Color(0xFF333333) : const Color(0xFFE8E4DF);
     final Color refColor = isDark ? const Color(0xFF9E9E9E) : const Color(0xFF8B8178);
 
-    final resolvedFontFamily = fontFamily.isEmpty ? "Cairo-Bold" : fontFamily;
+    final resolvedFontFamily = fontFamily.isEmpty ? "NotoSans" : fontFamily;
 
     return Container(
       width: canvasSize.width,
@@ -78,7 +78,7 @@ class ZekrMiniWidgetDesign extends StatelessWidget {
                   color: refColor,
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
-                  fontFamily: "Cairo-SemiBold",
+                  fontFamily: "NotoSans",
                 ),
               ),
             ]

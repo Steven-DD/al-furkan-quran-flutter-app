@@ -43,7 +43,7 @@ Future<void> showKhatmaSheet({
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: Align(
-                      alignment: Alignment.centerRight,
+                      alignment: AlignmentDirectional.centerStart,
                       child: Text(
                         UiL10n.t(context, "الختمة"),
                         style: TextStyle(

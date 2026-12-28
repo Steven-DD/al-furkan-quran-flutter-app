@@ -570,7 +570,7 @@ class _ARQiblaScreenState extends State<ARQiblaScreen> {
                     children: [
                       Text(
                         _guidanceLabel(guidance),
-                        textAlign: TextAlign.right,
+                        textAlign: TextAlign.start,
                         style: const TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w900,
@@ -580,9 +580,20 @@ class _ARQiblaScreenState extends State<ARQiblaScreen> {
                       const Gap(8),
                       Text(
                         guidance.isAligned
-                            ? "ثبّت الهاتف قليلًا، والرمز الموجود أمامك هو اتجاه القبلة الآن."
-                            : "حرّك الهاتف ببطء نحو ${guidance.turn == QiblaTurn.right ? "اليمين" : "اليسار"} حتى يختفي الفرق ويقترب الرمز من المنتصف.",
-                        textAlign: TextAlign.right,
+                            ? UiL10n.t(
+                                context,
+                                "ثبّت الهاتف قليلًا، والرمز الموجود أمامك هو اتجاه القبلة الآن.",
+                              )
+                            : UiL10n.fmt(
+                                context,
+                                "حرّك الهاتف ببطء نحو {dir} حتى يختفي الفرق ويقترب الرمز من المنتصف.",
+                                {
+                                  "dir": guidance.turn == QiblaTurn.right
+                                      ? UiL10n.t(context, "اليمين")
+                                      : UiL10n.t(context, "اليسار"),
+                                },
+                              ),
+                        textAlign: TextAlign.start,
                         style: const TextStyle(
                           fontSize: 13,
                           height: 1.7,
@@ -754,7 +765,7 @@ class _ARQiblaScreenState extends State<ARQiblaScreen> {
         children: [
           Text(
             title,
-            textAlign: TextAlign.right,
+            textAlign: TextAlign.start,
             style: const TextStyle(
               fontSize: 11.5,
               fontWeight: FontWeight.w700,
@@ -764,7 +775,7 @@ class _ARQiblaScreenState extends State<ARQiblaScreen> {
           const Gap(6),
           Text(
             value,
-            textAlign: TextAlign.right,
+            textAlign: TextAlign.start,
             style: const TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w900,

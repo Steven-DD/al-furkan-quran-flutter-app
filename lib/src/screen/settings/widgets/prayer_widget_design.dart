@@ -65,7 +65,7 @@ class PrayerWidgetDesign extends StatelessWidget {
                   {"name": nextPrayerName},
                 ),
                 style: TextStyle(
-                  fontFamily: "Cairo-SemiBold",
+                  fontFamily: "NotoSans",
                   fontSize: 32,
                   color: textColor.withValues(alpha: 0.9),
                 ),
@@ -73,7 +73,7 @@ class PrayerWidgetDesign extends StatelessWidget {
               Text(
                 time,
                 style: TextStyle(
-                  fontFamily: "Cairo-Bold",
+                  fontFamily: "NotoSans",
                   fontSize: 48,
                   color: accentColor,
                 ),
@@ -96,7 +96,8 @@ class PrayerWidgetDesign extends StatelessWidget {
               Text(
                 prayer,
                 style: TextStyle(
-                  fontFamily: isNext ? "Cairo-Bold" : "Cairo-Medium",
+                  fontFamily: "NotoSans",
+                            fontWeight: isNext ? FontWeight.w700 : FontWeight.w500,
                   fontSize: isNext ? 28 : 22,
                   color: isNext ? accentColor : surahColor,
                 ),
@@ -111,7 +112,7 @@ class PrayerWidgetDesign extends StatelessWidget {
                 child: Text(
                   time,
                   style: TextStyle(
-                    fontFamily: "Cairo-Bold",
+                    fontFamily: "NotoSans",
                     fontSize: isNext ? 32 : 24,
                     color: isNext ? textColor : surahColor.withValues(alpha: 0.8),
                   ),

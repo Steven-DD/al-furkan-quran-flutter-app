@@ -98,14 +98,14 @@ class ImageCustomizationSettings {
     this.shadowBlur = 20.0,
 
     // Text defaults
-    this.fontFamily = 'Cairo',
+    this.fontFamily = 'NotoSans',
     this.titleFontSize = 32.0,
     this.descriptionFontSize = 20.0,
     this.evidenceFontSize = 16.0,
     this.titleColor = const Color(0xFF2C2C2C),
     this.descriptionColor = const Color(0xFF6B6B6B),
     this.evidenceColor = const Color(0xFF4A7C59),
-    this.textAlign = TextAlign.right,
+    this.textAlign = TextAlign.start,
     this.lineHeight = 1.8,
 
     // Header defaults

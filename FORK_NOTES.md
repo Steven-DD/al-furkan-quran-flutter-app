@@ -51,6 +51,27 @@
 - **默认经注仍是萨阿德**：老设备上 `selected_tafsir_list` 已存在（早期自动写入萨阿德），"key 不存在才自动选择"的逻辑不会覆盖。新增迁移 v2（flag `preinstalled_zh_tafsir_default_v2`）：中文界面且选中列表含萨阿德默认、不含中文注解时，将《古兰经简明注解》插到首位（萨阿德保留可选）。
 - **经注丢失/标点错乱**：QUL 中文经注值结构为 `{"text": ...}`，而 mushaf 内嵌经注面板读 `["t"]`（全屏阅读器读 `["text"]`）→ 内嵌面板为空。清洗工具 `tools/clean_zh_tafsir.dart`：转双键格式 `{"t":..., "text":...}`；去除每节开头的分句残留顿号；孤立引号清理；半角标点邻接中文时转全角（数字间的半角逗号保留）。6236 节全覆盖，可疑标记清零。
 
+## 0f. 中文 LTR 排版全面适配、重复功能收敛与字体统一
+
+按用户确认的范围（全模块保留、重复功能收敛、抄本翻页保留传统阿语 RTL、UI 字体统一为 NotoSans）完成全面改造：
+
+- **重复功能收敛**：
+  - 圣训页合并为单一双 Tab 页面：[sunnah_prayer_screen_v2.dart](lib/features/sunnah/presentation/screens/sunnah_prayer_screen_v2.dart)（`拜功圣行` / `小净圣行`，`initialTab: 0/1`），为 [sunnah_wudu_page.dart](lib/src/screen/prayer_time/sunnah_wudu_page.dart) 增加 `embedded` 参数嵌入第二 Tab，删除重复的 `lib/src/screen/prayer_time/sunnah_prayer_page.dart`；同步更新 `main.dart` 深链与 `time_list_of_prayers.dart` 入口。
+  - 主导航统一：在 [mushaf_screen.dart](lib/src/screen/mushaf/mushaf_screen.dart) 挂载 [wahy_side_drawer.dart](lib/src/screen/mushaf/widgets/wahy_side_drawer.dart)，移除重复的 `WahyMushafMoreMenuButton` 弹出菜单，顶部栏改放左侧菜单按钮（`[菜单, 索引, 搜索, 显示方式, 通读]`）；抽屉新增「经书设置」入口、`AyaIndexPage` 回退跳转、并将副标题 `"IDRISIUM STANDARD"` 替换为「诵读与参悟」。
+- **双轨 LTR/RTL 排版修复**：
+  - 界面骨架、导航、提示文字、中文译文/经注跟随语言方向（中文 LTR / 阿语 RTL）；**抄本 `PageView` 翻页方向保留传统阿语 RTL**，古兰经文/逐词词条/赞词原文锁定 `TextDirection.rtl`。
+  - 修复 `library_sheet_view.dart` 逐词阿语 `Row` 被误翻导致语序反转的 bug；为 `ayah_by_ayah_card.dart` 与 `library_sheet_view.dart` 增加按内容语言判定的方向 helper（中文经注 LTR 左对齐，阿语经注 RTL 右对齐）。
+  - 修复 `mushaf_screen.dart` 索引浮层随语言方向滑出（中文自左侧）；`khatma_sheet.dart`、`ayah_by_ayah_card.dart` 译文标题改为 `AlignmentDirectional.centerStart`；抽屉滑入偏移、分组标签内边距与右向箭头均改为方向自适应。
+  - 批量修正 `time_list_of_prayers.dart`、`quran_settings_bottom_sheet.dart`、`ar_qibla_screen.dart`、5 个资源管理页、`search_screen.dart`、`unified_share_bottom_sheet.dart`、`sunnah_share_service.dart`、`image_customization_model.dart` 中的 `TextAlign.right` 为 `TextAlign.start`（阿语检索片段锁定 `TextDirection.rtl`）。
+- **乱码、漏翻与细节修复**：
+  - 修复 `ayah_by_ayah_card.dart` 全部 16 处 mojibake 乱码字符串并补齐 `ui_l10n.dart` 导入。
+  - 新增 `tools/ui_l10n_zh/part18.tsv` 并重生成 `lib/src/utils/ui_l10n.dart`（2,873 TSV 条目 / 2,788 唯一），补齐顶栏 Unicode 转义 tooltip、抽屉、设置、拜功调整弹窗、AR 朝向、圣训引文与学者语录等漏翻文案。
+  - 移除 `settings_page.dart` 非阿语时弹出的「建议切回阿语」横幅；修正 `quran_resources_view.dart` 双重 `UiL10n.t` 嵌套；将 `about_the_app.dart` 标题改为居中「古兰经诵读」并加水平内边距。
+- **全局字体统一（`Cairo` → `NotoSans`）**：
+  - 11 个活跃文件中的 **183 处 `GoogleFonts.cairo(...)`** 全部替换为 `TextStyle(fontFamily: 'NotoSans', ...)` 并清理未用 `google_fonts` 导入（保留拜功/朝向页数字等宽字体 `dmMono`）。
+  - 4 个桌面小组件文件与圣训分享默认字体由 `'Cairo*'` 统一为 `'NotoSans'`（保留全部古兰经阿语字体与可选分享卡片字体列表）。
+- **验证结果**：`flutter analyze --no-pub` **0 error**；`flutter test --no-pub` **62 通过 / 0 失败**；Android 17（`test37`）release APK 构建成功（`v1.4.0`），首屏/抽屉/索引/逐节经注/圣训双 Tab/设置/关于截图验收通过，logcat 无崩溃或异常。
+
 ## 0e. 乱码修复 + 界面方向 LTR（真机反馈）
 
 - **通读模块乱码**：`smart_khatma_page.dart` 的阿语字符串在上游就是双重编码损坏（UTF-8→CP1252→再存 UTF-8）。`tools/fix_mojibake.dart` 循环反向解码还原阿语原文后走汉化管道，46 条字符串全部恢复并翻译（含通读删除确认、推荐方案、每日功课页数等）。
