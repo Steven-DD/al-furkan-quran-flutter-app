@@ -31,6 +31,12 @@
 - **工具链**：`tools/gen_audio_urls.dart`（清单）、`tools/pack_audio_zips.dart`（分章打包）、`tools/segments_check.dart`（分段时间轴校验）、`dl_audio.sh`/`post_audio.sh`（下载/转码流水线）。
 
 ## 0d. 预装资源身份统一（真机反馈修复）
+### 第三轮收尾打磨（插值汉化 / 署名合规 / 模拟器兼容收口）：
+- 新增模板格式化 API `UiL10n.fmt` / `UiL10n.fmtStatic` 与 `tools/ui_l10n_zh/part17.tsv`，清零 `ui_l10n_manual_todo.json` 中全部 54 条带变量插值阿语文案及 5 处相邻文案（2 处数字正则加 `ui_l10n:skip`）。
+- 「关于」页（`about_the_app.dart`）：修复功能列表硬编码右对齐为 LTR/RTL 自适应；补充使命声明汉化及开源致谢与内容来源卡片（al-furkan / qcf_quran / al_quran_v3 / KFGQPC / 马坚译本 / QUL / Quran.foundation / Tanzil）。
+- 桌面小组件（`ayah_of_the_day_service.dart`）：`appGroupId` 统一为 `com.readapp.quran`；修复 `buildWidgetSurahName` 与赞词次数插值丢失 bug；清理双重 `UiL10n.tStatic` 包裹；中文模式下时间/序号使用阿拉伯数字；恢复 `main.dart` 启动刷新并在服务内部通过 `isPhysicalDevice` 自动跳过安卓模拟器以防软件光栅化 SIGSEGV。
+- Impeller 配置改为 Gradle manifest placeholder（默认 `false` 保单包兼容，真机专项包可传 `-PenableImpeller=true`）。
+
 ### 第二轮漏网补齐（真机反馈 v1.3.7）：
 - 全库漏网扫描（`tools/check_key.dart`）：333 处未包裹字面量。part16 补译约 240 条（通读全部方案/对话框/统计、拜功与小净圣训页说明、离线播放器、搜索、罗盘、设置页、资源页对话框、圣训页等）。
 - **有意保留阿语**：古兰经文与字体预览、阿拉伯-印度数字、正则与归一化映射、太加维德 HTML 示例、诵读者数据、日期格式模板。

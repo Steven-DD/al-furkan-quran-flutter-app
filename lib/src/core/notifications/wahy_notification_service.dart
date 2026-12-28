@@ -707,12 +707,21 @@ class WahyNotificationService {
   }) {
     final suffix = locationLabel == null || locationLabel.trim().isEmpty
         ? ""
-        : "\nالموقع: $locationLabel";
+        : "\n${UiL10n.fmtStatic("الموقع: {loc}", {"loc": locationLabel})}";
     if (minutesBefore <= 0) {
-      return "حان الآن وقت ${_prayerName(prayer)}.$suffix".trim();
+      return UiL10n.fmtStatic(
+        "حان الآن وقت {prayer}.{suffix}",
+        {"prayer": _prayerName(prayer), "suffix": suffix},
+      ).trim();
     }
-    return "باقي $minutesBefore دقيقة على ${_prayerName(prayer)}.$suffix"
-        .trim();
+    return UiL10n.fmtStatic(
+      "باقي {mins} دقيقة على {prayer}.{suffix}",
+      {
+        "mins": minutesBefore,
+        "prayer": _prayerName(prayer),
+        "suffix": suffix,
+      },
+    ).trim();
   }
 
   String _prayerName(Prayer prayer) {

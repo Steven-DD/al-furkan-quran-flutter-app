@@ -173,7 +173,11 @@ class _CollectionContentViewState extends State<CollectionContentView> {
                       vertical: 4,
                     ),
                     title: Text(
-                      "$surahName: الآية $verseNum",
+                      UiL10n.fmt(
+                        context,
+                        "{surah}: الآية {verse}",
+                        {"surah": surahName, "verse": verseNum},
+                      ),
                       style: textTheme.labelLarge?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),

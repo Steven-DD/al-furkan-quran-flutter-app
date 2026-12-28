@@ -31,7 +31,10 @@ class _AboutAppPageState extends State<AboutAppPage> {
     final info = await PackageInfo.fromPlatform();
     if (mounted) {
       setState(
-        () => _appVersion = "الإصدار ${info.version} (${info.buildNumber})",
+        () => _appVersion = UiL10n.fmtStatic(
+          "الإصدار {ver} ({build})",
+          {"ver": info.version, "build": info.buildNumber},
+        ),
       );
     }
   }
@@ -220,7 +223,10 @@ class _AboutAppPageState extends State<AboutAppPage> {
                           ),
                           const Gap(12),
                           Text(
-                            "هذا العمل صدقة جارية خالصة لوجه الله تعالى. التطبيق مجاني بالكامل، لا يحتوي على إعلانات، ومتاح للجميع للنفع والانتفاع بكتاب الله.",
+                            UiL10n.t(
+                              context,
+                              "هذا العمل صدقة جارية خالصة لوجه الله تعالى. التطبيق مجاني بالكامل، لا يحتوي على إعلانات، ومتاح للجميع للنفع والانتفاع بكتاب الله.",
+                            ),
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontSize: 15,
@@ -316,7 +322,7 @@ class _AboutAppPageState extends State<AboutAppPage> {
 
                     // ── Features Grid ──
                     Align(
-                      alignment: Alignment.centerRight,
+                      alignment: AlignmentDirectional.centerStart,
                       child: Text(
                         UiL10n.t(context, "مميزات التطبيق"),
                         style: TextStyle(
@@ -365,6 +371,11 @@ class _AboutAppPageState extends State<AboutAppPage> {
                     ),
 
                     const Gap(40),
+
+                    // ── Open-Source & Data Attributions ──
+                    _buildAttributionsCard(context, primary, isDark),
+
+                    const Gap(24),
 
                     // ── Idrisium Developer Card ──
                     _buildDeveloperCard(themeState, isDark),
@@ -419,19 +430,11 @@ class _AboutAppPageState extends State<AboutAppPage> {
       isDark: isDark,
       primary: primary,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.end,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.end,
+            mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              Text(
-                title,
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w900,
-                ),
-              ),
-              const Gap(12),
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
@@ -440,28 +443,25 @@ class _AboutAppPageState extends State<AboutAppPage> {
                 ),
                 child: Icon(icon, color: primary, size: 20),
               ),
+              const Gap(12),
+              Expanded(
+                child: Text(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+              ),
             ],
           ),
           const Gap(16),
           ...items.map((item) => Padding(
                 padding: const EdgeInsets.only(bottom: 12),
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
+                  mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(
-                      child: Text(
-                        item,
-                        textAlign: TextAlign.right,
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600,
-                          color: isDark ? Colors.white70 : Colors.black87,
-                          height: 1.4,
-                        ),
-                      ),
-                    ),
-                    const Gap(12),
                     Padding(
                       padding: const EdgeInsets.only(top: 6),
                       child: Container(
@@ -476,9 +476,203 @@ class _AboutAppPageState extends State<AboutAppPage> {
                         ),
                       ),
                     ),
+                    const Gap(12),
+                    Expanded(
+                      child: Text(
+                        item,
+                        textAlign: TextAlign.start,
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                          color: isDark ? Colors.white70 : Colors.black87,
+                          height: 1.4,
+                        ),
+                      ),
+                    ),
                   ],
                 ),
               )),
+        ],
+      ),
+    ).animate().slideY(begin: 0.1).fadeIn(duration: const Duration(milliseconds: 500));
+  }
+
+  Widget _buildAttributionsCard(
+    BuildContext context,
+    Color primary,
+    bool isDark,
+  ) {
+    final textColor = isDark ? Colors.white70 : Colors.black87;
+    final subColor = isDark ? Colors.white54 : Colors.black54;
+
+    Widget sectionTitle(IconData icon, String label) {
+      return Row(
+        children: [
+          Icon(icon, color: primary, size: 18),
+          const Gap(8),
+          Expanded(
+            child: Text(
+              label,
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w800,
+                color: isDark ? Colors.white : Colors.black,
+              ),
+            ),
+          ),
+        ],
+      );
+    }
+
+    Widget bullet(String text) {
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(top: 7),
+              child: Container(
+                width: 5,
+                height: 5,
+                decoration: BoxDecoration(
+                  color: primary,
+                  shape: BoxShape.circle,
+                ),
+              ),
+            ),
+            const Gap(10),
+            Expanded(
+              child: Text(
+                text,
+                textAlign: TextAlign.start,
+                style: TextStyle(
+                  fontSize: 13,
+                  height: 1.5,
+                  fontWeight: FontWeight.w600,
+                  color: textColor,
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    Widget repoLink(String label, String url) {
+      return InkWell(
+        onTap: () => launchUrl(
+          Uri.parse(url),
+          mode: LaunchMode.externalApplication,
+        ),
+        borderRadius: BorderRadius.circular(12),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          decoration: BoxDecoration(
+            color: isDark
+                ? Colors.white.withValues(alpha: 0.04)
+                : Colors.black.withValues(alpha: 0.03),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: isDark ? Colors.white12 : Colors.black12,
+            ),
+          ),
+          child: Row(
+            children: [
+              Icon(SimpleIcons.github, size: 16, color: primary),
+              const Gap(10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      label,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: isDark ? Colors.white : Colors.black,
+                      ),
+                    ),
+                    Text(
+                      url.replaceFirst("https://", ""),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontSize: 11, color: subColor),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(
+                Icons.open_in_new_rounded,
+                size: 16,
+                color: subColor,
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    return _buildGlassCard(
+      isDark: isDark,
+      primary: primary,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: primary.withValues(alpha: 0.2),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(Icons.attribution_rounded, color: primary, size: 20),
+              ),
+              const Gap(12),
+              Expanded(
+                child: Text(
+                  UiL10n.t(context, "الشكر والتقدير ومصادر البيانات"),
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const Gap(18),
+          sectionTitle(
+            Icons.code_rounded,
+            UiL10n.t(context, "النسخة العربية الأصلية والمكتبات المفتوحة"),
+          ),
+          const Gap(10),
+          bullet(
+            "al-furkan-quran-flutter-app — Idris Ghamid / IDRISIUM Corp（MIT / Apache-2.0，免费非商用公益开源）",
+          ),
+          bullet("qcf_quran — Mahmoud Atef（MIT）"),
+          bullet("al_quran_v3 — Ismail Hosen（Non-Commercial）"),
+          const Gap(8),
+          repoLink(
+            UiL10n.t(context, "مستودع هذه النسخة (GitHub)"),
+            "https://github.com/Steven-DD/al-furkan-quran-flutter-app",
+          ),
+          const Gap(8),
+          repoLink(
+            UiL10n.t(context, "المستودع الأصلي (al-furkan)"),
+            "https://github.com/IDRISIUMCorp/al-furkan-quran-flutter-app",
+          ),
+          const Gap(18),
+          sectionTitle(
+            Icons.menu_book_rounded,
+            UiL10n.t(context, "مصادر النص والترجمة والتفسير والصوت"),
+          ),
+          const Gap(10),
+          bullet("QCF 麦地那抄本字体：法赫德国王古兰经印制局（KFGQPC）"),
+          bullet("中文译本：马坚译本（麦地那法赫德国王印经局校审版）"),
+          bullet("中文经注：Quranic Universal Library（QUL）《古兰经简明注解》"),
+          bullet("诵读音频：Quran.foundation（Abdul Basit Murattal）"),
+          bullet("经文元数据：Tanzil Project"),
         ],
       ),
     ).animate().slideY(begin: 0.1).fadeIn(duration: const Duration(milliseconds: 500));

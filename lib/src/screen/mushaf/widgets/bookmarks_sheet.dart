@@ -99,9 +99,21 @@ Future<void> showBookmarksSheet({
                       if (parsed != null && time.isNotEmpty) {
                         subtitle = "$time ${getSurahNameArabic(parsed.surah)}: ${localizedNumber(ctx, parsed.verse)} - الصفحة ${localizedNumber(ctx, page)}";
                       } else if (parsed != null) {
-                        subtitle = "${getSurahNameArabic(parsed.surah)}: ${localizedNumber(ctx, parsed.verse)} - الصفحة ${localizedNumber(ctx, page)}";
+                        subtitle = UiL10n.fmt(
+                          ctx,
+                          "{surah}: {verse} - الصفحة {page}",
+                          {
+                            "surah": getSurahNameArabic(parsed.surah),
+                            "verse": localizedNumber(ctx, parsed.verse),
+                            "page": localizedNumber(ctx, page),
+                          },
+                        );
                       } else {
-                        subtitle = "الصفحة ${localizedNumber(ctx, page)}";
+                        subtitle = UiL10n.fmt(
+                          ctx,
+                          "الصفحة {page}",
+                          {"page": localizedNumber(ctx, page)},
+                        );
                       }
                     }
 

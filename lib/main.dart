@@ -26,6 +26,7 @@ import "package:al_furkan/src/core/settings/settings_repository.dart";
 import "package:al_furkan/src/core/storage/app_boxes.dart";
 import "package:al_furkan/src/core/unified_quran_settings/cubit/quran_settings_cubit.dart";
 import "package:al_furkan/src/core/error/release_error_handler.dart";
+import "package:al_furkan/src/core/services/ayah_of_the_day_service.dart";
 import "package:al_furkan/src/platform_services.dart" as platform_services;
 import "package:al_furkan/src/resources/translation/language_cubit.dart";
 import "package:al_furkan/src/resources/translation/languages.dart";
@@ -236,11 +237,11 @@ Future<Widget> buildConfiguredApp() async {
         );
       }),
     );
-    // NOTE: disabled — the home-widget capture crashes the Flutter raster
-    // thread on emulators with software rendering (SIGSEGV in libflutter).
-    // unawaited(
-    //   AyahOfTheDayService.updateWidget(forceRefresh: true).catchError((_) {}),
-    // );
+    // Home-widget refresh (automatically skipped on Android emulators inside
+    // AyahOfTheDayService.updateWidget to avoid software-rasterizer SIGSEGV).
+    unawaited(
+      AyahOfTheDayService.updateWidget(forceRefresh: true).catchError((_) {}),
+    );
 
     return MyApp(
       initialLocale: bootstrapSnapshot.initialLocale,

@@ -99,7 +99,11 @@ class _TafsirResourcesViewState extends State<TafsirResourcesView> {
       builder: (ctx) => AlertDialog(
         title: Text(UiL10n.t(context, "حذف التفسير"), textAlign: TextAlign.right),
         content: Text(
-          "سيتم حذف تفسير ${book.name} من الجهاز.",
+          UiL10n.fmt(
+            ctx,
+            "سيتم حذف تفسير {name} من الجهاز.",
+            {"name": book.name},
+          ),
           textAlign: TextAlign.right,
         ),
         actions: [

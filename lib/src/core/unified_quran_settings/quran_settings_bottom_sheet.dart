@@ -1201,7 +1201,7 @@ class _UnifiedBackgroundsSectionContentState
 
       allBackgrounds.add(
         _BackgroundCard(
-          label: "مخصصة ${i + 1}",
+          label: UiL10n.fmt(context, "مخصصة {n}", {"n": i + 1}),
           backgroundColor: color,
           textColor: textColor,
           isSelected: isSelected,

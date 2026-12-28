@@ -1,5 +1,7 @@
+import 'dart:io';
 import 'dart:math';
 import 'dart:convert';
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/services.dart';
 import 'package:home_widget/home_widget.dart';
 import 'package:qcf_quran/qcf_quran.dart';
@@ -34,9 +36,23 @@ void ayahWidgetCallbackDispatcher() {
 }
 
 class AyahOfTheDayService {
-  static const String appGroupId = 'com.idrisium.alfurkan';
+  static const String appGroupId = 'com.readapp.quran';
   static const String androidWidgetName = 'AyahWidgetProvider';
   static const String periodicTaskName = "updateAyahWidgetTask";
+
+  static bool? _cachedIsAndroidEmulator;
+
+  static Future<bool> _isAndroidEmulator() async {
+    if (!Platform.isAndroid) return false;
+    if (_cachedIsAndroidEmulator != null) return _cachedIsAndroidEmulator!;
+    try {
+      final info = await DeviceInfoPlugin().androidInfo;
+      _cachedIsAndroidEmulator = !info.isPhysicalDevice;
+    } catch (_) {
+      _cachedIsAndroidEmulator = false;
+    }
+    return _cachedIsAndroidEmulator!;
+  }
 
   static const Map<String, List<String>> _categoryAyahs = {
     "sabr": ["2:153", "2:155", "3:200", "8:46", "39:10", "11:115", "16:127", "40:55", "76:24", "20:130"],
@@ -52,7 +68,13 @@ class AyahOfTheDayService {
   }
 
   static String buildWidgetSurahName(int surah, int verse) {
-    return "${UiL10n.tStatic('سورة ')}${UiL10n.tStatic(' - آية ')}";
+    final verseStr = UiL10n.zhEnabled
+        ? verse.toString()
+        : _toArabicDigits(verse.toString());
+    return UiL10n.fmtStatic(
+      "سورة {surah} - آية {verse}",
+      {"surah": getSurahNameArabic(surah), "verse": verseStr},
+    );
   }
 
   static Future<Map<String, String>?> _getRandomZekr({String? category}) async {
@@ -137,33 +159,35 @@ class AyahOfTheDayService {
       );
       
       String formatTime(DateTime? time) {
-        if (time == null) return "٠٠:٠٠";
+        if (time == null) return UiL10n.zhEnabled ? "00:00" : "٠٠:٠٠";
         final f = DateFormat('hh:mm a', 'en'); // en layout so we can format AM/PM manually 
         String raw = f.format(time);
-        raw = raw.replaceAll("AM", UiL10n.tStatic(UiL10n.tStatic("ص"))).replaceAll("PM", UiL10n.tStatic(UiL10n.tStatic("م")));
-        return _toArabicDigits(raw);
+        raw = raw
+            .replaceAll("AM", UiL10n.tStatic("ص"))
+            .replaceAll("PM", UiL10n.tStatic("م"));
+        return UiL10n.zhEnabled ? raw : _toArabicDigits(raw);
       }
 
       final prayerNames = {
-        Prayer.fajr: UiL10n.tStatic(UiL10n.tStatic("الفجر")),
-        Prayer.sunrise: UiL10n.tStatic(UiL10n.tStatic("الشروق")),
-        Prayer.dhuhr: UiL10n.tStatic(UiL10n.tStatic("الظهر")),
-        Prayer.asr: UiL10n.tStatic(UiL10n.tStatic("العصر")),
-        Prayer.maghrib: UiL10n.tStatic(UiL10n.tStatic("المغرب")),
-        Prayer.isha: UiL10n.tStatic(UiL10n.tStatic("العشاء")),
+        Prayer.fajr: UiL10n.tStatic("الفجر"),
+        Prayer.sunrise: UiL10n.tStatic("الشروق"),
+        Prayer.dhuhr: UiL10n.tStatic("الظهر"),
+        Prayer.asr: UiL10n.tStatic("العصر"),
+        Prayer.maghrib: UiL10n.tStatic("المغرب"),
+        Prayer.isha: UiL10n.tStatic("العشاء"),
       };
 
       final Map<String, String> formattedTimes = {
-        UiL10n.tStatic(UiL10n.tStatic("الفجر")): formatTime(prayerTimes.fajr),
-        UiL10n.tStatic(UiL10n.tStatic("الشروق")): formatTime(prayerTimes.sunrise),
-        UiL10n.tStatic(UiL10n.tStatic("الظهر")): formatTime(prayerTimes.dhuhr),
-        UiL10n.tStatic(UiL10n.tStatic("العصر")): formatTime(prayerTimes.asr),
-        UiL10n.tStatic(UiL10n.tStatic("المغرب")): formatTime(prayerTimes.maghrib),
-        UiL10n.tStatic(UiL10n.tStatic("العشاء")): formatTime(prayerTimes.isha),
+        UiL10n.tStatic("الفجر"): formatTime(prayerTimes.fajr),
+        UiL10n.tStatic("الشروق"): formatTime(prayerTimes.sunrise),
+        UiL10n.tStatic("الظهر"): formatTime(prayerTimes.dhuhr),
+        UiL10n.tStatic("العصر"): formatTime(prayerTimes.asr),
+        UiL10n.tStatic("المغرب"): formatTime(prayerTimes.maghrib),
+        UiL10n.tStatic("العشاء"): formatTime(prayerTimes.isha),
       };
 
       final next = prayerTimes.nextPrayer(date: date);
-      String nextPrayerStr = prayerNames[next] ?? UiL10n.tStatic(UiL10n.tStatic("الفجر"));
+      String nextPrayerStr = prayerNames[next] ?? UiL10n.tStatic("الفجر");
       
       if (date.isAfter(prayerTimes.isha)) {
         // If all prayers passed, next is Fajr tomorrow
@@ -174,8 +198,8 @@ class AyahOfTheDayService {
           calculationParameters: params, 
           precision: true
         );
-        formattedTimes[UiL10n.tStatic(UiL10n.tStatic("الفجر"))] = formatTime(tomorrowTimes.fajr); 
-        nextPrayerStr = UiL10n.tStatic(UiL10n.tStatic("الفجر"));
+        formattedTimes[UiL10n.tStatic("الفجر")] = formatTime(tomorrowTimes.fajr); 
+        nextPrayerStr = UiL10n.tStatic("الفجر");
       }
 
       return {
@@ -190,6 +214,10 @@ class AyahOfTheDayService {
   }
 
   static Future<void> updateWidget({bool forceRefresh = false}) async {
+    if (await _isAndroidEmulator()) {
+      debugPrint("Skipping home widget render on Android emulator.");
+      return;
+    }
     await HomeWidget.setAppGroupId(appGroupId);
     final box = Hive.box("user");
     
@@ -240,12 +268,16 @@ class AyahOfTheDayService {
       if (zekrData != null) {
         contentText = zekrData['text']!;
         final count = zekrData['count']!;
-        contentReference = count != "1" 
-            ? " (${UiL10n.tStatic(' مرات)')}"
+        final countStr = UiL10n.zhEnabled ? count : _toArabicDigits(count);
+        contentReference = count != "1"
+            ? UiL10n.fmtStatic(
+                "{ref} ({count} مرات)",
+                {"ref": zekrData['reference']!, "count": countStr},
+              )
             : zekrData['reference']!;
       } else {
-        contentText = UiL10n.tStatic(UiL10n.tStatic("سبحان الله وبحمده، سبحان الله العظيم"));
-        contentReference = UiL10n.tStatic(UiL10n.tStatic("ذكر عشوائي"));
+        contentText = UiL10n.tStatic("سبحان الله وبحمده، سبحان الله العظيم");
+        contentReference = UiL10n.tStatic("ذكر عشوائي");
       }
     } else {
       if (surah == null || verse == null) {

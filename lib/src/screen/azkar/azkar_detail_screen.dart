@@ -64,7 +64,11 @@ class _AzkarDetailScreenState extends State<AzkarDetailScreen> {
              ScaffoldMessenger.of(context).showSnackBar(
                SnackBar(
                  content: Text(
-                   "تم الانتهاء من ${widget.categoryName}",
+                   UiL10n.fmt(
+                     context,
+                     "تم الانتهاء من {name}",
+                     {"name": widget.categoryName},
+                   ),
                    style: const TextStyle(fontWeight: FontWeight.bold),
                  ),
                  backgroundColor: widget.primary,

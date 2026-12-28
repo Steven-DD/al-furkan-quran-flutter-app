@@ -266,8 +266,21 @@ class _OfflinePlayerScreenState extends State<OfflinePlayerScreen>
                     const Gap(2),
                     Text(
                       isFullyDownloaded
-                          ? "${info.ayahCount} آية · ${OfflineAudioService.formatBytes(info.sizeBytes)}"
-                          : "غير مكتمل (${info.ayahCount}/$ayahCount)",
+                          ? UiL10n.fmt(
+                              context,
+                              "{count} آية · {size}",
+                              {
+                                "count": info.ayahCount,
+                                "size": OfflineAudioService.formatBytes(
+                                  info.sizeBytes,
+                                ),
+                              },
+                            )
+                          : UiL10n.fmt(
+                              context,
+                              "غير مكتمل ({done}/{total})",
+                              {"done": info.ayahCount, "total": ayahCount},
+                            ),
                       style: TextStyle(
                         fontSize: 11,
                         color: isFullyDownloaded ? _sub(isDark) : Colors.orange.shade400,

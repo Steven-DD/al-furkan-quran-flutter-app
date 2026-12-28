@@ -99,7 +99,7 @@ class SleepTimerBottomSheet extends StatelessWidget {
                       state.isActive;
                   return _presetChip(
                     context: context,
-                    label: "$m دقيقة",
+                    label: UiL10n.fmt(context, "{mins} دقيقة", {"mins": m}),
                     isSelected: isSelected,
                     accent: accent,
                     isDark: isDark,
@@ -135,7 +135,16 @@ class SleepTimerBottomSheet extends StatelessWidget {
       final mins = state.remainingMinutes;
       final hrs = mins ~/ 60;
       final rem = mins % 60;
-      label = hrs > 0 ? "$hrs ساعة ${rem > 0 ? '' : ''}" : "$mins دقيقة";
+      if (hrs > 0 && rem > 0) {
+        label = UiL10n.fmtStatic(
+          "{hrs} ساعة {mins} دقيقة",
+          {"hrs": hrs, "mins": rem},
+        );
+      } else if (hrs > 0) {
+        label = UiL10n.fmtStatic("{hrs} ساعة", {"hrs": hrs});
+      } else {
+        label = UiL10n.fmtStatic("{mins} دقيقة", {"mins": mins});
+      }
     }
 
     return Container(
@@ -161,7 +170,7 @@ class SleepTimerBottomSheet extends StatelessWidget {
                   ),
                   const Gap(2),
                   Text(
-                    "متبقي: $label",
+                    UiL10n.fmtStatic("متبقي: {label}", {"label": label}),
                     style: TextStyle(color: sub, fontSize: 13),
                   ),
                 ],

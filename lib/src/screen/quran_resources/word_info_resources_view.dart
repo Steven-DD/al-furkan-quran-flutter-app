@@ -102,11 +102,20 @@ class _WordInfoResourcesViewState extends State<WordInfoResourcesView> {
       cubit.success(activeResourceId: kind.name);
       if (mounted) setState(() {});
     } catch (_) {
-      cubit.failure("تعذر تحميل ${_label(kind)}", activeResourceId: kind.name);
+      cubit.failure(
+        UiL10n.fmtStatic("تعذر تحميل {label}", {"label": _label(kind)}),
+        activeResourceId: kind.name,
+      );
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text("تعذر تحميل ${_label(kind)} الآن، حاول مرة أخرى."),
+          content: Text(
+            UiL10n.fmt(
+              context,
+              "تعذر تحميل {label} الآن، حاول مرة أخرى.",
+              {"label": _label(kind)},
+            ),
+          ),
         ),
       );
     }
@@ -118,7 +127,11 @@ class _WordInfoResourcesViewState extends State<WordInfoResourcesView> {
       builder: (ctx) => AlertDialog(
         title: Text(UiL10n.t(context, "حذف المورد"), textAlign: TextAlign.right),
         content: Text(
-          "سيتم حذف ${_label(kind)} من الجهاز.",
+          UiL10n.fmt(
+            ctx,
+            "سيتم حذف {name} من الجهاز.",
+            {"name": _label(kind)},
+          ),
           textAlign: TextAlign.right,
         ),
         actions: [

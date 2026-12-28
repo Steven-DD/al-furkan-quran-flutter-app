@@ -137,7 +137,7 @@ class _WahyLibrarySheetViewState extends State<WahyLibrarySheetView> {
           if (cleaned.isEmpty) return false;
           if (_isSpecialSymbol(cleaned)) return false;
           if (cleaned == "﴿" || cleaned == "﴾") return false;
-          if (RegExp(r"^[0-9٠-٩]+$").hasMatch(cleaned)) return false;
+          if (RegExp(r"^[0-9٠-٩]+$").hasMatch(cleaned)) return false; // ui_l10n:skip
           return true;
         })
         .toList();
@@ -446,7 +446,7 @@ class _WahyLibrarySheetViewState extends State<WahyLibrarySheetView> {
       if (cleaned.isEmpty) continue;
       if (_isSpecialSymbol(cleaned)) continue;
       if (cleaned == "﴿" || cleaned == "﴾") continue;
-      if (RegExp(r"^[0-9٠-٩]+$").hasMatch(cleaned)) continue;
+      if (RegExp(r"^[0-9٠-٩]+$").hasMatch(cleaned)) continue; // ui_l10n:skip
 
       displayIndex++;
       words.add(
@@ -1378,7 +1378,7 @@ class _WahyLibrarySheetViewState extends State<WahyLibrarySheetView> {
           children: [
             if ((info?.word ?? "").trim().isNotEmpty) ...[
               Text(
-                "الكلمة: ${info!.word}",
+                UiL10n.fmt(context, "الكلمة: {word}", {"word": info!.word}),
                 textAlign: TextAlign.right,
                 style: TextStyle(
                   fontSize: 12.sp,
@@ -1423,7 +1423,11 @@ class _WahyLibrarySheetViewState extends State<WahyLibrarySheetView> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            "جاري تجهيز ${_wordInfoLabel(kind)}",
+            UiL10n.fmt(
+              context,
+              "جاري تجهيز {label}",
+              {"label": _wordInfoLabel(kind)},
+            ),
             textAlign: TextAlign.right,
             style: TextStyle(
               fontSize: 12.sp,
@@ -1443,7 +1447,11 @@ class _WahyLibrarySheetViewState extends State<WahyLibrarySheetView> {
           ),
           SizedBox(height: 12.h),
           Text(
-            "جاري التحميل... ${(progress * 100).toInt()}%",
+            UiL10n.fmt(
+              context,
+              "جاري التحميل... {pct}%",
+              {"pct": (progress * 100).toInt()},
+            ),
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 14.sp,
@@ -1502,7 +1510,11 @@ class _WahyLibrarySheetViewState extends State<WahyLibrarySheetView> {
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       Text(
-                        "تحميل ${_wordInfoLabel(kind)}",
+                        UiL10n.fmt(
+                          context,
+                          "تحميل {label}",
+                          {"label": _wordInfoLabel(kind)},
+                        ),
                         style: TextStyle(
                           fontSize: 13.sp,
                           fontWeight: FontWeight.w800,

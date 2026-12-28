@@ -246,7 +246,11 @@ class _AyaIndexPageState extends State<AyaIndexPage>
                 size: 28,
               ),
               title: Text(
-                "$surahName: الآية $verseText",
+                UiL10n.fmt(
+                  context,
+                  "{surah}: الآية {verse}",
+                  {"surah": surahName, "verse": verseText},
+                ),
                 style: TextStyle(
                   color: cs.onSurface,
                   fontWeight: FontWeight.bold,
@@ -374,7 +378,11 @@ class _AyaIndexPageState extends State<AyaIndexPage>
               ),
               leading: Icon(Icons.bookmark_rounded, color: iconColor, size: 28),
               title: Text(
-                "$surahName: الآية $verseNumber",
+                UiL10n.fmt(
+                  context,
+                  "{surah}: الآية {verse}",
+                  {"surah": surahName, "verse": verseNumber},
+                ),
                 style: TextStyle(
                   color: cs.onSurface,
                   fontWeight: FontWeight.bold,

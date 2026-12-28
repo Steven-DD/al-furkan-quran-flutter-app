@@ -132,7 +132,11 @@ class RubListView extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            "ربع ${localizedNumber(context, rubNumber)}",
+                            UiL10n.fmt(
+                              context,
+                              "ربع {n}",
+                              {"n": localizedNumber(context, rubNumber)},
+                            ),
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w900,

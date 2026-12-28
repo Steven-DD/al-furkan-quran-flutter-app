@@ -330,7 +330,11 @@ class _SurahIndexSheetState extends State<SurahIndexSheet>
               ),
             ),
             title: Text(
-              "الجزء ${localizedNumber(context, juzNumber)}",
+              UiL10n.fmt(
+                context,
+                "الجزء {n}",
+                {"n": localizedNumber(context, juzNumber)},
+              ),
               style: TextStyle(
                 fontWeight: FontWeight.w600,
                 fontSize: 16,
@@ -390,7 +394,11 @@ class _SurahIndexSheetState extends State<SurahIndexSheet>
               ),
             ),
             title: Text(
-              "الحزب ${localizedNumber(context, hizbNumber)}",
+              UiL10n.fmt(
+                context,
+                "الحزب {n}",
+                {"n": localizedNumber(context, hizbNumber)},
+              ),
               style: TextStyle(
                 fontWeight: FontWeight.w600,
                 fontSize: 16,

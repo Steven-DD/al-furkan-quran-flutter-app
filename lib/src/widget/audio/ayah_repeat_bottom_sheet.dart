@@ -100,7 +100,9 @@ class AyahRepeatBottomSheet extends StatelessWidget {
                       state.isActive;
                   return _presetChip(
                     context: context,
-                    label: count == 0 ? "∞" : "$count مرات",
+                    label: count == 0
+                        ? "∞"
+                        : UiL10n.fmt(context, "{count} مرات", {"count": count}),
                     isSelected: isSelected,
                     accent: accent,
                     isDark: isDark,
@@ -137,7 +139,9 @@ class AyahRepeatBottomSheet extends StatelessWidget {
                       state.isActive;
                   return _presetChip(
                     context: context,
-                    label: count == 0 ? "∞" : "$count مرات",
+                    label: count == 0
+                        ? "∞"
+                        : UiL10n.fmt(context, "{count} مرات", {"count": count}),
                     isSelected: isSelected,
                     accent: accent,
                     isDark: isDark,

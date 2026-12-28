@@ -1,6 +1,7 @@
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:hive_ce_flutter/hive_flutter.dart";
 import "package:al_furkan/src/core/storage/app_boxes.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 
 // ═══════════════════════════════════════════════════════════════════
 //  IDRISIUM Reading Stats — إحصائيات القراءة
@@ -75,9 +76,14 @@ class ReadingStatsState {
     final mins = secondsToday ~/ 60;
     final hrs = mins ~/ 60;
     final remMins = mins % 60;
-    if (hrs > 0) return "$hrs ساعة $remMins دقيقة";
-    if (mins > 0) return "$mins دقيقة";
-    return "$secondsToday ثانية";
+    if (hrs > 0) {
+      return UiL10n.fmtStatic(
+        "{hrs} ساعة {mins} دقيقة",
+        {"hrs": hrs, "mins": remMins},
+      );
+    }
+    if (mins > 0) return UiL10n.fmtStatic("{mins} دقيقة", {"mins": mins});
+    return UiL10n.fmtStatic("{secs} ثانية", {"secs": secondsToday});
   }
 }
 

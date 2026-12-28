@@ -552,7 +552,7 @@ class _SettingsPageState extends State<SettingsPage> with SingleTickerProviderSt
               BlocBuilder<NightReadingCubit, NightReadingState>(
                 builder: (context, state) => Column(
                   children: [
-                    Text("الدفء: ${(state.warmth * 100).round()}%", style: TextStyle(color: isDark ? const Color(0xFFADB5BD) : const Color(0xFF495057), fontWeight: FontWeight.w600)),
+                    Text(UiL10n.fmt(context, "الدفء: {pct}%", {"pct": (state.warmth * 100).round()}), style: TextStyle(color: isDark ? const Color(0xFFADB5BD) : const Color(0xFF495057), fontWeight: FontWeight.w600)),
                     Slider(
                       value: state.warmth,
                       activeColor: themeState.primary,

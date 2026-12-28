@@ -40,10 +40,10 @@
         android:allowBackup="false"
         android:fullBackupContent="false"
         tools:replace="android:allowBackup,android:fullBackupContent">
-        <!-- Disable Impeller: SIGSEGV in raster thread on x86_64 emulators -->
+        <!-- Impeller defaults to false so a single APK runs cleanly on both physical devices and x86_64 emulators; pass -PenableImpeller=true for Impeller-enabled builds. -->
         <meta-data
             android:name="io.flutter.embedding.android.EnableImpeller"
-            android:value="false" />
+            android:value="${enableImpeller}" />
         <activity
             android:name="com.readapp.quran.MainActivity"
             android:exported="true"

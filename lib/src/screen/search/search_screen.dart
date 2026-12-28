@@ -779,7 +779,11 @@ class _VerseResultCard extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      "الصفحة $pageNumber",
+                      UiL10n.fmt(
+                        context,
+                        "الصفحة {page}",
+                        {"page": pageNumber},
+                      ),
                       style: const TextStyle(color: Color(0xFFC0B6A7), fontSize: 12, fontWeight: FontWeight.w800),
                     ),
                     Row(
@@ -853,7 +857,11 @@ class _VerseResultCard extends StatelessWidget {
                 ),
                 const Gap(16),
                 Text(
-                  "$surahName — آية $ayahNumber",
+                  UiL10n.fmt(
+                    context,
+                    "{surah} — آية {verse}",
+                    {"surah": surahName, "verse": ayahNumber},
+                  ),
                   style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Color(0xFF333333)),
                 ),
                 const Gap(16),

@@ -8,6 +8,7 @@ import "package:al_furkan/src/core/audio/resources/recitations.dart";
 import "package:al_furkan/src/resources/quran_resources/meta/meta_data_surah.dart";
 
 import "package:al_furkan/src/resources/quran_resources/quran_ayah_count.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 import "package:dio/dio.dart";
 import "package:flutter/foundation.dart";
 import "package:path/path.dart" as p;
@@ -180,7 +181,9 @@ class OfflineAudioService {
         ));
       }
 
-      final errorMsg = skipped404 > 0 ? "تخطي $skipped404 آية غير متاحة" : null;
+      final errorMsg = skipped404 > 0
+          ? UiL10n.fmtStatic("تخطي {n} آية غير متاحة", {"n": skipped404})
+          : null;
       controller.add(SurahDownloadProgress(
         surahNumber: surahNumber,
         totalAyahs: totalAyahs,

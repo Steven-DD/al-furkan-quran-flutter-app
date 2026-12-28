@@ -41,6 +41,8 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName
         multiDexEnabled = true
+        val enableImpeller = (project.findProperty("enableImpeller") as? String) ?: "false"
+        manifestPlaceholders["enableImpeller"] = enableImpeller
     }
 
 

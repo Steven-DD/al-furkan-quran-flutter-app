@@ -395,7 +395,11 @@ class _NotificationSettingsPageEnhancedState extends State<NotificationSettingsP
                               Icon(Icons.access_time_rounded, color: primary, size: 20),
                               const SizedBox(width: 10),
                               Text(
-                                "الوقت: ${_formatTime(time)}",
+                                UiL10n.fmt(
+                                  context,
+                                  "الوقت: {time}",
+                                  {"time": _formatTime(time)},
+                                ),
                                 style: GoogleFonts.cairo(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w800,

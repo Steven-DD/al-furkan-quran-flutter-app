@@ -1513,8 +1513,11 @@ class _MushafViewState extends State<MushafView> {
                               surahNumber,
                               startVerse,
                             );
-                            final hizbLabel =
-                                "الحزب ${localizedNumber(context, hizbNumber)}";
+                            final hizbLabel = UiL10n.fmt(
+                              context,
+                              "الحزب {n}",
+                              {"n": localizedNumber(context, hizbNumber)},
+                            );
                             final showHizb = _isHizbStart(
                               surahNumber,
                               startVerse,

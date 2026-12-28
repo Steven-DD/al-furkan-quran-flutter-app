@@ -209,7 +209,11 @@ class _ReciterPickerBottomSheetState extends State<ReciterPickerBottomSheet>
                             ),
                           ),
                           Text(
-                            "${_filtered.length} قارئ",
+                            UiL10n.fmt(
+                              context,
+                              "{count} قارئ",
+                              {"count": _filtered.length},
+                            ),
                             style: TextStyle(
                               fontSize: 12,
                               color: _sub(isDark),

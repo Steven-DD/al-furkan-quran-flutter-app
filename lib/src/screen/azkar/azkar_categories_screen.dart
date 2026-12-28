@@ -78,7 +78,10 @@ class _AzkarCategoriesScreenState extends State<AzkarCategoriesScreen> {
       if (mounted) {
         setState(() {
           _isLoading = false;
-          _errorMessage = "حصل خطأ أثناء تحميل الأذكار: $e";
+          _errorMessage = UiL10n.fmtStatic(
+            "حصل خطأ أثناء تحميل الأذكار: {e}",
+            {"e": e},
+          );
         });
       }
     }
@@ -256,7 +259,7 @@ class _AzkarCategoriesScreenState extends State<AzkarCategoriesScreen> {
                       ),
                       const Gap(4),
                       Text(
-                        "$count ذكر",
+                        UiL10n.fmt(context, "{count} ذكر", {"count": count}),
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,

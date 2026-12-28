@@ -100,7 +100,11 @@ class _TranslationResourcesViewState extends State<TranslationResourcesView> {
       builder: (ctx) => AlertDialog(
         title: Text(UiL10n.t(context, "حذف الترجمة"), textAlign: TextAlign.right),
         content: Text(
-          "سيتم حذف ترجمة ${book.name} من الجهاز.",
+          UiL10n.fmt(
+            ctx,
+            "سيتم حذف ترجمة {name} من الجهاز.",
+            {"name": book.name},
+          ),
           textAlign: TextAlign.right,
         ),
         actions: [

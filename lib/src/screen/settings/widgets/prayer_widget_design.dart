@@ -60,7 +60,10 @@ class PrayerWidgetDesign extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "الصلاة القادمة: $nextPrayerName",
+                UiL10n.fmtStatic(
+                  "الصلاة القادمة: {name}",
+                  {"name": nextPrayerName},
+                ),
                 style: TextStyle(
                   fontFamily: "Cairo-SemiBold",
                   fontSize: 32,

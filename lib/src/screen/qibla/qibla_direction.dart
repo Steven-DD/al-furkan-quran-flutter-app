@@ -783,7 +783,11 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                 if (_showDistance)
                   _buildMiniStat(
                     UiL10n.t(context, "المسافة إلى الكعبة"),
-                    "${_distanceToKaaba.toStringAsFixed(0)} كم",
+                    UiL10n.fmt(
+                      context,
+                      "{km} كم",
+                      {"km": _distanceToKaaba.toStringAsFixed(0)},
+                    ),
                     Icons.social_distance_rounded,
                     const Color(0xFFC6922D),
                     isDark,
@@ -1110,11 +1114,11 @@ class _QiblaDirectionState extends State<QiblaDirection> {
   String _formatTimeSince(DateTime time) {
     final diff = DateTime.now().difference(time);
     if (diff.inSeconds < 60) {
-      return "منذ ${diff.inSeconds} ثانية";
+      return UiL10n.fmtStatic("منذ {n} ثانية", {"n": diff.inSeconds});
     } else if (diff.inMinutes < 60) {
-      return "منذ ${diff.inMinutes} دقيقة";
+      return UiL10n.fmtStatic("منذ {n} دقيقة", {"n": diff.inMinutes});
     } else {
-      return "منذ ${diff.inHours} ساعة";
+      return UiL10n.fmtStatic("منذ {n} ساعة", {"n": diff.inHours});
     }
   }
 
@@ -1233,7 +1237,11 @@ class _QiblaDirectionState extends State<QiblaDirection> {
                 const Gap(8),
                 Expanded(
                   child: Text(
-                    "موقعك: $latitude, $longitude",
+                    UiL10n.fmt(
+                      context,
+                      "موقعك: {lat}, {lng}",
+                      {"lat": latitude, "lng": longitude},
+                    ),
                     style: GoogleFonts.dmMono(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,

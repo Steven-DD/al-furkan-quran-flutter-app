@@ -68,11 +68,17 @@ class AyahRepeatState {
       case AyahRepeatMode.singleAyah:
         return isInfinite
             ? UiL10n.tStatic("تكرار الآية ∞")
-            : "تكرار الآية $currentRepetition/$repeatCount";
+            : UiL10n.fmtStatic(
+                "تكرار الآية {cur}/{total}",
+                {"cur": currentRepetition, "total": repeatCount},
+              );
       case AyahRepeatMode.range:
         return isInfinite
             ? UiL10n.tStatic("تكرار النطاق ∞")
-            : "تكرار النطاق $currentRepetition/$repeatCount";
+            : UiL10n.fmtStatic(
+                "تكرار النطاق {cur}/{total}",
+                {"cur": currentRepetition, "total": repeatCount},
+              );
     }
   }
 }

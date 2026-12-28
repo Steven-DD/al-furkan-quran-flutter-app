@@ -179,7 +179,11 @@ class ReadingStatsScreen extends StatelessWidget {
                                 ),
                                 const Gap(4),
                                 Text(
-                                  "${state.totalPagesAllTime} من 604 صفحة",
+                                  UiL10n.fmt(
+                                    context,
+                                    "{done} من 604 صفحة",
+                                    {"done": state.totalPagesAllTime},
+                                  ),
                                   style: TextStyle(color: sub, fontSize: 13),
                                 ),
                               ],
@@ -301,7 +305,7 @@ class ReadingStatsScreen extends StatelessWidget {
               border: Border.all(color: isSelected ? accent : Colors.transparent, width: 1.5),
             ),
             child: Text(
-              "$pages صفحات",
+              UiL10n.fmt(context, "{pages} صفحات", {"pages": pages}),
               style: TextStyle(
                 color: isSelected ? accent : sub,
                 fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,

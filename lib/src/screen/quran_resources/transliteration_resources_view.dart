@@ -108,7 +108,11 @@ class _TransliterationResourcesViewState
         backgroundColor: Theme.of(context).brightness == Brightness.dark ? const Color(0xFF1E1E1E) : Colors.white,
         title: Text(UiL10n.t(context, "حذف المورد"), textAlign: TextAlign.right),
         content: Text(
-          "سيتم حذف ${book.name} من الجهاز.",
+          UiL10n.fmt(
+            ctx,
+            "سيتم حذف {name} من الجهاز.",
+            {"name": book.name},
+          ),
           textAlign: TextAlign.right,
         ),
         actions: [
@@ -142,7 +146,11 @@ class _TransliterationResourcesViewState
         title: book.name,
         group: book.language,
         subtitle: book.description.isNotEmpty ? book.description : null,
-        badges: downloaded ? [] : ["${book.totalEntries} مدخل"],
+        badges: downloaded
+            ? []
+            : [
+                UiL10n.fmt(context, "{count} مدخل", {"count": book.totalEntries}),
+              ],
         isDownloaded: downloaded,
         isActive: _isSelected(book),
         isBusy: busy,

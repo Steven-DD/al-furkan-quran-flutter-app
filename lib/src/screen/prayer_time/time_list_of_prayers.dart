@@ -2068,7 +2068,11 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                     name: "مسجد ${['النور', UiL10n.t(context, 'الرحمن'), UiL10n.t(context, 'الهدى')][index]}",
                     address: "شارع ${['الملك فهد', UiL10n.t(context, 'العليا'), UiL10n.t(context, 'الروضة')][index]}",
                     rating: [4.5, 4.8, 4.2][index],
-                    distance: "${[0.5, 1.2, 2.1][index]} كم",
+                    distance: UiL10n.fmt(
+                      context,
+                      "{km} كم",
+                      {"km": [0.5, 1.2, 2.1][index]},
+                    ),
                     isDark: isDark,
                     index: index,
                   );
@@ -2255,7 +2259,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
               ).animate().scale(duration: 400.ms, curve: Curves.easeOutBack),
               const Gap(16),
               Text(
-                "تقييم $mosqueName",
+                UiL10n.fmt(context, "تقييم {name}", {"name": mosqueName}),
                 textAlign: TextAlign.center,
                 style: GoogleFonts.cairo(
                   fontWeight: FontWeight.w900,
@@ -2978,7 +2982,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                         color: themeState.primary,
                       ),
                       const Gap(12),
-                      Text("$tempAdj دقيقة", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: isDark ? Colors.white : Colors.black87)),
+                      Text(UiL10n.fmt(context, "{mins} دقيقة", {"mins": tempAdj}), style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: isDark ? Colors.white : Colors.black87)),
                       const Gap(12),
                       IconButton(
                         onPressed: () => setDialogState(() => tempAdj++),
@@ -3031,7 +3035,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                         color: themeState.primary,
                       ),
                       const Gap(12),
-                      Text("$tempIqamah دقيقة", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: isDark ? Colors.white : Colors.black87)),
+                      Text(UiL10n.fmt(context, "{mins} دقيقة", {"mins": tempIqamah}), style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: isDark ? Colors.white : Colors.black87)),
                       const Gap(12),
                       IconButton(
                         onPressed: () => setDialogState(() => tempIqamah++),
