@@ -175,7 +175,7 @@ Future<Widget> buildConfiguredApp() async {
       if (!_audioBackgroundInitialized) {
         await JustAudioBackground.init(
           androidNotificationChannelId: "com.ryanheise.bg_demo.channel.audio",
-          androidNotificationChannelName: "Audio playback",
+          androidNotificationChannelName: UiL10n.tStatic("تلاوة القرآن"),
           androidNotificationOngoing: true,
         );
         _audioBackgroundInitialized = true;

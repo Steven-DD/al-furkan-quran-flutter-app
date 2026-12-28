@@ -27,11 +27,11 @@ void main() {
         stderr.writeln("BAD LINE ${part.path}:${i + 1}");
         continue;
       }
-      // Normalize literal \n escapes in TSV keys to real newlines so they
-      // match the runtime (compiled) string values.
+      // Normalize literal \n escapes in TSV keys and values to real newlines
+      // so they match compiled runtime strings and render real line breaks.
       final String original =
           line.substring(0, tab).replaceAll("\\n", "\n");
-      final String zh = line.substring(tab + 1);
+      final String zh = line.substring(tab + 1).replaceAll("\\n", "\n");
       if (original.trim().isEmpty || zh.trim().isEmpty) {
         stderr.writeln("EMPTY ${part.path}:${i + 1}");
         continue;

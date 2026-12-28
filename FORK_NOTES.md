@@ -51,6 +51,27 @@
 - **默认经注仍是萨阿德**：老设备上 `selected_tafsir_list` 已存在（早期自动写入萨阿德），"key 不存在才自动选择"的逻辑不会覆盖。新增迁移 v2（flag `preinstalled_zh_tafsir_default_v2`）：中文界面且选中列表含萨阿德默认、不含中文注解时，将《古兰经简明注解》插到首位（萨阿德保留可选）。
 - **经注丢失/标点错乱**：QUL 中文经注值结构为 `{"text": ...}`，而 mushaf 内嵌经注面板读 `["t"]`（全屏阅读器读 `["text"]`）→ 内嵌面板为空。清洗工具 `tools/clean_zh_tafsir.dart`：转双键格式 `{"t":..., "text":...}`；去除每节开头的分句残留顿号；孤立引号清理；半角标点邻接中文时转全角（数字间的半角逗号保留）。6236 节全覆盖，可疑标记清零。
 
+## 0g. 全可见区域精细化中文本地化与风格统一
+
+对全部一级/二级页面、弹窗、系统通知栏、音频媒体栏与桌面小组件进行全面扫尾排查与风格统一：
+
+- **通知栏、音频栏与小组件**：
+  - `main.dart`：`JustAudioBackground` 通知渠道名由 `"Audio playback"` 改为「古兰经诵读音频」。
+  - `audio_player_ui_bridge.dart` / `audio_player_manager.dart` / `offline_audio_service.dart`：本地化 `"Audio Player Error"` / `"Ok"` / `"Something went wrong"` / 3 条播放错误文案，媒体通知栏 `MediaItem` 与离线章名统一使用新封装的静态 helper `getSurahNameLocalized(int)`（`meaning_of_surah.dart`）。
+  - `khatma_notification_service.dart` / `wahy_notification_service.dart`：通知渠道名/描述由 `"Khatma Reminders"` 改为动态本地化 getter，正文模板与每日经文通知全部接入 `UiL10n.fmtStatic` / `tStatic`。
+  - `ayah_of_the_day_service.dart` / `home_widget_studio_screen.dart`：小组件章名改用 `getSurahNameLocalized`，中文模式下预览时间改用 24 小时制数字（`04:30` 等），修正「嘉仪赞词」→「优选赞词」、「法赫德国王 complex」→「法赫德国王印经局字体」。
+- **弹窗、二级页面与损坏插值修复**：
+  - `smart_khatma_page.dart`：修复全部 6 处 `\${...}` 转义损坏的字符串模板与 RTL 返回箭头（同时消除 4 条既有未使用变量警告）。
+  - 统一 `ayah_options_sheet.dart`、`library_sheet_view.dart`、`listen_range_sheet.dart`、`mushaf_pronunciation_extension.dart`、`mushaf_screen.dart`（页眉）、`aya_index_page.dart`、`collection_content_view.dart`、`offline_player_screen.dart`、`search_screen.dart`（支持中文名检索）、`tafsir_view.dart`、`unified_share_bottom_sheet.dart`（章名下拉）为中文/本地化章名与数字，并清理冲突的 `qcf_quran` 导入和死 `_toArabicDigits` helper。
+  - 包裹 `search_screen.dart`（提示框 3 条）、`quran_settings_bottom_sheet.dart`（2 条副标题）、`library_sheet_view.dart`、`azkar_detail_screen.dart`、`azkar_share_screen.dart`、`azkar_share_design.dart`（`"AL-FURKAN APP"`→「古兰经诵读」）、`location_aquire.dart`、`reading_stats_screen.dart`、`ar_qibla_screen.dart`、`qibla_direction.dart`、`custom_playlist_screen.dart`、`sunnah_share_service.dart`、`time_list_of_prayers.dart` 中的漏翻阿语文案。
+  - 新增 `tools/ui_l10n_zh/part19.tsv` 与 `part20_azkar_cats.tsv`（翻译 `azkar.json` 全部 128 个未译赞词分类，**133/133 全中文**），重生成 `lib/src/utils/ui_l10n.dart`（3,056 条 / 2,971 唯一，**0 缺失键**）。
+  - **重要修复**：`tools/ui_l10n_gen.dart` 原本只反转义 TSV key 中的 `\n` 未反转义 value，导致多行中文文案原样显示 `\n`；现已统一反转义，搜索提示框、通读范围、朝向信息等全部正确换行。
+- **UI 风格与排版统一**：
+  - `quran_settings_bottom_sheet.dart` 背景卡片横向列表 `reverse: true` 改为随语言方向（修复中文 LTR 下左侧「米色」卡片被裁切问题），清理 2 处 `CrossAxisAlignment.end`。
+  - `quran_resources_view.dart` 调整 `SliverAppBar.expandedHeight`（`120.h → 155.h`），修复副标题与 TabBar 重叠。
+  - 9 个文件共 12 处不对称 `EdgeInsets` 统一为 `EdgeInsetsDirectional`；收紧 `about_the_app.dart` 与 `wahy_side_drawer.dart` 标题字间距。
+- **验证结果**：`flutter analyze --no-pub` **0 error**（warning 由 20 条降至 **16 条**）；`flutter test --no-pub` **62 通过 / 0 失败**；`v1.4.1` release APK 构建成功并在 Android 17（`test37`）模拟器完成搜索/通读/经书设置/文库/离线播放器/拜功/赞词分类/小组件工作台多页截图验收，logcat 无崩溃或异常。
+
 ## 0f. 中文 LTR 排版全面适配、重复功能收敛与字体统一
 
 按用户确认的范围（全模块保留、重复功能收敛、抄本翻页保留传统阿语 RTL、UI 字体统一为 NotoSans）完成全面改造：

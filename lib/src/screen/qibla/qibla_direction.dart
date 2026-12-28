@@ -984,11 +984,7 @@ class _QiblaDirectionState extends State<QiblaDirection> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          "معلومات القبلة:\n"
-          "الموقع: $latitude, $longitude\n"
-          "زاوية القبلة: ${guidance.bearing.round()}°\n"
-          "المسافة: ${_distanceToKaaba.toStringAsFixed(0)} كم\n"
-          "الدقة: ${_compassAccuracy.toStringAsFixed(1)}%",
+          UiL10n.fmt(context, "معلومات القبلة:\nالموقع: {lat}, {lng}\nزاوية القبلة: {deg}°\nالمسافة: {dist} كم\nالدقة: {acc}%", {"lat": latitude, "lng": longitude, "deg": guidance.bearing.round(), "dist": _distanceToKaaba.toStringAsFixed(0), "acc": _compassAccuracy.toStringAsFixed(1)}),
           style: TextStyle(fontFamily: 'NotoSans', fontWeight: FontWeight.w700),
         ),
         behavior: SnackBarBehavior.floating,
@@ -1449,10 +1445,10 @@ class _QiblaDirectionState extends State<QiblaDirection> {
       return UiL10n.t(context, "القبلة أمامك الآن");
     }
     if (guidance.turn == QiblaTurn.right) {
-      return "لف يمين ${guidance.absoluteDifference.round()}°";
+      return UiL10n.fmt(context, "لف يمين {deg}°", {"deg": guidance.absoluteDifference.round()});
     }
     if (guidance.turn == QiblaTurn.left) {
-      return "لف يسار ${guidance.absoluteDifference.round()}°";
+      return UiL10n.fmt(context, "لف يسار {deg}°", {"deg": guidance.absoluteDifference.round()});
     }
     return UiL10n.t(context, "ثبّت الهاتف");
   }

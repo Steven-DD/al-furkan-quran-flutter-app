@@ -1,3 +1,4 @@
+import "package:al_furkan/src/resources/quran_resources/meaning_of_surah.dart";
 import 'dart:io';
 
 import 'package:al_furkan/src/model/ayah_image_settings.dart';
@@ -12,7 +13,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:gap/gap.dart';
-import 'package:qcf_quran/qcf_quran.dart' hide getPageNumber;
+import 'package:qcf_quran/qcf_quran.dart' hide getPageNumber, getSurahName, getSurahNameArabic;
 import 'package:screenshot/screenshot.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -542,7 +543,7 @@ class _UnifiedShareBottomSheetState extends State<UnifiedShareBottomSheet> {
                                               (i) => DropdownMenuItem(
                                                 value: i + 1,
                                                 child: Text(
-                                                  "${i + 1}. ${getSurahNameArabic(i + 1)}",
+                                                  "${i + 1}. ${getSurahName(context, i + 1)}",
                                                   style: const TextStyle(
                                                     fontWeight: FontWeight.w600,
                                                     fontSize: 14,

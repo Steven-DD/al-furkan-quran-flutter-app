@@ -137,8 +137,10 @@ class QuranSettingsBottomSheet extends StatelessWidget {
                               const Gap(18),
                               _SectionCard(
                                 title: UiL10n.t(context, "خلفيات المصحف"),
-                                subtitle:
-                                    "اختر من الخلفيات الجاهزة أو أضف خلفيتك الخاصة.",
+                                subtitle: UiL10n.t(
+                                  context,
+                                  "اختر من الخلفيات الجاهزة أو أضف خلفيتك الخاصة.",
+                                ),
                                 icon: FluentIcons.color_background_24_regular,
                                 child: _UnifiedBackgroundsSection(
                                   state: state,
@@ -149,8 +151,10 @@ class QuranSettingsBottomSheet extends StatelessWidget {
                               const Gap(14),
                               _SectionCard(
                                 title: UiL10n.t(context, "لون التظليل"),
-                                subtitle:
-                                    "لون إبراز الكلمة أو الآية أثناء التفاعل أو الاستماع.",
+                                subtitle: UiL10n.t(
+                                  context,
+                                  "لون إبراز الكلمة أو الآية أثناء التفاعل أو الاستماع.",
+                                ),
                                 icon: FluentIcons.highlight_24_regular,
                                 child: _HighlightColorSection(
                                   state: state,
@@ -426,7 +430,7 @@ class _SectionCard extends StatelessWidget {
               const Gap(12),
               Expanded(
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       title,
@@ -600,7 +604,7 @@ class _SwitchTile extends StatelessWidget {
           const Gap(10),
           Expanded(
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   title,
@@ -962,7 +966,7 @@ class _LayoutModeSection extends StatelessWidget {
         final isSelected = state.layoutMode == mode;
         return Expanded(
           child: Padding(
-            padding: EdgeInsets.only(right: mode != modes.last ? 10 : 0),
+            padding: EdgeInsetsDirectional.only(end: mode != modes.last ? 10 : 0),
             child: InkWell(
               onTap: () =>
                   context.read<QuranSettingsCubit>().updateLayoutMode(mode),
@@ -1251,11 +1255,11 @@ class _UnifiedBackgroundsSectionContentState
       children: [
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
-          reverse: true,
+          reverse: UiL10n.rtl(context) == TextDirection.rtl,
           child: Row(
             children: allBackgrounds.map((widget) {
               return Padding(
-                padding: const EdgeInsets.only(left: 10),
+                padding: const EdgeInsetsDirectional.only(end: 10),
                 child: widget,
               );
             }).toList(),

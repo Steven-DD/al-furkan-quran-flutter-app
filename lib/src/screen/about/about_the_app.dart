@@ -167,7 +167,7 @@ class _AboutAppPageState extends State<AboutAppPage> {
                               style: TextStyle(
                                 fontSize: 26,
                                 fontWeight: FontWeight.w900,
-                                letterSpacing: 1.2,
+                                letterSpacing: 0.5,
                                 color: isDark ? Colors.white : Colors.black,
                               ),
                             ),

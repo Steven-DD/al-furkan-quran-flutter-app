@@ -75,7 +75,7 @@ class _QuranResourcesViewState extends State<QuranResourcesView>
         headerSliverBuilder: (context, innerBoxIsScrolled) {
           return [
             SliverAppBar(
-              expandedHeight: 120.h,
+              expandedHeight: 155.h,
               floating: true,
               pinned: true,
               elevation: 0,
@@ -97,7 +97,7 @@ class _QuranResourcesViewState extends State<QuranResourcesView>
                     top:
                         kToolbarHeight +
                         MediaQuery.of(context).padding.top +
-                        12.h,
+                        4.h,
                     left: 20.w,
                     right: 20.w,
                   ),

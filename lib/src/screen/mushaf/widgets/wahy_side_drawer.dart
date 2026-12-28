@@ -138,7 +138,7 @@ class _WahySideDrawerState extends State<WahySideDrawer>
                                       UiL10n.t(context, "تلاوة وتدبر"),
                                       style: TextStyle(
                                         fontSize: 10,
-                                        letterSpacing: 1.5,
+                                        letterSpacing: 0.5,
                                         fontWeight: FontWeight.w700,
                                         color: widget.primary,
                                       ),

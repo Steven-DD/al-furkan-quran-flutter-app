@@ -5,7 +5,7 @@ import "package:al_furkan/main.dart";
 import "package:al_furkan/src/core/audio/model/recitation_info_model.dart";
 import "package:al_furkan/src/core/audio/player/audio_player_manager.dart";
 import "package:al_furkan/src/core/audio/resources/recitations.dart";
-import "package:al_furkan/src/resources/quran_resources/meta/meta_data_surah.dart";
+import "package:al_furkan/src/resources/quran_resources/meaning_of_surah.dart";
 
 import "package:al_furkan/src/resources/quran_resources/quran_ayah_count.dart";
 import "package:al_furkan/src/utils/ui_l10n.dart";
@@ -65,13 +65,7 @@ class DownloadedSurahInfo {
     required this.sizeBytes,
   });
 
-  String get surahName {
-    try {
-      return metaDataSurah[surahNumber.toString()]?["name"] ?? "سورة $surahNumber";
-    } catch (_) {
-      return "سورة $surahNumber";
-    }
-  }
+  String get surahName => getSurahNameLocalized(surahNumber);
 
   String get reciterLabel => "${reciter.name} (${reciter.style ?? ''})";
 }

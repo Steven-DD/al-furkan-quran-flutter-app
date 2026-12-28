@@ -39,7 +39,7 @@ class SurahInfoHeaderBuilder extends StatelessWidget {
     final onSurfaceMuted = onSurface.withValues(alpha: 0.65);
 
     final Widget surahInfoHeader = Container(
-      margin: const EdgeInsets.only(left: 5, top: 5, bottom: 5, right: 10),
+      margin: const EdgeInsetsDirectional.fromSTEB(5, 5, 10, 5),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(roundedRadius),
         color: themeState.primary.withValues(alpha: 0.05),

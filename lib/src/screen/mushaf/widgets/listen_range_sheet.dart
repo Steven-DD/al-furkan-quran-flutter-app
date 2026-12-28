@@ -1,9 +1,10 @@
+import "package:al_furkan/src/utils/number_localization.dart";
+import "package:al_furkan/src/resources/quran_resources/meaning_of_surah.dart";
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:al_furkan/src/core/audio/services/audio_playback_service_access.dart';
 import 'package:al_furkan/src/theme/controller/theme_cubit.dart';
 import 'package:al_furkan/src/core/audio/cubit/segmented_quran_reciter_cubit.dart';
-import 'package:qcf_quran/qcf_quran.dart' hide getPageNumber;
 import "package:al_furkan/src/utils/ui_l10n.dart";
 
 Future<void> showListenRangeSheet({
@@ -131,7 +132,7 @@ Future<void> showListenRangeSheet({
                                         (i) => DropdownMenuItem(
                                           value: i + 1,
                                           child: Text(
-                                            "${getSurahNameArabic(surah)}: ${toArabicDigits((i + 1).toString())}",
+                                            "${getSurahName(context, surah)}: ${localizedNumber(context, i + 1)}",
                                             overflow: TextOverflow.ellipsis,
                                           ),
                                         ),
@@ -191,7 +192,7 @@ Future<void> showListenRangeSheet({
                                         (i) => DropdownMenuItem(
                                           value: i + 1,
                                           child: Text(
-                                            "${getSurahNameArabic(surah)}: ${toArabicDigits((i + 1).toString())}",
+                                            "${getSurahName(context, surah)}: ${localizedNumber(context, i + 1)}",
                                             overflow: TextOverflow.ellipsis,
                                           ),
                                         ),

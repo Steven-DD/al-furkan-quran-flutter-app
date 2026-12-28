@@ -349,7 +349,7 @@ class _CollectionPageState extends State<CollectionPage> {
       ),
       elevation: 0,
       child: ListTile(
-        contentPadding: const EdgeInsets.only(left: 10),
+        contentPadding: const EdgeInsetsDirectional.only(end: 10),
         leading: Icon(
           FluentIcons.pin_24_filled,
           color: safeParseColor(
@@ -502,7 +502,7 @@ class _CollectionPageState extends State<CollectionPage> {
       ),
       elevation: 0,
       child: ListTile(
-        contentPadding: const EdgeInsets.only(left: 10),
+        contentPadding: const EdgeInsetsDirectional.only(end: 10),
         leading: Icon(
           FluentIcons.folder_24_filled,
           size: 45,

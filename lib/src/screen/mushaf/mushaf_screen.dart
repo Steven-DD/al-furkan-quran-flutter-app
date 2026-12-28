@@ -1,3 +1,4 @@
+import "package:al_furkan/src/resources/quran_resources/meaning_of_surah.dart";
 import "dart:async";
 import "dart:ui";
 import "package:al_furkan/src/screen/mushaf/widgets/wahy_mushaf_top_header.dart";
@@ -10,7 +11,7 @@ import "package:al_furkan/src/screen/mushaf/widgets/listen_range_sheet.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:shared_preferences/shared_preferences.dart";
-import "package:qcf_quran/qcf_quran.dart" hide getPageNumber;
+import "package:qcf_quran/qcf_quran.dart" hide getPageNumber, getSurahName, getSurahNameArabic;
 
 import "package:al_furkan/src/core/audio/cubit/player_position_cubit.dart";
 import "package:al_furkan/src/core/audio/model/audio_player_position_model.dart";
@@ -1107,7 +1108,7 @@ class _MushafViewState extends State<MushafView> {
                               WidgetSpan(
                                 alignment: PlaceholderAlignment.middle,
                                 child: Padding(
-                                  padding: const EdgeInsets.only(right: 2),
+                                  padding: const EdgeInsetsDirectional.only(end: 2),
                                   child: Container(
                                     width: 5,
                                     height: 5,
@@ -1415,11 +1416,13 @@ class _MushafViewState extends State<MushafView> {
                                           MainAxisAlignment.spaceBetween,
                                       children: [
                                         Text(
-                                          getSurahNameArabic(surahNumber),
+                                          getSurahName(context, surahNumber),
                                           textDirection: UiL10n.rtl(context),
                                         ),
                                         Text(
-                                          "الجزء ${_arabicOrdinalLocal(context, juzNumber)}",
+                                          UiL10n.rtl(context) == TextDirection.rtl
+                                              ? "الجزء ${_arabicOrdinalLocal(context, juzNumber)}"
+                                              : UiL10n.fmt(context, "الجزء {n}", {"n": juzNumber}),
                                           textDirection: UiL10n.rtl(context),
                                         ),
                                       ],

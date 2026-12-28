@@ -774,7 +774,7 @@ class _AzkarShareScreenState extends State<AzkarShareScreen>
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text("حصل خطأ: $e", textDirection: UiL10n.rtl(context)),
+            content: Text(UiL10n.fmt(context, "حصل خطأ: {err}", {"err": e}), textDirection: UiL10n.rtl(context)),
             backgroundColor: Colors.red,
             behavior: SnackBarBehavior.floating,
           ),
@@ -970,7 +970,7 @@ class _AzkarShareScreenState extends State<AzkarShareScreen>
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 200),
                   width: 90,
-                  margin: const EdgeInsets.only(left: 10),
+                  margin: const EdgeInsetsDirectional.only(end: 10),
                   decoration: BoxDecoration(
                     color: theme.bg,
                     borderRadius: BorderRadius.circular(16),
@@ -1168,7 +1168,7 @@ class _AzkarShareScreenState extends State<AzkarShareScreen>
           ),
           const Gap(12),
           Text(
-            "اختيار الخط هنا بيأثر على النص الرئيسي (لو ماحددتش خطوط مختلفة لكل عنصر تحت).",
+            UiL10n.t(context, "اختيار الخط هنا بيأثر على النص الرئيسي (لو ماحددتش خطوط مختلفة لكل عنصر تحت)."),
             style: TextStyle(fontSize: 12, color: subtleColor, height: 1.4),
           ),
           const Gap(16),
@@ -3142,7 +3142,7 @@ class _AzkarShareScreenState extends State<AzkarShareScreen>
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 220),
         curve: Curves.easeOutCubic,
-        margin: const EdgeInsets.only(left: 10),
+        margin: const EdgeInsetsDirectional.only(end: 10),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: BoxDecoration(
           color: isSelected
@@ -3506,11 +3506,11 @@ class _AzkarShareScreenState extends State<AzkarShareScreen>
                   ),
                 ),
               ),
-              const Padding(
-                padding: EdgeInsets.all(30),
+              Padding(
+                padding: const EdgeInsets.all(30),
                 child: Text(
-                  "كبر وصغر واسحب الصورة لمكان مناسب. التعديل بيتحفظ تلقائيًا بعد ما تسيب الزوم.",
-                  style: TextStyle(color: Colors.white70, fontSize: 14),
+                  UiL10n.t(context, "كبر وصغر واسحب الصورة لمكان مناسب. التعديل بيتحفظ تلقائيًا بعد ما تسيب الزوم."),
+                  style: const TextStyle(color: Colors.white70, fontSize: 14),
                   textAlign: TextAlign.center,
                 ),
               ),

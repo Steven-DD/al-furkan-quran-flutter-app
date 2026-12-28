@@ -100,7 +100,7 @@ class _AzkarDetailScreenState extends State<AzkarDetailScreen> {
             onPressed: () => Navigator.pop(context),
           ),
           title: Text(
-            widget.categoryName,
+            UiL10n.t(context, widget.categoryName),
             style: TextStyle(
               color: textColor,
               fontWeight: FontWeight.w900,
@@ -127,7 +127,7 @@ class _AzkarDetailScreenState extends State<AzkarDetailScreen> {
           children: [
             const Gap(12),
             Text(
-              "الذكر ${_currentIndex + 1} من ${widget.azkarList.length}",
+              UiL10n.fmt(context, "الذكر {cur} من {total}", {"cur": _currentIndex + 1, "total": widget.azkarList.length}),
               style: TextStyle(
                 color: widget.primary.withValues(alpha: 0.8),
                 fontWeight: FontWeight.w800,
@@ -446,9 +446,9 @@ class _AzkarDetailScreenState extends State<AzkarDetailScreen> {
                     ],
                   ),
                   const Gap(24),
-                  const Text(
-                    "اسحب الشريط لتكبير أو تصغير الخط. سيتم حفظ الإعداد تلقائياً.",
-                    style: TextStyle(fontSize: 12, color: Colors.grey, fontWeight: FontWeight.w600),
+                  Text(
+                    UiL10n.t(context, "اسحب الشريط لتكبير أو تصغير الخط. سيتم حفظ الإعداد تلقائياً."),
+                    style: const TextStyle(fontSize: 12, color: Colors.grey, fontWeight: FontWeight.w600),
                     textAlign: TextAlign.center,
                   ),
                   const Gap(32),

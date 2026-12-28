@@ -73,7 +73,7 @@ class _LocationAcquireState extends State<LocationAcquire> {
                   ),
                   const Gap(16),
                   Text(
-                    "لتجربة متكاملة، يرجى تزويدنا بموقعك الجغرافي. سنقوم بحساب أوقات الصلاة بدقة فائقة وتحديد اتجاه القبلة لمكانك الحالي.",
+                    UiL10n.t(context, "لتجربة متكاملة، يرجى تزويدنا بموقعك الجغرافي. سنقوم بحساب أوقات الصلاة بدقة فائقة وتحديد اتجاه القبلة لمكانك الحالي."),
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 15,
@@ -205,7 +205,7 @@ class _LocationAcquireState extends State<LocationAcquire> {
                         const Gap(12),
                         Expanded(
                           child: Text(
-                            "نحتاج للموقع فقط لحساب المواقيت واتجاه القبلة، ولا يتم مشاركته مع أي جهة خارجية.",
+                            UiL10n.t(context, "نحتاج للموقع فقط لحساب المواقيت واتجاه القبلة، ولا يتم مشاركته مع أي جهة خارجية."),
                             style: TextStyle(
                               fontSize: 12,
                               height: 1.5,

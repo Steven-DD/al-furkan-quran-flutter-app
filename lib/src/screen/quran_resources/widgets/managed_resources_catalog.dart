@@ -268,7 +268,7 @@ class _ManagedResourcesCatalogState extends State<ManagedResourcesCatalog> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: EdgeInsets.only(bottom: 10.h, right: 2.w),
+            padding: EdgeInsetsDirectional.only(bottom: 10.h, end: 2.w),
             child: Row(
               children: [
                 Text(
@@ -377,7 +377,7 @@ class _ManagedResourcesCatalogState extends State<ManagedResourcesCatalog> {
                     children: [
                       if (item.isDownloaded && item.isActive)
                         Container(
-                          margin: EdgeInsets.only(left: 6.w),
+                          margin: EdgeInsetsDirectional.only(end: 6.w),
                           padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 1.h),
                           decoration: BoxDecoration(
                             color: primary.withValues(alpha: 0.12),

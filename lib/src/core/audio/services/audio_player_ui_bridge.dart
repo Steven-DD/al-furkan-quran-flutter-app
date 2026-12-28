@@ -6,6 +6,7 @@ import "package:al_furkan/src/core/audio/cubit/player_position_cubit.dart";
 import "package:al_furkan/src/core/audio/cubit/player_state_cubit.dart";
 import "package:al_furkan/src/core/audio/model/ayahkey_management.dart";
 import "package:al_furkan/src/resources/quran_resources/meaning_of_surah.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 import "package:al_furkan/src/screen/quran_script_view/cubit/ayah_to_highlight.dart";
 import "package:al_furkan/src/screen/settings/cubit/quran_script_view_cubit.dart";
 import "package:al_furkan/src/widget/quran_script_words/cubit/word_playing_state_cubit.dart";
@@ -186,12 +187,12 @@ class BlocAudioPlayerUiBridge implements AudioPlayerUiBridge {
       context: navContext,
       builder: (dialogContext) {
         return AlertDialog(
-          title: const Text("Audio Player Error"),
+          title: Text(UiL10n.t(dialogContext, "خطأ في مشغّل الصوت")),
           content: Text(message),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
-              child: const Text("Ok"),
+              child: Text(UiL10n.t(dialogContext, "حسناً")),
             ),
           ],
         );

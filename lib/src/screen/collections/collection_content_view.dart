@@ -1,3 +1,4 @@
+import "package:al_furkan/src/resources/quran_resources/meaning_of_surah.dart";
 
 import "package:al_furkan/l10n/app_localizations.dart";
 import "package:al_furkan/src/screen/collections/models/note_collection_model.dart";
@@ -13,7 +14,6 @@ import "package:al_furkan/src/widget/quran_script/model/script_info.dart";
 import "package:fluentui_system_icons/fluentui_system_icons.dart";
 import "package:flutter/material.dart";
 import "package:gap/gap.dart";
-import "package:qcf_quran/qcf_quran.dart" hide getPageNumber;
 import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class CollectionContentView extends StatefulWidget {
@@ -153,7 +153,7 @@ class _CollectionContentViewState extends State<CollectionContentView> {
               children: noteModel.ayahKey.map((key) {
                 final parts = key.split(":");
                 final surahNum = int.tryParse(parts[0]) ?? 1;
-                final surahName = getSurahNameArabic(surahNum);
+                final surahName = getSurahName(context, surahNum);
                 final verseNum = parts.length == 2
                     ? localizedNumber(context, int.tryParse(parts[1]) ?? 1)
                     : key;

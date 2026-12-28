@@ -1,8 +1,9 @@
+import "package:al_furkan/src/utils/number_localization.dart";
+import "package:al_furkan/src/resources/quran_resources/meaning_of_surah.dart";
 import "package:al_furkan/src/theme/controller/theme_cubit.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:hive_ce_flutter/hive_flutter.dart";
-import "package:qcf_quran/qcf_quran.dart";
 import "package:al_furkan/src/utils/ui_l10n.dart";
 
 /// Options sheet that appears when long pressing on an Ayah
@@ -109,10 +110,10 @@ class AyahOptionsSheet extends StatelessWidget {
 
     final titleSurah = surahNum == null
         ? (parts.isNotEmpty ? parts[0] : "")
-        : getSurahNameArabic(surahNum);
+        : getSurahName(context, surahNum);
     final titleVerse = verseNum == null
         ? (parts.length == 2 ? parts[1] : "")
-        : _toArabicDigits(verseNum.toString());
+        : localizedNumber(context, verseNum);
     final titleText = "${titleSurah.isEmpty ? "" : titleSurah}: ${titleVerse.isEmpty ? "" : titleVerse}".trim();
 
     final bg = isDark ? const Color(0xFF1A1A1A) : const Color(0xFFEDE4D4);
@@ -198,9 +199,9 @@ class AyahOptionsSheet extends StatelessWidget {
                     Expanded(
                       child: Text(
                         titleText,
-                        textAlign: TextAlign.left,
+                        textAlign: TextAlign.start,
                         style: TextStyle(
-                          fontFamily: "Uthmanic",
+                          fontFamily: UiL10n.rtl(context) == TextDirection.rtl ? "Uthmanic" : "NotoSans",
                           fontSize: 20,
                           height: 1.2,
                           fontWeight: FontWeight.w700,
@@ -441,20 +442,6 @@ class AyahOptionsSheet extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  String _toArabicDigits(String number) {
-    const arabics = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-    final buffer = StringBuffer();
-    for (final ch in number.split('')) {
-      final digit = int.tryParse(ch);
-      if (digit == null) {
-        buffer.write(ch);
-      } else {
-        buffer.write(arabics[digit]);
-      }
-    }
-    return buffer.toString();
   }
 }
 class _MenuGroup extends StatelessWidget {

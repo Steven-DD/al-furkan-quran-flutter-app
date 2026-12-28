@@ -250,7 +250,7 @@ class _AzkarCategoriesScreenState extends State<AzkarCategoriesScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        category,
+                        UiL10n.t(context, category),
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w800,

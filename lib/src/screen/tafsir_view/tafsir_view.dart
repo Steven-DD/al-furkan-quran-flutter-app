@@ -174,7 +174,7 @@ class _TafsirViewState extends State<TafsirView>
           title: Text(
             appLocalizations.tafsirAppBarTitle(
               getSurahName(context, surahInfoModel.id),
-              getSurahNameArabic(surahInfoModel.id),
+              getSurahName(context, surahInfoModel.id),
               widget.ayahKey,
             ),
             style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
@@ -765,8 +765,8 @@ class _TafsirViewState extends State<TafsirView>
             data.mutashabihatEntries!.isEmpty) {
           return _emptyResourceCard(
             QuranMutashabihatFunction.getDownloadedMutashabihatBooks().isEmpty
-                ? "حمّل كتب المتشابهات من الموارد لعرض بيانات هذه الآية."
-                : "لا توجد متشابهات مسجّلة لهذه الآية في الكتب المحملة.",
+                ? UiL10n.t(context, "حمّل كتب المتشابهات من الموارد لعرض بيانات هذه الآية.")
+                : UiL10n.t(context, "لا توجد متشابهات مسجّلة لهذه الآية في الكتب المحملة."),
           );
         }
         return Column(
@@ -914,7 +914,7 @@ class _TafsirViewState extends State<TafsirView>
               if ((data.eerabWords == null || data.eerabWords!.words.isEmpty) &&
                   (data.ayahTafsirHtml == null || data.ayahTafsirHtml!.isEmpty))
                 _emptyResourceCard(
-                  "لا توجد بيانات إعراب لهذه الآية. حمّل الإعراب من الموارد.",
+                  UiL10n.t(context, "لا توجد بيانات إعراب لهذه الآية. حمّل الإعراب من الموارد."),
                 ),
             ],
 
@@ -930,7 +930,7 @@ class _TafsirViewState extends State<TafsirView>
                   ),
               if (data.tasreefWords == null || data.tasreefWords!.words.isEmpty)
                 _emptyResourceCard(
-                  "لا توجد بيانات صرف لهذه الآية. حمّل الصرف من الموارد.",
+                  UiL10n.t(context, "لا توجد بيانات صرف لهذه الآية. حمّل الصرف من الموارد."),
                 ),
             ],
 
@@ -946,7 +946,7 @@ class _TafsirViewState extends State<TafsirView>
                   ),
               if (data.qiraatWords == null || data.qiraatWords!.words.isEmpty)
                 _emptyResourceCard(
-                  "لا توجد بيانات قراءات لهذه الآية. حمّل القراءات من الموارد.",
+                  UiL10n.t(context, "لا توجد بيانات قراءات لهذه الآية. حمّل القراءات من الموارد."),
                 ),
             ],
 
@@ -960,8 +960,8 @@ class _TafsirViewState extends State<TafsirView>
                 _emptyResourceCard(
                   QuranMutashabihatFunction.getDownloadedMutashabihatBooks()
                           .isEmpty
-                      ? "حمّل كتب المتشابهات من الموارد لعرض بيانات هذه الآية."
-                      : "لا توجد متشابهات مسجّلة لهذه الآية في الكتب المحملة.",
+                      ? UiL10n.t(context, "حمّل كتب المتشابهات من الموارد لعرض بيانات هذه الآية.")
+                      : UiL10n.t(context, "لا توجد متشابهات مسجّلة لهذه الآية في الكتب المحملة."),
                 ),
             ],
 

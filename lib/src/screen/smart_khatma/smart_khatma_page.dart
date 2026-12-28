@@ -1,3 +1,4 @@
+import "package:al_furkan/src/resources/quran_resources/meaning_of_surah.dart";
 import "dart:math";
 
 import "package:al_furkan/src/resources/quran_resources/quran_pages_info.dart";
@@ -259,7 +260,7 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
     final es = int.tryParse(ep.first) ?? 1;
     final ev = int.tryParse(ep.last) ?? 1;
 
-    return "من \${getSurahNameArabic(ss)}: \${localizedNumber(context, sv)}\\nإلى \${getSurahNameArabic(es)}: \${localizedNumber(context, ev)}";
+    return UiL10n.fmt(context, "من {s1}: {v1}\nإلى {s2}: {v2}", {"s1": getSurahName(context, ss), "v1": localizedNumber(context, sv), "s2": getSurahName(context, es), "v2": localizedNumber(context, ev)});
   }
 
   Widget _topTitle(String title, {VoidCallback? onBack}) {
@@ -272,7 +273,7 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
             IconButton(
               onPressed: onBack,
               icon: Icon(
-                Icons.arrow_forward_ios_rounded,
+                UiL10n.rtl(context) == TextDirection.rtl ? Icons.arrow_forward_ios_rounded : Icons.arrow_back_ios_new_rounded,
                 color: themeState.primary,
               ),
             )
@@ -393,7 +394,7 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
                 style: TextStyle(fontWeight: FontWeight.w900),
               ),
               subtitle: Text(
-                "الورد اليومي: \${localizedNumber(context, 21)} صفحة تقريباً",
+                UiL10n.fmt(context, "الورد اليومي: {n} صفحة تقريباً", {"n": localizedNumber(context, 21)}),
                 style: TextStyle(
                   fontWeight: FontWeight.w700,
                   color: isDark ? Colors.white60 : Colors.black45,
@@ -409,7 +410,7 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 18),
             child: Text(
-              "أخرى",
+              UiL10n.t(context, "أخرى"),
               style: TextStyle(
                 fontWeight: FontWeight.w900,
                 color: isDark ? Colors.white60 : Colors.black45,
@@ -467,7 +468,7 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
                     style: TextStyle(fontWeight: FontWeight.w900),
                   ),
                   subtitle: Text(
-                    "الورد اليومي: \${localizedNumber(context, 10)} صفحات تقريباً",
+                    UiL10n.fmt(context, "الورد اليومي: {n} صفحات تقريباً", {"n": localizedNumber(context, 10)}),
                     style: TextStyle(
                       fontWeight: FontWeight.w700,
                       color: isDark ? Colors.white60 : Colors.black45,
@@ -485,7 +486,7 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
                     style: TextStyle(fontWeight: FontWeight.w900),
                   ),
                   subtitle: Text(
-                    "الورد اليومي: \${localizedNumber(context, 21)} صفحة تقريباً",
+                    UiL10n.fmt(context, "الورد اليومي: {n} صفحة تقريباً", {"n": localizedNumber(context, 21)}),
                     style: TextStyle(
                       fontWeight: FontWeight.w700,
                       color: isDark ? Colors.white60 : Colors.black45,
@@ -503,7 +504,7 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
                     style: TextStyle(fontWeight: FontWeight.w900),
                   ),
                   subtitle: Text(
-                    "الورد اليومي: \${localizedNumber(context, 5)} أجزاء تقريباً",
+                    UiL10n.fmt(context, "الورد اليومي: {n} أجزاء تقريباً", {"n": localizedNumber(context, 5)}),
                     style: TextStyle(
                       fontWeight: FontWeight.w700,
                       color: isDark ? Colors.white60 : Colors.black45,
@@ -937,7 +938,7 @@ class _SmartKhatmaPageState extends State<SmartKhatmaPage> {
                 vertical: 6,
               ),
               title: Text(
-                "ورد اليوم \${localizedNumber(context, dayIdx + 1)}",
+                UiL10n.fmt(context, "ورد اليوم {n}", {"n": localizedNumber(context, dayIdx + 1)}),
                 style: const TextStyle(fontWeight: FontWeight.w900),
               ),
               subtitle: Text(

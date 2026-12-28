@@ -222,7 +222,7 @@ class _SurahListViewState extends State<SurahListView> {
                                 if (qcf.isSajdaVerse(filteredSurah[surahIndex].id, 1) ||
                                     qcf.allSajdaVerses.any((s) => s.surah == filteredSurah[surahIndex].id))
                                   Padding(
-                                    padding: const EdgeInsets.only(right: 4),
+                                    padding: const EdgeInsetsDirectional.only(end: 4),
                                     child: Text(
                                       '۩',
                                       style: TextStyle(

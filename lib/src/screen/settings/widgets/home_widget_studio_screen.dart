@@ -214,14 +214,23 @@ class _HomeWidgetStudioScreenState extends State<HomeWidgetStudioScreen> with Ti
   }
 
   Widget _buildPrayerLivePreview(Color bgColor, bool isDark) {
-    final mockTimes = {
-      UiL10n.t(context, "الفجر"): "٠٤:٣٠ ص",
-      UiL10n.t(context, "الشروق"): "٠٦:٠٥ ص",
-      UiL10n.t(context, "الظهر"): "١٢:٠٠ م",
-      UiL10n.t(context, "العصر"): "٠٣:٣٠ م",
-      UiL10n.t(context, "المغرب"): "٠٦:١٥ م",
-      UiL10n.t(context, "العشاء"): "٠٧:٤٠ م",
-    };
+    final mockTimes = UiL10n.zhEnabled
+        ? {
+            UiL10n.t(context, "الفجر"): "04:30",
+            UiL10n.t(context, "الشروق"): "06:05",
+            UiL10n.t(context, "الظهر"): "12:00",
+            UiL10n.t(context, "العصر"): "15:30",
+            UiL10n.t(context, "المغرب"): "18:15",
+            UiL10n.t(context, "العشاء"): "19:40",
+          }
+        : {
+            UiL10n.t(context, "الفجر"): "٠٤:٣٠ ص",
+            UiL10n.t(context, "الشروق"): "٠٦:٠٥ ص",
+            UiL10n.t(context, "الظهر"): "١٢:٠٠ م",
+            UiL10n.t(context, "العصر"): "٠٣:٣٠ م",
+            UiL10n.t(context, "المغرب"): "٠٦:١٥ م",
+            UiL10n.t(context, "العشاء"): "٠٧:٤٠ م",
+          };
     
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 400),

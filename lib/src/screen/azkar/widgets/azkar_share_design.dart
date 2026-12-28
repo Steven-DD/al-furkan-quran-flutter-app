@@ -1079,7 +1079,7 @@ class AzkarShareDesign extends StatelessWidget {
           if (showCategoryHeader)
              Transform.translate(
                offset: Offset(categoryOffsetX, categoryOffsetY),
-               child: Text(categoryName.toUpperCase(), style: catStyle.copyWith(letterSpacing: 6)),
+               child: Text(categoryName.toUpperCase(), style: catStyle.copyWith(letterSpacing: UiL10n.zhEnabled ? 1.5 : 6)),
              ),
           const SizedBox(height: 40),
           Transform.translate(
@@ -1102,7 +1102,7 @@ class AzkarShareDesign extends StatelessWidget {
           ],
           if (showBranding) ...[
             const SizedBox(height: 80),
-            Text("AL-FURKAN APP", style: TextStyle(color: accentColor.withValues(alpha: 0.5), fontSize: 16, letterSpacing: 6, fontWeight: FontWeight.bold, fontFamily: "NotoSans")),
+            Text(UiL10n.tStatic("الفُرقان"), style: TextStyle(color: accentColor.withValues(alpha: 0.5), fontSize: 16, letterSpacing: UiL10n.zhEnabled ? 1.5 : 6, fontWeight: FontWeight.bold, fontFamily: "NotoSans")),
           ]
         ],
       ),

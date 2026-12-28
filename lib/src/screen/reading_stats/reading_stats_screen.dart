@@ -265,8 +265,8 @@ class ReadingStatsScreen extends StatelessWidget {
                         const Gap(8),
                         Text(
                           state.dailyGoalPages > 0
-                              ? "${state.pagesToday} / ${state.dailyGoalPages} صفحة"
-                              : "${state.ayahsToday} / ${state.dailyGoalAyahs} آية",
+                              ? UiL10n.fmt(context, "{cur} / {goal} صفحة", {"cur": state.pagesToday, "goal": state.dailyGoalPages})
+                              : UiL10n.fmt(context, "{cur} / {goal} آية", {"cur": state.ayahsToday, "goal": state.dailyGoalAyahs}),
                           style: TextStyle(color: sub, fontSize: 13),
                         ),
                       ] else ...[

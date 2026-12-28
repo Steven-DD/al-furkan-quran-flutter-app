@@ -140,13 +140,13 @@ class SunnahShareService {
     
     if (evidence != null && evidence.isNotEmpty) {
       buffer.writeln();
-      buffer.writeln(UiL10n.tStatic('📖 الدليل:'));
+      buffer.writeln(UiL10n.tStatic(UiL10n.tStatic('📖 الدليل:')));
       buffer.writeln(evidence);
     }
     
     buffer.writeln();
     buffer.writeln('━━━━━━━━━━━━━━━');
-    buffer.writeln(UiL10n.tStatic('تطبيق الفرقان للقرآن الكريم'));
+    buffer.writeln(UiL10n.tStatic(UiL10n.tStatic('تطبيق الفرقان للقرآن الكريم')));
     
     return buffer.toString();
   }

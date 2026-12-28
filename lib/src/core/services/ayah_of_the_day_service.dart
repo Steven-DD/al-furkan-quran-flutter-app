@@ -1,10 +1,11 @@
+import "package:al_furkan/src/resources/quran_resources/meaning_of_surah.dart";
 import 'dart:io';
 import 'dart:math';
 import 'dart:convert';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/services.dart';
 import 'package:home_widget/home_widget.dart';
-import 'package:qcf_quran/qcf_quran.dart';
+import 'package:qcf_quran/qcf_quran.dart' hide getSurahName, getSurahNameArabic;
 import 'package:al_furkan/src/screen/settings/widgets/premium_widget_design.dart';
 import 'package:al_furkan/src/screen/settings/widgets/zekr_mini_widget_design.dart';
 import 'package:al_furkan/src/screen/settings/widgets/prayer_widget_design.dart';
@@ -73,7 +74,7 @@ class AyahOfTheDayService {
         : _toArabicDigits(verse.toString());
     return UiL10n.fmtStatic(
       "سورة {surah} - آية {verse}",
-      {"surah": getSurahNameArabic(surah), "verse": verseStr},
+      {"surah": getSurahNameLocalized(surah), "verse": verseStr},
     );
   }
 

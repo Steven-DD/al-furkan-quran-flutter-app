@@ -1,3 +1,4 @@
+import "package:al_furkan/src/utils/number_localization.dart";
 import "package:al_furkan/src/resources/quran_resources/models/tafsir_book_model.dart";
 import "package:al_furkan/src/resources/quran_resources/quran_ayah_count.dart";
 import "package:al_furkan/src/resources/quran_resources/meaning_of_surah.dart";
@@ -98,16 +99,6 @@ class _WahyLibrarySheetViewState extends State<WahyLibrarySheetView> {
         _tafsirFutureCache.clear();
       });
     });
-  }
-
-  String _toArabicDigits(String input) {
-    const english = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
-    const arabic = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
-    var result = input;
-    for (int i = 0; i < english.length; i++) {
-      result = result.replaceAll(english[i], arabic[i]);
-    }
-    return result;
   }
 
   // Unicode codepoints for special Quran symbols that should be skipped
@@ -314,7 +305,7 @@ class _WahyLibrarySheetViewState extends State<WahyLibrarySheetView> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            "تعذر تحميل ${_wordInfoLabel(kind)} الآن، حاول مرة أخرى.",
+            UiL10n.fmt(context, "تعذر تحميل {label} الآن، حاول مرة أخرى.", {"label": _wordInfoLabel(kind)}),
           ),
         ),
       );
@@ -796,7 +787,7 @@ class _WahyLibrarySheetViewState extends State<WahyLibrarySheetView> {
     return Padding(
       padding: EdgeInsets.fromLTRB(20.w, 4.h, 20.w, 10.h),
       child: Text(
-        "اضغط على أي كلمة من الآية لتظهر ترجمتها ومعلوماتها فقط، وستظهر التبويبات تلقائيًا.",
+        UiL10n.t(context, "اضغط على أي كلمة من الآية لتظهر ترجمتها ومعلوماتها فقط، وستظهر التبويبات تلقائيًا."),
         textAlign: TextAlign.start,
         style: TextStyle(
           fontSize: 12.sp,
@@ -915,9 +906,9 @@ class _WahyLibrarySheetViewState extends State<WahyLibrarySheetView> {
                       onTap: () {
                         if (isDisabled) {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
+                            SnackBar(
                               content: Text(
-                                "فعّل الإعراب والتحليل أولًا من إعدادات المصحف.",
+                                UiL10n.t(context, "فعّل الإعراب والتحليل أولًا من إعدادات المصحف."),
                               ),
                             ),
                           );
@@ -1370,7 +1361,7 @@ class _WahyLibrarySheetViewState extends State<WahyLibrarySheetView> {
           return _buildInlineMessage(
             isDark: isDark,
             icon: Icons.info_outline_rounded,
-            message: "لا توجد بيانات متاحة لهذه الكلمة في هذا التبويب.",
+            message: UiL10n.t(context, "لا توجد بيانات متاحة لهذه الكلمة في هذا التبويب."),
           );
         }
 
@@ -1624,7 +1615,7 @@ class _WahyLibrarySheetViewState extends State<WahyLibrarySheetView> {
           return _buildInlineMessage(
             isDark: isDark,
             icon: Icons.menu_book_outlined,
-            message: "لا توجد تفاسير مفعلة أو محملة لهذه الآية حاليًا.",
+            message: UiL10n.t(context, "لا توجد تفاسير مفعلة أو محملة لهذه الآية حاليًا."),
           );
         }
 
@@ -1636,7 +1627,7 @@ class _WahyLibrarySheetViewState extends State<WahyLibrarySheetView> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Padding(
-                    padding: EdgeInsets.fromLTRB(16.w, 8.h, 20.w, 6.h),
+                    padding: EdgeInsetsDirectional.fromSTEB(16.w, 8.h, 20.w, 6.h),
                     child: Row(
                       children: [
                         IconButton(
@@ -1731,7 +1722,7 @@ class _WahyLibrarySheetViewState extends State<WahyLibrarySheetView> {
               color: themeState.primary,
             ),
             Text(
-              "${getSurahNameArabic(widget.surahNumber)}: ${_toArabicDigits(_currentVerse.toString())}",
+              "${getSurahName(context, widget.surahNumber)}: ${localizedNumber(context, _currentVerse)}",
               style: TextStyle(
                 fontSize: 17.sp,
                 fontWeight: FontWeight.w800,

@@ -108,7 +108,7 @@ extension _MushafPronunciationExtension on _MushafViewState {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      "يتم تهيئة بيانات الكلمات لأول مرة فقط.\nهذا يحتاج اتصال بالإنترنت وقد يستغرق بضع ثوانٍ.",
+                      UiL10n.t(context, "يتم تهيئة بيانات الكلمات لأول مرة فقط.\nهذا يحتاج اتصال بالإنترنت وقد يستغرق بضع ثوانٍ."),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 12.5,
@@ -329,7 +329,7 @@ extension _MushafPronunciationExtension on _MushafViewState {
                                           ),
                                           const SizedBox(height: 2),
                                           Text(
-                                            "سورة ${getSurahNameArabic(surah)} • الآية $verse • ${words.length} كلمة",
+                                            UiL10n.fmt(context, "{surah} • الآية {verse} • {count} كلمة", {"surah": getSurahName(context, surah), "verse": localizedNumber(context, verse), "count": words.length}),
                                             style: TextStyle(
                                               fontSize: 12,
                                               fontWeight: FontWeight.w600,

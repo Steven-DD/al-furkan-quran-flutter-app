@@ -1,3 +1,4 @@
+import "package:al_furkan/src/resources/quran_resources/meaning_of_surah.dart";
 import "package:al_furkan/src/core/audio/cubit/offline_download_cubit.dart";
 import "package:al_furkan/src/core/audio/cubit/segmented_quran_reciter_cubit.dart";
 import "package:al_furkan/src/core/audio/cubit/ayah_key_cubit.dart";
@@ -13,7 +14,6 @@ import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:gap/gap.dart";
-import "package:qcf_quran/qcf_quran.dart" as qcf;
 import "package:al_furkan/src/utils/ui_l10n.dart";
 
 // ═══════════════════════════════════════════════════════════════════
@@ -128,7 +128,7 @@ class _OfflinePlayerScreenState extends State<OfflinePlayerScreen>
                 ),
                 const Gap(8),
                 Text(
-                  "حمّل سور من تاب \"حمّل سورة\" للاستماع أوفلاين",
+                  UiL10n.t(context, "حمّل سور من تاب \"حمّل سورة\" للاستماع أوفلاين"),
                   style: TextStyle(color: _sub(isDark).withValues(alpha: 0.7), fontSize: 13),
                   textAlign: TextAlign.center,
                 ),
@@ -188,7 +188,7 @@ class _OfflinePlayerScreenState extends State<OfflinePlayerScreen>
                                 ),
                               ),
                               Text(
-                                "${surahs.length} سورة · ${OfflineAudioService.formatBytes(surahs.fold(0, (sum, s) => sum + s.sizeBytes))}",
+                                UiL10n.fmt(context, "{n} سورة · {size}", {"n": surahs.length, "size": OfflineAudioService.formatBytes(surahs.fold(0, (sum, s) => sum + s.sizeBytes))}),
                                 style: TextStyle(
                                   fontSize: 12,
                                   color: _sub(isDark),
@@ -217,7 +217,7 @@ class _OfflinePlayerScreenState extends State<OfflinePlayerScreen>
   }
 
   Widget _surahCard(DownloadedSurahInfo info, bool isDark, Color accent) {
-    final surahName = qcf.getSurahNameArabic(info.surahNumber);
+    final surahName = getSurahName(context, info.surahNumber);
     final ayahCount = quranAyahCount[info.surahNumber - 1];
     final isFullyDownloaded = info.ayahCount >= ayahCount;
 
@@ -407,7 +407,7 @@ class _OfflinePlayerScreenState extends State<OfflinePlayerScreen>
                   itemCount: 114,
                   itemBuilder: (context, index) {
                     final surahNum = index + 1;
-                    final surahName = qcf.getSurahNameArabic(surahNum);
+                    final surahName = getSurahName(context, surahNum);
                     final isDownloaded = state.isSurahDownloaded(currentReciter, surahNum);
                     final progress = state.getProgress(currentReciter, surahNum);
                     final isDownloading = progress?.isDownloading ?? false;
@@ -604,7 +604,7 @@ class _OfflinePlayerScreenState extends State<OfflinePlayerScreen>
                                 style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13, color: _text(isDark)),
                               ),
                               Text(
-                                "${entry.value.length} سورة · ${OfflineAudioService.formatBytes(totalBytes)}",
+                                UiL10n.fmt(context, "{n} سورة · {size}", {"n": entry.value.length, "size": OfflineAudioService.formatBytes(totalBytes)}),
                                 style: TextStyle(fontSize: 11, color: _sub(isDark)),
                               ),
                             ],
@@ -741,7 +741,7 @@ class _OfflinePlayerScreenState extends State<OfflinePlayerScreen>
         content: Directionality(
           textDirection: UiL10n.rtl(context),
           child: Text(
-            "سيتم تحميل 114 سورة للقارئ ${reciter.name}. قد يستغرق ذلك وقتاً ومساحة كبيرة.",
+            UiL10n.fmt(context, "سيتم تحميل 114 سورة للقارئ {name}. قد يستغرق ذلك وقتاً ومساحة كبيرة.", {"name": reciter.name}),
             style: TextStyle(color: _sub(isDark)),
           ),
         ),
@@ -847,7 +847,7 @@ class _OfflinePlayerScreenState extends State<OfflinePlayerScreen>
         
         title: Text(UiL10n.t(context, "حذف السورة؟"), style: TextStyle(color: _text(isDark))),
         content: Text(
-          "سيتم حذف سورة ${qcf.getSurahNameArabic(info.surahNumber)} للقارئ ${info.reciterLabel} من التخزين",
+          UiL10n.fmt(context, "سيتم حذف {surah} للقارئ {reciter} من التخزين", {"surah": getSurahName(context, info.surahNumber), "reciter": info.reciterLabel}),
           style: TextStyle(color: _sub(isDark)),
         ),
         actions: [
@@ -877,7 +877,7 @@ class _OfflinePlayerScreenState extends State<OfflinePlayerScreen>
         
         title: Text(UiL10n.t(context, "حذف السورة؟"), style: TextStyle(color: _text(isDark))),
         content: Text(
-          "سيتم حذف سورة ${qcf.getSurahNameArabic(surahNum)} من التخزين",
+          UiL10n.fmt(context, "سيتم حذف {surah} من التخزين", {"surah": getSurahName(context, surahNum)}),
           style: TextStyle(color: _sub(isDark)),
         ),
         actions: [

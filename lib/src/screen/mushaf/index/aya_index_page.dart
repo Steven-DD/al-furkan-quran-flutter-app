@@ -1,3 +1,4 @@
+import "package:al_furkan/src/resources/quran_resources/meaning_of_surah.dart";
 import "package:al_furkan/src/screen/collections/collection_page.dart";
 import "dart:ui" as ui;
 import "package:flutter/material.dart";
@@ -10,7 +11,6 @@ import "package:al_furkan/src/utils/number_localization.dart";
 import "package:al_furkan/src/utils/quran_ayahs_function/get_page_number.dart";
 import "package:al_furkan/src/utils/quran_resources/quran_script_function.dart";
 import "package:al_furkan/src/widget/quran_script/model/script_info.dart";
-import "package:qcf_quran/qcf_quran.dart" hide getPageNumber;
 import "package:al_furkan/src/utils/ui_l10n.dart";
 
 class AyaIndexPage extends StatefulWidget {
@@ -229,7 +229,7 @@ class _AyaIndexPageState extends State<AyaIndexPage>
 
             final surahNum = int.tryParse(parts[0]) ?? 1;
             final verseNum = int.tryParse(parts[1]) ?? 1;
-            final surahName = getSurahNameArabic(surahNum);
+            final surahName = getSurahName(context, surahNum);
             final verseText = localizedNumber(context, verseNum);
             final page = getPageNumber(ayahKey) ?? 1;
 
@@ -359,7 +359,7 @@ class _AyaIndexPageState extends State<AyaIndexPage>
             if (parts.length != 2) return const SizedBox.shrink();
 
             final surahNum = int.tryParse(parts[0]) ?? 1;
-            final surahName = getSurahNameArabic(surahNum);
+            final surahName = getSurahName(context, surahNum);
             final verseNumber = localizedNumber(
               context,
               int.tryParse(parts[1]) ?? 1,

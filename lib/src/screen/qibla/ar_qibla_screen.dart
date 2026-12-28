@@ -803,6 +803,6 @@ class _ARQiblaScreenState extends State<ARQiblaScreen> {
       return UiL10n.t(context, "القبلة أمامك مباشرة");
     }
     final direction = guidance.turn == QiblaTurn.right ? UiL10n.t(context, "اليمين") : UiL10n.t(context, "اليسار");
-    return "اتجه إلى $direction ${math.max(1, guidance.absoluteDifference.round())}°";
+    return UiL10n.fmt(context, "اتجه إلى {dir} {deg}°", {"dir": direction, "deg": math.max(1, guidance.absoluteDifference.round())});
   }
 }

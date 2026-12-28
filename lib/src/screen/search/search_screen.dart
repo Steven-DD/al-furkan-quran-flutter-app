@@ -1,3 +1,4 @@
+import "package:al_furkan/src/resources/quran_resources/meaning_of_surah.dart";
 import "dart:async";
 
 import "package:al_furkan/src/core/audio/cubit/ayah_key_cubit.dart";
@@ -176,7 +177,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     itemBuilder: (context, i) {
                       final isAll = i == 0;
                       final surahId = isAll ? null : i;
-                      final surahName = isAll ? UiL10n.t(context, "القرآن الكريم كاملاً") : "${qcf.getSurahNameArabic(surahId!)} ($surahId)";
+                      final surahName = isAll ? UiL10n.t(context, "القرآن الكريم كاملاً") : "${getSurahName(context, surahId!)} ($surahId)";
                       final isSelected = _filterSurahIdVN.value == surahId;
                       return ListTile(
                         leading: isAll ? const Icon(Icons.menu_book) : null,
@@ -185,7 +186,7 @@ class _SearchScreenState extends State<SearchScreen> {
                           style: TextStyle(
                             color: isSelected ? const Color(0xFF4C8F5B) : Colors.black,
                             fontWeight: isSelected ? FontWeight.w900 : FontWeight.w600,
-                            fontFamily: "QPC_Hafs",
+                            fontFamily: UiL10n.rtl(context) == TextDirection.rtl ? "QPC_Hafs" : "NotoSans",
                           ),
                         ),
                         trailing: isSelected ? const Icon(Icons.check, color: Color(0xFF4C8F5B)) : null,
@@ -413,7 +414,10 @@ class _SearchScreenState extends State<SearchScreen> {
                     Text(UiL10n.t(context, "💡 نصائح"), style: TextStyle(color: Color(0xFF8B7355), fontSize: 14, fontWeight: FontWeight.w800)),
                     Gap(8),
                     Text(
-                      "• فعّل \"بحث مطابق\" للبحث عن جملة بالضبط\n• اضغط مطولاً على نتيجة لنسخها أو مشاركتها\n• استخدم أيقونة الفلترة لتحديد سورة معينة",
+                      UiL10n.t(
+                        context,
+                        "• فعّل \"بحث مطابق\" للبحث عن جملة بالضبط\n• اضغط مطولاً على نتيجة لنسخها أو مشاركتها\n• استخدم أيقونة الفلترة لتحديد سورة معينة",
+                      ),
                       style: TextStyle(color: Color(0xFF7E7B74), fontSize: 12, height: 1.8),
                       textAlign: TextAlign.start,
                     ),
@@ -459,7 +463,7 @@ class _SearchScreenState extends State<SearchScreen> {
             children: [
               if (results.isNotEmpty)
                 Text(
-                  "السور: $surahsCount, الآيات: $ayahsCount (تكرار الكلمة: $occurrences)",
+                  UiL10n.fmt(context, "السور: {s}, الآيات: {a} (تكرار الكلمة: {o})", {"s": surahsCount, "a": ayahsCount, "o": occurrences}),
                   style: const TextStyle(color: Color(0xFF555555), fontSize: 11, fontWeight: FontWeight.w700),
                 )
               else
@@ -591,7 +595,7 @@ class _SearchScreenState extends State<SearchScreen> {
     int? matchedSurahId;
 
     for (int i = 1; i <= 114; i++) {
-      if (normalizeQuranSearchQuery(qcf.getSurahNameArabic(i)) == normQ) {
+      if (normalizeQuranSearchQuery(qcf.getSurahNameArabic(i)) == normQ || getSurahName(context, i).trim() == query.trim()) {
         matchedSurahId = i;
         break;
       }
@@ -608,7 +612,7 @@ class _SearchScreenState extends State<SearchScreen> {
         final result = results[matchedSurahId != null ? index - 1 : index];
         final surahNumber = (result["surah_number"] as num?)?.toInt() ?? 1;
         final ayahNumber = (result["verse_number"] as num?)?.toInt() ?? 1;
-        final surahName = qcf.getSurahNameArabic(surahNumber);
+        final surahName = getSurahName(context, surahNumber);
         final content = (result["content"] as String?) ?? "";
         final pageNumber = qcf.getPageNumber(surahNumber, ayahNumber);
 
@@ -650,9 +654,9 @@ class _SearchScreenState extends State<SearchScreen> {
               _IslamicStar(number: surahNum, color: const Color(0xFF6EAE7E)),
               const Gap(16),
               Text(
-                qcf.getSurahNameArabic(surahNum),
+                getSurahName(context, surahNum),
                 style: TextStyle(
-                  fontFamily: "QPC_Hafs",
+                  fontFamily: UiL10n.rtl(context) == TextDirection.rtl ? "QPC_Hafs" : "NotoSans",
                   fontSize: 26,
                   color: _textPrimary,
                 ),
@@ -663,12 +667,12 @@ class _SearchScreenState extends State<SearchScreen> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Text(
-                "الآيات ${localizedNumber(context, verseCount)}",
+                UiL10n.fmt(context, "الآيات {n}", {"n": localizedNumber(context, verseCount)}),
                 style: const TextStyle(color: Color(0xFFD6C8A6), fontSize: 13, fontWeight: FontWeight.w800),
               ),
               const Gap(6),
               Text(
-                "الصفحة ${localizedNumber(context, qcf.getPageNumber(surahNum, 1))}",
+                UiL10n.fmt(context, "الصفحة {n}", {"n": localizedNumber(context, qcf.getPageNumber(surahNum, 1))}),
                 style: const TextStyle(color: Color(0xFFD6C8A6), fontSize: 13, fontWeight: FontWeight.w800),
               ),
             ],
@@ -749,7 +753,7 @@ class _VerseResultCard extends StatelessWidget {
                         searchQuery: query,
                         isExactSearch: isExactSearch,
                         textStyle: TextStyle(
-                          fontFamily: "QPC_Hafs",
+                          fontFamily: UiL10n.rtl(context) == TextDirection.rtl ? "QPC_Hafs" : "NotoSans",
                           fontSize: 22,
                           height: 1.7,
                           color: textPrimary,

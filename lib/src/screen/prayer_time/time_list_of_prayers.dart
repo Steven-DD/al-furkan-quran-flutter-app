@@ -1438,7 +1438,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                       ),
                       const Spacer(),
                       Text(
-                        "${_selectedAlerts.length} من ${_prayers.length}",
+                        UiL10n.fmt(context, "{a} من {b}", {"a": _selectedAlerts.length, "b": _prayers.length}),
                         style: TextStyle(fontFamily: 'NotoSans', fontSize: 12,
                           fontWeight: FontWeight.w700,
                           color: _primaryGreen,
@@ -1508,7 +1508,7 @@ class _TimeListOfPrayersState extends State<TimeListOfPrayers> {
                   const Gap(8),
                   Expanded(
                     child: Text(
-                      "سيتم إرسال التنبيهات للصلوات المحددة حسب التوقيت المختار",
+                      UiL10n.t(context, "سيتم إرسال التنبيهات للصلوات المحددة حسب التوقيت المختار"),
                       style: TextStyle(fontFamily: 'NotoSans', fontSize: 11,
                         fontWeight: FontWeight.w600,
                         color: _primaryGreen,

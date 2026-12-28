@@ -14,8 +14,9 @@ class KhatmaNotificationService {
       KhatmaNotificationService._();
 
   static const String _channelId = "khatma_reminder";
-  static const String _channelName = "Khatma Reminders";
-  static const String _channelDescription = "Daily reminder for Khatma";
+  static String get _channelName => UiL10n.tStatic("تذكير الختمة");
+  static String get _channelDescription =>
+      UiL10n.tStatic("تذكير يومي بورد الختمة");
 
   static const int _dailyReminderId = 12072;
 
@@ -45,7 +46,7 @@ class KhatmaNotificationService {
         >();
 
     await android?.createNotificationChannel(
-      const AndroidNotificationChannel(
+      AndroidNotificationChannel(
         _channelId,
         _channelName,
         description: _channelDescription,
@@ -88,7 +89,7 @@ class KhatmaNotificationService {
 
     String body = UiL10n.tStatic("هذا إشعار تجريبي للختمة.");
     if (lastPage > 0) {
-      body += "\nلقد توقفت عند الصفحة رقم $lastPage.";
+      body += "\n${UiL10n.fmtStatic("لقد توقفت عند الصفحة رقم {page}.", {"page": lastPage})}";
     }
 
     final bigTextStyleInformation = BigTextStyleInformation(
@@ -128,7 +129,7 @@ class KhatmaNotificationService {
 
     String body = UiL10n.tStatic("افتح المصحف وأكمل وردك النهارده");
     if (lastPage > 0) {
-      body += "\nلقد توقفت عند الصفحة رقم $lastPage.";
+      body += "\n${UiL10n.fmtStatic("لقد توقفت عند الصفحة رقم {page}.", {"page": lastPage})}";
     }
 
     final bigTextStyleInformation = BigTextStyleInformation(

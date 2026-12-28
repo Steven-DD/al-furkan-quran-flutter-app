@@ -226,7 +226,7 @@ class WahyNotificationService {
 
     String body = UiL10n.tStatic("هذا إشعار تجريبي من نظام الإشعارات الجديد");
     if (lastPage > 0) {
-      body += "\nتوقفت عند الصفحة $lastPage";
+      body += "\n${UiL10n.fmtStatic("توقفت عند الصفحة {page}", {"page": lastPage})}";
     }
 
     await AwesomeNotifications().createNotification(
@@ -268,7 +268,7 @@ class WahyNotificationService {
 
     String body = UiL10n.tStatic("📖 افتح المصحف وأكمل وردك اليوم");
     if (lastPage > 0) {
-      body += "\nآخر صفحة: $lastPage";
+      body += "\n${UiL10n.fmtStatic("آخر صفحة: {page}", {"page": lastPage})}";
     }
 
     final String localTimeZone = await AwesomeNotifications()
@@ -335,7 +335,7 @@ class WahyNotificationService {
         id: kDailyVerseId,
         channelKey: kDailyVerseChannel,
         title: UiL10n.tStatic("✨ آية اليوم"),
-        body: "﴿ إِنَّ مَعَ الْعُسْرِ يُسْرًا ﴾\n📍 الشرح: ٦",
+        body: UiL10n.tStatic("﴿ إِنَّ مَعَ الْعُسْرِ يُسْرًا ﴾\n📍 الشرح: ٦"),
         notificationLayout: NotificationLayout.BigText,
         wakeUpScreen: false,
         category: NotificationCategory.Recommendation,

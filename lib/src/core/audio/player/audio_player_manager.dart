@@ -7,7 +7,9 @@ import "package:al_furkan/src/core/audio/model/ayahkey_management.dart";
 import "package:al_furkan/src/core/audio/model/recitation_info_model.dart";
 import "package:al_furkan/src/core/audio/services/audio_player_ui_bridge.dart";
 import "package:al_furkan/src/platform_services.dart";
+import "package:al_furkan/src/resources/quran_resources/meaning_of_surah.dart";
 import "package:al_furkan/src/resources/quran_resources/meta/meta_data_surah.dart";
+import "package:al_furkan/src/utils/ui_l10n.dart";
 import "package:al_furkan/src/screen/surah_list_view/model/surah_info_model.dart";
 import "package:al_furkan/src/utils/quran_ayahs_function/gen_ayahs_key.dart";
 import "package:dio/dio.dart";
@@ -123,7 +125,9 @@ class AudioPlayerManager {
 
     errorStream = audioPlayer.errorStream.listen((event) {
       unawaited(
-        bridge?.showPlayerError(event.message ?? "Something went wrong") ??
+        bridge?.showPlayerError(
+              event.message ?? UiL10n.tStatic("حدث خطأ غير متوقع"),
+            ) ??
             Future<void>.value(),
       );
     });
@@ -420,7 +424,14 @@ class AudioPlayerManager {
       );
     } catch (e) {
       debugPrint("❌ Failed to get audio source for $ayahKey: $e");
-      unawaited(_uiBridge?.showPlayerError("فشل تحميل الصوت لهذه الآية. تأكد من اتصال الإنترنت أو جرّب قارئ آخر.") ?? Future<void>.value());
+      unawaited(
+        _uiBridge?.showPlayerError(
+              UiL10n.tStatic(
+                "فشل تحميل الصوت لهذه الآية. تأكد من اتصال الإنترنت أو جرّب قارئ آخر.",
+              ),
+            ) ??
+            Future<void>.value(),
+      );
       return;
     }
 
@@ -447,7 +458,14 @@ class AudioPlayerManager {
       }
     } catch (e) {
       debugPrint("❌ Audio playback error for $ayahKey: $e");
-      unawaited(_uiBridge?.showPlayerError("فشل تشغيل الصوت. تأكد من اتصال الإنترنت أو جرّب قارئ آخر.") ?? Future<void>.value());
+      unawaited(
+        _uiBridge?.showPlayerError(
+              UiL10n.tStatic(
+                "فشل تشغيل الصوت. تأكد من اتصال الإنترنت أو جرّب قارئ آخر.",
+              ),
+            ) ??
+            Future<void>.value(),
+      );
     }
   }
 
@@ -554,7 +572,14 @@ class AudioPlayerManager {
       }
     } catch (e) {
       debugPrint("❌ Playlist playback error: $e");
-      unawaited(_uiBridge?.showPlayerError("فشل تشغيل القائمة. تأكد من اتصال الإنترنت أو جرّب قارئ آخر.") ?? Future<void>.value());
+      unawaited(
+        _uiBridge?.showPlayerError(
+              UiL10n.tStatic(
+                "فشل تشغيل القائمة. تأكد من اتصال الإنترنت أو جرّب قارئ آخر.",
+              ),
+            ) ??
+            Future<void>.value(),
+      );
     }
   }
 
@@ -639,7 +664,7 @@ class AudioPlayerManager {
     );
     final surahTitle =
         _uiBridge?.localizedSurahName(surahInfoModel.id) ??
-        "Surah ${surahInfoModel.id}";
+        getSurahNameLocalized(surahInfoModel.id);
 
     final artUri = reciter.img != null ? Uri.tryParse(reciter.img!) : null;
 

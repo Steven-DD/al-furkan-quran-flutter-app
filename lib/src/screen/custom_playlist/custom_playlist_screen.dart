@@ -339,7 +339,7 @@ class _PlaylistCard extends StatelessWidget {
                   children: [
                     Text(playlist.name, style: TextStyle(color: text, fontWeight: FontWeight.w800, fontSize: 16)),
                     const Gap(2),
-                    Text("${playlist.surahNumbers.length} سورة • ${playlist.reciter.name}", style: TextStyle(color: sub, fontSize: 12)),
+                    Text(UiL10n.fmt(context, "{n} سورة • {name}", {"n": playlist.surahNumbers.length, "name": playlist.reciter.name}), style: TextStyle(color: sub, fontSize: 12)),
                   ],
                 ),
               ),
