@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:qcf_quran/qcf_quran.dart';
 import "package:al_furkan/src/utils/ui_l10n.dart";
 
